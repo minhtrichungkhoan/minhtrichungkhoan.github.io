@@ -11,6 +11,48 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 
+Ngày: 29/11/2026
+Tiêu đề: Cổ tức · Lịch chốt quyền tuần 30/11–4/12: IDP trả tiền mặt cao nhất 32%
+Nội dung: Tuần tới có 8 doanh nghiệp trả cổ tức tiền mặt, tỷ lệ từ gần 1% đến 32%.
+- IDP: tạm ứng đợt 2/2026 tỷ lệ 32% (3.200 đồng/cổ phiếu), chi khoảng 198 tỷ đồng; đăng ký cuối cùng 4/12, thanh toán 23/12
+- HMS: cổ tức 2025 tỷ lệ 12%, giao dịch không hưởng quyền 3/12, thanh toán 24/12
+- GND: tạm ứng đợt 1/2026 tỷ lệ 10%, giao dịch không hưởng quyền 2/12, thanh toán 17/12
+- BQP: cổ tức cổ phiếu 100:7, giao dịch không hưởng quyền 30/11; SJS chốt quyền ngày 7/12 nhận cổ tức cổ phiếu 100:10 và quyền mua 200 triệu cổ phiếu giá 10.000 đồng
+Mã: IDP, HMS, GND, BQP, SJS
+---
+Ngày: 29/11/2026
+Tiêu đề: IDP · Quý III/2026 lãi 224 tỷ đồng, cùng kỳ lỗ 134 tỷ
+Nội dung: Sữa Quốc tế LOF đạt doanh thu thuần gần 2.150 tỷ đồng trong quý III/2026 (+33%), lợi nhuận sau thuế 224 tỷ đồng so với khoản lỗ 134 tỷ cùng kỳ; công ty vừa chốt tạm ứng cổ tức tiền mặt 32%.
+Mã: IDP
+---
+Ngày: 29/11/2026
+Tiêu đề: TCI · Cổ đông lớn nắm 54,06% đăng ký bán 5,8 triệu cổ phiếu
+Nội dung: Sài Gòn 3 Capital, công ty mẹ của Chứng khoán Thành Công, đăng ký bán 5,8 triệu cổ phiếu TCI từ 1/12 đến 30/12/2026, sở hữu giảm từ 54,06% xuống 49,04% và không còn là công ty mẹ.
+- Quý III/2026: doanh thu 63 tỷ (−40,8%), lợi nhuận sau thuế 5,47 tỷ đồng (−90%)
+- 9 tháng: lợi nhuận sau thuế gần 40 tỷ đồng (−56%)
+Mã: TCI
+---
+Ngày: 29/11/2026
+Tiêu đề: CTX · Cấn trừ 210 tỷ đồng công nợ để mua thêm cổ phần Indochina, dồn vốn cho dự án Sa Pa
+Nội dung: CTX đăng ký mua 21 triệu cổ phần phát hành thêm của Indochina giá 10.000 đồng, tổng 210 tỷ đồng, thanh toán bằng cấn trừ nợ; vốn Indochina tăng từ 150 lên 360 tỷ đồng.
+- CTX đang sở hữu 99,95% Indochina; khoản phải thu từ Indochina 382 tỷ đồng (đầu năm 5,5 tỷ)
+- Lợi nhuận sau thuế hợp nhất quý III/2026 của CTX 11 tỷ đồng, cùng kỳ 216 tỷ
+Mã: CTX
+---
+Ngày: 29/11/2026
+Tiêu đề: Trái phiếu · VESCO phát hành 160 tỷ đồng trái phiếu lãi suất 12%/năm, không tài sản bảo đảm
+Nội dung: Lô VSBL12601 gồm 1.600 trái phiếu mệnh giá 100 triệu đồng, kỳ hạn 3 năm, lãi cố định 12%/năm, hoàn tất phát hành ngày 20/11/2026; chi phí lãi ước 19,2 tỷ đồng/năm trong khi vốn điều lệ 200 tỷ.
+- Saigon Ratings chấm hồ sơ kinh doanh 3/6, hồ sơ rủi ro tài chính 4/6; hệ số khả năng trả lãi dự báo thấp giai đoạn 2026–2028
+---
+Ngày: 29/11/2026
+Tiêu đề: Kỹ thuật · VN-Index kiểm tra đáy tháng 7 vùng 1.650–1.670 điểm, MACD suy yếu
+Nội dung: Phân tích kỹ thuật tuần 30/11–4/12: VN-Index tăng với nến thân nhỏ, khối lượng dưới trung bình 20 phiên, bám dải dưới Bollinger; nếu thủng hẳn vùng 1.650–1.670 điểm, rủi ro sẽ tăng cao.
+- HNX-Index kiểm tra vùng 225–230 điểm, nằm dưới đường giữa Bollinger, triển vọng ngắn hạn khá tiêu cực
+---
+Ngày: 29/11/2026
+Tiêu đề: Khối ngoại · Bán ròng lũy kế khoảng 17 tỷ USD trong 5 năm
+Nội dung: Theo TS. Lê Anh Tuấn (Dragon Capital), trong 5 năm khối ngoại đã bán ròng khoảng 17 tỷ USD trên thị trường chứng khoán Việt Nam, tương đương khoảng 20% dự trữ ngoại hối quốc gia.
+---
 Ngày: 28/11/2026
 Tiêu đề: Vĩ mô · Moody's nâng xếp hạng tín nhiệm Việt Nam lên Ba1, sát ngưỡng đầu tư
 Nội dung: Ngày 27/11/2026, Moody's nâng xếp hạng tín nhiệm dài hạn của Việt Nam từ Ba2 lên Ba1, triển vọng Ổn định. Tin tích cực cho dòng vốn ngoại.
@@ -298,13 +340,4 @@ Ngày: 27/11/2026
 Tiêu đề: MHL · Hủy đăng ký giao dịch 5,43 triệu cổ phiếu trên UPCoM từ 27/11
 Nội dung: Cổ phiếu MHL (Minh Hữu Liên) bị hủy đăng ký giao dịch 5.430.923 cổ phiếu; ngày giao dịch cuối cùng trên UPCoM là 26/11/2026.
 Mã: MHL
----
-Ngày: 25/11/2026
-Tiêu đề: TV2 · Thắng kiện phúc thẩm vụ bảo hiểm Thủy điện Sông Bung 2, giải tỏa toàn bộ 14,9 tỷ đồng trách nhiệm bồi hoàn
-Nội dung: Ngày 23/11/2026, TV2 (PECC2) công bố nhận Bản án phúc thẩm số 93/2026/KDTM-PT ngày 25/08/2026 của Tòa Phúc thẩm TAND Tối cao tại TP.HCM về tranh chấp hợp đồng bảo hiểm sự cố hầm dẫn dòng Thủy điện Sông Bung 2. Tòa bác kháng cáo của Bảo hiểm Bảo Việt, giữ nguyên bản án sơ thẩm, bác toàn bộ yêu cầu buộc các bị đơn (trong đó có TV2) liên đới bồi hoàn 14.871.605.885 đồng (khoảng 14,9 tỷ đồng). Tin tích cực.
-- Nguyên đơn gồm Bảo hiểm Bảo Việt, GIC và DBV đòi bồi hoàn tiền bảo hiểm đã chi trả từ các nhà thầu tư vấn, thiết kế, giám sát (TV2, PECC3, KHIDI). GIC và DBV đã rút kháng cáo; kháng cáo duy nhất còn lại của Bảo Việt bị bác
-- Giữ nguyên Bản án sơ thẩm số 296/2025/KDTM-ST ngày 10/09/2025 của TAND TP.HCM; bản án phúc thẩm có hiệu lực thi hành ngay
-- Giải tỏa nghĩa vụ tiềm tàng gần 14,9 tỷ đồng (tương đương 15,6% LNST năm 2025): không phải trích lập dự phòng pháp lý hay chi trả đột xuất
-- Gỡ điểm nghẽn pháp lý kéo dài từ sự cố năm 2016, củng cố uy tín chuyên môn khi dự thầu tư vấn nguồn điện, thủy điện tích năng và đường dây 500kV
-Mã: TV2
 ---
