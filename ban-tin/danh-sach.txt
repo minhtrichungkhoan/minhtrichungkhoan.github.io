@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 30/11/2026
+Ảnh: 2026-11-30.png
+Tiêu đề: VN-Index đi ngang về 1.652,64, VIC ghì 7,98 điểm; khối ngoại bán ròng 643,3 tỷ
+- VN-Index giảm 1,26 điểm (−0,08%) về 1.652,64 điểm; VIC lấy đi 7,98 điểm, BID, VCB, VPB, CTG góp 3,77 điểm
+- Khớp lệnh HOSE 8.113 tỷ, thấp hơn phiên trước 12%; HOSE 187 mã tăng, 136 mã giảm; bảo hiểm +3,61%, công nghệ +3,31%
+- Khối ngoại bán ròng 643,3 tỷ toàn thị trường, tập trung FUEVFVND (429,8 tỷ) và VIC (228,9 tỷ); mua ròng nhiều nhất VPB, FPT
+---
 Ngày: 27/11/2026
 Ảnh: 2026-11-27.png
 Tiêu đề: VN-Index hồi 24,22 điểm lên 1.653,90; khối ngoại mua ròng 620,1 tỷ

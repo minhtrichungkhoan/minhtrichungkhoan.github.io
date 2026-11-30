@@ -1,0 +1,63 @@
+{
+ "ngay": "30/11/2026",
+ "thu": "Thứ Hai",
+ "tieu_de": "VN-Index đi ngang, VIC ghì **7,98 điểm**; khối ngoại bán ròng 643 tỷ",
+ "phu_de": "Ngân hàng, bảo hiểm, công nghệ đỡ chỉ số; độ rộng nghiêng về bên mua, thanh khoản thấp",
+ "diem_nhan": [
+  "VN-Index giảm nhẹ --−1,26 điểm-- về **1.652,64**, có lúc xuống 1.630,05 rồi hồi; VIC giảm 2,13%, lấy đi **7,98 điểm**, trong khi BID, VCB, VPB, CTG góp ++3,77 điểm++",
+  "HOSE ++187 mã tăng++, --136 mã giảm--; bảo hiểm ++3,61%++, công nghệ ++3,31%++. Khớp lệnh HOSE **8.113 tỷ**, thấp hơn phiên trước --12%--",
+  "Khối ngoại bán ròng --643,3 tỷ-- toàn thị trường, tập trung FUEVFVND (**−429,8 tỷ**) và VIC (**−228,9 tỷ**); mua ròng nhiều nhất VPB, FPT"
+ ],
+ "chi_so": [
+  ["VN-Index", "1.652,64", "-1,26 (-0,08%)", "8.113 tỷ"],
+  ["HNX-Index", "226,30", "-1,81 (-0,79%)", "429 tỷ"],
+  ["UPCoM-Index", "118,83", "+0,61 (+0,52%)", "216 tỷ"]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **358,2 triệu cp**, bằng 65% TB20; phiên trước khớp 9.195 tỷ. P/E VN-Index **10,39 lần** (27/11)",
+ "do_rong": {"san": "HOSE", "tang": 187, "dung": 51, "giam": 136, "ghi_chu": "HNX 68 tăng · 56 đứng · 61 giảm; UPCoM 137 tăng · 70 đứng · 80 giảm"},
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 3.529 tỷ, chỉ số có lúc lên 1.666,50",
+  "**Chiều:** thêm 4.584 tỷ (ATC 1.024 tỷ), chỉ số có lúc xuống 1.630,05 rồi hồi về gần tham chiếu",
+  "**Cả ngày:** KL khớp HOSE bằng 65% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.338,2 tỷ**, bán **1.968,1 tỷ**, bán ròng --629,9 tỷ--. Toàn thị trường bán ròng --643,3 tỷ-- (HNX -6,8 tỷ, UPCoM -6,6 tỷ). 14/20 phiên gần nhất bán ròng.",
+  "mua": [["VPB", "+93,6 tỷ"], ["FPT", "+93,6 tỷ"], ["TCB", "+60,7 tỷ"], ["VNM", "+55,1 tỷ"], ["VPI", "+24,2 tỷ"]],
+  "ban": [["FUEVFVND", "-429,8 tỷ"], ["VIC", "-228,9 tỷ"], ["VCB", "-44,9 tỷ"], ["MSN", "-43,6 tỷ"], ["VIX", "-42,3 tỷ"]]
+ },
+ "nganh": {
+  "manh": [["Bảo hiểm", "+3,61%"], ["Công nghệ", "+3,31%"], ["Viễn thông", "+2,09%"]],
+  "yeu": [["Truyền thông", "-2,62%"], ["Bất động sản", "-1,63%"], ["Dầu khí", "-0,74%"]]
+ },
+ "co_phieu": [
+  ["KÉO", "++BID +1,36++ · ++VCB +0,86++ · ++VPB +0,83++ · ++CTG +0,72++ điểm · BVH trần ++6,95%++, CMG ++6,83%++, KLB ++6,12%++, NVL ++5,32%++, FPT ++3,81%++"],
+  ["GHÌ", "--VIC -7,98-- · --VHM -1,52-- · --HVN -0,48-- · --GAS -0,45-- điểm · HVN --−3,25%--, HDC --−2,69%--, PVT --−2,62%--, CII --−2,38%--"],
+  ["HNX/UPCOM", "CEO ++1,90%++, MBS ++1,37%++, PVC --−1,96%--; UPCoM ABB ++5,88%++, ACV ++3,95%++, VCP --−4,61%--"]
+ ],
+ "su_kien": [
+  ["CỔ TỨC", "GDKHQ 30/11: BQP cổ phiếu 100:7, VLP 150đ, PSL 500đ; 1/12: MPY 648đ, ULG 500đ; 2/12: GND **1.000đ**/cp"],
+  ["DOANH NGHIỆP", "VHM góp vốn lập công ty con kinh doanh bất động sản vốn gần **3.700 tỷ**; KSF bổ nhiệm TS. Đinh Chí Hiếu làm Tổng giám đốc"],
+  ["VAY VỐN", "HAH thông qua khoản vay hợp vốn nước ngoài tối đa **121,24 triệu USD**"],
+  ["CHÍNH SÁCH", "Petrovietnam có cơ chế tài chính đặc thù từ 15/1/2027 (Nghị định 425/2026)"]
+ ],
+ "carousel": {
+  "tieu_de": "VIC ghì **7,98 điểm**, ngoại bán ròng 643 tỷ",
+  "mo_ta": "VN-Index giảm nhẹ **1,26 điểm**, bảo hiểm và công nghệ dẫn đầu",
+  "gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 12%",
+  "kn_rong": "-629,9 tỷ",
+  "kn_ghi_chu": "Mua 1.338,2 · Bán 1.968,1 tỷ",
+  "keo": [["BID", "+1,36"], ["VCB", "+0,86"], ["VPB", "+0,83"], ["CTG", "+0,72"]],
+  "de": [["VIC", "-7,98"], ["VHM", "-1,52"], ["HVN", "-0,48"], ["GAS", "-0,45"]],
+  "tang": [["BVH", "+6,95%"], ["CMG", "+6,83%"], ["KLB", "+6,12%"], ["NVL", "+5,32%"], ["GEL", "+4,21%"], ["PVD", "+3,93%"]],
+  "giam": [["HVN", "-3,25%"], ["HDC", "-2,69%"], ["PVT", "-2,62%"], ["CII", "-2,38%"], ["NKG", "-2,16%"], ["VIC", "-2,13%"]],
+  "su_kien": [
+   ["FUEVFVND", "Ngoại bán ròng **429,8 tỷ**"],
+   ["VIC", "Giảm 2,13%, lấy đi **7,98 điểm**"],
+   ["BVH", "Tăng trần **6,95%**, bảo hiểm dẫn sóng"],
+   ["VHM", "Lập công ty con vốn gần **3.700 tỷ**"],
+   ["HAH", "Vay hợp vốn tối đa **121,24 triệu USD**"],
+   ["CỔ TỨC", "GND **1.000đ**/cp, GDKHQ 2/12"]
+  ]
+ }
+}
