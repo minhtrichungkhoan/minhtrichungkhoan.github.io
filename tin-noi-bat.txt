@@ -12,6 +12,63 @@
 # ---
 
 Ngày: 30/11/2026
+Tiêu đề: Thị trường · VN-Index lùi nhẹ 1,26 điểm về 1.652,64, VIC lấy đi gần 8 điểm
+Nội dung: Phiên 30/11, VN-Index giảm 0,08%, dao động trong biên độ 1.630,05–1.666,50 điểm; HNX-Index giảm 0,79% về 226,30 điểm, UPCoM tăng 0,52%.
+- HOSE 187 mã tăng, 136 mã giảm; khớp lệnh 8.113 tỷ đồng (−12%), khối lượng chỉ bằng 65% trung bình 20 phiên
+- VIC kéo giảm 7,98 điểm, VHM 1,52 điểm; nhóm ngân hàng đỡ chỉ số: BID +1,36, VCB +0,86, VPB +0,83, CTG +0,72 điểm
+Mã: VIC, VHM, BID, VCB, VPB, CTG
+---
+Ngày: 30/11/2026
+Tiêu đề: Khối ngoại · Quay lại bán ròng 643,3 tỷ đồng, xả mạnh FUEVFVND và VIC
+Nội dung: HOSE bán ròng 629,9 tỷ đồng (mua 1.338,2 tỷ, bán 1.968,1 tỷ); HNX và UPCoM cùng bán ròng khoảng 6–7 tỷ.
+- Bán ròng nhiều nhất: FUEVFVND 429,8 tỷ, VIC 228,9 tỷ, VCB 44,9 tỷ, MSN 43,6 tỷ, VIX 42,3 tỷ
+- Mua ròng nhiều nhất: VPB 93,6 tỷ, FPT 93,6 tỷ, TCB 60,7 tỷ, VNM 55,1 tỷ
+Mã: VIC, VCB, MSN, VPB, FPT, TCB
+---
+Ngày: 30/11/2026
+Tiêu đề: Ngành · Bảo hiểm và công nghệ dẫn dắt, BVH tăng trần, CMG +6,83%
+Nội dung: Bảo hiểm tăng 3,61%, công nghệ +3,31%, viễn thông +2,09%; yếu nhất là truyền thông (−2,62%), bất động sản (−1,63%), dầu khí (−0,74%).
+- Tăng mạnh trên HOSE: BVH +6,95%, CMG +6,83%, KLB +6,12%, NVL +5,32%, FPT +3,81%
+- Giảm: HVN −3,25%, HDC −2,69%, PVT −2,62%, CII −2,38%, VIC −2,13%
+Mã: BVH, CMG, FPT, NVL, HVN
+---
+Ngày: 30/11/2026
+Tiêu đề: VHM · Góp vốn thành lập công ty con bất động sản, vốn gần 3.700 tỷ đồng
+Nội dung: Vinhomes góp vốn lập một công ty con hoạt động trong lĩnh vực bất động sản với vốn điều lệ gần 3.700 tỷ đồng.
+Mã: VHM
+---
+Ngày: 30/11/2026
+Tiêu đề: HAH · Vay hợp vốn nước ngoài tối đa 121,24 triệu USD
+Nội dung: Hải An lên kế hoạch vay hợp vốn từ các tổ chức tín dụng nước ngoài với hạn mức tối đa 121,24 triệu USD.
+Mã: HAH
+---
+Ngày: 30/11/2026
+Tiêu đề: Dầu khí · Petrovietnam có cơ chế tài chính đặc thù từ 15/1/2027
+Nội dung: Nghị định 425/2026 quy định cơ chế tài chính đặc thù cho Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam (Petrovietnam), có hiệu lực từ 15/1/2027.
+Mã: GAS, PVS, PVD, BSR
+---
+Ngày: 30/11/2026
+Tiêu đề: QNS · Nutifood Bình Dương đăng ký mua 2 triệu cổ phiếu, sắp thành cổ đông lớn
+Nội dung: Nutifood Bình Dương đang nắm 16,7 triệu cổ phiếu QNS (4,5%), đăng ký mua thêm 2 triệu cổ phiếu từ 2/12 đến 31/12; nếu hoàn tất sẽ vượt 5% và trở thành cổ đông lớn.
+- Với giá 47.600 đồng (27/11), thương vụ ước khoảng 95,2 tỷ đồng
+- Cổ đông lớn hiện tại: Thương mại Thành Phát 15%, Phó Chủ tịch Võ Thành Đàng 10,4%
+Mã: QNS
+---
+Ngày: 30/11/2026
+Tiêu đề: Vĩ mô · FDI giải ngân 10 tháng đạt 24,08 tỷ USD, xuất khẩu 499,24 tỷ USD
+Nội dung: 10 tháng 2026, vốn FDI thực hiện ước 24,08 tỷ USD (+13,1%), xuất khẩu hàng hóa 499,24 tỷ USD (+27,5%).
+- Tỷ lệ cổ phiếu tự do chuyển nhượng ở Việt Nam chỉ khoảng 8%, thấp hơn Malaysia (18%), Thái Lan (trên 20%), Hàn Quốc (35%) — một rào cản hút vốn ngoại
+- Giai đoạn 2023–2025, phát hành cổ phần chỉ chiếm 7,8% tổng vốn huy động qua thị trường vốn
+---
+Ngày: 30/11/2026
+Tiêu đề: Cổ tức · VLP, PSL, MPY, ULG, GND giao dịch không hưởng quyền đầu tuần
+Nội dung: Các mã giao dịch không hưởng quyền nhận cổ tức tiền mặt.
+- 30/11: VLP 150 đồng/cổ phiếu, PSL 500 đồng/cổ phiếu
+- 1/12: MPY 648 đồng/cổ phiếu, ULG 500 đồng/cổ phiếu
+- 2/12: GND 1.000 đồng/cổ phiếu
+Mã: VLP, PSL, MPY, ULG, GND
+---
+Ngày: 30/11/2026
 Tiêu đề: EIB · Lợi nhuận quý III giảm 67,6%, nợ nhóm 2 lên mức cao nhất hơn 10 năm
 Nội dung: Eximbank lãi sau thuế quý III/2026 đạt 144 tỷ đồng (−67,6%); lợi nhuận trước thuế 9 tháng 864 tỷ đồng (−57,8%), mới bằng 57% kế hoạch 1.515 tỷ.
 - NIM quý III còn 1,9%, thấp hơn mức 2,3% của quý II
