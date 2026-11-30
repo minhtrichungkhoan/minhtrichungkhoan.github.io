@@ -11,6 +11,35 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 
+Ngày: 30/11/2026
+Tiêu đề: EIB · Lợi nhuận quý III giảm 67,6%, nợ nhóm 2 lên mức cao nhất hơn 10 năm
+Nội dung: Eximbank lãi sau thuế quý III/2026 đạt 144 tỷ đồng (−67,6%); lợi nhuận trước thuế 9 tháng 864 tỷ đồng (−57,8%), mới bằng 57% kế hoạch 1.515 tỷ.
+- NIM quý III còn 1,9%, thấp hơn mức 2,3% của quý II
+- Nợ nhóm 2 tăng 50,7% trong quý lên 4.614 tỷ đồng, khoảng 3% dư nợ
+- TCBS dự báo lợi nhuận sau thuế năm 2026 khoảng 863 tỷ đồng (−24,1%)
+Mã: EIB
+---
+Ngày: 30/11/2026
+Tiêu đề: MWG · Bách Hóa Xanh mở thêm hơn 2.000 cửa hàng từ đầu năm, doanh thu 10 tháng gần 52.000 tỷ
+Nội dung: Đến 29/11, Bách Hóa Xanh có 4.613 cửa hàng, vượt kế hoạch mở mới 1.500 cửa hàng; riêng tháng 11 bình quân mỗi ngày mở thêm 10 cửa hàng.
+- Doanh thu 10 tháng 2026 gần 52.000 tỷ đồng (+35%), bình quân hơn 171 tỷ đồng/ngày
+- Kế hoạch năm 2026: doanh thu khoảng 55.500 tỷ, lợi nhuận 1.800 tỷ đồng; mục tiêu xóa lỗ lũy kế khoảng 7.000 tỷ trong 2–3 năm để IPO
+Mã: MWG
+---
+Ngày: 30/11/2026
+Tiêu đề: BIG · Lãi quý III tăng khoảng 949%, chuẩn bị hồ sơ niêm yết HOSE
+Nội dung: Quý III/2026, BIG đạt doanh thu thuần 180,15 tỷ đồng (+116,38%), lợi nhuận sau thuế 14,17 tỷ đồng; đã hoàn thành khoảng 80% kế hoạch doanh thu và 63% kế hoạch lợi nhuận năm.
+- Kiện toàn Ban Tổng Giám đốc: bà Trần Thị Mưa Thao dự kiến làm Phó Tổng Giám đốc Thường trực, ông Nguyễn Minh Khang xin từ nhiệm
+Mã: BIG
+---
+Ngày: 30/11/2026
+Tiêu đề: Nhận định · Tháng 12 chưa xác nhận đáy, P/E thị trường dưới 9 lần nếu loại nhóm Vingroup
+Nội dung: Các chuyên gia cho rằng VN-Index vẫn trong xu hướng giảm ngắn hạn, nhưng định giá đã về vùng thấp như các giai đoạn khủng hoảng trước.
+- Phú Hưng nghiêng về nhịp hồi lên vùng 1.680–1.700 điểm; SHS coi 1.600 điểm là hỗ trợ mạnh
+- Tổng Giám đốc FIDT: nhiều cổ phiếu cơ bản đã giảm 30–50%, trong đó DGC, PNJ, FPT giảm bất ngờ
+- Ông Lê Chí Phúc (SGI Capital) kỳ vọng năm 2027 có cơ hội sinh lời tốt hơn gửi tiết kiệm
+Mã: DGC, PNJ, FPT
+---
 Ngày: 29/11/2026
 Tiêu đề: Bất động sản · Pinetree khuyến nghị mua NLG, KDH, VHM, DIG, HDC đón 3 luật sửa đổi
 Nội dung: Ba luật Đất đai, Nhà ở, Kinh doanh bất động sản sửa đổi có hiệu lực từ 1/7/2027, có thể làm tăng nhu cầu vốn trước mở bán; tiền đặt cọc giới hạn 5% giá bán, đợt thanh toán đầu tối đa 30%.
