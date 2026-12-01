@@ -1,0 +1,63 @@
+{
+ "ngay": "01/12/2026",
+ "thu": "Thứ Ba",
+ "tieu_de": "VN-Index tăng **23,43 điểm**, VIC góp 11,20 điểm",
+ "phu_de": "Ngân hàng, bất động sản, hóa chất dẫn dắt; thanh khoản tăng, khối ngoại bán ròng chủ yếu qua chứng chỉ quỹ",
+ "diem_nhan": [
+  "VN-Index tăng ++23,43 điểm (+1,42%)++ lên **1.676,07**, đóng cửa ở mức cao nhất ngày; VIC góp **11,20 điểm**, TCB, VHM, GVR góp thêm ++5,42 điểm++",
+  "HOSE ++168 mã tăng++, --134 mã giảm--; hóa chất ++3,55%++, bất động sản ++2,24%++. Khớp lệnh HOSE **9.264 tỷ**, cao hơn phiên trước ++14%++",
+  "Khối ngoại bán ròng --247,5 tỷ-- toàn thị trường, tập trung FUEVFVND (**−281,5 tỷ**); mua ròng mạnh TCB (**113,9 tỷ**), MBB (**105,6 tỷ**)"
+ ],
+ "chi_so": [
+  ["VN-Index", "1.676,07", "+23,43 (+1,42%)", "9.264 tỷ"],
+  ["HNX-Index", "227,31", "+1,01 (+0,45%)", "393 tỷ"],
+  ["UPCoM-Index", "119,53", "+0,70 (+0,59%)", "239 tỷ"]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **423,6 triệu cp**, bằng 79% TB20; phiên trước khớp 8.113 tỷ. P/E VN-Index **10,39 lần** (30/11)",
+ "do_rong": {"san": "HOSE", "tang": 168, "dung": 64, "giam": 134, "ghi_chu": "HNX 71 tăng · 53 đứng · 51 giảm; UPCoM 127 tăng · 81 đứng · 73 giảm"},
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 4.770 tỷ, chỉ số có lúc xuống 1.644,71",
+  "**Chiều:** thêm 4.494 tỷ (ATC 748 tỷ), chỉ số tăng dần và đóng cửa ở mức cao nhất ngày",
+  "**Cả ngày:** KL khớp HOSE bằng 79% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.615,4 tỷ**, bán **1.862,1 tỷ**, bán ròng --246,7 tỷ--. Toàn thị trường bán ròng --247,5 tỷ-- (HNX -3,3 tỷ, UPCoM +2,6 tỷ). 14/20 phiên gần nhất bán ròng.",
+  "mua": [["TCB", "+113,9 tỷ"], ["MBB", "+105,6 tỷ"], ["VIC", "+79,1 tỷ"], ["MSN", "+72,4 tỷ"], ["HPG", "+62,2 tỷ"]],
+  "ban": [["FUEVFVND", "-281,5 tỷ"], ["VPB", "-93,3 tỷ"], ["FPT", "-90,0 tỷ"], ["HDB", "-74,4 tỷ"], ["VIX", "-44,8 tỷ"]]
+ },
+ "nganh": {
+  "manh": [["Hóa chất", "+3,55%"], ["Bất động sản", "+2,24%"], ["Truyền thông", "+2,04%"]],
+  "yeu": [["Dầu khí", "-1,08%"], ["Công nghệ", "-0,96%"], ["Xây dựng & Vật liệu", "-0,76%"]]
+ },
+ "co_phieu": [
+  ["KÉO", "++VIC +11,20++ · ++TCB +2,74++ · ++VHM +1,36++ · ++GVR +1,32++ điểm · SSB trần ++6,91%++, TCB ++6,14%++, GVR ++5,82%++, STB ++4,23%++"],
+  ["GHÌ", "--DMX -0,34-- · --BSR -0,31-- · --FPT -0,27-- · --MCH -0,27-- điểm · FIT --−6,69%--, CTD --−3,07%--, NLG --−2,49%--, REE --−2,12%--"],
+  ["HNX/UPCOM", "HUT ++8,13%++, NVB ++5,59%++, MST ++2,47%++; UPCoM PCB ++14,29%++, AAS ++4,21%++, ACV ++3,99%++"]
+ ],
+ "su_kien": [
+  ["CỔ TỨC", "GDKHQ 2/12: GND **1.000đ**/cp, SPM 500đ; 3/12: ABB cổ phiếu 100:12; 9/12: DPR thưởng cổ phiếu **100%**"],
+  ["VINFAST", "Mua 100% vốn công ty sở hữu nhà máy ô tô Mercedes-Benz và Nissan tại **Mexico**"],
+  ["CÔNG NGHỆ", "FPT ký MoU với Cohere (Canada) phát triển **AI có chủ quyền**"],
+  ["BÁN LẺ", "Điện Máy Xanh chấm dứt hoạt động **4 chi nhánh** tại TP.HCM"]
+ ],
+ "carousel": {
+  "tieu_de": "VN-Index tăng **23,43 điểm**, VIC dẫn sóng",
+  "mo_ta": "Đóng cửa **1.676,07**, cao nhất ngày",
+  "gt_ghi_chu": "Khớp lệnh HOSE, cao hơn phiên trước 14%",
+  "kn_rong": "-246,7 tỷ",
+  "kn_ghi_chu": "Mua 1.615,4 · Bán 1.862,1 tỷ",
+  "keo": [["VIC", "+11,20"], ["TCB", "+2,74"], ["VHM", "+1,36"], ["GVR", "+1,32"]],
+  "de": [["DMX", "-0,34"], ["BSR", "-0,31"], ["FPT", "-0,27"], ["MCH", "-0,27"]],
+  "tang": [["SSB", "+6,91%"], ["TCB", "+6,14%"], ["GVR", "+5,82%"], ["BFC", "+5,12%"], ["STB", "+4,23%"], ["VIC", "+3,04%"]],
+  "giam": [["FIT", "-6,69%"], ["CTD", "-3,07%"], ["NLG", "-2,49%"], ["CTR", "-2,35%"], ["REE", "-2,12%"], ["TCH", "-1,98%"]],
+  "su_kien": [
+   ["VIC", "Góp **11,20 điểm**, VinFast mua nhà máy ở Mexico"],
+   ["TCB", "Tăng **6,14%**, ngoại mua ròng 113,9 tỷ"],
+   ["FUEVFVND", "Ngoại bán ròng **281,5 tỷ**"],
+   ["FPT", "Ký MoU **AI** với Cohere"],
+   ["DPR", "Thưởng cổ phiếu **100%**, GDKHQ 9/12"],
+   ["CỔ TỨC", "GND **1.000đ**/cp, GDKHQ 2/12"]
+  ]
+ }
+}

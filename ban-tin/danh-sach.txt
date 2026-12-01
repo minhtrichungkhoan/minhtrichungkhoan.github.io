@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 01/12/2026
+Ảnh: 2026-12-01.png
+Tiêu đề: VN-Index tăng 23,43 điểm lên 1.676,07, VIC góp 11,20 điểm; khối ngoại bán ròng 247,5 tỷ
+- VN-Index tăng 23,43 điểm (+1,42%) lên 1.676,07 điểm, đóng cửa cao nhất ngày; VIC góp 11,20 điểm, TCB, VHM, GVR góp thêm 5,42 điểm
+- Khớp lệnh HOSE 9.264 tỷ, cao hơn phiên trước 14%; HOSE 168 mã tăng, 134 mã giảm; hóa chất +3,55%, bất động sản +2,24%
+- Khối ngoại bán ròng 247,5 tỷ toàn thị trường, tập trung FUEVFVND (281,5 tỷ); mua ròng mạnh TCB (113,9 tỷ), MBB (105,6 tỷ)
+---
 Ngày: 30/11/2026
 Ảnh: 2026-11-30.png
 Tiêu đề: VN-Index đi ngang về 1.652,64, VIC ghì 7,98 điểm; khối ngoại bán ròng 643,3 tỷ
