@@ -1,0 +1,275 @@
+{
+ "ngay": "02/12/2026",
+ "thu": "Thứ Tư",
+ "tieu_de": "VN-Index giảm **6,33 điểm**, khối ngoại bán ròng 1.531,7 tỷ",
+ "phu_de": "Ngân hàng ghì chỉ số, HDB bị bán ròng 853,1 tỷ; khớp lệnh tương đương phiên trước",
+ "diem_nhan": [
+  "VN-Index giảm --6,33 điểm (−0,38%)-- về **1.669,74**, có lúc lên 1.689,23 trong phiên sáng; VCB, VPB, TCB, GVR lấy đi **3,96 điểm**, VIC, ACB góp ++1,79 điểm++",
+  "HOSE ++117 mã tăng++, --198 mã giảm--; 16/19 ngành giảm, viễn thông --−1,57%--, công nghệ --−1,17%--. Khớp lệnh HOSE **9.215 tỷ**, thấp hơn phiên trước --0,5%--",
+  "Khối ngoại bán ròng --1.531,7 tỷ-- toàn thị trường, tập trung HDB (**−853,1 tỷ**); mua ròng VNM (**57,7 tỷ**), VIC (**47,8 tỷ**)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.669,74",
+   "−6,33 (−0,38%)",
+   "9.215 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "225,36",
+   "−1,95 (−0,86%)",
+   "387 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,75",
+   "+0,22 (+0,18%)",
+   "286 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **398,1 triệu cp**, bằng 76% TB20; phiên trước khớp 9.264 tỷ. P/E VN-Index **10,54 lần** (1/12)",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 117,
+  "dung": 52,
+  "giam": 198,
+  "ghi_chu": "HNX 54 tăng · 56 đứng · 63 giảm; UPCoM 95 tăng · 68 đứng · 97 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 4.218 tỷ, thấp hơn sáng phiên trước 12%; chỉ số tạm dừng 1.672,84",
+  "**Chiều:** thêm 4.997 tỷ (ATC 920 tỷ), chỉ số có lúc xuống 1.664,17",
+  "**Cả ngày:** KL khớp HOSE bằng 76% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.423,8 tỷ**, bán **2.933,8 tỷ**, bán ròng --1.510,1 tỷ--. Toàn thị trường bán ròng --1.531,7 tỷ-- (HNX −21,7 tỷ, UPCoM +0,03 tỷ). 14/20 phiên gần nhất bán ròng.",
+  "mua": [
+   [
+    "VNM",
+    "+57,7 tỷ"
+   ],
+   [
+    "VIC",
+    "+47,8 tỷ"
+   ],
+   [
+    "TCB",
+    "+39,2 tỷ"
+   ],
+   [
+    "CTG",
+    "+29,3 tỷ"
+   ],
+   [
+    "VHM",
+    "+27,3 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "HDB",
+    "-853,1 tỷ"
+   ],
+   [
+    "STB",
+    "-126,0 tỷ"
+   ],
+   [
+    "MSN",
+    "-109,6 tỷ"
+   ],
+   [
+    "BSR",
+    "-90,5 tỷ"
+   ],
+   [
+    "FUEVFVND",
+    "-79,1 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Ôtô & phụ tùng",
+    "+0,76%"
+   ],
+   [
+    "Tài nguyên",
+    "+0,26%"
+   ],
+   [
+    "Bất động sản",
+    "+0,19%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Viễn thông",
+    "-1,57%"
+   ],
+   [
+    "Truyền thông",
+    "-1,38%"
+   ],
+   [
+    "Công nghệ",
+    "-1,17%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +1,13++ · ++ACB +0,66++ · ++HVN +0,29++ · ++GEL +0,19++ điểm · DGC trần ++6,94%++, GEL ++4,95%++, VGC ++3,31%++, ACB ++2,78%++"
+  ],
+  [
+   "GHÌ",
+   "--VCB −1,37-- · --VPB −1,23-- · --TCB −0,87-- · --GVR −0,49-- điểm · VPB --−2,90%--, CTS --−2,53%--, VCK --−2,35%--, NLG --−2,32%--"
+  ],
+  [
+   "HNX/UPCOM",
+   "HDA ++7,87%++, HUT --−9,02%--; UPCoM PCB ++9,90%++, AAS ++5,10%++, MSR ++4,74%++, ABB --−6,21%--"
+  ]
+ ],
+ "su_kien": [
+  [
+   "CỔ TỨC",
+   "GDKHQ 3/12: ABB cổ phiếu 100:12, IDP **3.200đ**, HMS 1.200đ; BVS chốt 14/12 cổ tức **1.000đ**"
+  ],
+  [
+   "HÒA PHÁT",
+   "Thuê 33.911 m² đất tại Quảng Ngãi cho dự án ray đường sắt **700.000 tấn/năm**"
+  ],
+  [
+   "PHÁT ĐẠT",
+   "PDR dự chi **3.000 tỷ** mua lại chủ dự án resort Biển Xanh (Hồ Tràm)"
+  ],
+  [
+   "CỔ ĐÔNG",
+   "Dragon Capital thành cổ đông lớn IDC (**5,02%**); TLG họp cổ đông bất thường 7/12"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "Vì sao khối ngoại bán ròng **1.531,7 tỷ** trong một phiên?",
+  "mo_ta": "HDB chiếm **853,1 tỷ**, VN-Index giảm 6,33 điểm",
+  "gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 0,5%",
+  "kn_rong": "-1.510,1 tỷ",
+  "kn_ghi_chu": "Mua 1.423,8 · Bán 2.933,8 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+1,13"
+   ],
+   [
+    "ACB",
+    "+0,66"
+   ],
+   [
+    "HVN",
+    "+0,29"
+   ],
+   [
+    "GEL",
+    "+0,19"
+   ]
+  ],
+  "de": [
+   [
+    "VCB",
+    "-1,37"
+   ],
+   [
+    "VPB",
+    "-1,23"
+   ],
+   [
+    "TCB",
+    "-0,87"
+   ],
+   [
+    "GVR",
+    "-0,49"
+   ]
+  ],
+  "tang": [
+   [
+    "DGC",
+    "+6,94%"
+   ],
+   [
+    "GEL",
+    "+4,95%"
+   ],
+   [
+    "VGC",
+    "+3,31%"
+   ],
+   [
+    "ACB",
+    "+2,78%"
+   ],
+   [
+    "VPI",
+    "+2,66%"
+   ],
+   [
+    "GEE",
+    "+2,37%"
+   ]
+  ],
+  "giam": [
+   [
+    "VPB",
+    "-2,90%"
+   ],
+   [
+    "CTS",
+    "-2,53%"
+   ],
+   [
+    "VCK",
+    "-2,35%"
+   ],
+   [
+    "NLG",
+    "-2,32%"
+   ],
+   [
+    "GVR",
+    "-2,06%"
+   ],
+   [
+    "CII",
+    "-2,03%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "HDB",
+    "Ngoại bán ròng **853,1 tỷ**, thỏa thuận 920,6 tỷ"
+   ],
+   [
+    "DGC",
+    "Tăng trần, ra khỏi diện **hạn chế giao dịch**"
+   ],
+   [
+    "HPG",
+    "Thuê đất làm nhà máy **ray đường sắt**"
+   ],
+   [
+    "PDR",
+    "Dự chi **3.000 tỷ** mua dự án Hồ Tràm"
+   ],
+   [
+    "IDC",
+    "Dragon Capital nắm **5,02%**"
+   ],
+   [
+    "CỔ TỨC",
+    "IDP **3.200đ**/cp, GDKHQ 3/12"
+   ]
+  ]
+ }
+}

@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 02/12/2026
+Ảnh: 2026-12-02.png
+Tiêu đề: VN-Index giảm 6,33 điểm về 1.669,74; khối ngoại bán ròng 1.531,7 tỷ, tập trung HDB
+- VN-Index giảm 6,33 điểm (−0,38%) về 1.669,74 điểm, có lúc lên 1.689,23 trong phiên sáng; VCB, VPB, TCB, GVR lấy đi 3,96 điểm
+- Khớp lệnh HOSE 9.215 tỷ, thấp hơn phiên trước 0,5%; HOSE 117 mã tăng, 198 mã giảm; 16/19 ngành giảm, viễn thông −1,57%
+- Khối ngoại bán ròng 1.531,7 tỷ toàn thị trường, tập trung HDB (853,1 tỷ); mua ròng nhiều nhất VNM, VIC
+---
 Ngày: 01/12/2026
 Ảnh: 2026-12-01.png
 Tiêu đề: VN-Index tăng 23,43 điểm lên 1.676,07, VIC góp 11,20 điểm; khối ngoại bán ròng 247,5 tỷ
