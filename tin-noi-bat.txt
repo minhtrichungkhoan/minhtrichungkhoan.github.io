@@ -11,6 +11,100 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 
+Ngày: 03/12/2026
+Tiêu đề: PNJ · CEO thừa nhận sai lầm chính sách thu đổi
+Nội dung: CEO Phan Quốc Công cho biết PNJ không còn đủ tiền đáp ứng đồng loạt yêu cầu mua lại vàng, kim cương và phải tính phương án đổi hàng.
+- Dự kiến dùng 8.300 tỷ đồng hàng tồn kho để chuyển đổi quyền lợi khách hàng
+- Công ty đang lỗ 120–150 tỷ đồng mỗi tháng
+Mã: PNJ
+---
+Ngày: 03/12/2026
+Tiêu đề: Tự doanh · Mua ròng hơn 680 tỷ đồng phiên 02/12
+Nội dung: Trong phiên khối ngoại bán ròng hơn 1.500 tỷ đồng, tự doanh công ty chứng khoán mua ròng hơn 680 tỷ đồng.
+- Tự doanh tập trung mua MBB, ACB, FUEVFVND, FRT
+- Khối ngoại mua ròng VNM và VIC, mỗi mã quanh 50 tỷ đồng
+Mã: MBB, ACB, FRT, VNM, VIC
+---
+Ngày: 03/12/2026
+Tiêu đề: HPG · Nhận gần 3,4 ha làm dự án thép ray
+Nội dung: Quảng Ngãi cho Hòa Phát thuê gần 3,4 ha đất để làm dự án thép ray.
+- Miễn tiền thuê đến hết tháng 9/2028 trong giai đoạn xây dựng cơ bản và thêm 15 năm sau đó
+Mã: HPG
+---
+Ngày: 03/12/2026
+Tiêu đề: VFS · Doanh thu quý III tăng 80,2%
+Nội dung: VinFast đạt doanh thu quý III/2026 là 32.103,1 tỷ đồng (1.252,7 triệu USD).
+- Tăng 5,8% so với quý II/2026
+- Tăng 80,2% so với cùng kỳ 2025
+Mã: VFS
+---
+Ngày: 03/12/2026
+Tiêu đề: SAB · Tạm ứng cổ tức tiền mặt 30%
+Nội dung: Sabeco chốt danh sách ngày 29/12 tạm ứng cổ tức năm 2026 bằng tiền, tỷ lệ 30% (3.000 đồng/cổ phiếu).
+- Thanh toán ngày 2/2/2027
+Mã: SAB
+---
+Ngày: 03/12/2026
+Tiêu đề: IDP · Tạm ứng cổ tức đợt 2 tỷ lệ 32%
+Nội dung: IDP tạm ứng cổ tức đợt 2/2026 bằng tiền, 3.200 đồng/cổ phiếu.
+- Chốt danh sách 4/12/2026
+- Thanh toán dự kiến 23/12/2026
+Mã: IDP
+---
+Ngày: 03/12/2026
+Tiêu đề: TCX · Gia hạn khoản vay 488 triệu USD
+Nội dung: TCBS gia hạn toàn bộ dư nợ gốc các khoản vay 488 triệu USD đã giải ngân.
+- Thời hạn kéo dài thêm tối đa 364 ngày so với kế hoạch ban đầu
+Mã: TCX
+---
+Ngày: 03/12/2026
+Tiêu đề: SHB · Phát hành 229 triệu SGD trái phiếu
+Nội dung: SHB hoàn tất phát hành trái phiếu bằng đô la Singapore tổng 229 triệu SGD, gồm hai lô kỳ hạn 3 năm và 5 năm.
+- Lần đầu một tổ chức phát hành Việt Nam huy động vốn bằng SGD
+Mã: SHB
+---
+Ngày: 03/12/2026
+Tiêu đề: VGT · Vinatex ước lãi kỷ lục 1.940 tỷ đồng
+Nội dung: Lợi nhuận trước thuế năm 2026 của Vinatex ước đạt 1.940 tỷ đồng.
+- Tăng 32% so với năm trước
+- Vượt 42% kế hoạch năm
+Mã: VGT
+---
+Ngày: 03/12/2026
+Tiêu đề: BSR · Nhận 36,3 ha mặt bằng tại Dung Quất
+Nội dung: Sau gần 10 tháng san lấp, liên danh nhà thầu EPC đã tiếp nhận 36,3 ha mặt bằng tại Dung Quất cho dự án của BSR.
+Mã: BSR
+---
+Ngày: 03/12/2026
+Tiêu đề: TVN · TP.HCM thu hồi gần 8.000 m2 đất
+Nội dung: UBND TP.HCM thu hồi khu đất gần 8.000 m2 tại 19/20 Tự Quyết, phường Tân Sơn Nhì do VNSteel quản lý, vì để xảy ra lấn chiếm.
+Mã: TVN
+---
+Ngày: 03/12/2026
+Tiêu đề: SJS · Chốt quyền cổ tức cổ phiếu ngày 7/12
+Nội dung: SJ Group chốt danh sách cổ đông ngày 7/12 để nhận cổ tức năm 2025 bằng cổ phiếu và quyền mua cổ phiếu chào bán thêm.
+Mã: SJS
+---
+Ngày: 03/12/2026
+Tiêu đề: M&A · Keppel rút 40% vốn khỏi Empire City
+Nội dung: Keppel rút toàn bộ 40% vốn tại liên doanh Thành phố Đế Vương (Empire City).
+- Golden Axis và Denver Power Việt Nam mỗi bên nhận 20%
+- Nhóm Tiến Phước – Trần Thái nâng sở hữu lên 50%
+---
+Ngày: 03/12/2026
+Tiêu đề: Doanh nghiệp · CP Foods thu hơn 61.700 tỷ tại Việt Nam
+Nội dung: Chín tháng đầu năm 2026, CP Foods ghi nhận doanh thu hơn 61.700 tỷ đồng tại Việt Nam.
+- Riêng mảng chăn nuôi mang về gần 39.500 tỷ đồng
+---
+Ngày: 03/12/2026
+Tiêu đề: Quốc tế · Dow Jones tăng 321 điểm, Nasdaq giảm
+Nội dung: Phiên 02/12, Dow Jones tăng 321 điểm (0,63%) lên 51.257 điểm; Nasdaq giảm 0,45% còn 24.689; S&P 500 giảm 0,04% còn 7.401.
+- Dầu Brent tăng 1,07% lên 95,8 USD/thùng, WTI tăng 0,67% lên 87 USD/thùng
+---
+Ngày: 03/12/2026
+Tiêu đề: Vàng · SJC giảm 400.000 đồng/lượng
+Nội dung: Giá vàng SJC ở mức 130,4–134,9 triệu đồng/lượng, giảm 400.000 đồng mỗi chiều; vàng thế giới quanh 3.654 USD/ounce.
+---
 Ngày: 02/12/2026
 Tiêu đề: Thị trường · VN-Index giảm 6,33 điểm về 1.669,74, 16/19 ngành giảm
 Nội dung: Phiên 2/12, VN-Index giảm 0,38% sau khi có lúc lên 1.689,23 điểm; HNX-Index giảm 0,86% về 225,36 điểm, UPCoM +0,18%.
@@ -374,80 +468,4 @@ Nội dung: Các chuyên gia cho rằng VN-Index vẫn trong xu hướng giảm 
 - Tổng Giám đốc FIDT: nhiều cổ phiếu cơ bản đã giảm 30–50%, trong đó DGC, PNJ, FPT giảm bất ngờ
 - Ông Lê Chí Phúc (SGI Capital) kỳ vọng năm 2027 có cơ hội sinh lời tốt hơn gửi tiết kiệm
 Mã: DGC, PNJ, FPT
----
-Ngày: 29/11/2026
-Tiêu đề: Bất động sản · Pinetree khuyến nghị mua NLG, KDH, VHM, DIG, HDC đón 3 luật sửa đổi
-Nội dung: Ba luật Đất đai, Nhà ở, Kinh doanh bất động sản sửa đổi có hiệu lực từ 1/7/2027, có thể làm tăng nhu cầu vốn trước mở bán; tiền đặt cọc giới hạn 5% giá bán, đợt thanh toán đầu tối đa 30%.
-- Giá mục tiêu: NLG 43.000 đồng (+93,7%), KDH 24.500 đồng (+75%), VHM 86.000 đồng (+45,5%), DIG 15.000 đồng (+57,9%), HDC 14.000 đồng (+25,6%)
-- Khuyến nghị nắm giữ: DXG, DXS, TCH, NVL, PHR, GVR
-- Doanh số căn hộ Hà Nội quý III/2026 giảm 66% so với cùng kỳ
-Mã: NLG, KDH, VHM, DIG, HDC
----
-Ngày: 29/11/2026
-Tiêu đề: Đầu tư công · Chính phủ chốt hơn 61.394 tỷ đồng vốn trung ương cho Vành đai 5 Vùng Thủ đô
-Nội dung: Nghị quyết 406/NQ-CP (24/11/2026) giao vốn ngân sách trung ương giai đoạn 2026–2030 tối đa 61.394 tỷ đồng cho khoảng 116 km cao tốc Vành đai 5 qua Hải Phòng, Bắc Ninh, Ninh Bình, Hưng Yên.
-- Cùng tuần, Sun Group khởi công khu đô thị số 1 Măng Đen (Quảng Ngãi) 264,4 ha, vốn gần 6.700 tỷ đồng
-- Điện mặt trời nổi Srêpốk 3 (Đắk Lắk) 304 MW, vốn hơn 7.661 tỷ, dự kiến vận hành quý IV/2027
----
-Ngày: 29/11/2026
-Tiêu đề: Địa ốc · Lô đất Thủ Thiêm đấu giá thành 1.771,89 tỷ đồng, thấp hơn mức năm 2021 khoảng 3.254 tỷ
-Nội dung: Phiên đấu giá ngày 27/11 chỉ bán được lô 1.K3.3.HH với giá khoảng 354 triệu đồng/m²; ba lô còn lại không có người tham gia.
-- Ngày 28/11, liên danh Tân Á Đại Thành – Meyland khởi công khu đô thị ven sông tại Hà Nội, vốn sơ bộ khoảng 102.771 tỷ đồng, 297 ha
-- Vinhomes và xã Tam Hưng công bố quy hoạch chi tiết dự án 598,21 ha, vốn 111.137 tỷ đồng
----
-Ngày: 29/11/2026
-Tiêu đề: Quản lý quỹ · Tài sản quản lý khoảng 820.000 tỷ đồng, 22 quỹ mới cấp phép trong 10 tháng
-Nội dung: Ngành quản lý quỹ có 147 quỹ, trong đó 85 quỹ mở và 22 quỹ ETF chiếm khoảng 86% giá trị tài sản ròng; 22 quỹ mới được cấp phép trong 10 tháng 2026, nhiều nhất từ trước tới nay.
-- Mục tiêu đến 2030: 500 quỹ, NAV bằng 5% GDP, 2,5 triệu người sở hữu chứng chỉ quỹ
----
-Ngày: 29/11/2026
-Tiêu đề: Ngành điện · Sản lượng 10 tháng đạt 297,4 tỷ kWh, tăng 9,8%
-Nội dung: Theo EVN, sản lượng điện sản xuất và nhập khẩu 10 tháng 2026 đạt 297,4 tỷ kWh (+9,8%), trong đó nhiệt điện than chiếm 49,7%, thủy điện 24,7%, năng lượng tái tạo 13,7%, tua bin khí 7,8%.
-- Quy hoạch điện VIII điều chỉnh đặt mục tiêu điện thương phẩm năm 2030 đạt 500,4–557,8 tỷ kWh, mở ra nhu cầu vốn lớn cho doanh nghiệp ngành điện
----
-Ngày: 29/11/2026
-Tiêu đề: Thị trường · VN-Index giảm 8,4% từ đầu năm, trái kỳ vọng tăng 8–23% của các công ty chứng khoán
-Nội dung: Đầu năm 2026, 16/17 công ty chứng khoán dự báo VN-Index tăng 8–23%; đến phiên 27/11 chỉ số ở 1.654 điểm, giảm 8,4% từ đầu năm. Tổng Giám đốc VCBF cho rằng rất khó nhận định thị trường trong ngắn hạn, chủ trương mua và nắm giữ doanh nghiệp tốt.
----
-Ngày: 29/11/2026
-Tiêu đề: Cổ tức · Lịch chốt quyền tuần 30/11–4/12: IDP trả tiền mặt cao nhất 32%
-Nội dung: Tuần tới có 8 doanh nghiệp trả cổ tức tiền mặt, tỷ lệ từ gần 1% đến 32%.
-- IDP: tạm ứng đợt 2/2026 tỷ lệ 32% (3.200 đồng/cổ phiếu), chi khoảng 198 tỷ đồng; đăng ký cuối cùng 4/12, thanh toán 23/12
-- HMS: cổ tức 2025 tỷ lệ 12%, giao dịch không hưởng quyền 3/12, thanh toán 24/12
-- GND: tạm ứng đợt 1/2026 tỷ lệ 10%, giao dịch không hưởng quyền 2/12, thanh toán 17/12
-- BQP: cổ tức cổ phiếu 100:7, giao dịch không hưởng quyền 30/11; SJS chốt quyền ngày 7/12 nhận cổ tức cổ phiếu 100:10 và quyền mua 200 triệu cổ phiếu giá 10.000 đồng
-Mã: IDP, HMS, GND, BQP, SJS
----
-Ngày: 29/11/2026
-Tiêu đề: IDP · Quý III/2026 lãi 224 tỷ đồng, cùng kỳ lỗ 134 tỷ
-Nội dung: Sữa Quốc tế LOF đạt doanh thu thuần gần 2.150 tỷ đồng trong quý III/2026 (+33%), lợi nhuận sau thuế 224 tỷ đồng so với khoản lỗ 134 tỷ cùng kỳ; công ty vừa chốt tạm ứng cổ tức tiền mặt 32%.
-Mã: IDP
----
-Ngày: 29/11/2026
-Tiêu đề: TCI · Cổ đông lớn nắm 54,06% đăng ký bán 5,8 triệu cổ phiếu
-Nội dung: Sài Gòn 3 Capital, công ty mẹ của Chứng khoán Thành Công, đăng ký bán 5,8 triệu cổ phiếu TCI từ 1/12 đến 30/12/2026, sở hữu giảm từ 54,06% xuống 49,04% và không còn là công ty mẹ.
-- Quý III/2026: doanh thu 63 tỷ (−40,8%), lợi nhuận sau thuế 5,47 tỷ đồng (−90%)
-- 9 tháng: lợi nhuận sau thuế gần 40 tỷ đồng (−56%)
-Mã: TCI
----
-Ngày: 29/11/2026
-Tiêu đề: CTX · Cấn trừ 210 tỷ đồng công nợ để mua thêm cổ phần Indochina, dồn vốn cho dự án Sa Pa
-Nội dung: CTX đăng ký mua 21 triệu cổ phần phát hành thêm của Indochina giá 10.000 đồng, tổng 210 tỷ đồng, thanh toán bằng cấn trừ nợ; vốn Indochina tăng từ 150 lên 360 tỷ đồng.
-- CTX đang sở hữu 99,95% Indochina; khoản phải thu từ Indochina 382 tỷ đồng (đầu năm 5,5 tỷ)
-- Lợi nhuận sau thuế hợp nhất quý III/2026 của CTX 11 tỷ đồng, cùng kỳ 216 tỷ
-Mã: CTX
----
-Ngày: 29/11/2026
-Tiêu đề: Trái phiếu · VESCO phát hành 160 tỷ đồng trái phiếu lãi suất 12%/năm, không tài sản bảo đảm
-Nội dung: Lô VSBL12601 gồm 1.600 trái phiếu mệnh giá 100 triệu đồng, kỳ hạn 3 năm, lãi cố định 12%/năm, hoàn tất phát hành ngày 20/11/2026; chi phí lãi ước 19,2 tỷ đồng/năm trong khi vốn điều lệ 200 tỷ.
-- Saigon Ratings chấm hồ sơ kinh doanh 3/6, hồ sơ rủi ro tài chính 4/6; hệ số khả năng trả lãi dự báo thấp giai đoạn 2026–2028
----
-Ngày: 29/11/2026
-Tiêu đề: Kỹ thuật · VN-Index kiểm tra đáy tháng 7 vùng 1.650–1.670 điểm, MACD suy yếu
-Nội dung: Phân tích kỹ thuật tuần 30/11–4/12: VN-Index tăng với nến thân nhỏ, khối lượng dưới trung bình 20 phiên, bám dải dưới Bollinger; nếu thủng hẳn vùng 1.650–1.670 điểm, rủi ro sẽ tăng cao.
-- HNX-Index kiểm tra vùng 225–230 điểm, nằm dưới đường giữa Bollinger, triển vọng ngắn hạn khá tiêu cực
----
-Ngày: 29/11/2026
-Tiêu đề: Khối ngoại · Bán ròng lũy kế khoảng 17 tỷ USD trong 5 năm
-Nội dung: Theo TS. Lê Anh Tuấn (Dragon Capital), trong 5 năm khối ngoại đã bán ròng khoảng 17 tỷ USD trên thị trường chứng khoán Việt Nam, tương đương khoảng 20% dự trữ ngoại hối quốc gia.
 ---
