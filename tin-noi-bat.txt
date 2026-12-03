@@ -12,6 +12,104 @@
 # ---
 
 Ngày: 03/12/2026
+Tiêu đề: Thị trường · VN-Index mất 20 điểm, về 1.649,74
+Nội dung: VN-Index giảm 20,00 điểm (−1,20%) xuống 1.649,74 điểm; HNX-Index giảm 0,23%, UPCoM-Index tăng 0,49%.
+- Khớp lệnh HOSE 9.754 tỷ đồng, tăng 6% so với phiên trước
+- Độ rộng HOSE: 74 mã tăng, 234 mã giảm
+- Ngành: 2 tăng, 17 giảm
+---
+Ngày: 03/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 976,4 tỷ đồng
+Nội dung: Khối ngoại bán ròng 976,4 tỷ đồng toàn thị trường, riêng HOSE 973,5 tỷ đồng.
+- Bán ròng mạnh VIC 403,8 tỷ, VHM 384,9 tỷ, HDB 90,7 tỷ
+- Mua ròng FPT 60,4 tỷ, VNM 60,1 tỷ, TCB 37,2 tỷ
+- 14 trong 20 phiên gần nhất bán ròng, tổng 12.984 tỷ đồng
+Mã: VIC, VHM, FPT, VNM
+---
+Ngày: 03/12/2026
+Tiêu đề: VHM · Giảm 6,78%, thấp nhất 8 tháng
+Nội dung: Vinhomes giảm 6,78% về 55.000 đồng, mức thấp nhất 8 tháng, lấy đi 6,77 điểm của VN-Index.
+- VIC lấy thêm 2,71 điểm; nhóm bất động sản giảm 1,76%
+Mã: VHM, VIC
+---
+Ngày: 03/12/2026
+Tiêu đề: Hàng không · Đề xuất lùi khai thác sân bay Long Thành
+Nội dung: Các hãng hàng không và ACV đề xuất lùi thời điểm khai thác thương mại sân bay Long Thành, vốn dự kiến 24/12/2026.
+- Vietnam Airlines đồng thuận lùi đến lịch bay mùa đông 2027
+- HVN giảm 6,82%, ACV giảm 1,12%, VJC giảm 0,68%
+Mã: HVN, ACV, VJC
+---
+Ngày: 03/12/2026
+Tiêu đề: CMG · Khởi công tổ hợp R&D 3.450 tỷ đồng
+Nội dung: CMC khởi công CMC Creative Space tại Hòa Lạc, tổng vốn gần 3.450 tỷ đồng, quy mô 38.862 m², hoàn thành trong 18 tháng.
+- CMG tăng 6,76% trong phiên
+Mã: CMG
+---
+Ngày: 03/12/2026
+Tiêu đề: Nhóm ngành · Công nghệ, viễn thông ngược dòng
+Nội dung: Viễn thông tăng 1,28%, công nghệ tăng 1,13% trong phiên thị trường giảm sâu.
+- Bất động sản −1,76%, xây dựng & vật liệu −1,56%, du lịch & giải trí −1,48%
+- VNM, CRV, VPB, FPT là các mã đỡ chỉ số
+Mã: FPT, VNM, CRV, VPB
+---
+Ngày: 03/12/2026
+Tiêu đề: KLB · Tăng trần, gần 40% sau 7 phiên
+Nội dung: Cổ phiếu Kienlongbank tăng trần phiên 03/12, nâng mức tăng lên khoảng 40% sau 7 phiên.
+Mã: KLB
+---
+Ngày: 03/12/2026
+Tiêu đề: HNX, UPCoM · SGB tăng 14,48%, NVB tăng 6,04%
+Nội dung: Trên UPCoM, SGB tăng 14,48%, PCB tăng 4,55%; trên HNX, NVB tăng 6,04% còn VTV giảm 8,77%.
+Mã: SGB, PCB, NVB, VTV
+---
+Ngày: 03/12/2026
+Tiêu đề: HHP · Tổng Giám đốc đăng ký mua 2 triệu cổ phiếu
+Nội dung: Bà Trần Thị Thu Phương, Phó Chủ tịch HĐQT kiêm Tổng Giám đốc, đăng ký mua 2 triệu cổ phiếu HHP từ 3/12 đến 31/12.
+- Hiện nắm 9.174.790 cổ phiếu (9,95%)
+Mã: HHP
+---
+Ngày: 03/12/2026
+Tiêu đề: BAB · Phó Tổng Giám đốc đăng ký bán 8 triệu cổ phiếu
+Nội dung: Ông Nguyễn Trọng Trung đăng ký bán 8 triệu cổ phiếu BAB từ 3/12 đến 31/12.
+- Hiện nắm 41.308.477 cổ phiếu (3,58%)
+Mã: BAB
+---
+Ngày: 03/12/2026
+Tiêu đề: VCB · Phó Tổng Giám đốc đăng ký mua 103 nghìn cổ phiếu
+Nội dung: Bà Nguyễn Thị Hồng Vân đăng ký mua 103 nghìn cổ phiếu VCB từ 3/12 đến 31/12, hiện nắm 117 nghìn cổ phiếu.
+Mã: VCB
+---
+Ngày: 03/12/2026
+Tiêu đề: OPC · Kế toán trưởng và người liên quan bán toàn bộ
+Nội dung: Kế toán trưởng Nguyễn Thế Đề đăng ký bán toàn bộ 4.785 cổ phiếu; bà Lê Thị Chiến đăng ký bán toàn bộ 30.073 cổ phiếu OPC.
+- Thời gian thực hiện từ 3/12 đến 31/12
+Mã: OPC
+---
+Ngày: 03/12/2026
+Tiêu đề: FRT · Lãi trước thuế 9 tháng tăng 114,4%
+Nội dung: Quý III/2026 FPT Retail đạt doanh thu 17,5 nghìn tỷ đồng (+33,7%), lợi nhuận trước thuế 686 tỷ đồng (+111%).
+- Lũy kế 9 tháng lãi trước thuế 1.724 tỷ đồng, tăng 114,4%
+- Giá mục tiêu 165.000 đồng/cổ phiếu theo Agriseco
+Mã: FRT
+---
+Ngày: 03/12/2026
+Tiêu đề: GMD · Gemalink giai đoạn 2 vốn khoảng 8.361 tỷ đồng
+Nội dung: Gemalink giai đoạn 2 dự kiến khai thác từ cuối 2027; tại 30/9/2026 GMD có khoảng 5.300 tỷ đồng tiền và tiền gửi, nợ vay/vốn chủ 0,16 lần.
+- Giá mục tiêu 56.000 đồng/cổ phiếu theo Agriseco
+Mã: GMD
+---
+Ngày: 03/12/2026
+Tiêu đề: DPR · Dự phóng lãi 2026 tăng 69%
+Nội dung: BSC dự phóng năm 2026 DPR đạt doanh thu thuần 1.612 tỷ đồng (+36%), lợi nhuận sau thuế cổ đông công ty mẹ 488 tỷ đồng (+69%).
+- Giá mục tiêu 2027 là 43.000 đồng/cổ phiếu
+Mã: DPR
+---
+Ngày: 03/12/2026
+Tiêu đề: Sự kiện · Lịch cơ cấu quỹ và quyền tuần tới
+Nội dung: Ngày 4/12 giao dịch không hưởng quyền mua của SJS và VFS; ngày 11/12 MarketVector công bố kỳ review rổ MVVNML, quỹ VanEck cơ cấu ngày 18/12.
+Mã: SJS, VFS
+---
+Ngày: 03/12/2026
 Tiêu đề: PNJ · CEO thừa nhận sai lầm chính sách thu đổi
 Nội dung: CEO Phan Quốc Công cho biết PNJ không còn đủ tiền đáp ứng đồng loạt yêu cầu mua lại vàng, kim cương và phải tính phương án đổi hàng.
 - Dự kiến dùng 8.300 tỷ đồng hàng tồn kho để chuyển đổi quyền lợi khách hàng
