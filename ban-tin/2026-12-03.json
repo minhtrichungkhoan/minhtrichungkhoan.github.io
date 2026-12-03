@@ -1,0 +1,275 @@
+{
+ "ngay": "03/12/2026",
+ "thu": "Thứ Năm",
+ "tieu_de": "VN-Index mất **20 điểm**, VHM lấy đi 6,77 điểm",
+ "phu_de": "Bất động sản giảm mạnh nhất, khối ngoại bán ròng 976,4 tỷ tập trung VIC, VHM; khớp lệnh tăng 6%",
+ "diem_nhan": [
+  "VN-Index giảm --20,00 điểm (−1,20%)-- về **1.649,74**, có lúc xuống 1.634,41; VHM giảm 6,78% lấy đi **6,77 điểm**, VIC, HVN, STB lấy thêm --4,52 điểm--",
+  "HOSE ++74 mã tăng++, --234 mã giảm--; 17/19 ngành giảm, bất động sản --−1,76%--; viễn thông ++1,28%++, công nghệ ++1,13%++. Khớp lệnh HOSE **9.754 tỷ**, cao hơn phiên trước ++6%++",
+  "Khối ngoại bán ròng --976,4 tỷ-- toàn thị trường, tập trung VIC (**−403,8 tỷ**) và VHM (**−384,9 tỷ**); mua ròng FPT, VNM"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.649,74",
+   "−20,00 (−1,20%)",
+   "9.754 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "224,84",
+   "−0,52 (−0,23%)",
+   "402 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "120,34",
+   "+0,59 (+0,49%)",
+   "183 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **417,8 triệu cp**, bằng 81% TB20; phiên trước khớp 9.215 tỷ. P/E VN-Index **10,50 lần** (2/12)",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 74,
+  "dung": 53,
+  "giam": 234,
+  "ghi_chu": "HNX 41 tăng · 48 đứng · 90 giảm; UPCoM 99 tăng · 76 đứng · 104 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 4.863 tỷ, cao hơn sáng phiên trước 15%; chỉ số tạm dừng 1.644,88",
+  "**Chiều:** thêm 4.891 tỷ (ATC 889 tỷ), chỉ số hồi về 1.649,74",
+  "**Cả ngày:** KL khớp HOSE bằng 81% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.416,6 tỷ**, bán **2.390,1 tỷ**, bán ròng --973,5 tỷ--. Toàn thị trường bán ròng --976,4 tỷ-- (HNX −3,2 tỷ, UPCoM +0,3 tỷ). 14/20 phiên gần nhất bán ròng.",
+  "mua": [
+   [
+    "FPT",
+    "+60,4 tỷ"
+   ],
+   [
+    "VNM",
+    "+60,1 tỷ"
+   ],
+   [
+    "TCB",
+    "+37,2 tỷ"
+   ],
+   [
+    "VPB",
+    "+33,1 tỷ"
+   ],
+   [
+    "HPG",
+    "+30,0 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VIC",
+    "-403,8 tỷ"
+   ],
+   [
+    "VHM",
+    "-384,9 tỷ"
+   ],
+   [
+    "HDB",
+    "-90,7 tỷ"
+   ],
+   [
+    "MSB",
+    "-55,6 tỷ"
+   ],
+   [
+    "MSN",
+    "-41,8 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Viễn thông",
+    "+1,28%"
+   ],
+   [
+    "Công nghệ",
+    "+1,13%"
+   ],
+   [
+    "Tài nguyên",
+    "-0,25%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Bất động sản",
+    "-1,76%"
+   ],
+   [
+    "Xây dựng & Vật liệu",
+    "-1,56%"
+   ],
+   [
+    "Du lịch & Giải trí",
+    "-1,48%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VNM +0,39++ · ++CRV +0,23++ · ++VPB +0,21++ · ++FPT +0,19++ điểm · CMG ++6,76%++, KLB trần ++6,64%++, ELC ++6,00%++, BWE ++5,84%++"
+  ],
+  [
+   "GHÌ",
+   "--VHM −6,77-- · --VIC −2,71-- · --HVN −1,03-- · --STB −0,78-- điểm · HVN --−6,82%--, VHM --−6,78%--, SSB --−6,25%--, DPG --−5,52%--"
+  ],
+  [
+   "HNX/UPCOM",
+   "NVB ++6,04%++, VTV --−8,77%--; UPCoM SGB ++14,48%++, PCB ++4,55%++, SCL --−2,83%--"
+  ]
+ ],
+ "su_kien": [
+  [
+   "VINHOMES",
+   "VHM về **55.000đ**, thấp nhất 8 tháng; công ty bác thông tin giãn tiến độ dự án do thiếu vốn"
+  ],
+  [
+   "LỊCH",
+   "4/12 GDKHQ quyền mua SJS, VFS; 11/12 công bố review **MVVNML**, VanEck cơ cấu 18/12"
+  ],
+  [
+   "HNX → HOSE",
+   "23/12 phiên cuối cổ phiếu niêm yết HNX, giao dịch trên HoSE từ **28/12**"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "KLB tăng khoảng **40%** sau 7 phiên; Viettel Post khởi công dự án **860 tỷ**"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "Vì sao VN-Index mất **20 điểm** trong phiên 3/12?",
+  "mo_ta": "VHM giảm 6,78%, lấy đi **6,77 điểm**",
+  "gt_ghi_chu": "Khớp lệnh HOSE, cao hơn phiên trước 6%",
+  "kn_rong": "-973,5 tỷ",
+  "kn_ghi_chu": "Mua 1.416,6 · Bán 2.390,1 tỷ",
+  "keo": [
+   [
+    "VNM",
+    "+0,39"
+   ],
+   [
+    "CRV",
+    "+0,23"
+   ],
+   [
+    "VPB",
+    "+0,21"
+   ],
+   [
+    "FPT",
+    "+0,19"
+   ]
+  ],
+  "de": [
+   [
+    "VHM",
+    "-6,77"
+   ],
+   [
+    "VIC",
+    "-2,71"
+   ],
+   [
+    "HVN",
+    "-1,03"
+   ],
+   [
+    "STB",
+    "-0,78"
+   ]
+  ],
+  "tang": [
+   [
+    "CMG",
+    "+6,76%"
+   ],
+   [
+    "KLB",
+    "+6,64%"
+   ],
+   [
+    "ELC",
+    "+6,00%"
+   ],
+   [
+    "BWE",
+    "+5,84%"
+   ],
+   [
+    "VTP",
+    "+4,80%"
+   ],
+   [
+    "VPI",
+    "+2,42%"
+   ]
+  ],
+  "giam": [
+   [
+    "HVN",
+    "-6,82%"
+   ],
+   [
+    "VHM",
+    "-6,78%"
+   ],
+   [
+    "SSB",
+    "-6,25%"
+   ],
+   [
+    "DPG",
+    "-5,52%"
+   ],
+   [
+    "BCM",
+    "-4,57%"
+   ],
+   [
+    "GEE",
+    "-3,47%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "VHM",
+    "Về **55.000đ**, thấp nhất 8 tháng"
+   ],
+   [
+    "VIC",
+    "Ngoại bán ròng **403,8 tỷ**"
+   ],
+   [
+    "KLB",
+    "Tăng trần, khoảng **40%** sau 7 phiên"
+   ],
+   [
+    "VTP",
+    "Khởi công dự án **860 tỷ** tại Lào Cai"
+   ],
+   [
+    "HNX",
+    "Cổ phiếu chuyển sang HoSE từ **28/12**"
+   ],
+   [
+    "ETF",
+    "Review **MVVNML** công bố 11/12"
+   ]
+  ]
+ }
+}

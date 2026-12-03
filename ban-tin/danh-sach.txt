@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 03/12/2026
+Ảnh: 2026-12-03.png
+Tiêu đề: VN-Index mất 20 điểm về 1.649,74, VHM lấy đi 6,77 điểm; khối ngoại bán ròng 976,4 tỷ
+- VN-Index giảm 20,00 điểm (−1,20%) về 1.649,74 điểm, có lúc xuống 1.634,41; VHM giảm 6,78% lấy đi 6,77 điểm, VIC, HVN, STB lấy thêm 4,52 điểm
+- Khớp lệnh HOSE 9.754 tỷ, cao hơn phiên trước 6%; HOSE 74 mã tăng, 234 mã giảm; bất động sản −1,76%, viễn thông +1,28%
+- Khối ngoại bán ròng 976,4 tỷ toàn thị trường, tập trung VIC (403,8 tỷ) và VHM (384,9 tỷ); mua ròng nhiều nhất FPT, VNM
+---
 Ngày: 02/12/2026
 Ảnh: 2026-12-02.png
 Tiêu đề: VN-Index giảm 6,33 điểm về 1.669,74; khối ngoại bán ròng 1.531,7 tỷ, tập trung HDB
