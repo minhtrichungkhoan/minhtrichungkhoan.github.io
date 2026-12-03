@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.goto(tpl.resolve().as_uri())
     pg.evaluate("document.fonts.ready.then(()=>1)")
     pg.wait_for_timeout(300)
-    over = pg.evaluate("(()=>{const l=document.querySelector('.ls'),f=document.querySelector('.ft');return l.getBoundingClientRect().bottom>f.getBoundingClientRect().top-8||f.getBoundingClientRect().bottom>1720})()")
+    over = pg.evaluate("(()=>{const l=document.querySelector('.ls'),f=document.querySelector('.ft');return l.getBoundingClientRect().bottom>f.getBoundingClientRect().top-8||f.getBoundingClientRect().bottom>1495})()")
     pg.screenshot(path=out, full_page=False)
     b.close()
 print(("CẢNH BÁO: nội dung tràn khung, hãy bớt tin hoặc rút ngắn câu. " if over else "") + "Đã lưu " + out)

@@ -46,6 +46,11 @@ h2{margin-top:36px;font-size:68px;line-height:1.08;font-weight:800;text-shadow:0
 .cta{margin-top:auto;padding:30px 34px;border-radius:28px;background:linear-gradient(120deg,#FFE07A,#F5B82E);color:#0B2C8F;box-shadow:0 12px 34px rgba(245,184,46,.45)}
 .cta b{display:block;font-size:42px;font-weight:800}.cta b em{color:#0B2C8F;background:none;text-decoration:underline}.cta span{display:block;margin-top:8px;font-size:27px;font-weight:600}
 .dis{margin-top:16px;font-size:20px;color:#D6E2FF}
+
+/* Vùng an toàn TikTok (3/12/2026): chữ không nằm dưới thanh trên, cột nút bên phải và phần caption phía dưới */
+.pg{padding:150px 150px 430px 64px!important}
+.in{display:flex;flex-direction:column;transform-origin:0 0}
+.in>*{flex-shrink:0}
 </style></head><body><div class="pg" id="pg"></div>
 <script>
 const D=window.DATA,P=window.PAGE||1;
@@ -85,4 +90,9 @@ if(P==1){
  <div class="dis">Thông tin tham khảo, không phải khuyến nghị đầu tư</div>`;
 }
 document.getElementById('pg').innerHTML=h;
+
+(function(){const P=document.getElementById('pg');const W=1080-64-150,H=1920-150-430;
+const I=document.createElement('div');I.className='in';while(P.firstChild)I.appendChild(P.firstChild);P.appendChild(I);
+const fit=()=>{let z=W/(1080-128);for(let k=0;k<40;k++){I.style.width=(W/z)+'px';I.style.height=(H/z)+'px';I.style.zoom=z;
+if(I.scrollHeight<=I.clientHeight+1&&I.scrollWidth<=I.clientWidth+1)break;z-=0.01;}document.body.dataset.zoom=z.toFixed(2);};fit();document.fonts.ready.then(fit);})();
 </script></body></html>
