@@ -29,7 +29,7 @@ def svg(m):
     if 'MA200' in m['duong']: vals += [v for v in m200 if v]
     if 'DAY60' in m['duong']: vals.append(day60)
     hi, lo = max(vals), min(vals); pd = (hi - lo) * .07; hi += pd; lo -= pd
-    W, H, VH, X0, X1 = 800, 400, 100, 4, 712
+    W, H, VH, X0, X1 = 800, 320, 80, 4, 712
     cw = (X1 - X0) / N; y = lambda p: 12 + (hi - p) / (hi - lo) * (H - 24)
     vmax = max(x[5] for x in bars); o = [f'<svg viewBox="0 0 {W} {H+VH+44}" width="100%">']
     for k in range(5):
@@ -60,6 +60,33 @@ def svg(m):
     last, prev = bars[-1][4], bars[-2][4]
     return ''.join(o), ''.join(lg), last, (last / prev - 1) * 100
 
+
+# Đặc điểm / ý nghĩa ngắn của từng mẫu (bám quy tắc trong scripts/mau-nen/nhan-dien.js).
+TU_DIEN = {
+ 'Hammer': ('Thân nhỏ ở đầu trên, bóng dưới dài ≥ 2 lần thân, gần như không có bóng trên; xuất hiện sau nhịp giảm.',
+            'Bên bán đẩy giá xuống sâu nhưng bên mua kéo lên lại: dấu hiệu lực bán suy yếu, có thể đảo chiều tăng.'),
+ 'Inverted Hammer': ('Thân nhỏ ở đầu dưới, bóng trên dài ≥ 2 lần thân, gần như không có bóng dưới; xuất hiện sau nhịp giảm.',
+            'Bên mua bắt đầu thử đẩy giá lên: tín hiệu sớm của đảo chiều tăng, cần phiên sau xác nhận.'),
+ 'Bullish Engulfing': ('Nến xanh thân dài bao trùm toàn bộ thân nến đỏ phiên trước, sau nhịp giảm.', 'Bên mua áp đảo hoàn toàn bên bán: tín hiệu đảo chiều tăng mạnh.'),
+ 'Piercing Pattern': ('Sau nến đỏ dài, nến xanh mở thấp hơn giá đóng cửa trước rồi đóng cửa vượt giữa thân nến đỏ.', 'Lực mua lấy lại hơn nửa mức giảm: tín hiệu đảo chiều tăng.'),
+ 'Bullish Harami': ('Nến thân nhỏ nằm gọn trong thân nến đỏ dài phiên trước.', 'Đà giảm chững lại, thị trường do dự: có thể đảo chiều tăng.'),
+ 'Morning Star': ('Ba nến: đỏ dài, nến thân nhỏ, rồi nến xanh đóng cửa vượt giữa thân nến đỏ đầu tiên.', 'Đáy ngắn hạn có thể đã hình thành: tín hiệu đảo chiều tăng.'),
+ 'Three White Soldiers': ('Ba nến xanh liên tiếp, mỗi nến mở trong thân và đóng cao hơn nến trước, bóng trên ngắn.', 'Lực mua bền bỉ nhiều phiên: xác nhận xu hướng tăng.'),
+ 'Hanging Man': ('Hình dạng như búa (bóng dưới dài) nhưng xuất hiện sau nhịp tăng.', 'Lực bán bắt đầu xuất hiện ở vùng cao: cảnh báo đảo chiều giảm.'),
+ 'Shooting Star': ('Thân nhỏ ở đầu dưới, bóng trên dài ≥ 2 lần thân, xuất hiện sau nhịp tăng.', 'Giá bị đẩy ngược từ vùng cao: cảnh báo đảo chiều giảm.'),
+ 'Bearish Engulfing': ('Nến đỏ thân dài bao trùm thân nến xanh phiên trước, sau nhịp tăng.', 'Bên bán áp đảo: tín hiệu đảo chiều giảm mạnh.'),
+ 'Dark Cloud Cover': ('Sau nến xanh dài, nến đỏ mở cao hơn rồi đóng cửa dưới giữa thân nến xanh.', 'Lực bán lấy lại hơn nửa mức tăng: cảnh báo đảo chiều giảm.'),
+ 'Bearish Harami': ('Nến thân nhỏ nằm gọn trong thân nến xanh dài phiên trước.', 'Đà tăng chững lại: có thể đảo chiều giảm.'),
+ 'Evening Star': ('Ba nến: xanh dài, nến thân nhỏ, rồi nến đỏ đóng cửa dưới giữa thân nến xanh đầu tiên.', 'Đỉnh ngắn hạn có thể đã hình thành: tín hiệu đảo chiều giảm.'),
+ 'Three Black Crows': ('Ba nến đỏ liên tiếp, mỗi nến mở trong thân và đóng thấp hơn nến trước.', 'Lực bán bền bỉ nhiều phiên: xác nhận xu hướng giảm.'),
+}
+def giai_thich(ten):
+    out = []
+    for part in ten.split('+'):
+        key = part.split('(')[0].strip()
+        if key in TU_DIEN: out.append((key, *TU_DIEN[key]))
+    return out
+
 CSS = '''*{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;color:#fff;font-family:'Be Vietnam Pro',sans-serif;overflow:hidden}
 html{background:radial-gradient(900px 620px at 100% 0%,rgba(255,206,84,.38),transparent 60%),radial-gradient(800px 700px at 0% 100%,rgba(56,189,248,.30),transparent 60%),linear-gradient(170deg,#0B2C8F 0%,#1747C9 55%,#0E37A8 100%)}
@@ -88,12 +115,20 @@ h1 span{font-size:30px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-r
 .leg i{display:inline-block;width:30px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}
 .leg .hl i{background:#FFD54A;height:16px;border:2px dashed #F5B82E}
 .note{font-size:29px;line-height:1.42;font-weight:600;color:#1C2846}.note b{color:#0B2C8F;background:linear-gradient(transparent 58%,#FFE07A 58%)}
+.info{margin-top:24px;padding:22px 26px;border-radius:28px;background:#071E6B;border:3px solid #FFD54A;color:#fff}
+.info .r{display:flex;gap:14px;font-size:27px;line-height:1.4;font-weight:600;margin-top:10px}.info .r:first-child{margin-top:0}
+.info .r i{flex:none;font-style:normal;font-size:20px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:8px;padding:4px 10px;margin-top:4px;letter-spacing:.04em}
+.info h4{font-size:24px;color:#FFD54A;letter-spacing:.08em;margin:14px 0 2px}.info h4:first-child{margin-top:0}
 .dis{margin-top:18px;font-size:22px;color:#D6E2FF;line-height:1.4}'''
 
 FIT = '''(function(){const P=document.getElementById('pg');const W=1080-64-150,H=1920-150-430;
 const I=document.createElement('div');I.className='in';while(P.firstChild)I.appendChild(P.firstChild);P.appendChild(I);
 const fit=()=>{let z=1;for(let k=0;k<60;k++){I.style.width=(W/z)+'px';I.style.height=(H/z)+'px';I.style.zoom=z;
 if(I.scrollHeight<=I.clientHeight+1&&I.scrollWidth<=I.clientWidth+1)break;z-=0.01;}};fit();document.fonts.ready.then(fit);})();'''
+
+def info(m):
+    g = giai_thich(m['mau']); many = len(g) > 1
+    return '<div class="info">' + ''.join((f'<h4>{k.upper()}</h4>' if many else '') + f'<div class="r"><i>ĐẶC ĐIỂM</i><span>{a}</span></div><div class="r"><i>Ý NGHĨA</i><span>{b}</span></div>' for k, a, b in g) + '</div>' if g else ''
 
 fonts = pathlib.Path(__file__).with_name('fonts') / 'fonts.css'
 tmp = pathlib.Path(__file__).with_name('_mau-nen.tmp.html')
@@ -111,8 +146,9 @@ with sync_playwright() as p:
 <div class="card"><div class="px">{vn(last*1000,0)}đ<span class="{cls}">{"+" if pct>=0 else ""}{vn(pct)}%</span></div>
 <div class="tags"><div>Vùng: <b>{m["vung"]}</b></div><div>KL <b>{m["kl"]} lần</b> TB20</div></div></div>
 <div class="card">{chart}<div class="leg">{leg}<span class="hl"><i></i>Nến tín hiệu</span></div></div>
+{info(m)}
 <div class="card note">{m["ghi_chu"]}</div>
-<div class="dis">{d["luu_y"]} Thông tin tham khảo, không phải khuyến nghị đầu tư.</div>
+<div class="dis">Thông tin tham khảo, không phải khuyến nghị đầu tư.</div>
 </div><script>{FIT}</script></body></html>'''
         tmp.write_text(html, encoding='utf-8')
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
