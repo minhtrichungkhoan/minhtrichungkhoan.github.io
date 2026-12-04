@@ -53,6 +53,7 @@ if(D.khoi_ngoai){const k=D.khoi_ngoai;h+=`<div class="card"><div class="h">KHỐ
 if(D.nganh){const n=D.nganh;h+=`<div class="card"><div class="h">NHÓM NGÀNH</div><div class="g2" style="gap:36px">${n.manh?`<div><div class="st up">MẠNH NHẤT</div><div class="tl">${n.manh.map(x=>`<div><b>${e(x[0])}</b><span class="${c(x[1])}">${e(x[1])}</span></div>`).join('')}</div></div>`:''}${n.yeu?`<div><div class="st dn">YẾU NHẤT</div><div class="tl">${n.yeu.map(x=>`<div><b>${e(x[0])}</b><span class="${c(x[1])}">${e(x[1])}</span></div>`).join('')}</div></div>`:''}</div></div>`}
 if(D.co_phieu)h+=`<div class="card"><div class="h">CỔ PHIẾU NỔI BẬT</div>${D.co_phieu.map(x=>`<div class="ln"><span class="tag">${e(x[0])}</span>${hl(x[1])}</div>`).join('')}</div>`;
 if(D.su_kien)h+=`<div class="card"><div class="h">SỰ KIỆN DOANH NGHIỆP</div>${D.su_kien.map(x=>`<div class="ln"><span class="tag">${e(x[0])}</span>${hl(x[1])}</div>`).join('')}</div>`;
+if(D.mau_nen&&D.mau_nen.length)h+=`<div class="card"><div class="h">MẪU NẾN ĐÁNG CHÚ Ý</div>${D.mau_nen.map(x=>`<div class="ln"><span class="tag">${e(x[0])}</span>${hl(x[1])}</div>`).join('')}<div class="sm">${e(D.mau_nen_ghi_chu||'Mẫu nến tại vùng hỗ trợ/kháng cự, khối lượng ≥ 1,2 lần TB20, trong 45 mã theo dõi. Cần phiên sau xác nhận; không phải khuyến nghị mua bán.')}</div></div>`;
 h+=`<div class="ft"><span>Minh Trí Chứng Khoán · <b>0833 703 936</b></span><span>Thông tin tham khảo, không phải khuyến nghị đầu tư</span></div>`;
 document.getElementById('pg').innerHTML=h;
 </script></body></html>

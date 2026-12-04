@@ -10,7 +10,8 @@ Khoá JSON (khối nào không có số liệu xác thực thì bỏ khoá đó)
   dong_tien: [câu],
   khoi_ngoai: {tom_tat, mua: [[mã, giá trị]], ban: [[mã, giá trị]]},
   nganh: {manh: [[ngành, %]], yeu: [[ngành, %]]},
-  co_phieu: [[nhãn, nội dung]], su_kien: [[nhãn, nội dung]]
+  co_phieu: [[nhãn, nội dung]], su_kien: [[nhãn, nội dung]],
+  mau_nen: [[mã, nội dung]] (từ scripts/mau-nen/quet-trinh-duyet.js, khoá dong_ban_tin), mau_nen_ghi_chu?
 """
 import json, sys, pathlib
 from playwright.sync_api import sync_playwright
