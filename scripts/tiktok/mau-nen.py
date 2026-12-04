@@ -70,11 +70,14 @@ html{background:radial-gradient(900px 620px at 100% 0%,rgba(255,206,84,.38),tran
 .lg{width:76px;height:76px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#FFE07A,#F5B82E);color:#0B2C8F;font-weight:800;font-size:48px}
 .br b{display:block;font-size:32px;font-weight:800}.br span{font-size:17px;color:#FFD54A;letter-spacing:.3em;font-weight:700}
 .pn{margin-left:auto;font-size:24px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:999px;padding:8px 20px}
-.kick{margin-top:40px;font-size:27px;letter-spacing:.16em;color:#FFD54A;font-weight:800}
+.kick{margin-top:34px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.kick b{font-size:50px;line-height:1.1;font-weight:800;letter-spacing:.02em;color:#0B2C8F;background:linear-gradient(120deg,#FFE07A,#F5B82E);border-radius:18px;padding:10px 24px;box-shadow:0 10px 28px rgba(245,184,46,.5)}
+.kick span{font-size:28px;font-weight:800;color:#FFD54A;letter-spacing:.06em}
 h1{margin-top:8px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
 h1 b{font-size:110px;line-height:1;font-weight:800}
 h1 span{font-size:30px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:14px;padding:6px 16px}
-.mau{margin-top:8px;font-size:50px;line-height:1.1;font-weight:800;color:#FFD54A}
+.mau{margin-top:16px;display:inline-block;align-self:flex-start;font-size:64px;line-height:1.1;font-weight:800;color:#fff;background:#071E6B;border:4px solid #FFD54A;border-radius:22px;padding:12px 26px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.mau small{display:block;font-size:24px;letter-spacing:.14em;color:#FFD54A;margin-bottom:4px}
 .card{margin-top:24px;padding:24px 26px;border-radius:28px;background:#fff;color:#0E1630;box-shadow:0 14px 40px rgba(4,20,80,.35)}
 .px{display:flex;align-items:center;gap:18px;font-size:46px;font-weight:800}
 .px span{font-size:32px;color:#fff;border-radius:14px;padding:4px 14px}.px span.up{background:#0E9F5B}.px span.dn{background:#E3343A}
@@ -102,9 +105,9 @@ with sync_playwright() as p:
         cls = 'up' if pct >= 0 else 'dn'
         html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="{fonts.resolve().as_uri()}"><style>{CSS}</style></head><body><div class="pg" id="pg">
 <div class="top"><div class="lg">T</div><div class="br"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div><div class="pn">{k}/{len(d["muc"])}</div></div>
-<div class="kick">MẪU NẾN ĐÁNG CHÚ Ý · {d["ngay"]}</div>
+<div class="kick"><b>MẪU NẾN ĐÁNG CHÚ Ý</b><span>{d["ngay"]}</span></div>
 <h1><b>{m["ma"]}</b><span>Tín hiệu {m["huong"]}</span></h1>
-<div class="mau">{m["mau"]}</div>
+<div class="mau"><small>TÊN MẪU NẾN</small>{m["mau"]}</div>
 <div class="card"><div class="px">{vn(last*1000,0)}đ<span class="{cls}">{"+" if pct>=0 else ""}{vn(pct)}%</span></div>
 <div class="tags"><div>Vùng: <b>{m["vung"]}</b></div><div>KL <b>{m["kl"]} lần</b> TB20</div></div></div>
 <div class="card">{chart}<div class="leg">{leg}<span class="hl"><i></i>Nến tín hiệu</span></div></div>
