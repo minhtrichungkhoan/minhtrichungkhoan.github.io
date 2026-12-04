@@ -12,6 +12,95 @@
 # ---
 
 Ngày: 04/12/2026
+Tiêu đề: Thị trường · VN-Index hồi gần 10 điểm, lên 1.659,55
+Nội dung: VN-Index tăng 9,81 điểm (+0,59%) lên 1.659,55 điểm; HNX-Index tăng 0,37%, UPCoM-Index tăng 0,07%.
+- Khớp lệnh HOSE 9.094 tỷ đồng, giảm 7% so với phiên trước
+- Độ rộng HOSE: 156 mã tăng, 149 mã giảm
+- MCH, VCB, TCB, GAS dẫn dắt đà tăng
+Mã: MCH, VCB, TCB, GAS
+---
+Ngày: 04/12/2026
+Tiêu đề: Khối ngoại · Quay lại mua ròng 218,2 tỷ đồng
+Nội dung: Khối ngoại mua ròng 218,2 tỷ đồng toàn thị trường, trong đó HOSE 164,7 tỷ đồng.
+- Mua ròng FPT 169,2 tỷ, TCB 94,7 tỷ, MBB 77,6 tỷ
+- Bán ròng HDB 142,9 tỷ, STB 47,0 tỷ
+Mã: FPT, TCB, MBB, HDB
+---
+Ngày: 04/12/2026
+Tiêu đề: Nhóm ngành · Viễn thông tăng 4,07%
+Nội dung: 16 nhóm ngành tăng, 3 nhóm giảm; viễn thông +4,07%, công nghệ +2,20%, bán lẻ +2,05%.
+- Ô tô −0,62% là nhóm giảm mạnh nhất
+---
+Ngày: 04/12/2026
+Tiêu đề: FPT · MBS đặt giá mục tiêu 77.000 đồng
+Nội dung: MBS đặt giá mục tiêu FPT 77.000 đồng/cổ phiếu, cao hơn khoảng 64,5% giá đóng cửa 46.800 đồng phiên 04/12.
+- MBS ước backlog năm 2026 tăng khoảng 17%
+- FPT tăng 2,63%, khớp lệnh 826 tỷ đồng
+Mã: FPT
+---
+Ngày: 04/12/2026
+Tiêu đề: FRT · Tăng trần lên 160.900 đồng, cao nhất 3 tháng
+Nội dung: FRT tăng kịch trần 6,98% lên 160.900 đồng/cổ phiếu.
+- 9 tháng 2026 chuỗi Long Châu đạt 33.408 tỷ đồng doanh thu (+35%), chiếm 69% doanh thu hợp nhất
+Mã: FRT
+---
+Ngày: 04/12/2026
+Tiêu đề: Cổ phiếu · KLB, CMG, ANV tăng gần trần; PNJ giảm 3,29%
+Nội dung: KLB tăng 6,92%, CMG tăng 6,89%, ANV tăng 6,80%, KDH tăng 4,87%.
+- Chiều giảm: PNJ −3,29%, DGC −1,78%, MSB −1,54%, NVL −1,46%
+Mã: KLB, CMG, ANV, KDH, PNJ
+---
+Ngày: 04/12/2026
+Tiêu đề: HNX, UPCoM · CEO tăng 4,85%, VFS giảm 4,21%
+Nội dung: Trên HNX, CEO tăng 4,85%, PVS tăng 2,23%; L14 giảm 5,22%, VFS giảm 4,21%.
+- UPCoM: TIN +5,86%, SGB +4,32%, VGI +4,26%; PCB −4,35%
+Mã: CEO, PVS, VFS, TIN, VGI
+---
+Ngày: 04/12/2026
+Tiêu đề: TCB · Khoản vay quốc tế 1,45 tỷ USD
+Nội dung: Techcombank lập kỷ lục huy động vốn quốc tế với khoản vay 1,45 tỷ USD.
+Mã: TCB
+---
+Ngày: 04/12/2026
+Tiêu đề: PCB · 5 cổ đông chi 4.083 tỷ đồng mua cổ phiếu
+Nội dung: Năm cổ đông chi 4.083 tỷ đồng mua cổ phiếu PVcomBank.
+- Nợ xấu nội bảng tại 30/9/2026 khoảng 4.883 tỷ đồng, tăng 8,8% so với cuối năm 2025
+Mã: PCB
+---
+Ngày: 04/12/2026
+Tiêu đề: FMC · Doanh số tháng 11 tăng 26%
+Nội dung: Sao Ta đạt doanh số tháng 11/2026 là 20,33 triệu USD, tăng 26% so với cùng kỳ, giảm 25,8% so với tháng trước.
+- Tiêu thụ 1.760 tấn tôm, tăng 18%
+Mã: FMC
+---
+Ngày: 04/12/2026
+Tiêu đề: NAB · Hợp tác chiến lược với Asahi Life
+Nội dung: Ngày 03/12, Nam A Bank ký thỏa thuận hợp tác toàn diện với Asahi Life (Nhật Bản) về bảo hiểm nhân thọ, tài chính – đầu tư xuyên biên giới, giáo dục, y tế.
+Mã: NAB
+---
+Ngày: 04/12/2026
+Tiêu đề: Vĩ mô · FDI 11 tháng đạt 58,11 tỷ USD
+Nội dung: Tổng vốn FDI vào Việt Nam 11 tháng năm 2026 đạt 58,11 tỷ USD.
+---
+Ngày: 04/12/2026
+Tiêu đề: Vĩ mô · Gần 195.000 doanh nghiệp rút khỏi thị trường
+Nội dung: Sau 11 tháng năm 2026, gần 195.000 doanh nghiệp rút khỏi thị trường.
+---
+Ngày: 04/12/2026
+Tiêu đề: Cổ tức · PRE, TV2, VAF giao dịch không hưởng quyền 7/12
+Nội dung: Ngày 7/12, PRE không hưởng quyền cổ tức 1.350 đồng/cổ phiếu, TV2 1.000 đồng/cổ phiếu, VAF trả cổ tức bằng cổ phiếu tỷ lệ 100:10.
+Mã: PRE, TV2, VAF
+---
+Ngày: 04/12/2026
+Tiêu đề: Pháp lý · Shark Bình nhận hơn 655 tỷ đồng cổ tức, trốn thuế 32,7 tỷ
+Nội dung: Hơn 655 tỷ đồng cổ tức từ 4 công ty chảy về ông Nguyễn Hòa Bình (Shark Bình), số thuế trốn hơn 32,7 tỷ đồng.
+---
+Ngày: 04/12/2026
+Tiêu đề: DHG · Bổ nhiệm Quyền Tổng Giám đốc mới
+Nội dung: Dược Hậu Giang bổ nhiệm Quyền Tổng Giám đốc mới.
+Mã: DHG
+---
+Ngày: 04/12/2026
 Tiêu đề: VHM · Vinhomes lên tiếng về tin đồn
 Nội dung: Vinhomes cho biết đang rà soát, điều chỉnh tiến độ một số hạng mục chưa mở bán để tránh lãng phí nguồn lực; các hạng mục còn lại vẫn theo kế hoạch.
 Mã: VHM
