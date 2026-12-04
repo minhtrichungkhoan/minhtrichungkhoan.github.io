@@ -1,7 +1,10 @@
-"""Ảnh TikTok (1080x1920) "Mẫu nến đáng chú ý": MỖI MÃ MỘT ẢNH, cùng phong cách diem-tin/carousel.
+"""Ảnh "Mẫu nến đáng chú ý": MỖI MÃ MỘT ẢNH, cùng phong cách diem-tin/carousel, 2 khổ:
+  - TikTok 1080x1920 (9:16), nội dung trong vùng an toàn, KHÔNG số điện thoại
+  - Facebook 1080x1350 (4:5, khổ dọc lớn nhất bảng tin Facebook hiển thị đủ), chân có số điện thoại
 
 Cách dùng:  python3 scripts/tiktok/mau-nen.py du-lieu.json tiktok/2026-12-04-nen
-  -> tiktok/2026-12-04-nen-MSB.png, -nen-BCM.png, ...
+  -> tiktok/2026-12-04-nen-MSB.png (TikTok), tiktok/2026-12-04-nen-MSB-fb.png (Facebook), ...
+  ghi_chu ngắn 1–2 câu (≤ 120 ký tự) để chữ đủ to trên điện thoại.
 
 du-lieu.json:
   ngay, thu
@@ -20,7 +23,7 @@ N = 60
 def vn(x, k=2): return f"{x:,.{k}f}".replace(',', 'X').replace('.', ',').replace('X', '.')
 def ma(c, i, n): return sum(c[i-n+1:i+1]) / n if i >= n-1 else None
 
-def svg(m):
+def svg(m, H0=360, VH0=90):
     b = d['gia'][m['ma']]; c = [x[4] for x in b]; L = len(b); s = L - N; bars = b[s:]
     m50 = [ma(c, i, 50) for i in range(s, L)]; m200 = [ma(c, i, 200) for i in range(s, L)]
     day60 = min(x[3] for x in b[L-61:L-1]); vtb = sum(x[5] for x in b[L-21:L-1]) / 20
@@ -29,7 +32,7 @@ def svg(m):
     if 'MA200' in m['duong']: vals += [v for v in m200 if v]
     if 'DAY60' in m['duong']: vals.append(day60)
     hi, lo = max(vals), min(vals); pd = (hi - lo) * .07; hi += pd; lo -= pd
-    W, H, VH, X0, X1 = 800, 320, 80, 4, 712
+    W, H, VH, X0, X1 = 800, H0, VH0, 4, 712
     cw = (X1 - X0) / N; y = lambda p: 12 + (hi - p) / (hi - lo) * (H - 24)
     vmax = max(x[5] for x in bars); o = [f'<svg viewBox="0 0 {W} {H+VH+44}" width="100%">']
     for k in range(5):
@@ -61,98 +64,106 @@ def svg(m):
     return ''.join(o), ''.join(lg), last, (last / prev - 1) * 100
 
 
-# Đặc điểm / ý nghĩa ngắn của từng mẫu (bám quy tắc trong scripts/mau-nen/nhan-dien.js).
+# Đặc điểm / ý nghĩa NGẮN (1 dòng) của từng mẫu, bám quy tắc trong scripts/mau-nen/nhan-dien.js.
 TU_DIEN = {
- 'Hammer': ('Thân nhỏ ở đầu trên, bóng dưới dài ≥ 2 lần thân, gần như không có bóng trên; xuất hiện sau nhịp giảm.',
-            'Bên bán đẩy giá xuống sâu nhưng bên mua kéo lên lại: dấu hiệu lực bán suy yếu, có thể đảo chiều tăng.'),
- 'Inverted Hammer': ('Thân nhỏ ở đầu dưới, bóng trên dài ≥ 2 lần thân, gần như không có bóng dưới; xuất hiện sau nhịp giảm.',
-            'Bên mua bắt đầu thử đẩy giá lên: tín hiệu sớm của đảo chiều tăng, cần phiên sau xác nhận.'),
- 'Bullish Engulfing': ('Nến xanh thân dài bao trùm toàn bộ thân nến đỏ phiên trước, sau nhịp giảm.', 'Bên mua áp đảo hoàn toàn bên bán: tín hiệu đảo chiều tăng mạnh.'),
- 'Piercing Pattern': ('Sau nến đỏ dài, nến xanh mở thấp hơn giá đóng cửa trước rồi đóng cửa vượt giữa thân nến đỏ.', 'Lực mua lấy lại hơn nửa mức giảm: tín hiệu đảo chiều tăng.'),
- 'Bullish Harami': ('Nến thân nhỏ nằm gọn trong thân nến đỏ dài phiên trước.', 'Đà giảm chững lại, thị trường do dự: có thể đảo chiều tăng.'),
- 'Morning Star': ('Ba nến: đỏ dài, nến thân nhỏ, rồi nến xanh đóng cửa vượt giữa thân nến đỏ đầu tiên.', 'Đáy ngắn hạn có thể đã hình thành: tín hiệu đảo chiều tăng.'),
- 'Three White Soldiers': ('Ba nến xanh liên tiếp, mỗi nến mở trong thân và đóng cao hơn nến trước, bóng trên ngắn.', 'Lực mua bền bỉ nhiều phiên: xác nhận xu hướng tăng.'),
- 'Hanging Man': ('Hình dạng như búa (bóng dưới dài) nhưng xuất hiện sau nhịp tăng.', 'Lực bán bắt đầu xuất hiện ở vùng cao: cảnh báo đảo chiều giảm.'),
- 'Shooting Star': ('Thân nhỏ ở đầu dưới, bóng trên dài ≥ 2 lần thân, xuất hiện sau nhịp tăng.', 'Giá bị đẩy ngược từ vùng cao: cảnh báo đảo chiều giảm.'),
- 'Bearish Engulfing': ('Nến đỏ thân dài bao trùm thân nến xanh phiên trước, sau nhịp tăng.', 'Bên bán áp đảo: tín hiệu đảo chiều giảm mạnh.'),
- 'Dark Cloud Cover': ('Sau nến xanh dài, nến đỏ mở cao hơn rồi đóng cửa dưới giữa thân nến xanh.', 'Lực bán lấy lại hơn nửa mức tăng: cảnh báo đảo chiều giảm.'),
- 'Bearish Harami': ('Nến thân nhỏ nằm gọn trong thân nến xanh dài phiên trước.', 'Đà tăng chững lại: có thể đảo chiều giảm.'),
- 'Evening Star': ('Ba nến: xanh dài, nến thân nhỏ, rồi nến đỏ đóng cửa dưới giữa thân nến xanh đầu tiên.', 'Đỉnh ngắn hạn có thể đã hình thành: tín hiệu đảo chiều giảm.'),
- 'Three Black Crows': ('Ba nến đỏ liên tiếp, mỗi nến mở trong thân và đóng thấp hơn nến trước.', 'Lực bán bền bỉ nhiều phiên: xác nhận xu hướng giảm.'),
+ 'Hammer': ('Thân nhỏ ở trên, bóng dưới dài ≥ 2 lần thân, sau nhịp giảm', 'Lực bán suy yếu, có thể đảo chiều tăng'),
+ 'Inverted Hammer': ('Thân nhỏ ở dưới, bóng trên dài ≥ 2 lần thân, sau nhịp giảm', 'Bên mua thử kéo giá, tín hiệu sớm đảo chiều tăng'),
+ 'Bullish Engulfing': ('Nến xanh dài bao trùm thân nến đỏ trước đó', 'Bên mua áp đảo, đảo chiều tăng mạnh'),
+ 'Piercing Pattern': ('Nến xanh đóng cửa vượt giữa thân nến đỏ dài trước đó', 'Mua lấy lại hơn nửa mức giảm, đảo chiều tăng'),
+ 'Bullish Harami': ('Nến nhỏ nằm gọn trong thân nến đỏ dài trước đó', 'Đà giảm chững lại, có thể đảo chiều tăng'),
+ 'Morning Star': ('Đỏ dài, nến nhỏ, rồi xanh vượt giữa thân nến đỏ', 'Đáy ngắn hạn có thể đã hình thành'),
+ 'Three White Soldiers': ('Ba nến xanh liên tiếp, mỗi nến đóng cao hơn', 'Lực mua bền bỉ, xác nhận xu hướng tăng'),
+ 'Hanging Man': ('Dáng búa, bóng dưới dài, xuất hiện sau nhịp tăng', 'Lực bán xuất hiện ở vùng cao, cảnh báo giảm'),
+ 'Shooting Star': ('Thân nhỏ ở dưới, bóng trên dài, sau nhịp tăng', 'Giá bị đẩy ngược từ vùng cao, cảnh báo giảm'),
+ 'Bearish Engulfing': ('Nến đỏ dài bao trùm thân nến xanh trước đó', 'Bên bán áp đảo, đảo chiều giảm mạnh'),
+ 'Dark Cloud Cover': ('Nến đỏ đóng cửa dưới giữa thân nến xanh dài trước đó', 'Bán lấy lại hơn nửa mức tăng, cảnh báo giảm'),
+ 'Bearish Harami': ('Nến nhỏ nằm gọn trong thân nến xanh dài trước đó', 'Đà tăng chững lại, có thể đảo chiều giảm'),
+ 'Evening Star': ('Xanh dài, nến nhỏ, rồi đỏ đóng dưới giữa thân nến xanh', 'Đỉnh ngắn hạn có thể đã hình thành'),
+ 'Three Black Crows': ('Ba nến đỏ liên tiếp, mỗi nến đóng thấp hơn', 'Lực bán bền bỉ, xác nhận xu hướng giảm'),
 }
 def giai_thich(ten):
-    out = []
-    for part in ten.split('+'):
-        key = part.split('(')[0].strip()
-        if key in TU_DIEN: out.append((key, *TU_DIEN[key]))
-    return out
+    return [(k, *TU_DIEN[k]) for k in (p.split('(')[0].strip() for p in ten.split('+')) if k in TU_DIEN]
 
-CSS = '''*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;color:#fff;font-family:'Be Vietnam Pro',sans-serif;overflow:hidden}
+CSS = """*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:var(--h);color:#fff;font-family:'Be Vietnam Pro',sans-serif;overflow:hidden}
 html{background:radial-gradient(900px 620px at 100% 0%,rgba(255,206,84,.38),transparent 60%),radial-gradient(800px 700px at 0% 100%,rgba(56,189,248,.30),transparent 60%),linear-gradient(170deg,#0B2C8F 0%,#1747C9 55%,#0E37A8 100%)}
 .up{color:#0E9F5B}.dn{color:#E3343A}
-.pg{width:1080px;height:1920px;padding:150px 150px 430px 64px}
+.pg{width:1080px;height:var(--h);padding:var(--pad)}
 .in{display:flex;flex-direction:column;transform-origin:0 0}.in>*{flex-shrink:0}
-.top{display:flex;align-items:center;gap:18px}
-.lg{width:76px;height:76px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#FFE07A,#F5B82E);color:#0B2C8F;font-weight:800;font-size:48px}
-.br b{display:block;font-size:32px;font-weight:800}.br span{font-size:17px;color:#FFD54A;letter-spacing:.3em;font-weight:700}
-.pn{margin-left:auto;font-size:24px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:999px;padding:8px 20px}
-.kick{margin-top:34px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.kick b{font-size:50px;line-height:1.1;font-weight:800;letter-spacing:.02em;color:#0B2C8F;background:linear-gradient(120deg,#FFE07A,#F5B82E);border-radius:18px;padding:10px 24px;box-shadow:0 10px 28px rgba(245,184,46,.5)}
-.kick span{font-size:28px;font-weight:800;color:#FFD54A;letter-spacing:.06em}
-h1{margin-top:8px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
-h1 b{font-size:110px;line-height:1;font-weight:800}
-h1 span{font-size:30px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:14px;padding:6px 16px}
-.mau{margin-top:16px;display:inline-block;align-self:flex-start;font-size:64px;line-height:1.1;font-weight:800;color:#fff;background:#071E6B;border:4px solid #FFD54A;border-radius:22px;padding:12px 26px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
-.mau small{display:block;font-size:24px;letter-spacing:.14em;color:#FFD54A;margin-bottom:4px}
-.card{margin-top:24px;padding:24px 26px;border-radius:28px;background:#fff;color:#0E1630;box-shadow:0 14px 40px rgba(4,20,80,.35)}
-.px{display:flex;align-items:center;gap:18px;font-size:46px;font-weight:800}
-.px span{font-size:32px;color:#fff;border-radius:14px;padding:4px 14px}.px span.up{background:#0E9F5B}.px span.dn{background:#E3343A}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.tags div{font-size:24px;font-weight:700;color:#33405F;background:#F1F5FF;border:1px solid #D5DCEE;border-radius:12px;padding:6px 14px}
-.tags b{color:#0B2C8F}
-.leg{display:flex;flex-wrap:wrap;gap:20px;margin-top:6px;font-size:23px;font-weight:600;color:#33405F}
-.leg i{display:inline-block;width:30px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}
-.leg .hl i{background:#FFD54A;height:16px;border:2px dashed #F5B82E}
-.note{font-size:29px;line-height:1.42;font-weight:600;color:#1C2846}.note b{color:#0B2C8F;background:linear-gradient(transparent 58%,#FFE07A 58%)}
-.info{margin-top:24px;padding:22px 26px;border-radius:28px;background:#071E6B;border:3px solid #FFD54A;color:#fff}
-.info .r{display:flex;gap:14px;font-size:27px;line-height:1.4;font-weight:600;margin-top:10px}.info .r:first-child{margin-top:0}
-.info .r i{flex:none;font-style:normal;font-size:20px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:8px;padding:4px 10px;margin-top:4px;letter-spacing:.04em}
-.info h4{font-size:24px;color:#FFD54A;letter-spacing:.08em;margin:14px 0 2px}.info h4:first-child{margin-top:0}
-.dis{margin-top:18px;font-size:22px;color:#D6E2FF;line-height:1.4}'''
+.top{display:flex;align-items:center;gap:16px}
+.lg{width:66px;height:66px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#FFE07A,#F5B82E);color:#0B2C8F;font-weight:800;font-size:42px}
+.br b{display:block;font-size:28px;font-weight:800}.br span{font-size:15px;color:#FFD54A;letter-spacing:.3em;font-weight:700}
+.pn{margin-left:auto;font-size:24px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:999px;padding:6px 18px}
+.kick{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.kick b{font-size:52px;line-height:1.1;font-weight:800;color:#0B2C8F;background:linear-gradient(120deg,#FFE07A,#F5B82E);border-radius:18px;padding:8px 22px;box-shadow:0 10px 28px rgba(245,184,46,.5)}
+.kick span{font-size:28px;font-weight:800;color:#FFD54A}
+.hd{margin-top:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hd b{font-size:104px;line-height:1;font-weight:800}
+.hd .p{font-size:46px;font-weight:800}
+.hd .c{font-size:36px;font-weight:800;color:#fff;border-radius:14px;padding:4px 14px}.hd .c.up{background:#0E9F5B}.hd .c.dn{background:#E3343A}
+.mau{margin-top:16px;padding:14px 24px;border-radius:22px;background:#071E6B;border:4px solid #FFD54A;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.mau small{display:flex;justify-content:space-between;font-size:24px;font-weight:800;letter-spacing:.1em;color:#FFD54A}
+.mau small i{font-style:normal;letter-spacing:0;color:#0B2C8F;background:#FFD54A;border-radius:10px;padding:2px 12px}
+.mau div{font-size:60px;line-height:1.12;font-weight:800}
+.card{margin-top:18px;padding:18px 22px 14px;border-radius:26px;background:#fff;color:#0E1630;box-shadow:0 14px 40px rgba(4,20,80,.35)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.tags div{font-size:27px;font-weight:700;color:#33405F;background:#F1F5FF;border:1px solid #D5DCEE;border-radius:12px;padding:4px 14px}.tags b{color:#0B2C8F}
+.leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:4px;font-size:25px;font-weight:700;color:#33405F}
+.leg i{display:inline-block;width:30px;height:7px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.leg .hl i{background:#FFD54A;height:18px;border:2px dashed #F5B82E}
+.info{margin-top:18px;padding:18px 24px;border-radius:26px;background:#071E6B;border:3px solid #FFD54A}
+.info .r{display:flex;gap:14px;align-items:flex-start;font-size:32px;line-height:1.3;font-weight:700;margin-top:10px}.info .r:first-child{margin-top:0}
+.info .r i{flex:none;font-style:normal;width:150px;text-align:center;font-size:22px;font-weight:800;color:#0B2C8F;background:#FFD54A;border-radius:8px;padding:4px 0;margin-top:4px}
+.info h4{font-size:24px;color:#FFD54A;letter-spacing:.08em;margin:12px 0 4px}.info h4:first-child{margin-top:0}
+.note{font-size:33px;line-height:1.35;font-weight:700;color:#1C2846}.note b{color:#0B2C8F;background:linear-gradient(transparent 58%,#FFE07A 58%)}
+.ft{margin-top:14px;display:flex;justify-content:space-between;gap:20px;font-size:22px;color:#D6E2FF;line-height:1.35}.ft b{color:#FFD54A}
+.fb .in{justify-content:flex-start}.fb .hd b{font-size:84px}.fb .kick b{font-size:44px}.fb .mau div{font-size:50px}"""
 
-FIT = '''(function(){const P=document.getElementById('pg');const W=1080-64-150,H=1920-150-430;
+FIT = """(function(){const P=document.getElementById('pg');const cs=getComputedStyle(P);
+const W=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=P.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
 const I=document.createElement('div');I.className='in';while(P.firstChild)I.appendChild(P.firstChild);P.appendChild(I);
 const fit=()=>{let z=1;for(let k=0;k<60;k++){I.style.width=(W/z)+'px';I.style.height=(H/z)+'px';I.style.zoom=z;
-if(I.scrollHeight<=I.clientHeight+1&&I.scrollWidth<=I.clientWidth+1)break;z-=0.01;}};fit();document.fonts.ready.then(fit);})();'''
+if(I.scrollHeight<=I.clientHeight+1&&I.scrollWidth<=I.clientWidth+1)break;z-=0.01;}document.body.dataset.zoom=z.toFixed(2)};fit();document.fonts.ready.then(fit);})();"""
 
 def info(m):
     g = giai_thich(m['mau']); many = len(g) > 1
-    return '<div class="info">' + ''.join((f'<h4>{k.upper()}</h4>' if many else '') + f'<div class="r"><i>ĐẶC ĐIỂM</i><span>{a}</span></div><div class="r"><i>Ý NGHĨA</i><span>{b}</span></div>' for k, a, b in g) + '</div>' if g else ''
+    if not g: return ''
+    if many:  # nhiều mẫu: mỗi mẫu 1 dòng đặc điểm (nhãn = tên mẫu), rồi 1 dòng ý nghĩa chung
+        ten = lambda k: ''.join(w[0] for w in k.split()) if len(k) > 10 else k
+        return '<div class="info">' + ''.join(f'<div class="r"><i>{k.upper() if len(k)<=10 else k.split()[0].upper()}</i><span>{a}</span></div>' for k, a, b in g) + f'<div class="r"><i>Ý NGHĨA</i><span>{g[0][2]}</span></div></div>'
+    k, a, b = g[0]
+    return f'<div class="info"><div class="r"><i>ĐẶC ĐIỂM</i><span>{a}</span></div><div class="r"><i>Ý NGHĨA</i><span>{b}</span></div></div>'
+
+def page(m, k, n, fb):
+    chart, leg, last, pct = svg(m, *( (300, 70) if fb else (340, 84) ))
+    cls = 'up' if pct >= 0 else 'dn'
+    h, pad = ('1350px', '48px 56px 40px') if fb else ('1920px', '150px 150px 430px 64px')
+    ft = ('<div class="ft"><span>Minh Trí Chứng Khoán · <b>0833 703 936</b></span><span>Tham khảo, không phải khuyến nghị đầu tư</span></div>' if fb
+          else '<div class="ft"><span>Thông tin tham khảo, không phải khuyến nghị đầu tư.</span></div>')
+    return f"""<!doctype html><html lang="vi" style="--h:{h};--pad:{pad}"><head><meta charset="utf-8"><link rel="stylesheet" href="{fonts.resolve().as_uri()}"><style>{CSS}</style></head><body class="{'fb' if fb else 'tt'}"><div class="pg" id="pg">
+<div class="top"><div class="lg">T</div><div class="br"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div><div class="pn">{k}/{n}</div></div>
+<div class="kick"><b>MẪU NẾN ĐÁNG CHÚ Ý</b><span>{d["ngay"]}</span></div>
+<div class="hd"><b>{m["ma"]}</b><span class="p">{vn(last*1000,0)}đ</span><span class="c {cls}">{"+" if pct>=0 else ""}{vn(pct)}%</span></div>
+<div class="mau"><small>TÊN MẪU NẾN<i>Tín hiệu {m["huong"]}</i></small><div>{m["mau"]}</div></div>
+<div class="card"><div class="tags"><div>Vùng: <b>{m["vung"]}</b></div><div>KL <b>{m["kl"]} lần</b> TB20</div></div>{chart}<div class="leg">{leg}<span class="hl"><i></i>Nến tín hiệu</span></div></div>
+{info(m)}
+<div class="card note">{m.get("ghi_chu_ngan") or m["ghi_chu"]}</div>
+{ft}
+</div><script>{FIT}</script></body></html>"""
 
 fonts = pathlib.Path(__file__).with_name('fonts') / 'fonts.css'
 tmp = pathlib.Path(__file__).with_name('_mau-nen.tmp.html')
 with sync_playwright() as p:
     try: b = p.chromium.launch()
     except Exception: b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+    n = len(d['muc'])
     for k, m in enumerate(d['muc'], 1):
-        chart, leg, last, pct = svg(m)
-        cls = 'up' if pct >= 0 else 'dn'
-        html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="{fonts.resolve().as_uri()}"><style>{CSS}</style></head><body><div class="pg" id="pg">
-<div class="top"><div class="lg">T</div><div class="br"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div><div class="pn">{k}/{len(d["muc"])}</div></div>
-<div class="kick"><b>MẪU NẾN ĐÁNG CHÚ Ý</b><span>{d["ngay"]}</span></div>
-<h1><b>{m["ma"]}</b><span>Tín hiệu {m["huong"]}</span></h1>
-<div class="mau"><small>TÊN MẪU NẾN</small>{m["mau"]}</div>
-<div class="card"><div class="px">{vn(last*1000,0)}đ<span class="{cls}">{"+" if pct>=0 else ""}{vn(pct)}%</span></div>
-<div class="tags"><div>Vùng: <b>{m["vung"]}</b></div><div>KL <b>{m["kl"]} lần</b> TB20</div></div></div>
-<div class="card">{chart}<div class="leg">{leg}<span class="hl"><i></i>Nến tín hiệu</span></div></div>
-{info(m)}
-<div class="card note">{m["ghi_chu"]}</div>
-<div class="dis">Thông tin tham khảo, không phải khuyến nghị đầu tư.</div>
-</div><script>{FIT}</script></body></html>'''
-        tmp.write_text(html, encoding='utf-8')
-        pg = b.new_page(viewport={"width": 1080, "height": 1920})
-        pg.goto(tmp.resolve().as_uri()); pg.evaluate("document.fonts.ready.then(()=>1)"); pg.wait_for_timeout(400)
-        out = f"{prefix}-{m['ma']}.png"; pg.screenshot(path=out); pg.close(); print('Đã lưu', out)
+        for fb in (False, True):
+            tmp.write_text(page(m, k, n, fb), encoding='utf-8')
+            pg = b.new_page(viewport={"width": 1080, "height": 1350 if fb else 1920})
+            pg.goto(tmp.resolve().as_uri()); pg.evaluate("document.fonts.ready.then(()=>1)"); pg.wait_for_timeout(400)
+            z = float(pg.evaluate("document.body.dataset.zoom||1"))
+            out = f"{prefix}-{m['ma']}{'-fb' if fb else ''}.png"; pg.screenshot(path=out); pg.close()
+            print(('CẢNH BÁO chữ nhỏ (rút gọn ghi_chu): ' if z < 0.8 else 'Đã lưu ') + out + f' (tỉ lệ chữ {z:.2f})')
     b.close()
 tmp.unlink(missing_ok=True)
