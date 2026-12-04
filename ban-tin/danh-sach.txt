@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 04/12/2026
+Ảnh: 2026-12-04.png
+Tiêu đề: VN-Index đảo chiều tăng 9,81 điểm lên 1.659,55; khối ngoại mua ròng 218,2 tỷ
+- VN-Index tăng 9,81 điểm (+0,59%) lên 1.659,55 điểm sau khi xuống 1.644,07 đầu phiên chiều; MCH, VCB, TCB, GAS góp 3,81 điểm
+- Khớp lệnh HOSE 9.094 tỷ, thấp hơn phiên trước 7%; HOSE 156 mã tăng, 149 mã giảm; viễn thông +4,07%, công nghệ +2,20%, bán lẻ +2,05%
+- Khối ngoại mua ròng 218,2 tỷ toàn thị trường, tập trung FPT (169,2 tỷ) và TCB (94,7 tỷ); bán ròng nhiều nhất HDB (142,9 tỷ)
+---
 Ngày: 03/12/2026
 Ảnh: 2026-12-03.png
 Tiêu đề: VN-Index mất 20 điểm về 1.649,74, VHM lấy đi 6,77 điểm; khối ngoại bán ròng 976,4 tỷ

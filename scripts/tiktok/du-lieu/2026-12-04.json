@@ -1,0 +1,60 @@
+{
+"ngay": "04/12/2026",
+"thu": "Thứ Sáu",
+"vnindex": {
+"diem": "1.659,55",
+"thay_doi": "+9,81 (+0,59%)",
+"ghi_chu": "Ngoại mua **218,2 tỷ**"
+},
+"tam_diem": [
+"Đảo chiều từ 1.644, tăng **9,81 điểm**",
+"16/19 ngành tăng, viễn thông **+4,07%**",
+"Khớp lệnh HOSE **9.094 tỷ**, giảm 7%"
+],
+"tin": [
+{
+"ma": "FPT",
+"noi_dung": "Ngoại mua ròng **169,2 tỷ**, khớp 826 tỷ"
+},
+{
+"ma": "FRT",
+"noi_dung": "Tăng trần **6,98%**"
+},
+{
+"ma": "TCB",
+"noi_dung": "Ngoại mua ròng **94,7 tỷ**, góp 0,88 điểm"
+},
+{
+"ma": "MCH",
+"noi_dung": "Tăng **3,91%**, góp 1,35 điểm"
+},
+{
+"ma": "HDB",
+"noi_dung": "Ngoại bán ròng **142,9 tỷ**"
+},
+{
+"ma": "VHM",
+"noi_dung": "Điều chỉnh tiến độ hạng mục **chưa mở bán**"
+},
+{
+"ma": "HPG",
+"noi_dung": "Khởi công điện mặt trời **21,06 MWp**"
+},
+{
+"ma": "HHV",
+"noi_dung": "Mua hơn **22,4 triệu** cổ phần ICV"
+},
+{
+"ma": "NLG",
+"noi_dung": "Chi hơn **121 tỷ** tạm ứng cổ tức"
+},
+{
+"ma": "NTH",
+"noi_dung": "Cổ tức cả năm **40%**"
+},
+{
+"ma": "FED",
+"noi_dung": "Công bố quyết định lãi suất **9/12**"
+}
+]
+}

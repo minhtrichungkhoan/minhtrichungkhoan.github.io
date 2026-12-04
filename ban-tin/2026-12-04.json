@@ -1,0 +1,293 @@
+{
+"ngay": "04/12/2026",
+"thu": "Thứ Sáu",
+"tieu_de": "VN-Index đảo chiều tăng **9,81 điểm**, khối ngoại mua ròng 218,2 tỷ",
+"phu_de": "Viễn thông, công nghệ, bán lẻ dẫn dắt; FPT khớp 826 tỷ và được mua ròng mạnh nhất; khớp lệnh giảm 7%",
+"diem_nhan": [
+"VN-Index tăng ++9,81 điểm (+0,59%)++ lên **1.659,55**, sau khi xuống 1.644,07 đầu phiên chiều; MCH, VCB, TCB, GAS góp **3,81 điểm**",
+"HOSE ++156 mã tăng++, --149 mã giảm--; 16/19 ngành tăng, viễn thông ++4,07%++, công nghệ ++2,20%++, bán lẻ ++2,05%++. Khớp lệnh HOSE **9.094 tỷ**, thấp hơn phiên trước --7%--",
+"Khối ngoại mua ròng ++218,2 tỷ++ toàn thị trường, tập trung FPT (**+169,2 tỷ**) và TCB (**+94,7 tỷ**); bán ròng HDB --142,9 tỷ--"
+],
+"chi_so": [
+[
+"VN-Index",
+"1.659,55",
+"+9,81 (+0,59%)",
+"9.094 tỷ"
+],
+[
+"HNX-Index",
+"225,67",
+"+0,83 (+0,37%)",
+"477 tỷ"
+],
+[
+"UPCoM-Index",
+"120,43",
+"+0,09 (+0,07%)",
+"233 tỷ"
+]
+],
+"chi_so_cot4": "GT KHỚP LỆNH",
+"chi_so_ghi_chu": "KL khớp HOSE **421,5 triệu cp**, bằng 84% TB20; phiên trước khớp 9.754 tỷ. P/E VN-Index **10,37 lần** (3/12)",
+"do_rong": {
+"san": "HOSE",
+"tang": 156,
+"dung": 67,
+"giam": 149,
+"ghi_chu": "HNX 63 tăng · 62 đứng · 61 giảm; UPCoM 139 tăng · 112 đứng · 105 giảm"
+},
+"dong_tien": [
+"**Sáng:** khớp lệnh HOSE 3.829 tỷ, thấp hơn sáng phiên trước 21%; chỉ số tạm dừng 1.647,02",
+"**Chiều:** thêm 5.265 tỷ (ATC 832 tỷ), chỉ số bật tăng từ 14h, đóng cửa 1.659,55",
+"**Cả ngày:** KL khớp HOSE bằng 84% trung bình 20 phiên"
+],
+"khoi_ngoai": {
+"tom_tat": "HOSE: mua **1.652,4 tỷ**, bán **1.487,8 tỷ**, mua ròng ++164,7 tỷ++. Toàn thị trường mua ròng ++218,2 tỷ++ (HNX +59,5 tỷ, UPCoM −5,9 tỷ). 13/20 phiên gần nhất bán ròng.",
+"mua": [
+[
+"FPT",
+"+169,2 tỷ"
+],
+[
+"TCB",
+"+94,7 tỷ"
+],
+[
+"MBB",
+"+77,6 tỷ"
+],
+[
+"DMX",
+"+64,0 tỷ"
+],
+[
+"FRT",
+"+43,9 tỷ"
+]
+],
+"ban": [
+[
+"HDB",
+"-142,9 tỷ"
+],
+[
+"STB",
+"-47,0 tỷ"
+],
+[
+"VPL",
+"-33,3 tỷ"
+],
+[
+"MSB",
+"-31,1 tỷ"
+],
+[
+"VHM",
+"-27,7 tỷ"
+]
+]
+},
+"nganh": {
+"manh": [
+[
+"Viễn thông",
+"+4,07%"
+],
+[
+"Công nghệ",
+"+2,20%"
+],
+[
+"Dịch vụ bán lẻ",
+"+2,05%"
+]
+],
+"yeu": [
+[
+"Ôtô & phụ tùng",
+"-0,62%"
+],
+[
+"Tài nguyên",
+"-0,13%"
+],
+[
+"Đồ dùng cá nhân",
+"-0,07%"
+]
+]
+},
+"co_phieu": [
+[
+"KÉO",
+"++MCH +1,35++ · ++VCB +1,03++ · ++TCB +0,88++ · ++GAS +0,55++ điểm · FRT trần ++6,98%++, KLB ++6,92%++, CMG ++6,89%++, ANV ++6,80%++"
+],
+[
+"GHÌ",
+"--VNM −0,30-- · --MSB −0,19-- · --HPG −0,17-- · --VRE −0,14-- điểm · PNJ --−3,29%--, DGC --−1,78%--, MSB --−1,54%--, NVL --−1,46%--"
+],
+[
+"HNX/UPCOM",
+"CEO ++4,85%++, PVS ++2,23%++, VFS --−4,21%--; UPCoM TIN ++5,86%++, VGI ++4,26%++, PCB --−4,35%--"
+]
+],
+"mau_nen": [
+[
+"MSB",
+"++Hammer (búa)++ tại đường MA50 · KL **2,0 lần** TB20 · chờ phiên sau xác nhận"
+],
+[
+"BCM",
+"++Inverted Hammer (búa ngược)++ tại vùng đáy 60 phiên · KL **1,9 lần** TB20 · chờ phiên sau xác nhận"
+],
+[
+"HDB",
+"++Hammer (búa)++ tại vùng đáy 60 phiên, đường MA200 · KL **1,7 lần** TB20 · chờ phiên sau xác nhận"
+],
+[
+"HDB",
+"++Piercing Pattern++ tại vùng đáy 60 phiên, đường MA200 · KL **1,7 lần** TB20 · chờ phiên sau xác nhận"
+]
+],
+"su_kien": [
+[
+"FPT",
+"Tăng **2,63%**, khớp 826 tỷ cao nhất sàn, khối ngoại mua ròng 169,2 tỷ"
+],
+[
+"LỊCH",
+"7/12 GDKHQ cổ tức PRE, TV2, VAF; 9/12 Fed công bố lãi suất; 11/12 công bố review **MVVNML**"
+],
+[
+"VINHOMES",
+"Rà soát, điều chỉnh tiến độ một số hạng mục chưa mở bán; các hạng mục khác theo kế hoạch"
+],
+[
+"DOANH NGHIỆP",
+"HPG khởi công điện mặt trời áp mái **21,06 MWp**; HHV mua 22,4 triệu cổ phần ICV; NLG chi 121 tỷ tạm ứng cổ tức"
+]
+],
+"carousel": {
+"tieu_de": "Vì sao VN-Index **đảo chiều tăng** phiên 4/12?",
+"mo_ta": "MCH, VCB, TCB, GAS góp **3,81 điểm**; ngoại mua ròng 218,2 tỷ",
+"gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 7%",
+"kn_rong": "+164,7 tỷ",
+"kn_ghi_chu": "Mua 1.652,4 · Bán 1.487,8 tỷ",
+"keo": [
+[
+"MCH",
+"+1,35"
+],
+[
+"VCB",
+"+1,03"
+],
+[
+"TCB",
+"+0,88"
+],
+[
+"GAS",
+"+0,55"
+]
+],
+"de": [
+[
+"VNM",
+"-0,30"
+],
+[
+"MSB",
+"-0,19"
+],
+[
+"HPG",
+"-0,17"
+],
+[
+"VRE",
+"-0,14"
+]
+],
+"tang": [
+[
+"FRT",
+"+6,98%"
+],
+[
+"KLB",
+"+6,92%"
+],
+[
+"CMG",
+"+6,89%"
+],
+[
+"ANV",
+"+6,80%"
+],
+[
+"HDG",
+"+5,59%"
+],
+[
+"KDH",
+"+4,87%"
+]
+],
+"giam": [
+[
+"PNJ",
+"-3,29%"
+],
+[
+"DGC",
+"-1,78%"
+],
+[
+"MSB",
+"-1,54%"
+],
+[
+"NVL",
+"-1,46%"
+],
+[
+"VNM",
+"-1,27%"
+],
+[
+"VRE",
+"-1,26%"
+]
+],
+"su_kien": [
+[
+"FPT",
+"Ngoại mua ròng **169,2 tỷ**, khớp 826 tỷ"
+],
+[
+"FRT",
+"Tăng trần **6,98%**, ngoại mua 43,9 tỷ"
+],
+[
+"HDB",
+"Ngoại bán ròng **142,9 tỷ**"
+],
+[
+"HPG",
+"Điện mặt trời áp mái **21,06 MWp**"
+],
+[
+"VHM",
+"Điều chỉnh tiến độ hạng mục chưa mở bán"
+],
+[
+"FED",
+"Công bố lãi suất **9/12**"
+]
+]
+}
+}
