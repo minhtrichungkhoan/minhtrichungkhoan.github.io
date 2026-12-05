@@ -11,7 +11,7 @@ du-lieu.json:
   gia : {MA: [[yy-mm-dd, mở, cao, thấp, đóng, KL nghìn cp], ...]}  (giá điều chỉnh, nghìn đồng, >= 200 phiên)
   muc : [{ma, mau, huong ("tăng"/"giảm"), vung, kl ("2,0"), so_nen (1-3), duong (["MA50","MA200","DAY60"]), ghi_chu (HTML ngắn)}]
   luu_y: 1 câu nhắc xác nhận.
-Nội dung nằm trong vùng an toàn TikTok (trên 150, trái 64, phải 150, dưới 430). Không ghi số điện thoại / Zalo.
+Nội dung nằm trong vùng an toàn TikTok (trên 380 vì TikTok ảnh cắt + thanh tìm kiếm che, trái 64, phải 150, dưới 280). Không ghi số điện thoại / Zalo.
 """
 import json, sys, pathlib
 from playwright.sync_api import sync_playwright
@@ -135,9 +135,9 @@ def info(m):
     return f'<div class="info"><div class="r"><i>ĐẶC ĐIỂM</i><span>{a}</span></div><div class="r"><i>Ý NGHĨA</i><span>{b}</span></div></div>'
 
 def page(m, k, n, fb):
-    chart, leg, last, pct = svg(m, *( (300, 70) if fb else (340, 84) ))
+    chart, leg, last, pct = svg(m, *( (300, 70) if fb else (280, 70) ))
     cls = 'up' if pct >= 0 else 'dn'
-    h, pad = ('1350px', '48px 56px 40px') if fb else ('1920px', '150px 150px 430px 64px')
+    h, pad = ('1350px', '48px 56px 40px') if fb else ('1920px', '380px 150px 280px 64px')
     ft = ('<div class="ft"><span>Minh Trí Chứng Khoán · <b>0833 703 936</b></span><span>Tham khảo, không phải khuyến nghị đầu tư</span></div>' if fb
           else '<div class="ft"><span>Thông tin tham khảo, không phải khuyến nghị đầu tư.</span></div>')
     return f"""<!doctype html><html lang="vi" style="--h:{h};--pad:{pad}"><head><meta charset="utf-8"><link rel="stylesheet" href="{fonts.resolve().as_uri()}"><style>{CSS}</style></head><body class="{'fb' if fb else 'tt'}"><div class="pg" id="pg">
