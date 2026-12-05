@@ -12,6 +12,22 @@
 # ---
 
 Ngày: 05/12/2026
+Tiêu đề: Tiền số · Bitcoin thủng mốc 42.000 USD
+Nội dung: Bitcoin có lúc xuống 41.949 USD, thấp nhất từ tháng 2/2024, giảm khoảng 67% so với đỉnh gần 126.200 USD tháng 10/2025.
+- Thanh lý phái sinh gần 970 triệu USD trong 24 giờ đến 4/12
+- Các quỹ ETF bitcoin spot Mỹ rút ròng 715,6 triệu USD phiên 3/12
+---
+Ngày: 05/12/2026
+Tiêu đề: VCB · 6 nhà đầu tư mua cổ phiếu giá 49.815 đồng
+Nội dung: Sáu nhà đầu tư mua cổ phiếu Vietcombank với giá 49.815 đồng/cổ phiếu, ngân hàng dự kiến thu gần 17.820 tỷ đồng.
+Mã: VCB
+---
+Ngày: 05/12/2026
+Tiêu đề: Tỷ giá · DXY lùi về 104,76 điểm
+Nội dung: Sáng 5/12, Vietcombank bán USD 26.280 đồng, VietinBank 26.270 đồng, Agribank 26.350 đồng; tỷ giá trung tâm 25.700 đồng/USD.
+- DXY giảm 0,27% còn 104,76 điểm
+---
+Ngày: 05/12/2026
 Tiêu đề: HOSE · Cổ phiếu HNX chuyển sang HOSE từ 28/12
 Nội dung: Dự kiến từ 28/12/2026, toàn bộ cổ phiếu HNX chuyển sang niêm yết và giao dịch tại HOSE, chia thành Bảng Chính và Bảng Tiêu chuẩn.
 - Tiêu chí Bảng Chính: vốn tối thiểu 1.000 tỷ đồng, free float tối thiểu 50%, FOL tối thiểu 50%
