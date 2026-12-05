@@ -11,6 +11,62 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 
+Ngày: 05/12/2026
+Tiêu đề: HOSE · Cổ phiếu HNX chuyển sang HOSE từ 28/12
+Nội dung: Dự kiến từ 28/12/2026, toàn bộ cổ phiếu HNX chuyển sang niêm yết và giao dịch tại HOSE, chia thành Bảng Chính và Bảng Tiêu chuẩn.
+- Tiêu chí Bảng Chính: vốn tối thiểu 1.000 tỷ đồng, free float tối thiểu 50%, FOL tối thiểu 50%
+---
+Ngày: 05/12/2026
+Tiêu đề: HOSE · 382/411 doanh nghiệp niêm yết có lãi 9 tháng
+Nội dung: Chín tháng 2026, 382 trên 411 doanh nghiệp niêm yết trên HOSE có lãi, tổng lợi nhuận 623,7 nghìn tỷ đồng.
+- ROE bình quân 13,8%, cùng kỳ 9,9%
+---
+Ngày: 05/12/2026
+Tiêu đề: Thị trường · Vốn hóa vượt 8 triệu tỷ đồng
+Nội dung: Tính đến 30/11/2026, vốn hóa toàn thị trường hơn 8 triệu tỷ đồng, tăng 37% so với đầu năm.
+- Giá trị giao dịch bình quân gần 22.000 tỷ đồng/phiên, giảm 17% so với 2025
+---
+Ngày: 05/12/2026
+Tiêu đề: Dragon Capital · 2026 là năm "nấc cụt" của chứng khoán
+Nội dung: Chủ tịch Dragon Capital nhận định 2026 là một năm "nấc cụt" của chứng khoán Việt Nam, với khoảng 1,5 tỷ USD vốn ngoại rút ròng trong năm.
+- Dự báo lợi nhuận doanh nghiệp niêm yết 2027 tăng khoảng 10,4%
+---
+Ngày: 05/12/2026
+Tiêu đề: VCG · Mua 53,1 triệu cổ phiếu GDT
+Nội dung: Vinaconex mua hơn 53,1 triệu cổ phiếu GDT trong đợt chào bán riêng lẻ, giá 10.000 đồng/cổ phiếu.
+Mã: VCG, GDT
+---
+Ngày: 05/12/2026
+Tiêu đề: VND · Họp ĐHĐCĐ bất thường ngày 15/1/2027
+Nội dung: VNDirect tổ chức ĐHĐCĐ bất thường theo hình thức trực tuyến lúc 14h00 ngày 15/1/2027.
+Mã: VND
+---
+Ngày: 05/12/2026
+Tiêu đề: TRA · Cổ tức tiền mặt 11,8%
+Nội dung: Traphaco giao dịch không hưởng quyền ngày 14/12, chốt danh sách 15/12, tổng tỷ lệ cổ tức tiền mặt 11,8%.
+- Thanh toán từ 25/12/2026
+Mã: TRA
+---
+Ngày: 05/12/2026
+Tiêu đề: BMJ · Cổ đông lớn mua 4,2 triệu cổ phiếu
+Nội dung: Bà Phạm Thị Khánh An mua 4,2 triệu cổ phiếu BMJ ngày 02/12, nâng sở hữu lên hơn 26,01 triệu cổ phiếu (24,78%).
+Mã: BMJ
+---
+Ngày: 05/12/2026
+Tiêu đề: YBM · Phó Tổng Giám đốc đăng ký mua 245.000 cổ phiếu
+Nội dung: Ông Phan Thế Tùng đăng ký mua 245.000 cổ phiếu YBM từ 08/12 đến 30/12, dự kiến nâng lên hơn 2,98 triệu cổ phiếu (9,29%).
+Mã: YBM
+---
+Ngày: 05/12/2026
+Tiêu đề: TCO · Người phụ trách kế toán nâng sở hữu lên 3,49%
+Nội dung: Ông Phan Thế Quân mua hơn 820.000 cổ phiếu TCO từ 19/11 đến 25/11, nâng sở hữu lên 2 triệu cổ phiếu (3,49%).
+Mã: TCO
+---
+Ngày: 05/12/2026
+Tiêu đề: ATS · Thoái vốn CPG, mua 20% Ngọc Kỳ Lân Ninh Thuận
+Nội dung: ATS bán 2,2 triệu cổ phần (11%) tại CTCP Đầu tư quản lý – Bất động sản CPG và mua 2,2 triệu cổ phần (20% vốn) tại CTCP Ngọc Kỳ Lân Ninh Thuận.
+Mã: ATS
+---
 Ngày: 04/12/2026
 Tiêu đề: Thị trường · VN-Index hồi gần 10 điểm, lên 1.659,55
 Nội dung: VN-Index tăng 9,81 điểm (+0,59%) lên 1.659,55 điểm; HNX-Index tăng 0,37%, UPCoM-Index tăng 0,07%.
@@ -512,140 +568,4 @@ Nội dung: Các giao dịch cổ đông đáng chú ý.
 - RTB: vượt kế hoạch lợi nhuận năm, phát hành cổ phiếu thưởng nâng vốn lên gần 1.200 tỷ đồng
 - KOS: công ty liên quan Chủ tịch bị bán giải chấp phần lớn cổ phiếu phiên 25/11
 Mã: MPC, RTB, KOS
----
-Ngày: 01/12/2026
-Tiêu đề: Thị trường · VN-Index tăng 23,43 điểm (+1,42%) lên 1.676,07, đóng cửa cao nhất ngày
-Nội dung: Phiên 1/12, VN-Index hồi mạnh với VIC góp 11,20 điểm, TCB 2,74 điểm, VHM 1,36 điểm, GVR 1,32 điểm; HNX-Index +0,45%, UPCoM +0,59%.
-- HOSE 168 mã tăng, 134 mã giảm; khớp lệnh 9.264 tỷ đồng (+14%), bằng 79% trung bình 20 phiên
-- Hóa chất (+3,55%), bất động sản (+2,24%), truyền thông (+2,04%) dẫn đầu; dầu khí (−1,08%), công nghệ (−0,96%) giảm
-Mã: VIC, TCB, VHM, GVR
----
-Ngày: 01/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 247,5 tỷ đồng, tiếp tục xả FUEVFVND nhưng gom TCB, MBB
-Nội dung: HOSE bán ròng 246,7 tỷ đồng (mua 1.615,4 tỷ, bán 1.862,1 tỷ).
-- Mua ròng: TCB 113,9 tỷ, MBB 105,6 tỷ, VIC 79,1 tỷ, MSN 72,4 tỷ, HPG 62,2 tỷ
-- Bán ròng: FUEVFVND 281,5 tỷ, VPB 93,3 tỷ, FPT 90,0 tỷ, HDB 74,4 tỷ
-Mã: TCB, MBB, VIC, MSN, HPG, VPB, FPT
----
-Ngày: 01/12/2026
-Tiêu đề: Ngân hàng · SSB tăng trần, TCB +6,14%, STB +4,23% dẫn sóng hồi
-Nội dung: Nhóm ngân hàng và cao su nổi bật phiên 1/12: SSB +6,91%, TCB +6,14%, GVR +5,82%, STB +4,23%, VIC +3,04%. Chiều giảm có FIT −6,69%, CTD −3,07%, NLG −2,49%, REE −2,12%.
-- HNX: HUT +8,13%, NVB +5,59%; UPCoM: PCB +14,29%, ACV +3,99%
-Mã: SSB, TCB, STB, GVR
----
-Ngày: 01/12/2026
-Tiêu đề: Thị trường · VN-Index mất 5,11% trong tháng 11, P/E về 10,29 lần
-Nội dung: VN-Index khép tháng 11 ở 1.652,64 điểm, giảm 88,98 điểm (−5,11%), giảm 7,39% từ đầu năm; P/E 10,29 lần so với trung bình 10 năm 13,4 lần, P/B 1,77 lần.
-- P/E dự phóng 2026 khoảng 10,8 lần, chỉ 8,3 lần nếu loại nhóm Vingroup
-- Khối ngoại bán ròng khoảng 11.500 tỷ đồng trong tháng 11, riêng VIC hơn 5.170 tỷ; mua ròng POW 644 tỷ, MSN 500 tỷ, VIX 436 tỷ
-- VFS: hỗ trợ 1.626–1.640 và 1.580–1.600 điểm, kháng cự 1.670–1.680 và 1.700–1.720 điểm
-Mã: VIC, POW, MSN, VIX
----
-Ngày: 01/12/2026
-Tiêu đề: FPT · Ký ghi nhớ hợp tác với Cohere phát triển AI có chủ quyền
-Nội dung: FPT ký biên bản ghi nhớ (MoU) với Cohere về phát triển trí tuệ nhân tạo có chủ quyền.
-Mã: FPT
----
-Ngày: 01/12/2026
-Tiêu đề: DMX · Điện Máy Xanh chấm dứt hoạt động 4 chi nhánh tại TP.HCM
-Nội dung: Điện Máy Xanh thông báo chấm dứt hoạt động 4 chi nhánh tại TP.HCM; cổ phiếu DMX giảm 1,73% phiên 1/12.
-Mã: DMX
----
-Ngày: 01/12/2026
-Tiêu đề: Lịch tháng 12 · MSCI, FOMC 10/12, ETF VNM cơ cấu, phái sinh đáo hạn 17/12
-Nội dung: Các mốc đáng chú ý trong tháng 12/2026.
-- 1/12: chỉ số PMI tháng 11 và danh mục MSCI có hiệu lực; 3/12: báo cáo kinh tế – xã hội tháng 11
-- 10/12: Fed họp FOMC; 12/12: VanEck Vietnam ETF công bố danh mục, hiệu lực 21/12
-- 17/12: đáo hạn hợp đồng tương lai VN30 và VN100
----
-Ngày: 01/12/2026
-Tiêu đề: UBCKNN · Loạt doanh nghiệp bị xử phạt vi phạm công bố thông tin trong tháng 11
-Nội dung: UBCKNN xử phạt nhiều doanh nghiệp niêm yết vi phạm công bố thông tin trong tháng 11/2026; bài không nêu mức phạt cụ thể.
-- Không công bố thông tin: PVL, TDP, GKM, DTI, VHG, PID, KSB, HHP, KPF, PC1
-- Công bố sai lệch: DTI, F88, ASP, VHG
-Mã: PC1, KSB, DTI, VHG
----
-Ngày: 01/12/2026
-Tiêu đề: Sự kiện doanh nghiệp · ABB chốt quyền mua 100:50, DPR thưởng cổ phiếu 100%, PLP niêm yết thêm 20 triệu cổ phiếu
-Nội dung: Các sự kiện cổ đông đầu tháng 12.
-- ABB: giao dịch không hưởng quyền 3/12, nhận cổ phiếu 100:12 và quyền mua 100:50 giá 10.000 đồng
-- DPR: giao dịch không hưởng quyền 9/12, thưởng cổ phiếu tỷ lệ 100%; SPM trả 500 đồng/cổ phiếu (GDKHQ 2/12)
-- PLP: 20 triệu cổ phiếu phát hành riêng lẻ giao dịch từ 1/12, nâng tổng lên 90 triệu cổ phiếu
-- PVI: HDI Global SE (nắm 42,38%) đăng ký mua thêm 250.000 cổ phiếu (1–30/12)
-Mã: ABB, DPR, PLP, PVI
----
-Ngày: 01/12/2026
-Tiêu đề: Quốc tế · Phố Wall tăng phiên 30/11 nhưng cả ba chỉ số giảm trong tháng 11
-Nội dung: Phiên 30/11, Nasdaq tăng 1,45% lên 24.479 điểm, S&P 500 tăng 0,65% lên 7.345 điểm, Dow Jones tăng 49 điểm lên 50.824 điểm. Tính cả tháng 11, Nasdaq giảm 3,8%, S&P 500 giảm 3,1%, Dow Jones giảm 1,8%.
-- Dầu Brent giảm gần 19%, WTI giảm khoảng 21% trong tháng 11
-- Vàng thế giới còn 3.606 USD/ounce, tháng 11 giảm khoảng 6%; vàng miếng SJC mua 131,2 triệu, bán 135,7 triệu đồng/lượng
----
-Ngày: 01/12/2026
-Tiêu đề: Tiền tệ · NHNN bơm ròng hơn 120.000 tỷ đồng, Quốc hội yêu cầu giảm lãi suất cho vay
-Nội dung: Tuần 23–27/11, NHNN bơm ròng 120.228 tỷ đồng qua thị trường mở, tuần đầu tiên sau 4 tuần hút ròng liên tiếp.
-- Lãi suất liên ngân hàng ngày 27/11: qua đêm 6,1% (+0,8 điểm %), 1 tuần 6,2% (+1,2 điểm %)
-- Nghị quyết 47/2026/QH16 yêu cầu Chính phủ giảm lãi suất cho vay, hướng tín dụng vào sản xuất kinh doanh
----
-Ngày: 01/12/2026
-Tiêu đề: VIC · VinFast mua nhà máy ô tô của Mercedes-Benz và Nissan tại Mexico giá 370 triệu USD
-Nội dung: VinFast mua lại 100% vốn đơn vị sở hữu nhà máy sản xuất ô tô của Mercedes-Benz và Nissan tại Mexico, giá trị 370 triệu USD.
-Mã: VIC
----
-Ngày: 01/12/2026
-Tiêu đề: PNJ · Triệu tập ĐHĐCĐ bất thường sau làn sóng lãnh đạo từ nhiệm, dự kiến lỗ 6.271 tỷ năm 2026
-Nội dung: PNJ họp ĐHĐCĐ bất thường tháng 1/2027 (chốt danh sách 21/12) để miễn nhiệm 3 thành viên HĐQT độc lập; trong tháng 11 có 5 lãnh đạo cấp cao từ nhiệm.
-- Quý III/2026 doanh thu khoảng 6.995 tỷ (−14%), lỗ ròng khoảng 258 tỷ đồng
-- Dự kiến lỗ năm 2026 khoảng 6.271 tỷ, gồm khoản dự phòng 7.071 tỷ liên quan chính sách đổi hàng
-- Giá đóng cửa 30/11 là 12.350 đồng, thấp nhất khoảng 10 năm
-Mã: PNJ
----
-Ngày: 01/12/2026
-Tiêu đề: HPG · Ký ghi nhớ cung cấp 660.000 tấn thép HRC cho POSCO Việt Nam giai đoạn 2027–2029
-Nội dung: Hòa Phát ký biên bản ghi nhớ cung ứng 660.000 tấn thép cuộn cán nóng (HRC) cho POSCO Việt Nam trong 3 năm 2027–2029.
-Mã: HPG
----
-Ngày: 01/12/2026
-Tiêu đề: MSR · Doanh thu 10 tháng ước 29.701 tỷ đồng, gấp 5,1 lần cùng kỳ
-Nội dung: Masan High-Tech Materials ước doanh thu thuần 10 tháng 2026 đạt 29.701 tỷ đồng, vượt kế hoạch năm; lợi nhuận sau thuế khoảng 190 triệu USD. Sản lượng vonfram quý III tăng 55%.
-Mã: MSR
----
-Ngày: 01/12/2026
-Tiêu đề: SAB · Tạm ứng cổ tức 2026 bằng tiền tỷ lệ 30%
-Nội dung: Sabeco chốt danh sách ngày 29/12 tạm ứng cổ tức năm 2026 bằng tiền 3.000 đồng/cổ phiếu, thanh toán ngày 2/2/2027.
-Mã: SAB
----
-Ngày: 01/12/2026
-Tiêu đề: HAH · Kế hoạch đầu tư gần 4.800 tỷ đồng đóng mới 2 tàu container
-Nội dung: Hải An lên kế hoạch đầu tư gần 4.800 tỷ đồng đóng mới 2 tàu container, cùng lúc với kế hoạch vay hợp vốn nước ngoài tối đa 121,24 triệu USD.
-Mã: HAH
----
-Ngày: 01/12/2026
-Tiêu đề: NVL · Cầm cố vốn tại chủ dự án Taekwang bảo đảm khoản vay gần 2.177 tỷ tại TPBank
-Nội dung: Novaland cầm cố 51% vốn tại Địa ốc Gia Huy (giá trị hơn 290 tỷ) cho TPBank để bảo đảm hạn mức tín dụng tối đa khoảng 2.177 tỷ đồng của 2 công ty con, kỳ hạn tối đa 59 tháng.
-- Trường Tây được cấp tối đa 1.532 tỷ, Đất Việt tối đa 645 tỷ đồng
-Mã: NVL, TPB
----
-Ngày: 01/12/2026
-Tiêu đề: DGT · Việt Hưng Thịnh gom 9,2 triệu cổ phiếu trong 2 phiên, nâng sở hữu lên 35,34%
-Nội dung: Ngày 25–26/11, Việt Hưng Thịnh mua khoảng 9,2 triệu cổ phiếu DGT (11,63% vốn), giá trị khoảng 32,9 tỷ đồng, nâng sở hữu từ 23,71% lên 35,34%.
-- ĐHĐCĐ đã chấp thuận cho nhận thêm hơn 24,5 triệu cổ phiếu không chào mua công khai; nếu hoàn tất sẽ nắm 50,96%, thành cổ đông chi phối
-Mã: DGT
----
-Ngày: 01/12/2026
-Tiêu đề: TIG · Chủ tịch bị bán giải chấp 6,2 triệu cổ phiếu, sở hữu còn 16,48%
-Nội dung: Ông Nguyễn Phúc Long bị BSC bán giải chấp 3,5 triệu cổ phiếu ngày 16/11 và 2,7 triệu cổ phiếu ngày 19/11; BSC đã hoàn tất thu hồi nợ.
-- Con gái ông đăng ký mua 5 triệu cổ phiếu (17/11–15/12)
-- TIG đóng cửa 27/11 ở 2.500 đồng, giảm 50% trong tháng 11
-Mã: TIG
----
-Ngày: 01/12/2026
-Tiêu đề: DCL · Giảm sàn phiên thứ 8, mất gần 44% từ 18/11, nhiều công ty chứng khoán cắt margin
-Nội dung: DCL đóng cửa 30/11 ở 24.750 đồng, dư bán sàn khoảng 15 triệu cổ phiếu, chỉ khớp 2.500 cổ phiếu.
-- KBSV, VNDIRECT, Pinetree, Mirae Asset, JB Việt Nam loại DCL khỏi danh mục cho vay ký quỹ; PHS hạ tỷ lệ từ 45% xuống 30%
-- Dư nợ vay khoảng 959 tỷ cuối quý III; chi phí lãi vay 9 tháng tăng 33% lên 48,6 tỷ đồng
-Mã: DCL
----
-Ngày: 01/12/2026
-Tiêu đề: UBCKNN · Phạt The Royal Đà Nẵng và Bất động sản Nhật Quang vì vi phạm công bố thông tin trái phiếu
-Nội dung: Mỗi công ty bị phạt 92,5 triệu đồng (quyết định ngày 25 và 26/11) do không nộp hoặc nộp chậm báo cáo liên quan trái phiếu cho HNX.
 ---
