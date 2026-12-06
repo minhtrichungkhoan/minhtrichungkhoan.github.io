@@ -36,7 +36,7 @@
   var chg = function (id, k) { var a = per().v[id] && per().v[id][k]; return a ? a[1] : null; };
   var mOf = function (k) { return J.metrics.filter(function (m) { return m.k === k; })[0]; };
   var gname = function (g) { var x = J.groups.filter(function (a) { return a[0] === g; })[0]; return x ? x[1] : g; };
-  var color = function (id) { return (J.color && J.color[id]) || '#D4AE5E'; };
+  var color = function (id) { return (J.color && J.color[id]) || '#22D3EE'; };
   function median(a) { a = a.filter(function (x) { return x != null && isFinite(x); }).sort(function (x, y) { return x - y; }); var n = a.length; if (!n) return null; return n % 2 ? a[n >> 1] : (a[n / 2 - 1] + a[n / 2]) / 2; }
   function stats(k, list) {
     var vs = (list || J.cos).map(function (c) { return { id: c.id, v: val(c.id, k) }; }).filter(function (x) { return x.v != null && isFinite(x.v); });
@@ -147,10 +147,10 @@
     var y0 = y(0);
     var bars = pts.map(function (p) {
       var x = 5 + p.i * bw + bw * .18, w = bw * .64, yy = y(p.v), last = p.i === arr.length - 1;
-      return '<rect x="' + x.toFixed(1) + '" y="' + Math.min(yy, y0).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - yy)).toFixed(1) + '" rx="3" fill="' + (p.v < 0 ? '#ef8a7a' : last ? '#F0D595' : 'rgba(212,174,94,.55)') + '"><title>' + labels[p.i] + ': ' + nf(p.v, 0) + ' tỷ</title></rect>' +
-        (last || p.i === 0 ? '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (Math.min(yy, y0) - 4).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#C9C2CB">' + nf(p.v, 0) + '</text>' : '');
+      return '<rect x="' + x.toFixed(1) + '" y="' + Math.min(yy, y0).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - yy)).toFixed(1) + '" rx="3" fill="' + (p.v < 0 ? '#F87171' : last ? '#FBBF24' : 'rgba(34,211,238,.55)') + '"><title>' + labels[p.i] + ': ' + nf(p.v, 0) + ' tỷ</title></rect>' +
+        (last || p.i === 0 ? '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (Math.min(yy, y0) - 4).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#C3CCDD">' + nf(p.v, 0) + '</text>' : '');
     }).join('');
-    var lab = labels.map(function (l, i) { return '<text x="' + (5 + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="10.5" fill="#8f8794">' + l + '</text>'; }).join('');
+    var lab = labels.map(function (l, i) { return '<text x="' + (5 + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="10.5" fill="#8592AD">' + l + '</text>'; }).join('');
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:' + W + 'px;height:auto;display:block" role="img" aria-label="' + esc(J.spark.title) + '">' + bars + lab + '</svg>';
   }
   function profile() {
@@ -186,7 +186,7 @@
             '<div class="rk">' + track + '<em>' + (r ? 'hạng ' + r + '/' + st.n : '') + (chs ? ' · ' + chs : '') + '</em></div></div>';
         }).join('') + '</div>';
       }).join('') + '</div>' +
-      '<div class="lg2"><span><i class="dot" style="background:#F0D595"></i>' + CODE + '</span>' + (VS ? '<span><i class="dot" style="background:#6FB3FF"></i>' + VS + '</span>' : '<span><i style="display:inline-block;width:2px;height:10px;background:rgba(243,239,232,.6)"></i>Giữa thanh: trung vị ngành</span>') +
+      '<div class="lg2"><span><i class="dot" style="background:#FBBF24"></i>' + CODE + '</span>' + (VS ? '<span><i class="dot" style="background:#6FB3FF"></i>' + VS + '</span>' : '<span><i style="display:inline-block;width:2px;height:10px;background:rgba(241,245,249,.6)"></i>Giữa thanh: trung vị ngành</span>') +
       '<span>Thanh màu: bên phải (xanh) là tốt hơn, bên trái (đỏ) là kém hơn; thanh xám là chỉ tiêu quy mô, không xếp tốt/xấu</span><span>Hạng: 1 là tốt nhất (hoặc lớn nhất với chỉ tiêu quy mô)</span><span>% sau hạng: thay đổi so với cùng kỳ năm trước</span></div>';
     el.innerHTML = html; el.hidden = false;
     D.getElementById('ovVs').onchange = function () { VS = this.value; profile(); };
@@ -201,7 +201,7 @@
     var rows = list.map(function (c) { return { c: c, v: val(c.id, SORT) }; });
     rows.sort(function (a, b) { if (a.v == null) return 1; if (b.v == null) return -1; return ASC ? a.v - b.v : b.v - a.v; });
     var sts = {}; ms.forEach(function (m) { sts[m.k] = stats(m.k, list); });
-    var th = '<thead><tr><th>Mã</th>' + ms.map(function (m) { return '<th data-k="' + m.k + '" class="' + (SORT === m.k ? 's' + (ASC ? ' asc' : '') : '') + '" title="' + esc(m.desc || m.label) + '">' + esc(m.label) + (m.fmt === 'bn' ? '<br><small style="font-weight:500;color:#8f8794">' + UNIT + '</small>' : '') + '</th>'; }).join('') + '</tr></thead>';
+    var th = '<thead><tr><th>Mã</th>' + ms.map(function (m) { return '<th data-k="' + m.k + '" class="' + (SORT === m.k ? 's' + (ASC ? ' asc' : '') : '') + '" title="' + esc(m.desc || m.label) + '">' + esc(m.label) + (m.fmt === 'bn' ? '<br><small style="font-weight:500;color:#8592AD">' + UNIT + '</small>' : '') + '</th>'; }).join('') + '</tr></thead>';
     var cell = function (m, v, isAgg) {
       var s = fv(m, v);
       if (isAgg || v == null) return '<td>' + s + '</td>';
@@ -212,7 +212,7 @@
       }
       if (m.dir && st.n > 2) {
         var p = pos(v, st), g = (m.dir > 0 ? p : 1 - p) - .5, a = Math.min(.32, Math.abs(g) * .6);
-        var bg = g > 0 ? 'rgba(127,209,160,' + a.toFixed(2) + ')' : 'rgba(239,138,122,' + a.toFixed(2) + ')';
+        var bg = g > 0 ? 'rgba(52,211,153,' + a.toFixed(2) + ')' : 'rgba(248,113,113,' + a.toFixed(2) + ')';
         return '<td><span class="hg" style="background:' + bg + '">' + s + '</span></td>';
       }
       return '<td>' + s + '</td>';
