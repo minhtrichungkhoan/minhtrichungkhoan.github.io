@@ -15,7 +15,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PX = path.join(ROOT, 'data', 'px'), OUT = path.join(ROOT, 'data', 'hs');
 fs.mkdirSync(OUT, { recursive: true });
 const ARGS = process.argv.slice(2), ALL = ARGS.includes('--all'), ONLY = ARGS.filter((a) => /^[A-Z0-9]{3}$/.test(a));
-const WORKERS = 4, BUDGET = 70 * 60e3, T0 = Date.now(), ROTATE = 7;
+const WORKERS = +(process.env.HS_WORKERS || 2), PAUSE = +(process.env.HS_PAUSE || 600), BUDGET = +(process.env.HS_MIN || 70) * 60e3, T0 = Date.now(), ROTATE = 7, FIN_DAYS = 30;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function retry(fn, n = 3) { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (i >= n - 1) throw e; await sleep(1200 * (i + 1)); } } }
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -63,6 +63,8 @@ const kindOf = (inc) => { const f = new Set((inc?.fields || []).map((x) => x.fie
 
 async function one(t) {
   const st = vn.stock(t), rec = { s: t, upd: new Date().toISOString().slice(0, 10) };
+  let old = null; try { old = JSON.parse(fs.readFileSync(path.join(OUT, t + '.json'), 'utf8')); } catch {}
+  const finFresh = old?.fy && old.y?.is && (Date.now() - new Date(old.fy).getTime()) < FIN_DAYS * 864e5;
   const errs = [];
   const g = async (k, f) => { try { return await retry(f); } catch (e) { errs.push(k + ': ' + String(e.message || e).slice(0, 80)); return null; } };
   const c = await g('company', () => st.company());
@@ -75,12 +77,18 @@ async function one(t) {
   if (ev?.length) rec.ev = ev.slice(0, 20).map((e) => [String(e.publishedAt || '').slice(0, 10), String(e.exRightDate || '').slice(0, 10), e.eventTypeName || '', e.title || '']);
   const nw = await g('news', () => st.news());
   if (nw?.length) rec.news = nw.slice(0, 8).map((n) => [String(n.publishedAt || '').slice(0, 10), n.title || '', n.sourceUrl || '']);
-  const inc = await g('income', () => st.financials('income', { period: 'year' }));
-  const kind = kindOf(inc); rec.k = kind;
-  const bal = await g('balance', () => st.financials('balance', { period: 'year' }));
-  const cf = await g('cashflow', () => st.financials('cashflow', { period: 'year' }));
-  const M = MAP[kind];
-  rec.y = { is: pick(inc, M.is), bs: pick(bal, M.bs, BY_TITLE.bs), cf: pick(cf, M.cf) };
+  if (finFresh) { rec.k = old.k; rec.y = old.y; rec.fy = old.fy; }
+  else {
+    const inc = await g('income', () => st.financials('income', { period: 'year' }));
+    const kind = kindOf(inc); rec.k = kind;
+    const bal = await g('balance', () => st.financials('balance', { period: 'year' }));
+    const cf = await g('cashflow', () => st.financials('cashflow', { period: 'year' }));
+    const M = MAP[kind];
+    rec.y = { is: pick(inc, M.is), bs: pick(bal, M.bs, BY_TITLE.bs), cf: pick(cf, M.cf) };
+    if (rec.y.is) rec.fy = rec.upd; else if (old?.y) { rec.y = old.y; rec.k = old.k; rec.fy = old.fy; }
+  }
+  // giữ phần cũ nếu lần này lỗi
+  if (old) for (const k of ['p', 'own', 'off', 'ev', 'news', 'f']) if (!rec[k] && old[k]) rec[k] = old[k];
   const fr = await g('foreign', () => st.foreign('3mo'));
   if (fr?.length) {
     const s = (n) => +(fr.slice(-n).reduce((a, d) => a + (d.netValue || 0), 0) / 1e9).toFixed(1);
@@ -93,19 +101,23 @@ async function one(t) {
 const universe = fs.existsSync(PX) ? fs.readdirSync(PX).map((f) => f.replace(/\.json$/, '')).filter((s) => /^[A-Z0-9]{3}$/.test(s)).sort() : [];
 const core = new Set(TICKERS);
 const day = Math.floor(Date.now() / 864e5);
-let codes = ONLY.length ? ONLY : universe.filter((t, i) => ALL || core.has(t) || i % ROTATE === day % ROTATE || !fs.existsSync(path.join(OUT, t + '.json')));
+const liq = {}; for (const t of universe) { try { const b = JSON.parse(fs.readFileSync(path.join(PX, t + '.json'), 'utf8')).bars || []; liq[t] = b.slice(-20).reduce((a, x) => a + (x[4] || 0) * (x[5] || 0), 0); } catch { liq[t] = 0; } }
+const has = (t) => fs.existsSync(path.join(OUT, t + '.json'));
+let codes = ONLY.length ? ONLY : universe.filter((t, i) => ALL || core.has(t) || i % ROTATE === day % ROTATE || !has(t));
+codes.sort((a, b) => (core.has(b) - core.has(a)) || (has(a) - has(b)) || (liq[b] - liq[a]));
 console.log(`hồ sơ: ${codes.length}/${universe.length} mã`);
 let ok = 0, bad = 0, i = 0;
 await Promise.all(Array.from({ length: WORKERS }, async () => {
   while (i < codes.length) {
     if (Date.now() - T0 > BUDGET) return;
-    const t = codes[i++];
+    const t = codes[i++], t1 = Date.now();
     try {
       const rec = await one(t);
       if (rec.p || rec.y?.is) { fs.writeFileSync(path.join(OUT, t + '.json'), JSON.stringify(rec)); ok++; } else bad++;
       if (rec.err && (ok + bad) <= 5) console.log(t, rec.err);
     } catch (e) { bad++; if (bad < 10) console.log('lỗi', t, String(e.message || e).slice(0, 120)); }
-    if ((ok + bad) % 100 === 0) console.log(`[${ok + bad}/${codes.length}] ${Math.round((Date.now() - T0) / 60000)} phút`);
+    if ((ok + bad) % 25 === 0 || ok + bad <= 5) console.log(`[${ok + bad}/${codes.length}] ${t} ${((Date.now() - t1) / 1000).toFixed(1)}s · ${Math.round((Date.now() - T0) / 60000)} phút`);
+    await sleep(PAUSE);
   }
 }));
 console.log(`xong: ${ok} mã, lỗi ${bad}, ${Math.round((Date.now() - T0) / 1000)} giây`);
