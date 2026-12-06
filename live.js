@@ -87,7 +87,7 @@
   box.innerHTML = '<div class="wrap"><div class="lv-h"><h2>Thị trường trong phiên</h2><span class="lv-st" id="lvSt"><i class="lv-dot"></i><span id="lvStT">Đang tải…</span></span></div>' +
     '<div class="lv-g" id="lvG">' + IDX.map(function (x) {
       return '<div class="lv-c card" id="lv-' + x[0] + '" hidden><small>' + x[1] + '</small><b>–</b><span class="lv-ch"></span><svg viewBox="0 0 200 38" preserveAspectRatio="none"></svg></div>';
-    }).join('') + '</div><div class="lv-src">Nguồn dữ liệu: DNSE. Trong giờ giao dịch, số liệu tự cập nhật khoảng 15 phút một lần, nên có thể chậm hơn bảng điện.</div></div>';
+    }).join('') + '</div></div>';
   var anchor = D.getElementById('nhan-dinh') || D.getElementById('tin-noi-bat');
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
 
