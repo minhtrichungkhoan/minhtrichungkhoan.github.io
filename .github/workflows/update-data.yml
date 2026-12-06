@@ -5,6 +5,9 @@ on:
     - cron: "0 11 * * *"
     - cron: "30 1 * * 2-6"
     - cron: "20 13 * * 1-5"
+    # giá trong phiên từ DNSE: 9h00–14h45 giờ VN mỗi 15 phút, và 15h05 chốt phiên
+    - cron: "*/15 2-7 * * 1-5"
+    - cron: "5 8 * * 1-5"
   push:
     branches: [main]
   workflow_dispatch:
@@ -42,13 +45,17 @@ jobs:
         with:
           node-version: "22"
       - name: Cai thu vien
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5' && github.event.schedule != '5 8 * * 1-5'
         run: npm install --no-save --ignore-scripts vnstock-js
       - name: Lay so lieu
-        if: github.event_name != 'push'
-        run: node scripts/update_data.mjs --mode=${{ inputs.mode || (github.event.schedule == '30 1 * * 2-6' && 'none') || 'daily' }}
+        if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5' && github.event.schedule != '5 8 * * 1-5'
+        run: node scripts/update_data.mjs --mode=${{ inputs.mode || ((github.event.schedule == '30 1 * * 2-6' || github.event.schedule == '*/15 2-7 * * 1-5' || github.event.schedule == '5 8 * * 1-5') && 'none') || 'daily' }}
+      - name: Lay gia trong phien (DNSE)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node scripts/live_dnse.mjs
       - name: Luu so lieu cho lan sau
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5'
         uses: actions/cache/save@v4
         with:
           path: data

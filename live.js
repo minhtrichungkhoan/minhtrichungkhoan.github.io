@@ -1,13 +1,13 @@
-/* Giá trực tiếp từ API DNSE (services.entrade.com.vn/chart-api/v2/ohlcs)
+/* Giá trong phiên từ API DNSE, qua tệp data/live.json do GitHub Actions lấy về
+   (trình duyệt không gọi thẳng được API DNSE vì bị chặn CORS)
    1) Dải "Thị trường trực tiếp": VN-Index, VN30, HNX-Index, UPCoM-Index, HĐTL VN30F1M
    2) Mục tra cứu mã: cập nhật nến phiên hôm nay, giá, % thay đổi, khối lượng
    3) Danh mục theo dõi (ngôi sao): giá + % trực tiếp
-   Trong giờ giao dịch (thứ 2–6, 9h00–15h00) tự làm mới mỗi 20 giây.
-   Nếu API không trả lời, trang giữ nguyên số liệu cuối ngày như trước. */
+   Trong giờ giao dịch trang đọc lại data/live.json mỗi 60 giây; máy chủ cập nhật tệp khoảng 15 phút/lần.
+   Nếu chưa có data/live.json, trang giữ nguyên số liệu cuối ngày như trước. */
 (function () {
   'use strict';
-  var API = 'https://services.entrade.com.vn/chart-api/v2/ohlcs/';
-  var REFRESH = 20000;
+  var REFRESH = 60000;
   var IDX = [
     ['VNINDEX', 'VN-Index', 'index'],
     ['VN30', 'VN30', 'index'],
@@ -28,24 +28,22 @@
     return wd >= 1 && wd <= 5 && m >= 535 && m <= 905; // 8h55 – 15h05
   };
 
-  /* ---------- gọi API ---------- */
-  function get(kind, sym, res, from) {
-    var url = API + kind + '?from=' + from + '&to=' + (nowS() + 60) + '&symbol=' + encodeURIComponent(sym) + '&resolution=' + res;
-    return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) {
-        if (!j || !Array.isArray(j.t) || !j.t.length) return [];
-        var out = [];
-        for (var i = 0; i < j.t.length; i++) {
-          if (j.c[i] == null) continue;
-          out.push({ t: j.t[i], o: +j.o[i], h: +j.h[i], l: +j.l[i], c: +j.c[i], v: +(j.v && j.v[i] || 0) });
-        }
-        return out;
-      });
+  /* ---------- đọc data/live.json (máy chủ GitHub lấy từ DNSE trong phiên) ---------- */
+  var LIVE = null, liveP = null, liveAt = 0;
+  function loadLive(force) {
+    if (liveP && !force && Date.now() - liveAt < 15000) return liveP;
+    liveAt = Date.now();
+    liveP = fetch('data/live.json?t=' + Math.floor(Date.now() / 30000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { if (j && j.updated) LIVE = j; return LIVE; })
+      .catch(function (e) { console.warn('[live] live.json', e && e.message); return LIVE; });
+    return liveP;
   }
-  /* nến ngày: gộp theo ngày VN, trả [{d,o,h,l,c,v}] */
-  function daily(kind, sym, days) {
-    return get(kind, sym, '1D', nowS() - (days || 20) * 86400).then(function (a) {
-      return a.map(function (b) { return { d: vnDate(b.t), o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, t: b.t }; });
+  /* nến ngày của một mã: [{d,o,h,l,c,v}] (giá đồng) */
+  function daily(code) {
+    return loadLive().then(function (j) {
+      var a = j && j.st && j.st[code];
+      return (a || []).map(function (b) { return { d: b[0], o: b[1], h: b[2], l: b[3], c: b[4], v: b[5] }; });
     });
   }
 
@@ -86,10 +84,10 @@
   box.className = 'lv-wrap';
   box.id = 'truc-tiep';
   box.hidden = true;
-  box.innerHTML = '<div class="wrap"><div class="lv-h"><h2>Thị trường trực tiếp</h2><span class="lv-st" id="lvSt"><i class="lv-dot"></i><span id="lvStT">Đang tải…</span></span></div>' +
+  box.innerHTML = '<div class="wrap"><div class="lv-h"><h2>Thị trường trong phiên</h2><span class="lv-st" id="lvSt"><i class="lv-dot"></i><span id="lvStT">Đang tải…</span></span></div>' +
     '<div class="lv-g" id="lvG">' + IDX.map(function (x) {
       return '<div class="lv-c card" id="lv-' + x[0] + '" hidden><small>' + x[1] + '</small><b>–</b><span class="lv-ch"></span><svg viewBox="0 0 200 38" preserveAspectRatio="none"></svg></div>';
-    }).join('') + '</div><div class="lv-src">Nguồn dữ liệu: DNSE. Giá có thể trễ vài giây so với bảng điện.</div></div>';
+    }).join('') + '</div><div class="lv-src">Nguồn dữ liệu: DNSE. Trong giờ giao dịch, số liệu tự cập nhật khoảng 15 phút một lần, nên có thể chậm hơn bảng điện.</div></div>';
   var anchor = D.getElementById('nhan-dinh') || D.getElementById('tin-noi-bat');
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
 
@@ -105,39 +103,29 @@
       '<polyline points="' + line + '" fill="none" stroke="' + c + '" stroke-width="1.8" vector-effect="non-scaling-stroke"/>';
   }
 
-  var lastStamp = 0;
-  function loadIndex(x) {
-    var sym = x[0], kind = x[2];
-    return Promise.all([daily(kind, sym, 20), get(kind, sym, '1', nowS() - 6 * 86400)]).then(function (r) {
-      var dd = r[0], mm = r[1];
-      if (!dd.length && !mm.length) return false;
-      var lastDay = mm.length ? vnDate(mm[mm.length - 1].t) : dd[dd.length - 1].d;
-      var today = mm.filter(function (b) { return vnDate(b.t) === lastDay; });
-      var prevs = dd.filter(function (b) { return b.d < lastDay; });
-      var prev = prevs.length ? prevs[prevs.length - 1].c : null;
-      var last = today.length ? today[today.length - 1].c : dd[dd.length - 1].c;
-      var t = today.length ? today[today.length - 1].t : dd[dd.length - 1].t;
-      if (t > lastStamp) lastStamp = t;
-      var ch = prev != null ? last - prev : null, chp = prev ? ch / prev * 100 : null;
-      var el = D.getElementById('lv-' + sym);
-      el.querySelector('small').textContent = x[1] + ' · ' + dmy(lastDay);
-      el.querySelector('b').textContent = fmtI(last);
+  function renderIndices(j) {
+    var any = false;
+    IDX.forEach(function (x) {
+      var o = j && j.idx && j.idx[x[0]], el = D.getElementById('lv-' + x[0]);
+      if (!o || !el) { if (el) el.hidden = true; return; }
+      var ch = o.p != null ? o.c - o.p : null, chp = o.p ? ch / o.p * 100 : null;
+      el.querySelector('small').textContent = x[1] + ' · ' + dmy(o.d);
+      el.querySelector('b').textContent = fmtI(o.c);
       var s = el.querySelector('.lv-ch');
       s.className = 'lv-ch ' + sign(ch);
       s.textContent = ch == null ? '' : (ch > 0 ? '▲ +' : ch < 0 ? '▼ ' : '■ ') + fmtI(ch) + ' (' + (chp > 0 ? '+' : '') + chp.toFixed(2).replace('.', ',') + '%)';
-      sparkSvg(el.querySelector('svg'), today.map(function (b) { return b.c; }), prev, ch);
-      el.hidden = false;
-      return true;
-    }).catch(function (e) { console.warn('[live] ' + sym, e && e.message); return false; });
+      sparkSvg(el.querySelector('svg'), o.sp || [], o.p, ch);
+      el.hidden = false; any = true;
+    });
+    return any;
   }
-  function loadIndices() {
-    return Promise.all(IDX.map(loadIndex)).then(function (ok) {
-      if (ok.some(Boolean)) {
-        box.hidden = false;
-        var on = inSession();
-        D.getElementById('lvSt').className = 'lv-st' + (on ? ' on' : '');
-        D.getElementById('lvStT').textContent = on ? 'Đang giao dịch · cập nhật ' + vnHM(nowS()) : 'Ngoài giờ giao dịch · giá đóng cửa ' + (lastStamp ? dmy(vnDate(lastStamp)) : '');
-      }
+  function loadIndices(force) {
+    return loadLive(force).then(function (j) {
+      if (!j || !renderIndices(j)) return;
+      box.hidden = false;
+      var on = inSession() && Object.keys(j.idx).some(function (k) { return j.idx[k].d === vnDate(nowS()); });
+      D.getElementById('lvSt').className = 'lv-st' + (on ? ' on' : '');
+      D.getElementById('lvStT').textContent = (on ? 'Trong phiên · cập nhật lúc ' : 'Cập nhật lúc ') + vnHM(j.updated) + ' ' + dmy(vnDate(j.updated));
     });
   }
 
@@ -150,12 +138,12 @@
     var curBars = LV().bars;
     var pxEl = qi.querySelector('.px');
     if (!pxEl || !curBars.length) return Promise.resolve();
-    return daily('stock', code, 15).then(function (a) {
+    return daily(code).then(function (a) {
       if (!a.length || window.curCode !== code || LV().bars !== curBars || !curBars.length) return;
       var lastSaved = curBars[curBars.length - 1][0], changed = false;
       a.forEach(function (b) {
         if (b.d < lastSaved) return;
-        var bar = [b.d, b.o * 1000, b.h * 1000, b.l * 1000, b.c * 1000, b.v];
+        var bar = [b.d, b.o, b.h, b.l, b.c, b.v];
         var i = curBars.length - 1;
         if (curBars[i][0] === b.d) curBars[i] = bar; else if (b.d > curBars[i][0]) curBars.push(bar);
         changed = true;
@@ -167,7 +155,7 @@
       else { try { LV().cs.update({ time: L[0], open: L[1], high: L[2], low: L[3], close: L[4] }); LV().vs.update({ time: L[0], value: L[5], color: L[4] >= L[1] ? 'rgba(127,209,160,.35)' : 'rgba(239,138,122,.35)' }); } catch (e) {} }
       var on = inSession() && L[0] === vnDate(nowS());
       var pc = LV().pct(chp);
-      pxEl.innerHTML = fmtP0(L[4]) + pc + '<span class="lv-tag' + (on ? '' : ' off') + '">' + (on ? '● Trực tiếp ' + vnHM(nowS()) : 'Đóng cửa ' + dmy(L[0])) + '</span>';
+      pxEl.innerHTML = fmtP0(L[4]) + pc + '<span class="lv-tag' + (on ? '' : ' off') + '">' + (on ? '● Trong phiên · ' + vnHM(LIVE.updated) : 'Đóng cửa ' + dmy(L[0])) + '</span>';
       pxEl.setAttribute('data-lv', code);
       var kv = qi.querySelector('.kv b');
       if (kv) kv.textContent = fmtP0(L[5]);
@@ -193,11 +181,11 @@
     wlBusy = true;
     return Promise.all(els.map(function (el) {
       var c = el.id.slice(3);
-      return daily('stock', c, 15).then(function (a) {
+      return daily(c).then(function (a) {
         if (a.length < 2) return;
         var L = a[a.length - 1], P = a[a.length - 2], ch = (L.c / P.c - 1) * 100;
         el.className = ch > 0 ? 'up' : ch < 0 ? 'dn' : 'fl';
-        el.textContent = fmtP0(L.c * 1000) + ' ' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%';
+        el.textContent = fmtP0(L.c) + ' ' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%';
         el.setAttribute('data-lv', '1');
       }).catch(function () {});
     })).then(function () { wlBusy = false; }, function () { wlBusy = false; });
@@ -212,11 +200,9 @@
   loadIndices();
   setInterval(function () {
     if (D.hidden || !inSession()) return;
-    loadIndices();
-    patchStock(false);
-    patchWatch();
+    loadIndices(true).then(function () { patchStock(false); patchWatch(); });
   }, REFRESH);
   D.addEventListener('visibilitychange', function () {
-    if (!D.hidden && inSession()) { loadIndices(); patchStock(false); patchWatch(); }
+    if (!D.hidden && inSession()) { loadIndices(true).then(function () { patchStock(false); patchWatch(); }); }
   });
 })();
