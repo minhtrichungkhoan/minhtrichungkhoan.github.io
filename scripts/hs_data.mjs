@@ -41,7 +41,7 @@ const MAP = {
 };
 // khoản mục tìm theo tên (mã khác nhau giữa các loại báo cáo)
 const BY_TITLE = {
-  bs: { eq: /^von chu so huu$/, loan_ck: /^cac khoan cho vay$/, fvtpl_a: /fvtpl\)?$/ },
+  bs: { eq: /^([a-z]\. )?von chu so huu\b/, loan_ck: /^cac khoan cho vay$/, fvtpl_a: /fvtpl\)?$/ },
 };
 function pick(stmt, map, extra) {
   if (!stmt || !stmt.rows?.length) return null;
