@@ -33,7 +33,7 @@
   function loadLive(force) {
     if (liveP && !force && Date.now() - liveAt < 15000) return liveP;
     liveAt = Date.now();
-    liveP = fetch('data/live.json?t=' + Math.floor(Date.now() / 30000), { cache: 'no-store' })
+    liveP = fetch('/data/live.json?t=' + Math.floor(Date.now() / 30000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { if (j && j.updated) LIVE = j; return LIVE; })
       .catch(function (e) { console.warn('[live] live.json', e && e.message); return LIVE; });

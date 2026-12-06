@@ -2,6 +2,10 @@
 <html lang="vi" class="js">
 <head>
 <meta charset="UTF-8">
+<script>/* PG: trang hiện tại (home | tra-cuu | dong-tien | gioi-thieu). Các trang con được tạo tự động từ tệp này bằng scripts/pages/build_pages.mjs */
+window.PG='home';document.documentElement.dataset.page=window.PG;
+(function(){if(window.PG!=='home')return;var q=new URLSearchParams(location.search),h=location.hash,M={'#thi-truong':'/tra-cuu/','#dong-tien':'/dong-tien/','#bao-cao-nganh':'/dong-tien/','#hoat-dong':'/gioi-thieu/','#goc-nhin':'/gioi-thieu/'};
+if(q.get('ma'))location.replace('/tra-cuu/'+location.search+(h||''));else if(M[h])location.replace(M[h]+h)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lê Minh Trí – Tư vấn đầu tư chứng khoán | FPTS</title>
 <meta name="description" content="Lê Minh Trí – Tư vấn đầu tư chứng khoán tại FPTS từ 2016. Chứng chỉ hành nghề Môi giới chứng khoán và Quản lý quỹ (số 002059/QLQ). Tra cứu cổ phiếu, báo cáo ngành ngân hàng & chứng khoán. Liên hệ 0833.70.3936.">
@@ -19,6 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
+html[data-page="home"] [data-pg]:not([data-pg="home"]),html[data-page="tra-cuu"] [data-pg]:not([data-pg="tra-cuu"]),html[data-page="dong-tien"] [data-pg]:not([data-pg="dong-tien"]),html[data-page="gioi-thieu"] [data-pg]:not([data-pg="gioi-thieu"]){display:none!important}
+html:not([data-page="home"]) .band{padding:28px 0 40px}html:not([data-page="home"]) .band .label{display:none}html:not([data-page="home"]) .band .sec-tg{display:none}
 /*
 VOICE: tự tin, chuyên nghiệp, tối giản – chân dung tư vấn viên trên nền tối
 IDEA: danh thiếp số dạng portfolio một trang, chọn "hướng" để mở nội dung
@@ -812,6 +818,18 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 
 @media(max-width:420px){nav .brand{white-space:nowrap;font-size:16px}.nav-gn{white-space:nowrap;padding:5px 10px!important;font-size:13px;gap:6px}.nav-r{gap:10px!important}nav .dd-btn{white-space:nowrap;font-size:13px}}
 @media(max-width:560px){.facts .fact{padding:12px 14px}.facts .fact span{font-size:12.5px}}
+.hub{padding:40px 0 10px}.hub-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.hub-h h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.3px}.hub-h p{color:var(--muted);font-size:14px}
+.hub-s{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,rgba(34,211,238,.14),rgba(167,139,250,.14));border:1px solid rgba(34,211,238,.35);border-radius:18px;padding:10px 10px 10px 18px;margin-bottom:16px}
+.hub-s svg{width:20px;height:20px;stroke:#22D3EE;fill:none;stroke-width:2;flex:none}.hub-s input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--ink);font:inherit;font-size:17px;font-weight:600;letter-spacing:.5px}.hub-s input::placeholder{color:var(--muted);font-weight:400;letter-spacing:0}
+.hub-s button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:11px 22px;background:linear-gradient(120deg,#22D3EE,#A78BFA);color:#0B1220;cursor:pointer}
+.hub-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hub-c{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.hub-c::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--hc);opacity:.13;filter:blur(30px);transition:opacity .2s}
+.hub-c:hover{transform:translateY(-3px);border-color:var(--hc);box-shadow:0 12px 30px rgba(0,0,0,.25)}.hub-c:hover::after{opacity:.28}
+.hub-c b{font-size:17px;font-weight:800}.hub-c small{color:var(--muted);font-size:13.5px;line-height:1.5}
+.hub-i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 18%,transparent);margin-bottom:6px}.hub-i svg{width:22px;height:22px;stroke:var(--hc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hub-c.c1{--hc:#22D3EE}.hub-c.c2{--hc:#A78BFA}.hub-c.c3{--hc:#34D399}.hub-c.c4{--hc:#FBBF24}.hub-c.c5{--hc:#F472B6}.hub-c.c6{--hc:#60A5FA}
+@media(max-width:900px){.hub-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.hub-g{grid-template-columns:1fr 1fr;gap:10px}.hub-c{padding:14px}.hub-c small{display:none}.hub-c b{font-size:14.5px}.hub-s button{padding:10px 14px}}
 </style>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
@@ -828,19 +846,19 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="brand">Lê Minh <b>Trí</b></a>
+    <a href="/" class="brand">Lê Minh <b>Trí</b></a>
     <div class="nav-r">
-      <a href="#nhan-dinh" class="nav-gn" id="navGocNhin" data-goatcounter-click="menu-goc-nhin"><i aria-hidden="true"></i>Góc nhìn</a>
-      <a href="#hoat-dong" class="hide-m">Hoạt động</a>
-      <a href="#dong-tien" class="hide-m">Dòng tiền</a>
-      <a href="#thi-truong" class="hide-m">Tra cứu cổ phiếu</a>
+      <a href="/#nhan-dinh" class="nav-gn" id="navGocNhin" data-goatcounter-click="menu-goc-nhin"><i aria-hidden="true"></i>Góc nhìn</a>
+      <a href="/gioi-thieu/" class="hide-m">Giới thiệu</a>
+      <a href="/dong-tien/" class="hide-m">Dòng tiền</a>
+      <a href="/tra-cuu/" class="hide-m">Tra cứu cổ phiếu</a>
       <div class="dd" id="dd">
         <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-menu"><span data-i="navRp">Báo cáo ngành</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="dd-menu" id="dd-menu" role="menu">
           <div class="dd-h">Q3/2026 <b data-i="rpNew">Mới nhất</b></div>
           <a role="menuitem" href="/ngan-hang/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18M12 3l9 5H3z"/></svg></span><span><b data-i="rpI1">Ngân hàng</b><small data-i="ddB">27 ngân hàng · 12 chuyên đề</small></span></a>
           <a role="menuitem" href="/chung-khoan/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span><b data-i="rpI2">Chứng khoán</b><small data-i="ddS">16 công ty chứng khoán</small></span></a>
-          <a role="menuitem" class="dd-all" href="#bao-cao-nganh"><span data-i="ddAll">Tất cả báo cáo</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a role="menuitem" class="dd-all" href="/dong-tien/#bao-cao-nganh"><span data-i="ddAll">Tất cả báo cáo</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
       <a href="/cam-nang-nen-nhat/" class="hide-m" data-goatcounter-click="menu-cam-nang-nen">Cẩm nang nến</a>
@@ -850,7 +868,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero" id="top" data-pg="home">
   <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div><svg id="heroChart" preserveAspectRatio="none"></svg></div>
   <a href="#ve-toi" class="scroll-cue" aria-label="Cuộn xuống"></a>
   <div class="wrap">
@@ -873,7 +891,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 
 
 
-<section class="nd-wrap" id="nhan-dinh" hidden>
+<section class="nd-wrap" id="nhan-dinh" data-pg="home" hidden>
   <div class="wrap">
     <div class="nd card">
       <div class="nd-h"><span class="nd-tag"><i></i>Nhận định hôm nay</span><span class="nd-date" id="ndDate"></span></div>
@@ -887,7 +905,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
   </div>
 </section>
 
-<section class="tn-wrap" id="tin-noi-bat" hidden>
+<section class="tn-wrap" id="tin-noi-bat" data-pg="home" hidden>
   <div class="wrap">
     <div class="tn-h"><h2><i></i>Thông tin nổi bật</h2><span id="tnCnt"></span><button type="button" class="sec-tg tn-tg" id="tnTg" aria-expanded="true">Thu gọn <span>▴</span></button></div>
     <div id="tnBody"><div class="tn-g" id="tnList"></div>
@@ -897,7 +915,21 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 
 <div class="ticker" id="tapeBox" hidden style="display:none!important"><div class="track-row" id="tape"></div></div>
 
-<section class="band" id="goc-nhin" data-n="01">
+<section class="hub" id="loi-tat" data-pg="home">
+  <div class="wrap">
+    <div class="hub-h"><h2>Công cụ cho nhà đầu tư</h2><p>Chọn mục bạn cần, số liệu cập nhật tự động mỗi ngày</p></div>
+    <form class="hub-s" action="/tra-cuu/" method="get" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input name="ma" maxlength="3" placeholder="Nhập mã cổ phiếu, VD: FPT" aria-label="Mã cổ phiếu" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button type="submit">Tra cứu</button></form>
+    <div class="hub-g">
+      <a class="hub-c c1" href="/tra-cuu/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Tra cứu cổ phiếu</b><small>Đồ thị giá, SuperTrend, định giá, KQKD, hồ sơ doanh nghiệp, bộ lọc cổ phiếu</small></a>
+      <a class="hub-c c2" href="/dong-tien/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Dòng tiền ngành</b><small>Bản đồ 20 ngành, chỉ số ngành, tiền đang chảy vào đâu</small></a>
+      <a class="hub-c c3" href="/ngan-hang/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18M12 3l9 5H3z"/></svg></span><b>Dữ liệu ngành Ngân hàng</b><small>27 ngân hàng: so sánh, xếp hạng, tra từng mã</small></a>
+      <a class="hub-c c4" href="/chung-khoan/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b>Dữ liệu ngành Chứng khoán</b><small>16 công ty chứng khoán: margin, tự doanh, môi giới</small></a>
+      <a class="hub-c c5" href="/cam-nang-nen-nhat/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="5" width="5" height="7" rx="1"/></svg></span><b>Cẩm nang nến Nhật</b><small>51 mẫu nến, kiểm chứng trên sàn Việt Nam</small></a>
+      <a class="hub-c c6" href="/gioi-thieu/"><span class="hub-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Về Lê Minh Trí</b><small>Kinh nghiệm, hoạt động, video góc nhìn thị trường</small></a>
+    </div>
+  </div>
+</section>
+<section class="band" id="goc-nhin" data-pg="gioi-thieu" data-n="01">
   <div class="wrap tt-wrap">
     <div>
       <div class="label">01<i>/</i><span>Góc nhìn thị trường</span></div>
@@ -919,7 +951,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
   </div>
 </section>
 
-<section class="band" id="hoat-dong" data-n="02">
+<section class="band" id="hoat-dong" data-pg="gioi-thieu" data-n="02">
   <div class="wrap">
     <div class="label">02<i>/</i><span>Về tôi &amp; Hoạt động</span></div>
     <h2 class="sec-h rv">Hơn 10 năm đồng hành cùng nhà đầu tư</h2>
@@ -962,7 +994,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 
 
 
-<section class="band" id="dong-tien" data-n="03" hidden>
+<section class="band" id="dong-tien" data-pg="dong-tien" data-n="03" hidden>
   <div class="wrap">
     <div class="label">03<i>/</i><span>Dòng tiền ngành</span></div>
     <h2 class="sec-h rv">Dòng tiền đang chảy vào đâu?</h2>
@@ -1000,7 +1032,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
   </div>
 </section>
 
-<section class="band" id="thi-truong" data-n="04">
+<section class="band" id="thi-truong" data-pg="tra-cuu" data-n="04">
   <div class="wrap">
     <div class="label">04<i>/</i><span data-i="mLabel">Tra cứu cổ phiếu</span></div>
     <h2 class="sec-h rv" data-i="mH">Nhập mã, xem ngay giá và định giá</h2>
@@ -1052,7 +1084,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 
 
 
-<section class="band" id="bao-cao-nganh" data-n="05">
+<section class="band" id="bao-cao-nganh" data-pg="dong-tien" data-n="05">
   <div class="wrap">
     <div class="label">05<i>/</i><span data-i="rpLabel">Báo cáo ngành</span></div>
     <h2 class="sec-h rv" data-i="rpH">Dữ liệu ngành do tôi tổng hợp</h2>
@@ -1304,7 +1336,7 @@ const renderRank=(code,key)=>{const box=document.getElementById('rank');RK_LAST=
     box.querySelector('.rk-tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;RK_M=b.dataset.m;renderRank(code,key)};
     box.querySelectorAll('.rk-r').forEach(b=>b.onclick=()=>{if(b.dataset.s===code)return;chart(b.dataset.s);document.getElementById('thi-truong').scrollIntoView({behavior:'smooth'})});
   })};
-const chart=sym=>{const code=(sym.split(':')[1]||sym).toUpperCase();if(window.urlSync&&window.showTab&&window.showTab['thi-truong'])window.showTab['thi-truong']('tra-cuu');if(window.expandSec&&window.urlSync)window.expandSec('thi-truong');
+const chart=sym=>{const code=(sym.split(':')[1]||sym).toUpperCase();if(window.PG!=='tra-cuu'){location.href='/tra-cuu/?ma='+code;return}if(window.urlSync&&window.showTab&&window.showTab['thi-truong'])window.showTab['thi-truong']('tra-cuu');if(window.expandSec&&window.urlSync)window.expandSec('thi-truong');
   if(window.urlSync){try{history.replaceState(null,'',location.pathname+'?ma='+code+'#thi-truong')}catch(e){}}
   document.getElementById('askCode').textContent=code;window.curCode=code;quarter(code);
   const qi=document.getElementById('qinfo'),ra=document.getElementById('ratios');
@@ -1323,8 +1355,8 @@ const chart=sym=>{const code=(sym.split(':')[1]||sym).toUpperCase();if(window.ur
     qi.innerHTML=`<div class="empty">${msg}</div>`;});
 };
 const ma0=((new URLSearchParams(location.search).get('ma')||'').toUpperCase().replace(/[^A-Z0-9]/g,'')).slice(0,3);
-chart(ma0.length===3?ma0:'FPT');window.urlSync=true;
-if(ma0.length===3){const go=()=>document.getElementById('thi-truong').scrollIntoView({block:'start'});setTimeout(go,300);addEventListener('load',()=>setTimeout(go,200))}
+if(window.PG==='tra-cuu')chart(ma0.length===3?ma0:'FPT');window.urlSync=true;
+if(ma0.length===3&&window.PG==='tra-cuu'&&false){const go=()=>document.getElementById('thi-truong').scrollIntoView({block:'start'});setTimeout(go,300);addEventListener('load',()=>setTimeout(go,200))}
 window.shareCode=(c,btn)=>{const url=location.origin+location.pathname+'?ma='+c;const t=`Tra cứu ${c}: đồ thị giá, định giá, kết quả quý – Lê Minh Trí`;
   const done=m=>{const o=btn.innerHTML;btn.innerHTML='<b class="ok">✓</b>';btn.title=m;setTimeout(()=>{btn.innerHTML=o;btn.title='Chia sẻ mã '+c},2200)};
   if(navigator.share){navigator.share({title:t,url}).catch(()=>{});return}
@@ -1357,7 +1389,7 @@ const logo=c=>`<span class="lg">${c.slice(0,3)}<img src="${LOGO_SRC[0](c)}" data
  document.getElementById('sForm').addEventListener('submit',close);}
 
 /* menu Góc nhìn: tới Nhận định hôm nay; nếu khung nhận định đang ẩn (chưa có nội dung) thì tới mục Góc nhìn thị trường */
-document.getElementById('navGocNhin').addEventListener('click',e=>{if(document.getElementById('nhan-dinh').hidden){e.preventDefault();window.expandSec&&window.expandSec('goc-nhin');document.getElementById('goc-nhin').scrollIntoView({behavior:'smooth'})}});
+document.getElementById('navGocNhin').addEventListener('click',e=>{if(window.PG==='home'&&document.getElementById('nhan-dinh').hidden){e.preventDefault();location.href='/gioi-thieu/#goc-nhin'}});
 /* nhận định hôm nay: đọc file nhan-dinh.txt */
 fetch('nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
   let title='',date='',codes=[],li=[];const esc=x=>x.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -1368,7 +1400,7 @@ fetch('nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
   if(!title&&!li.length)return;
   document.getElementById('ndTitle').textContent=title;document.getElementById('ndDate').textContent=date;
   document.getElementById('ndList').innerHTML=li.map(x=>`<li>${esc(x)}</li>`).join('');
-  document.getElementById('ndCodes').innerHTML=codes.length?'<small>Mã chú ý:</small>'+codes.map(c=>`<a href="?ma=${c}#thi-truong" data-s="${c}">${logo(c)}${c}</a>`).join(''):'';
+  document.getElementById('ndCodes').innerHTML=codes.length?'<small>Mã chú ý:</small>'+codes.map(c=>`<a href="/tra-cuu/?ma=${c}" data-s="${c}">${logo(c)}${c}</a>`).join(''):'';
   document.getElementById('ndCodes').onclick=e=>{const a=e.target.closest('a[data-s]');if(!a)return;e.preventDefault();chart(a.dataset.s);document.getElementById('thi-truong').scrollIntoView({behavior:'smooth'})};
   document.getElementById('nhan-dinh').hidden=false;}).catch(()=>{});
 
@@ -1437,7 +1469,7 @@ const wlSet=a=>{try{localStorage.setItem('wl',JSON.stringify(a))}catch(e){}};
 const wlHas=c=>wlGet().includes(c);
 const WLC={};
 const wlRender=()=>{const box=document.getElementById('wl');const a=wlGet();if(!a.length){box.hidden=true;box.innerHTML='';return}
-  box.hidden=false;box.innerHTML='<small>⭐ Đang theo dõi:</small>'+a.map(c=>`<a href="?ma=${c}#thi-truong" data-s="${c}">${logo(c)}${c}<em id="wl-${c}"></em></a>`).join('');
+  box.hidden=false;box.innerHTML='<small>⭐ Đang theo dõi:</small>'+a.map(c=>`<a href="/tra-cuu/?ma=${c}" data-s="${c}">${logo(c)}${c}<em id="wl-${c}"></em></a>`).join('');
   a.forEach(c=>{const put=d=>{const el=document.getElementById('wl-'+c);if(!el||!d||!d.bars||d.bars.length<2)return;const L=d.bars.at(-1),P=d.bars.at(-2);const ch=(L[4]/P[4]-1)*100;el.className=ch>0?'up':ch<0?'dn':'fl';el.textContent=`${fmtP(L[4])} ${ch>0?'+':''}${ch.toFixed(1)}%`};
     if(WLC[c])put(WLC[c]);else fetch(`data/px/${c}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d){WLC[c]={bars:d.bars.slice(-2)};put(WLC[c])}}).catch(()=>{})})};
 window.wlToggle=(c,btn)=>{let a=wlGet();if(a.includes(c))a=a.filter(x=>x!==c);else{a.unshift(c);a=a.slice(0,20)}wlSet(a);const on=a.includes(c);if(btn){btn.classList.toggle('on',on);btn.textContent=on?'★':'☆';btn.title=(on?'Bỏ theo dõi ':'Theo dõi ')+c}wlRender()};
@@ -1496,7 +1528,7 @@ fetch('tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
   if(!items.length)return;items.sort((a,b)=>b.ts-a.ts);
   const srcH=s=>/^https?:\/\//.test(s)?`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} ↗</a>`:esc(s);
   document.getElementById('tnList').innerHTML=items.map(it=>`<article class="tn${it.age===0?' new':''}" tabindex="0" role="button" aria-expanded="false"><div class="tn-m">${it.age===0?'<b>MỚI</b>':''}<span>${esc(it.d)}</span><em class="tn-x">Xem chi tiết ▾</em></div>${it.t?`<h3>${esc(it.t).replace(/([+\-−]\s?\d+(?:[.,]\d+)?%)/g,m=>`<span class="${/^[-−]/.test(m)?'dn':'up'}">${m}</span>`)}</h3>`:''}<div class="tn-b">${it.body.length?`<p>${it.body.map(esc).join('<br>')}</p>`:''}${it.li.length?`<ul>${it.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
-    ${it.zalo?`<a class="tn-z" data-goatcounter-click="zalo-tin-noi-bat" href="https://zalo.me/0833703936" target="_blank" rel="noopener">${esc(it.zalo)} ↗</a>`:''}${(it.codes&&it.codes.length)||it.src?`<div class="tn-f">${(it.codes||[]).map(c=>`<a class="c" href="?ma=${c}#thi-truong" data-s="${c}">${logo(c)}${c}</a>`).join('')}${it.src?`<p class="src">Nguồn: ${srcH(it.src)}</p>`:''}</div>`:''}</article>`).join('');
+    ${it.zalo?`<a class="tn-z" data-goatcounter-click="zalo-tin-noi-bat" href="https://zalo.me/0833703936" target="_blank" rel="noopener">${esc(it.zalo)} ↗</a>`:''}${(it.codes&&it.codes.length)||it.src?`<div class="tn-f">${(it.codes||[]).map(c=>`<a class="c" href="/tra-cuu/?ma=${c}" data-s="${c}">${logo(c)}${c}</a>`).join('')}${it.src?`<p class="src">Nguồn: ${srcH(it.src)}</p>`:''}</div>`:''}</article>`).join('');
   document.getElementById('tnCnt').textContent=`${items.length} tin trong 4 ngày gần nhất`;
   {const N=4,L=document.getElementById('tnList'),mb=document.getElementById('tnMore'),cards=[...L.children];let all=false;
    const show=()=>{cards.forEach((c,i)=>c.classList.toggle('more-h',!all&&i>=N));mb.hidden=cards.length<=N;mb.innerHTML=all?'Ẩn bớt ▴':`Xem thêm ${cards.length-N} tin ▾`};
@@ -1755,6 +1787,8 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 
 }
 </script>
+<script>/* trang con: luôn mở các mục của trang (không thu gọn) */
+if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
 <script src="live.js?v=5" defer></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

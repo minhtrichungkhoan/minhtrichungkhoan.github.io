@@ -80,6 +80,8 @@ jobs:
           console.log("nhanDinh",d.nhanDinh,d.nhanDinhErr||"",d.minutes,"phut");
           const ij=J("data/indices.json");console.log("indices dates:",ij?Object.keys(ij.hist||{}).length:null);
           '
+      - name: Tao trang con tu index.html
+        run: node scripts/pages/build_pages.mjs
       - name: Dong goi trang
         run: |
           mkdir -p _site
