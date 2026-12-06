@@ -13,4 +13,5 @@ jobs:
         with:
           node-version: "22"
       - run: npm install --no-save --ignore-scripts vnstock-js
-      - run: node scripts/tmp/explore.mjs
+      - run: node scripts/hs_data.mjs FPT VCB SSI HPG VNM
+      - run: for f in data/hs/*.json; do echo "### $f"; cat $f; echo; done

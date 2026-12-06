@@ -1,0 +1,111 @@
+// Hồ sơ doanh nghiệp cho trang Tra cứu cổ phiếu: data/hs/<MÃ>.json
+// Gồm: mô tả hoạt động, ngành, cổ đông lớn, ban lãnh đạo, sự kiện (cổ tức, phát hành, ĐHCĐ,
+// giao dịch nội bộ), tin tức, BCTC năm 8 năm (KQKD, cân đối, lưu chuyển tiền tệ), khối ngoại.
+// Nguồn: VietCap qua thư viện vnstock-js.
+// Chạy:  node scripts/hs_data.mjs          (xoay vòng: mỗi ngày khoảng 1/7 số mã + mã cốt lõi + mã chưa có)
+//        node scripts/hs_data.mjs --all    (lấy tất cả)
+//        node scripts/hs_data.mjs FPT VCB  (chỉ các mã này)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { vn } from 'vnstock-js';
+import { TICKERS } from './update_data.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PX = path.join(ROOT, 'data', 'px'), OUT = path.join(ROOT, 'data', 'hs');
+fs.mkdirSync(OUT, { recursive: true });
+const ARGS = process.argv.slice(2), ALL = ARGS.includes('--all'), ONLY = ARGS.filter((a) => /^[A-Z0-9]{3}$/.test(a));
+const WORKERS = 4, BUDGET = 70 * 60e3, T0 = Date.now(), ROTATE = 7;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function retry(fn, n = 3) { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (i >= n - 1) throw e; await sleep(1200 * (i + 1)); } } }
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim();
+const r1 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x / 1e8) / 10); // đồng -> tỷ, 1 số lẻ
+
+// ----- khoản mục theo loại doanh nghiệp -----
+const MAP = {
+  dn: {
+    is: { rev: 'isa3', gp: 'isa5', finrev: 'isa6', fincost: 'isa7', int: 'isa8', assoc: 'isa102', sell: 'isa9', admin: 'isa10', op: 'isa11', oth: 'isa14', pbt: 'isa16', npat: 'isa20', parent: 'isa22', eps: 'isa23' },
+    bs: { ta: 'bsa53', cash: 'bsa2', sti: 'bsa5', recv: 'bsa8', inv: 'bsa15', fa: 'bsa29', liab: 'bsa54', std: 'bsa56', ltd: 'bsa71', eq: 'bsa78' },
+    cf: { cfo: 'cfa18', capex: 'cfa19', cfi: 'cfa26', cff: 'cfa34', div: 'cfa32', dep: 'cfa2' },
+  },
+  nh: {
+    is: { nii: 'isb27', fee: 'isb30', fx: 'isb31', tsec: 'isb32', isec: 'isb33', oth: 'isb36', dinc: 'isb37', toi: 'isb38', opex: 'isb39', ppop: 'isb40', prov: 'isb41', pbt: 'isa16', npat: 'isa20', parent: 'isa22', eps: 'isa23' },
+    bs: { ta: 'bsa53', loan: 'bsb104', dep: 'bsb113', liab: 'bsa54' },
+    cf: { cfo: 'cfa18' },
+  },
+  ck: {
+    is: { rev: 'isa1', fvtpl: 'iss115', htm: 'iss119', lend: 'iss120', afs: 'iss121', brok: 'iss42', uw: 'iss44', adv: 'iss46', adv2: 'iss123', cust: 'iss47', oth: 'iss50', opc: 'isa4', pbt: 'isa16', npat: 'isa20', parent: 'isa22', eps: 'isa23' },
+    bs: { ta: 'bsa53', liab: 'bsa54' },
+    cf: { cfo: 'cfa18' },
+  },
+};
+// khoản mục tìm theo tên (mã khác nhau giữa các loại báo cáo)
+const BY_TITLE = {
+  bs: { eq: /^von chu so huu$/, loan_ck: /^cac khoan cho vay$/, fvtpl_a: /fvtpl\)?$/ },
+};
+function pick(stmt, map, extra) {
+  if (!stmt || !stmt.rows?.length) return null;
+  const rows = stmt.rows.slice(-8), out = { y: rows.map((r) => r.period) };
+  const codes = { ...map };
+  if (extra) for (const [k, re] of Object.entries(extra)) {
+    if (codes[k] && stmt.fields.some((f) => f.field === codes[k])) continue;
+    const f = stmt.fields.find((x) => x.level <= 2 && re.test(norm(x.titleVi)));
+    if (f) codes[k] = f.field;
+  }
+  for (const [k, code] of Object.entries(codes)) {
+    if (!stmt.fields.some((f) => f.field === code)) continue;
+    const v = rows.map((r) => (r.values[code] == null ? null : (k === 'eps' ? Math.round(r.values[code]) : r1(r.values[code]))));
+    if (v.some((x) => x != null && x !== 0)) out[k] = v;
+  }
+  return out;
+}
+const kindOf = (inc) => { const f = new Set((inc?.fields || []).map((x) => x.field)); return f.has('isb27') ? 'nh' : f.has('iss42') || f.has('iss115') ? 'ck' : 'dn'; };
+
+async function one(t) {
+  const st = vn.stock(t), rec = { s: t, upd: new Date().toISOString().slice(0, 10) };
+  const errs = [];
+  const g = async (k, f) => { try { return await retry(f); } catch (e) { errs.push(k + ': ' + String(e.message || e).slice(0, 80)); return null; } };
+  const c = await g('company', () => st.company());
+  if (c) rec.p = { ind: c.industry || '', sub: c.subIndustry || '', txt: (c.profile || '').trim(), sh: c.issuedShares || null };
+  const sh = await g('shareholders', () => st.shareholders());
+  if (sh?.length) rec.own = sh.filter((x) => x.percentage > 0).sort((a, b) => b.percentage - a.percentage).slice(0, 10).map((x) => [x.name, +x.percentage.toFixed(4), x.updatedAt || '']);
+  const of = await g('officers', () => st.officers());
+  if (of?.length) rec.off = of.slice(0, 8).map((x) => [x.name, x.position || '', x.ownership ? +x.ownership.toFixed(4) : 0]);
+  const ev = await g('events', () => st.events());
+  if (ev?.length) rec.ev = ev.slice(0, 20).map((e) => [String(e.publishedAt || '').slice(0, 10), String(e.exRightDate || '').slice(0, 10), e.eventTypeName || '', e.title || '']);
+  const nw = await g('news', () => st.news());
+  if (nw?.length) rec.news = nw.slice(0, 8).map((n) => [String(n.publishedAt || '').slice(0, 10), n.title || '', n.sourceUrl || '']);
+  const inc = await g('income', () => st.financials('income', { period: 'year' }));
+  const kind = kindOf(inc); rec.k = kind;
+  const bal = await g('balance', () => st.financials('balance', { period: 'year' }));
+  const cf = await g('cashflow', () => st.financials('cashflow', { period: 'year' }));
+  const M = MAP[kind];
+  rec.y = { is: pick(inc, M.is), bs: pick(bal, M.bs, BY_TITLE.bs), cf: pick(cf, M.cf) };
+  const fr = await g('foreign', () => st.foreign('3mo'));
+  if (fr?.length) {
+    const s = (n) => +(fr.slice(-n).reduce((a, d) => a + (d.netValue || 0), 0) / 1e9).toFixed(1);
+    rec.f = { n: fr.length, last: fr.at(-1).date, d5: s(5), d20: s(20), d60: s(60), ser: fr.slice(-20).map((d) => [d.date, +((d.netValue || 0) / 1e9).toFixed(2)]) };
+  }
+  if (errs.length) rec.err = errs;
+  return rec;
+}
+
+const universe = fs.existsSync(PX) ? fs.readdirSync(PX).map((f) => f.replace(/\.json$/, '')).filter((s) => /^[A-Z0-9]{3}$/.test(s)).sort() : [];
+const core = new Set(TICKERS);
+const day = Math.floor(Date.now() / 864e5);
+let codes = ONLY.length ? ONLY : universe.filter((t, i) => ALL || core.has(t) || i % ROTATE === day % ROTATE || !fs.existsSync(path.join(OUT, t + '.json')));
+console.log(`hồ sơ: ${codes.length}/${universe.length} mã`);
+let ok = 0, bad = 0, i = 0;
+await Promise.all(Array.from({ length: WORKERS }, async () => {
+  while (i < codes.length) {
+    if (Date.now() - T0 > BUDGET) return;
+    const t = codes[i++];
+    try {
+      const rec = await one(t);
+      if (rec.p || rec.y?.is) { fs.writeFileSync(path.join(OUT, t + '.json'), JSON.stringify(rec)); ok++; } else bad++;
+      if (rec.err && (ok + bad) <= 5) console.log(t, rec.err);
+    } catch (e) { bad++; if (bad < 10) console.log('lỗi', t, String(e.message || e).slice(0, 120)); }
+    if ((ok + bad) % 100 === 0) console.log(`[${ok + bad}/${codes.length}] ${Math.round((Date.now() - T0) / 60000)} phút`);
+  }
+}));
+console.log(`xong: ${ok} mã, lỗi ${bad}, ${Math.round((Date.now() - T0) / 1000)} giây`);
