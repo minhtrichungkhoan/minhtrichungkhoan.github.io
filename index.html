@@ -828,7 +828,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 .hub-c:hover{transform:translateY(-3px);border-color:var(--hc);box-shadow:0 12px 30px rgba(0,0,0,.25)}.hub-c:hover::after{opacity:.28}
 .hub-c b{font-size:17px;font-weight:800}.hub-c small{color:var(--muted);font-size:13.5px;line-height:1.5}
 .hub-i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 18%,transparent);margin-bottom:6px}.hub-i svg{width:22px;height:22px;stroke:var(--hc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hub-c.c1{--hc:#22D3EE}.hub-c.c2{--hc:#A78BFA}.hub-c.c3{--hc:#34D399}.hub-c.c4{--hc:#FBBF24}.hub-c.c5{--hc:#F472B6}.hub-c.c6{--hc:#60A5FA}
+.hub-c.c1{--hc:#22D3EE}.hub-c.c2{--hc:#A78BFA}.hub-c.c3{--hc:#34D399}.hub-c.c4{--hc:#FBBF24}.hub-c.c5{--hc:#F472B6}.hub-c.c6{--hc:#60A5FA}.hub-c.c7{--hc:#FB923C;grid-column:1/-1}
 @media(max-width:900px){.hub-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.hub-g{grid-template-columns:1fr 1fr;gap:10px}.hub-c{padding:14px}.hub-c small{display:none}.hub-c b{font-size:14.5px}.hub-s button{padding:10px 14px}}
 .mm-btn{display:none;flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .mm-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
@@ -870,6 +870,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
         </div>
       </div>
       <a href="/cam-nang-nen-nhat/" class="hide-m" data-goatcounter-click="menu-cam-nang-nen">Cẩm nang nến</a>
+      <a href="/ung-dung/" class="hide-m" data-goatcounter-click="menu-ung-dung">Ứng dụng hỗ trợ</a>
       <a href="#lien-he" class="hide-m" data-i="navContact">Liên hệ</a>
       <a data-goatcounter-click="tiktok" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener" class="hide-m">TikTok</a>
       <button type="button" class="mm-btn" id="mmBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="mmPanel"><span></span><span></span><span></span></button>
@@ -883,6 +884,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
   <a href="/ngan-hang/"><b>Dữ liệu ngành Ngân hàng</b><small>27 ngân hàng</small></a>
   <a href="/chung-khoan/"><b>Dữ liệu ngành Chứng khoán</b><small>16 công ty chứng khoán</small></a>
   <a href="/cam-nang-nen-nhat/"><b>Cẩm nang nến Nhật</b><small>51 mẫu nến</small></a>
+  <a href="/ung-dung/"><b>Ứng dụng hỗ trợ</b><small>Máy quay nhắc chữ cho TikTok, YouTube</small></a>
   <a href="/gioi-thieu/"><b>Giới thiệu</b><small>Lê Minh Trí, hoạt động, video</small></a>
   <a href="#lien-he"><b>Liên hệ</b><small>Gọi hoặc nhắn Zalo</small></a>
   <a href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener"><b>TikTok @minhtrifpts</b><small>Video về thị trường</small></a>
@@ -951,6 +953,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       <a class="hub-c c4" href="/chung-khoan/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b>Dữ liệu ngành Chứng khoán</b><small>16 công ty chứng khoán: margin, tự doanh, môi giới</small></a>
       <a class="hub-c c5" href="/cam-nang-nen-nhat/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="5" width="5" height="7" rx="1"/></svg></span><b>Cẩm nang nến Nhật</b><small>51 mẫu nến, kiểm chứng trên sàn Việt Nam</small></a>
       <a class="hub-c c6" href="/gioi-thieu/"><span class="hub-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Về Lê Minh Trí</b><small>Kinh nghiệm, hoạt động, video góc nhìn thị trường</small></a>
+      <a class="hub-c c7" href="/ung-dung/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><b>Ứng dụng hỗ trợ</b><small>Máy quay nhắc chữ: quay video TikTok, YouTube ngay trên trình duyệt</small></a>
     </div>
   </div>
 </section>
