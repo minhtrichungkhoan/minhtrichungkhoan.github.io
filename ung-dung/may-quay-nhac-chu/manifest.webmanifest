@@ -1,0 +1,11 @@
+{
+  "name": "Máy quay nhắc chữ",
+  "short_name": "Máy quay",
+  "description": "Quay video TikTok, YouTube có máy nhắc chữ",
+  "start_url": "/ung-dung/may-quay-nhac-chu/",
+  "scope": "/ung-dung/may-quay-nhac-chu/",
+  "display": "standalone",
+  "background_color": "#1A2238",
+  "theme_color": "#1A2238",
+  "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]
+}

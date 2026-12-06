@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#1A2238">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Máy quay">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -177,7 +180,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
 
     <section class="card">
       <h2>Mẹo dùng trên điện thoại</h2>
-      <p class="note" style="margin:0">Mở trang này bằng Safari (iPhone) hoặc Chrome (Android), bấm Chia sẻ hoặc ⋮ rồi chọn <b>Thêm vào màn hình chính</b> để dùng như một ứng dụng. Video tải về nằm trong mục Tệp/Tải xuống, mở rồi lưu vào thư viện ảnh để đăng.</p>
+      <p class="note" style="margin:0">Mở trang một lần khi có mạng, sau đó dùng được cả khi mất mạng (trừ chạy chữ theo giọng nói). Mở trang này bằng Safari (iPhone) hoặc Chrome (Android), bấm Chia sẻ hoặc ⋮ rồi chọn <b>Thêm vào màn hình chính</b> để dùng như một ứng dụng. Video tải về nằm trong mục Tệp/Tải xuống, mở rồi lưu vào thư viện ảnh để đăng.</p>
     </section>
   </aside>
 </div>
@@ -465,6 +468,9 @@ document.addEventListener('keydown',e=>{
 });
 
 if(!SR&&S.mode==='voice')S.mode='auto';
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const offNote=()=>{if(!navigator.onLine&&S.mode==='voice')$('vNote').textContent='Đang mất mạng: chế độ chạy theo giọng nói không dùng được, hãy chuyển sang chạy đều theo tốc độ.'};
+addEventListener('offline',offNote);
 syncUI();syncButtons();updPlay();
 }
 </script>
