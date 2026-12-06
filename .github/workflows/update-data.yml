@@ -55,7 +55,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 250
         env:
-          HS_MIN: ${{ inputs.mode == 'hs' && '240' || '60' }}
+          HS_MIN: ${{ inputs.mode == 'hs' && '240' || '20' }}
         run: node scripts/hs_data.mjs ${{ inputs.mode == 'hs' && '--all' || '' }}
       - name: Lay gia trong phien (DNSE)
         continue-on-error: true
