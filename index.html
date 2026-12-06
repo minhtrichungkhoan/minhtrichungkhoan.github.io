@@ -1187,6 +1187,8 @@ const drawChart=()=>{const el=document.getElementById('pxChart');if(!el)return;i
   vs.setData(b.map(x=>({time:x[0],value:x[5],color:x[4]>=x[1]?'rgba(127,209,160,.35)':'rgba(239,138,122,.35)'})));
   const t0=b.length?b[0][0]:'';for(const n of [20,50,200]){const ln=MA_ON[n]?maCalc(curBars,n).filter(x=>x.time>=t0):[];maS[n].setData(ln)}
   lwc.timeScale().fitContent()};
+/* cổng nối cho live.js (giá trực tiếp DNSE) */
+window.LV={get bars(){return curBars},draw:()=>drawChart(),get cs(){return cs},get vs(){return vs},pct:v=>pctTxt(v)};
 document.getElementById('maLg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;MA_ON[n]=!MA_ON[n];b.classList.toggle('on',MA_ON[n]);try{localStorage.setItem('ma',JSON.stringify(MA_ON))}catch(e){}if(curBars.length)drawChart()});
 document.getElementById('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curRange=+b.dataset.r;document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));if(curBars.length)drawChart()});
 const RL={pe:['P/E','x'],pb:['P/B','x'],roe:['ROE','%'],roa:['ROA','%'],eps:['EPS','đ'],bvps:['BVPS (giá trị sổ sách/cp)','đ'],cap:['Vốn hoá',''],gm:['Biên lợi nhuận gộp','%'],nm:['Biên lợi nhuận ròng','%'],de:['Nợ / Vốn chủ','x'],dy:['Tỷ suất cổ tức','%']};
@@ -1725,6 +1727,7 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 
 }
 </script>
+<script src="live.js?v=1" defer></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
