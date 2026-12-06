@@ -11,6 +11,59 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 
+Ngày: 06/12/2026
+Tiêu đề: Thị trường · VN-Index tăng nhẹ 0,34% trong tuần
+Nội dung: Tuần 30/11–4/12, VN-Index tăng 5,65 điểm (+0,34%) lên 1.659,55 điểm; HNX-Index giảm 2,44 điểm (−1,07%).
+- KLB tăng 26,12%, chuỗi 9 phiên tăng liên tiếp
+- STK giảm 22,25% trong tuần
+Mã: KLB, STK
+---
+Ngày: 06/12/2026
+Tiêu đề: Khối ngoại · Bán ròng hơn 3,1 nghìn tỷ đồng trong tuần
+Nội dung: Trong tuần 30/11–4/12, khối ngoại bán ròng hơn 3,1 nghìn tỷ đồng trên hai sàn, riêng HOSE gần 3,2 nghìn tỷ đồng.
+- Trên HNX, khối ngoại mua ròng hơn 24 tỷ đồng
+---
+Ngày: 06/12/2026
+Tiêu đề: FOX · Chi khoảng 1.477,5 tỷ đồng cổ tức 20%
+Nội dung: FPT Telecom trả cổ tức tiền mặt năm 2025 tỷ lệ 20% (2.000 đồng/cổ phiếu), chốt danh sách 10/12, thanh toán 29/12/2026.
+- Kèm phát hành cổ phiếu thưởng tỷ lệ 100:15, hơn 110,8 triệu cổ phiếu
+Mã: FOX
+---
+Ngày: 06/12/2026
+Tiêu đề: VHC · Tạm ứng cổ tức 30% bằng tiền
+Nội dung: Vĩnh Hoàn tạm ứng cổ tức 2026 tỷ lệ 30% (3.000 đồng/cổ phiếu), chốt danh sách 10/12, thanh toán dự kiến 22/12/2026.
+- Tổng chi khoảng 628 tỷ đồng
+Mã: VHC
+---
+Ngày: 06/12/2026
+Tiêu đề: MSB · Chào bán 936 triệu cổ phiếu giá 10.000 đồng
+Nội dung: MSB phát hành quyền mua tỷ lệ 25%, 936 triệu cổ phiếu giá 10.000 đồng, dự kiến thu 9.360 tỷ đồng.
+- Giao dịch không hưởng quyền 8/12, chốt danh sách 9/12
+- Đăng ký mua từ 14/12/2026 đến 5/1/2027
+Mã: MSB
+---
+Ngày: 06/12/2026
+Tiêu đề: BID · Trả cổ tức bằng cổ phiếu tỷ lệ 17,9636%
+Nội dung: BIDV phát hành cổ phiếu trả cổ tức tỷ lệ 17,9636%.
+- Giao dịch không hưởng quyền 8/12, chốt danh sách 9/12
+Mã: BID
+---
+Ngày: 06/12/2026
+Tiêu đề: Phái sinh · Thanh khoản tuần tăng gần 25%
+Nội dung: Tuần 30/11–4/12, khối lượng và giá trị giao dịch phái sinh tăng 24,68% và 24,5% so với tuần trước.
+- Hợp đồng VN30F kỳ hạn gần đóng cửa 1.768,2 điểm ngày 4/12, basis 1,23 điểm
+- Khối ngoại mua ròng 3.389 hợp đồng trong tuần
+---
+Ngày: 06/12/2026
+Tiêu đề: Vàng · SJC đứng ở 134–138 triệu đồng/lượng
+Nội dung: Sáng 6/12, vàng miếng SJC mua vào 134 triệu, bán ra 138 triệu đồng/lượng, không đổi so với cuối ngày 5/12.
+- Vàng thế giới 3.794,51 USD/ounce, phiên gần nhất tăng 1,28%
+---
+Ngày: 06/12/2026
+Tiêu đề: Quốc tế · Tuần tới Broadcom, Adobe công bố kết quả
+Nội dung: Broadcom và Adobe công bố kết quả kinh doanh ngày 9/12 sau giờ đóng cửa; Broadcom từng dự báo doanh thu quý khoảng 34,8 tỷ USD.
+- Fed công bố quyết định lãi suất cùng ngày 9/12
+---
 Ngày: 05/12/2026
 Tiêu đề: Tiền số · Bitcoin thủng mốc 42.000 USD
 Nội dung: Bitcoin có lúc xuống 41.949 USD, thấp nhất từ tháng 2/2024, giảm khoảng 67% so với đỉnh gần 126.200 USD tháng 10/2025.
@@ -442,146 +495,4 @@ Nội dung: Phiên 02/12, Dow Jones tăng 321 điểm (0,63%) lên 51.257 điể
 Ngày: 03/12/2026
 Tiêu đề: Vàng · SJC giảm 400.000 đồng/lượng
 Nội dung: Giá vàng SJC ở mức 130,4–134,9 triệu đồng/lượng, giảm 400.000 đồng mỗi chiều; vàng thế giới quanh 3.654 USD/ounce.
----
-Ngày: 02/12/2026
-Tiêu đề: Thị trường · VN-Index giảm 6,33 điểm về 1.669,74, 16/19 ngành giảm
-Nội dung: Phiên 2/12, VN-Index giảm 0,38% sau khi có lúc lên 1.689,23 điểm; HNX-Index giảm 0,86% về 225,36 điểm, UPCoM +0,18%.
-- HOSE 117 mã tăng, 198 mã giảm; khớp lệnh 9.215 tỷ đồng, bằng 76% trung bình 20 phiên
-- Kéo giảm: VCB −1,37, VPB −1,23, TCB −0,87 điểm; nâng đỡ: VIC +1,13, ACB +0,66 điểm
-- P/E VN-Index 10,54 lần (1/12)
-Mã: VCB, VPB, TCB, VIC, ACB
----
-Ngày: 02/12/2026
-Tiêu đề: Khối ngoại · Bán ròng mạnh 1.531,7 tỷ đồng, riêng HDB 853,1 tỷ qua thỏa thuận
-Nội dung: HOSE bị bán ròng 1.510,1 tỷ đồng; HDB có giao dịch thỏa thuận 920,6 tỷ đồng.
-- Bán ròng: HDB 853,1 tỷ, STB 126,0 tỷ, MSN 109,6 tỷ, BSR 90,5 tỷ, FUEVFVND 79,1 tỷ
-- Mua ròng: VNM 57,7 tỷ, VIC 47,8 tỷ, TCB 39,2 tỷ, CTG 29,3 tỷ, VHM 27,3 tỷ
-Mã: HDB, STB, MSN, BSR, VNM
----
-Ngày: 02/12/2026
-Tiêu đề: DGC · Tăng trần ngay phiên đầu thoát diện hạn chế giao dịch
-Nội dung: DGC tăng trần 6,94% phiên 2/12, ngày đầu tiên ra khỏi diện hạn chế giao dịch; GEL +4,95%. Chiều ngược lại VPB −2,90%, CTS −2,53%; trên HNX, HUT −9,02%, HDA +7,87%.
-Mã: DGC, GEL, VPB, HUT
----
-Ngày: 02/12/2026
-Tiêu đề: Vĩ mô · CPI 11 tháng ước tăng 4,4–4,5%, tiệm cận mục tiêu năm
-Nội dung: Bộ Tài chính ước CPI tháng 11/2026 giảm khoảng 1–1,5% so với tháng trước, tăng 3,1–3,6% so với cùng kỳ; bình quân 11 tháng tăng khoảng 4,4–4,5%.
-- Dự báo CPI bình quân cả năm 2026 tăng khoảng 4,4–4,55%, sát mục tiêu 4,5%
-- Giá điện bán lẻ bình quân giảm 2% từ 1/11; xăng E5RON92 kỳ 26/11 còn 18.391 đồng/lít
----
-Ngày: 02/12/2026
-Tiêu đề: M&A · 10 tháng đạt 2,16 tỷ USD, quy mô bình quân thương vụ tăng gần 79%
-Nội dung: Theo KPMG, 10 tháng 2026 có 158 thương vụ M&A với tổng giá trị công bố 2,16 tỷ USD; giá trị bình quân 63,5 triệu USD/thương vụ (năm 2025: 35,5 triệu USD).
-- 3 thương vụ lớn nhất chiếm 939,5 triệu USD: 385,2 triệu USD vào NCB, Phát Đạt mua 35% Lotte Properties HCMC (295,3 triệu USD), 259 triệu USD vào LPBank
-- Vốn trong nước chiếm khoảng 52% giá trị
-Mã: NCB, PDR, LPB
----
-Ngày: 02/12/2026
-Tiêu đề: BCM · Góp 470,4 tỷ đồng tăng vốn tại VSIP
-Nội dung: Becamex IDC góp 470,4 tỷ đồng tham gia tăng vốn tại liên doanh VSIP.
-Mã: BCM
----
-Ngày: 02/12/2026
-Tiêu đề: IDC · Dragon Capital trở thành cổ đông lớn
-Nội dung: Nhóm quỹ Dragon Capital trở thành cổ đông lớn của IDICO.
-Mã: IDC
----
-Ngày: 02/12/2026
-Tiêu đề: HPI · Tuấn Lộc đăng ký bán toàn bộ 20 triệu cổ phiếu, chiếm 33,33% vốn
-Nội dung: CTCP Đầu tư Xây dựng Tuấn Lộc đăng ký bán 20 triệu cổ phiếu HPI (KCN Hiệp Phước) từ 2/12 đến 25/12/2026, sau 10 năm nắm giữ.
-Mã: HPI
----
-Ngày: 02/12/2026
-Tiêu đề: Sự kiện doanh nghiệp · BVS chốt cổ tức 1.000 đồng, TLG họp cổ đông bất thường, Tổng Giám đốc MHC từ nhiệm
-Nội dung: Các sự kiện cổ đông đáng chú ý.
-- BVS: chốt danh sách 14/12 trả cổ tức 1.000 đồng/cổ phiếu
-- TLG: họp ĐHĐCĐ bất thường ngày 7/12
-- MHC: Tổng Giám đốc từ nhiệm
-- IDP (3.200 đồng) và HMS (1.200 đồng) giao dịch không hưởng quyền cổ tức ngày 3/12
-Mã: BVS, TLG, MHC, IDP, HMS
----
-Ngày: 02/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 133.000 tỷ đồng từ đầu năm, vượt cả năm 2025
-Nội dung: Theo Mirae Asset, đến cuối tháng 11/2026 khối ngoại đã bán ròng khoảng 133.000 tỷ đồng, vượt mức 125.000 tỷ của cả năm 2025.
-- Tỷ lệ sở hữu nước ngoài giảm từ 17,9% (2023) xuống còn 13%
-- Lợi suất kỳ vọng của thị trường khoảng 11,2% theo VND, thấp hơn mức yêu cầu 11,1–12,8% của nhà đầu tư ngoại khoảng 2–4 điểm %
----
-Ngày: 02/12/2026
-Tiêu đề: HPG · Lập công ty nguyên vật liệu 100 tỷ đồng, con trai Chủ tịch được giao quản lý vốn
-Nội dung: Hòa Phát góp 99,9 tỷ đồng (99,9%) vào CTCP Nguyên vật liệu Hòa Phát; ông Trần Vũ Minh (sinh 1996, con trai Chủ tịch Trần Đình Long) được ủy quyền quản lý toàn bộ phần vốn.
-- 9 tháng 2026: doanh thu 171.539 tỷ, lợi nhuận sau thuế 23.746 tỷ đồng, đã vượt 7,9% kế hoạch lợi nhuận cả năm
-Mã: HPG
----
-Ngày: 02/12/2026
-Tiêu đề: TCB · Lập ngân hàng con 100% vốn tại Trung tâm Tài chính quốc tế, vốn 3.000 tỷ đồng
-Nội dung: ĐHĐCĐ Techcombank ngày 27/11 thông qua phương án thành lập Ngân hàng TMCP TNHH MTV do Techcombank sở hữu 100% tại VIFC, vốn điều lệ 3.000 tỷ đồng.
-Mã: TCB
----
-Ngày: 02/12/2026
-Tiêu đề: Ngân hàng · Moody's nâng xếp hạng 8 ngân hàng Việt Nam sau khi nâng hạng quốc gia
-Nội dung: Moody's điều chỉnh xếp hạng 13 ngân hàng Việt Nam, trong đó 8 ngân hàng được nâng xếp hạng tiền gửi và nhà phát hành dài hạn, sau khi nâng xếp hạng quốc gia lên Ba1.
-- SeABank được nâng lên Ba2, triển vọng Ổn định
-Mã: SSB
----
-Ngày: 02/12/2026
-Tiêu đề: PDR · Dự kiến chi 3.000 tỷ đồng nắm 99,9% chủ dự án Edenia Resort Hồ Tràm
-Nội dung: Phát Đạt dự kiến chi 3.000 tỷ đồng nhận chuyển nhượng phần lớn vốn tại Thịnh Nguyên và LTQ, qua đó nắm 99,9% CTCP Du lịch Biển Xanh, chủ dự án Edenia Resort Hồ Tràm rộng gần 40 ha.
-Mã: PDR
----
-Ngày: 02/12/2026
-Tiêu đề: SZC · Nâng tổng vốn hạ tầng KCN Châu Đức lên 12.769 tỷ đồng, kéo dài đến 2030
-Nội dung: Sonadezi Châu Đức lấy ý kiến cổ đông điều chỉnh tổng mức đầu tư hạ tầng KCN Châu Đức từ gần 8.002 tỷ lên 12.769 tỷ đồng, thời gian đầu tư kéo dài đến 2030; chốt danh sách ngày 4/12.
-- Đến 30/6/2026 đã chi hơn 5.778 tỷ đồng
-- Khu đô thị phía Bắc và sân golf còn cần thêm tổng cộng 7.150 tỷ đồng
-Mã: SZC
----
-Ngày: 02/12/2026
-Tiêu đề: DXG · Được giao hơn 10,43 ha đất làm dự án DatXanh Homes Park City tại TP.HCM
-Nội dung: UBND TP.HCM giao đất cho công ty con của Đất Xanh làm dự án tại phường An Phú, thời hạn sử dụng đất đến 29/6/2075.
-- VNDIRECT dự báo dự án khoảng 6.500 căn, tổng giá trị phát triển 17.612 tỷ đồng, triển khai 2027–2030
-Mã: DXG
----
-Ngày: 02/12/2026
-Tiêu đề: DGC · Thoát diện hạn chế giao dịch từ 2/12/2026
-Nội dung: Cổ phiếu DGC của Hóa chất Đức Giang được đưa ra khỏi diện hạn chế giao dịch từ ngày 2/12/2026, nhưng vẫn còn 1 tình trạng cần khắc phục.
-Mã: DGC
----
-Ngày: 02/12/2026
-Tiêu đề: NNC · Bị phạt và truy thu thuế hơn 18,1 tỷ đồng trong 10 ngày
-Nội dung: Hai quyết định ngày 20/11 và 30/11 buộc Đá Núi Nhỏ nộp tổng hơn 18,1 tỷ đồng, trong đó chi nhánh Bình Phước khai sai thuế tài nguyên 2018–2024 phải nộp gần 12,5 tỷ.
-- Cổ phiếu NNC đóng cửa 1/12 ở 45.150 đồng, thấp hơn 35% so với đầu năm
-- 9 tháng 2026: lợi nhuận sau thuế hơn 160 tỷ đồng (+70%)
-Mã: NNC
----
-Ngày: 02/12/2026
-Tiêu đề: HSL · Giảm sàn phiên thứ 8 liên tiếp, mất gần 44% thị giá
-Nội dung: HSL đóng cửa 1/12 ở 4.210 đồng, thấp nhất 1 năm; còn khoảng 5 triệu cổ phiếu dư bán sàn, vốn hóa chỉ còn khoảng 162 tỷ đồng.
-Mã: HSL
----
-Ngày: 02/12/2026
-Tiêu đề: F&B · Maybank: VNM P/E 11 lần, tỷ suất cổ tức dự kiến trên 10%
-Nội dung: P/E Vinamilk 11 lần, thấp hơn trung bình 5 năm 14,2 lần; Maybank dự báo lợi nhuận tăng 25,9% năm 2026, tỷ suất cổ tức 10,3% (2026) và 11,3% (2027).
-- SAB và VHC thấp hơn trung bình lịch sử khoảng 20% và 15%; MCH và QNS cao hơn mức trung bình
-Mã: VNM, SAB, VHC
----
-Ngày: 02/12/2026
-Tiêu đề: Trái phiếu · 20 doanh nghiệp BĐS dư nợ 210.768 tỷ đồng, 62.194 tỷ đến hạn trong 12 tháng
-Nội dung: Cuối quý III/2026, dư nợ trái phiếu của 20 doanh nghiệp bất động sản vay nhiều nhất tăng 18,5% so với đầu năm, lên 210.768 tỷ đồng; 62.194 tỷ đồng đáo hạn trong 12 tháng tới.
----
-Ngày: 02/12/2026
-Tiêu đề: Dầu khí · Petronas thay ExxonMobil điều hành dự án khí Cá Voi Xanh
-Nội dung: Petronas chính thức thay ExxonMobil làm nhà điều hành dự án khí Cá Voi Xanh.
-Mã: GAS, PVS
----
-Ngày: 02/12/2026
-Tiêu đề: Chính sách · Giao dịch tài sản mã hóa từ 1.000 USD phải nhận biết khách hàng
-Nội dung: Luật 23/2026/QH16 có hiệu lực từ 1/12/2026, bổ sung 15 dấu hiệu giao dịch đáng ngờ với tài sản mã hóa nhằm phòng chống rửa tiền; giao dịch từ 1.000 USD với ví mới hoặc ví ngưng hoạt động 6 tháng phải nhận biết khách hàng.
----
-Ngày: 02/12/2026
-Tiêu đề: Cổ đông · Người thân Chủ tịch MPC đăng ký mua 2 triệu cổ phiếu; RTB thưởng cổ phiếu nâng vốn
-Nội dung: Các giao dịch cổ đông đáng chú ý.
-- MPC: bà Chu Thị Bình, người thân Chủ tịch, đăng ký mua 2 triệu cổ phiếu khi giá về vùng thấp nhất năm
-- RTB: vượt kế hoạch lợi nhuận năm, phát hành cổ phiếu thưởng nâng vốn lên gần 1.200 tỷ đồng
-- KOS: công ty liên quan Chủ tịch bị bán giải chấp phần lớn cổ phiếu phiên 25/11
-Mã: MPC, RTB, KOS
 ---
