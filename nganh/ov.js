@@ -63,6 +63,8 @@
     var q = new URLSearchParams(location.search).get('ma');
     if (q && j.cos.some(function (c) { return c.id === q.toUpperCase(); })) CODE = q.toUpperCase();
     build();
+    // định giá theo giá gần nhất (tệp giá DNSE trên web, cập nhật 15 phút/lần trong phiên)
+    if (j.lv) fetch('/data/live.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (L) { if (L && L.st) { applyLive(L); render(); } }).catch(function () {});
   }).catch(function () { root.innerHTML = '<div class="ov"><div class="empty">Không tải được số liệu. Vui lòng tải lại trang.</div></div>'; });
 
   function build() {
@@ -86,10 +88,31 @@
     search();
     render();
   }
+  var LIVE_AT = '';
+  function applyLive(L) {
+    var cS = 0, tS = 0, bS = 0, cT = 0, cB = 0, dMax = '';
+    var vals = {};
+    J.cos.forEach(function (c) {
+      var a = L.st[c.id], lv = J.lv[c.id] || {};
+      if (!a || !a.length) return;
+      var b = a[a.length - 1], px = b[4], cap = px && lv.sh ? px * lv.sh / 1e9 : null;
+      if (b[0] > dMax) dMax = b[0];
+      vals[c.id] = { px: px, capL: cap, peL: cap && lv.ttm > 0 ? cap / lv.ttm : null, pbL: cap && lv.bv > 0 ? cap / lv.bv : null };
+      if (cap) { cS += cap; if (lv.ttm != null) { cT += cap; tS += lv.ttm; } if (lv.bv) { cB += cap; bS += lv.bv; } }
+    });
+    Object.keys(J.periods).forEach(function (p) {
+      var P = J.periods[p];
+      Object.keys(vals).forEach(function (id) { if (!P.v[id]) P.v[id] = {}; ['px', 'capL', 'peL', 'pbL'].forEach(function (k) { P.v[id][k] = [vals[id][k], null]; }); });
+      P.ind.px = [null, null]; P.ind.capL = [cS || null, null]; P.ind.peL = [tS > 0 ? cT / tS : null, null]; P.ind.pbL = [bS > 0 ? cB / bS : null, null];
+    });
+    var u = L.updated ? new Date((L.updated + 7 * 3600) * 1000).toISOString() : '';
+    LIVE_AT = dMax ? dMax.split('-').reverse().join('/') + (u && u.slice(0, 10) === dMax ? ' lúc ' + u.slice(11, 16) : '') : '';
+  }
   function render() {
     D.getElementById('ovSub').textContent = 'Kỳ số liệu: ' + per().label + ' · đơn vị ' + (BANK ? 'nghìn tỷ đồng' : 'tỷ đồng') + ' (trừ tỷ lệ)';
     kpis(); profile(); table();
-    D.getElementById('ovN').textContent = per().basis + '. Bấm tên cột để sắp xếp, bấm một dòng để xem hồ sơ mã đó.';
+    D.getElementById('ovN').textContent = per().basis + '. Bấm tên cột để sắp xếp, bấm một dòng để xem hồ sơ mã đó.' +
+      (J.lvNote ? ' Định giá theo giá ' + (LIVE_AT ? 'ngày ' + LIVE_AT : 'gần nhất') + ' (cập nhật 15 phút/lần trong giờ giao dịch); ' + J.lvNote + '.' : '');
   }
 
   /* ---------- số liệu toàn ngành ---------- */

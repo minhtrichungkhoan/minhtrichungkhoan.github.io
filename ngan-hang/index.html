@@ -61,6 +61,6 @@ nav a.tab{font-weight:600;font-size:13px;flex:none;border:1px solid var(--nav-li
 (function(){var f=document.getElementById("f-bank");f.addEventListener("load",function(){f.classList.add("ok");var l=document.querySelector(".ld");if(l)setTimeout(function(){l.style.display="none"},400)});var loaded=false,ov=document.getElementById("ov"),ld=document.querySelector(".ld"),vw=document.querySelector(".vw");function show(v){var ct=v==="ct";ov.hidden=ct;f.hidden=!ct;[].forEach.call(vw.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(ct&&!loaded){loaded=true;if(ld){ld.hidden=false;ld.style.display=""}f.srcdoc=JSON.parse(document.getElementById("d-bank").textContent)}try{history.replaceState(null,"",location.pathname+location.search+(ct?"#chi-tiet":""))}catch(e){}}vw.addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(b)show(b.dataset.v)});if(location.hash==="#chi-tiet")show("ct");
 addEventListener("storage",function(e){if(e.key!=="vnb-theme"||!e.newValue)return;try{var d=f.contentDocument;if(d)d.documentElement.dataset.theme=e.newValue}catch(_){}});})();
 </script>
-<script src="/nganh/ov.js?v=2"></script>
+<script src="/nganh/ov.js?v=3"></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
