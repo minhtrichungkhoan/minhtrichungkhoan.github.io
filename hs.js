@@ -103,7 +103,7 @@
       if (CODE !== code) return; H = j; render();
     }).catch(function () {
       if (CODE !== code) return;
-      box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp ' + esc(code) + '</h3></div><p class="hs-note">Chưa có hồ sơ của mã này. Số liệu được cập nhật tự động hằng ngày, vui lòng quay lại sau.</p></div>';
+      box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp ' + esc(code) + '</h3></div><p class="hs-note">Chưa có hồ sơ mở rộng cho mã này. Phần hồ sơ chỉ được tổng hợp tự động cho khoảng 500 mã có thanh khoản cao nhất; với các mã khác, bạn vẫn xem được đồ thị giá, định giá và kết quả kinh doanh quý ở phía trên.</p></div>';
     });
   }
 

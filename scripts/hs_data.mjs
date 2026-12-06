@@ -104,6 +104,10 @@ const day = Math.floor(Date.now() / 864e5);
 const liq = {}; for (const t of universe) { try { const b = JSON.parse(fs.readFileSync(path.join(PX, t + '.json'), 'utf8')).bars || []; liq[t] = b.slice(-20).reduce((a, x) => a + (x[4] || 0) * (x[5] || 0), 0); } catch { liq[t] = 0; } }
 const has = (t) => fs.existsSync(path.join(OUT, t + '.json'));
 let codes = ONLY.length ? ONLY : universe.filter((t, i) => ALL || core.has(t) || i % ROTATE === day % ROTATE || !has(t));
+// chỉ giữ các mã thanh khoản cao (mã ít giao dịch gần như không ai tra cứu, bỏ để tiết kiệm thời gian)
+const TOP = +(process.env.HS_TOP || 500);
+const keep = new Set([...universe].sort((a, b) => liq[b] - liq[a]).slice(0, TOP).concat([...core]));
+if (!ONLY.length) codes = codes.filter((t) => keep.has(t));
 codes.sort((a, b) => (core.has(b) - core.has(a)) || (has(a) - has(b)) || (liq[b] - liq[a]));
 console.log(`hồ sơ: ${codes.length}/${universe.length} mã`);
 let ok = 0, bad = 0, i = 0;
