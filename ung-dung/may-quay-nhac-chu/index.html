@@ -63,8 +63,14 @@ h1{font-size:22px;margin:0 0 4px;line-height:1.2}
 .meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,#34D399 0 60%,#FBBF24 60% 85%,#EF4444 85%)}
 .info{position:absolute;left:28px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px;display:none}
 .info.show{display:block}
+.prompt .w{transition:opacity .45s,color .25s}
+.prompt.hl .w{display:inline-block;padding:0 .09em;transform-origin:50% 75%;transition:opacity .45s,color .25s,transform .25s cubic-bezier(.3,1.6,.5,1),text-shadow .25s}
 .prompt .w.done{opacity:.4}
 .prompt .w.now{color:#22D3EE}
+.prompt.hl .w.now,.prompt.hl .w.ln{color:#22D3EE;transform:scale(1.1);text-shadow:0 0 .45em rgba(34,211,238,.6)}
+.prompt.hl .w.pop{animation:wpop .6s ease-out forwards}
+@keyframes wpop{0%{opacity:1;color:#FDE68A;transform:scale(1.22);text-shadow:0 0 .6em rgba(251,191,36,.85)}55%{opacity:1;color:#FBBF24;transform:scale(1.08);text-shadow:0 0 .35em rgba(251,191,36,.5)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.prompt.hl .w.now,.prompt.hl .w.ln{transform:none}.prompt.hl .w.pop{animation:none}}
 .fxbtn{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 12px;border-radius:999px;background:rgba(10,14,28,.65);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:600}
 .fxbtn.on{background:#0E7490;border-color:#0E7490}
 .fxp{position:absolute;left:8px;right:8px;bottom:58px;background:rgba(10,14,28,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px 12px;display:none;color:#fff}
@@ -171,8 +177,8 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
       <label for="rFs">Cỡ chữ <b id="vFs"></b></label><input type="range" id="rFs" min="18" max="64" value="32">
       <label for="rLn">Vị trí vạch xanh <b id="vLn"></b></label><input type="range" id="rLn" min="5" max="90" value="34">
       <label for="rPh">Chiều cao vùng chữ <b id="vPh"></b></label><input type="range" id="rPh" min="20" max="80" value="42">
-      <div class="row" style="margin-top:10px"><button id="bAuto" class="on">Tự chạy khi quay</button><button id="bShow" class="on">Hiện chữ</button></div>
-      <p class="note">Đọc ngay vạch xanh để mắt luôn gần camera. Có thể kéo nút ⇕ trên khung hình để dời vạch. Chữ chỉ hiện trên màn hình, video xuất ra không có chữ. Kịch bản và cài đặt được lưu trên máy này.</p>
+      <div class="row" style="margin-top:10px"><button id="bAuto" class="on">Tự chạy khi quay</button><button id="bShow" class="on">Hiện chữ</button><button id="bHl" class="on">Hiệu ứng chữ đang đọc</button></div>
+      <p class="note">Đọc ngay vạch xanh để mắt luôn gần camera. Hiệu ứng chữ đang đọc: chữ trên vạch xanh sáng màu và phóng to; khi chạy theo giọng nói, từ vừa đọc loé vàng rồi mờ dần. Có thể kéo nút ⇕ trên khung hình để dời vạch. Chữ chỉ hiện trên màn hình, video xuất ra không có chữ. Kịch bản và cài đặt được lưu trên máy này.</p>
     </section>
 
     <section class="card out" id="out" hidden>
@@ -195,9 +201,9 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
 {
 const $=id=>document.getElementById(id);
 const stage=$('stage'),view=$('view'),src=$('src'),ptxt=$('ptxt'),prompt=$('prompt'),sc=$('script');
-const S={v:true,q:1080,fps:30,mirror:true,cd:true,auto:true,meter:true,fx:true,facing:'user',mode:'auto'};
+const S={v:true,q:1080,fps:30,mirror:true,cd:true,auto:true,meter:true,fx:true,hl:true,facing:'user',mode:'auto'};
 let stream=null,rec=null,chunks=[],tick=null,playing=false,offset=0,lastT=0,dlUrl=null;
-let spans=[],words=[],cur=0,rcg=null,listening=false;
+let spans=[],words=[],cur=0,rcg=null,listening=false,lnTop=null,prevCur=0;
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'');
 let recMs=0,segStart=0,paused=false,wake=null,audioCtx=null,analyser=null,abuf=null;
 
@@ -230,7 +236,7 @@ function buildWords(){
   const sp=document.createElement('span');sp.className='w';sp.textContent=tok;frag.appendChild(sp);
   spans.push(sp);words.push(norm(tok));
  }
- ptxt.appendChild(frag);cur=0;
+ ptxt.appendChild(frag);cur=0;prevCur=0;lnTop=null;
 }
 sc.addEventListener('input',syncUI);
 for(const k of['rSp','rFs','rBr','rCo','rWa','rSm','rLn','rPh'])$(k).addEventListener('input',syncUI);
@@ -245,7 +251,7 @@ for(const k of['rSp','rFs','rBr','rCo','rWa','rSm','rLn','rPh'])$(k).addEventLis
 const on=(id,v)=>$(id).classList.toggle('on',!!v);
 function syncButtons(){
  on('fV',S.v);on('fH',!S.v);on('q1080',S.q===1080);on('q720',S.q===720);on('f30',S.fps===30);on('f60',S.fps===60);
- on('mAuto',S.mode==='auto');on('mVoice',S.mode==='voice');on('oFx',S.fx);on('bCd',S.cd);on('bAuto',S.auto);on('bMeter',S.meter);on('bFx',S.fx);on('bMir',S.mirror);
+ on('mAuto',S.mode==='auto');on('mVoice',S.mode==='voice');on('oFx',S.fx);on('bCd',S.cd);on('bAuto',S.auto);on('bMeter',S.meter);on('bFx',S.fx);on('bMir',S.mirror);on('bHl',S.hl);prompt.classList.toggle('hl',!!S.hl);if(!S.hl)lnMark(-1);
  stage.classList.toggle('v',S.v);stage.classList.toggle('h',!S.v);stage.classList.toggle('mir',S.mirror);
  $('fx').toggleAttribute('data-off',!S.fx);$('meter').classList.toggle('show',S.meter&&!!stream);
  const br=bitrate();$('qNote').textContent='Ghi hình '+(S.q===1080?'1920×1080':'1280×720')+(S.v?' (dọc)':' (ngang)')+', '+S.fps+' khung/giây, khoảng '+(br/1e6)+' Mbps (~'+Math.round(br/8/1e6*60)+' MB mỗi phút).';
@@ -260,7 +266,7 @@ $('fV').onclick=()=>setOpt('v',true,true);$('fH').onclick=()=>setOpt('v',false,t
 $('q1080').onclick=()=>setOpt('q',1080,true);$('q720').onclick=()=>setOpt('q',720,true);
 $('f30').onclick=()=>setOpt('fps',30,true);$('f60').onclick=()=>setOpt('fps',60,true);
 $('bCd').onclick=()=>{S.cd=!S.cd;syncButtons()};$('bAuto').onclick=()=>{S.auto=!S.auto;syncButtons()};
-$('bMeter').onclick=()=>{S.meter=!S.meter;syncButtons()};$('bFx').onclick=()=>{S.fx=!S.fx;syncButtons()};
+$('bMeter').onclick=()=>{S.meter=!S.meter;syncButtons()};$('bHl').onclick=()=>{S.hl=!S.hl;syncButtons()};$('bFx').onclick=()=>{S.fx=!S.fx;syncButtons()};
 $('bMir').onclick=()=>{S.mirror=!S.mirror;syncButtons()};
 $('bGrid').onclick=e=>{const g=$('grid').classList.toggle('show');on('bGrid',g)};
 $('bShow').onclick=()=>{const h=prompt.classList.toggle('hide');on('bShow',!h)};
@@ -389,6 +395,7 @@ function loop(t){
  if(S.mode==='voice'){const sp=spans[Math.max(0,cur-1)];const tgt=sp&&cur>0?sp.offsetTop:0;offset+=(tgt-offset)*Math.min(1,dt*5)}
  else if(playing){offset+=dt*(+$('rSp').value)}
  lastT=t;
+ if(S.hl&&S.mode==='auto'&&(playing||offset>0))lnMark(offset);else if(lnTop!==null)lnMark(-1);
  ptxt.style.transform='translateY('+(prompt.clientHeight*$('rLn').value/100-offset)+'px)';
  if(S.mode==='auto'&&playing&&offset>ptxt.scrollHeight){setPlay(false)}
  requestAnimationFrame(loop);
@@ -405,7 +412,16 @@ $('bTop').onclick=()=>{offset=0;cur=0;markDone();setPlay(false)};
 function setMode(m){if(m===S.mode)return;setPlay(false);if(m==='voice'&&!SR){$('vNote').textContent='Trình duyệt này chưa hỗ trợ nhận giọng nói. Dùng Chrome (máy tính, Android) hoặc Safari (iPhone) bản mới.';return}S.mode=m;syncButtons();updPlay();markDone();
  $('vNote').textContent=m==='voice'?'Chữ đi theo câu bạn đọc. Trình duyệt dùng dịch vụ nhận giọng nói của Google (Chrome) hoặc Apple (Safari), cần có mạng.':''}
 $('mAuto').onclick=()=>setMode('auto');$('mVoice').onclick=()=>setMode('voice');
-function markDone(){const v=S.mode==='voice';spans.forEach((sp,i)=>{sp.classList.toggle('done',v&&i<cur);sp.classList.toggle('now',v&&i===cur)})}
+function markDone(){const v=S.mode==='voice';
+ if(v&&S.hl&&cur>prevCur&&cur-prevCur<=12){for(let i=prevCur,k=0;i<cur;i++,k++){const sp=spans[i];if(!sp)continue;sp.classList.remove('pop');void sp.offsetWidth;sp.style.animationDelay=(k*70)+'ms';sp.classList.add('pop')}}
+ prevCur=cur;
+ spans.forEach((sp,i)=>{sp.classList.toggle('done',v&&i<cur);sp.classList.toggle('now',v&&i===cur);if(!v)sp.classList.remove('pop')})}
+/* chạy đều: tô sáng và phóng to dòng chữ đang nằm trên vạch xanh */
+function lnMark(y){
+ if(y<0){if(lnTop!==null){spans.forEach(sp=>sp.classList.remove('ln'));lnTop=null}return}
+ let t=null;for(const sp of spans){const a=sp.offsetTop;if(a<=y&&a+sp.offsetHeight>y){t=a;break}if(a>y)break}
+ if(t===lnTop)return;lnTop=t;
+ spans.forEach(sp=>sp.classList.toggle('ln',t!==null&&sp.offsetTop===t))}
 function match(text){
  const heard=text.split(/\s+/).map(norm).filter(Boolean);if(!heard.length||!words.length)return;
  const tail=heard.slice(-4),n=tail.length;let best=-1,bestScore=0;
