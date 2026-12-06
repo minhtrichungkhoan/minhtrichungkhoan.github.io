@@ -56,8 +56,22 @@ h1{font-size:22px;margin:0 0 4px;line-height:1.2}
 .meter{position:absolute;left:10px;bottom:10px;width:10px;height:90px;background:rgba(0,0,0,.45);border-radius:6px;overflow:hidden;display:none}
 .meter.show{display:block}
 .meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,#34D399 0 60%,#FBBF24 60% 85%,#EF4444 85%)}
-.info{position:absolute;right:10px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px;display:none}
+.info{position:absolute;left:28px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px;display:none}
 .info.show{display:block}
+.prompt .w.done{opacity:.4}
+.prompt .w.now{color:#22D3EE}
+.fxbtn{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 12px;border-radius:999px;background:rgba(10,14,28,.65);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:600}
+.fxbtn.on{background:#0E7490;border-color:#0E7490}
+.fxp{position:absolute;left:8px;right:8px;bottom:58px;background:rgba(10,14,28,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px 12px;display:none;color:#fff}
+.fxp.show{display:block}
+.fxp .hd{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:2px}
+.fxp .hd button{min-height:36px;padding:0 10px;white-space:nowrap;font-size:14px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
+.fxp .hd button.on{background:#0E7490;border-color:#0E7490}
+.fxp label{color:#dbe4f0;margin:4px 0 0;font-size:13px}
+.fxp label b{color:#fff}
+.fxp input[type=range]{min-height:28px}
+.vh{font-size:12px;color:#cfe;position:absolute;left:0;right:0;top:6px;text-align:center;display:none}
+.vh.show{display:block}
 .count{position:absolute;inset:0;display:none;place-items:center;font-size:120px;font-weight:800;color:#fff;text-shadow:0 4px 20px #000}
 .count.show{display:grid}
 .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
@@ -75,11 +89,19 @@ kbd{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:
       <canvas id="view"></canvas>
       <div class="grid" id="grid"></div>
       <div class="msg" id="msg">Bấm <b>&nbsp;Bật camera&nbsp;</b> và cho phép dùng camera, micro.</div>
-      <div class="prompt" id="prompt"><div class="txt" id="ptxt"></div></div>
+      <div class="prompt" id="prompt"><div class="txt" id="ptxt"></div><div class="vh" id="vh">🎙 Đang nghe giọng để chạy chữ</div></div>
       <div class="badge" id="badge">● 00:00</div>
       <div class="meter" id="meter" title="Độ to micro"><i id="lvl"></i></div>
       <div class="info" id="info"></div>
       <div class="count" id="count">3</div>
+      <button class="fxbtn" id="bFxOpen" type="button" aria-expanded="false" aria-controls="fxp">✨ Làm đẹp</button>
+      <div class="fxp" id="fxp" role="dialog" aria-label="Chỉnh làm đẹp">
+        <div class="hd"><button id="oFx" type="button" class="on">Áp dụng</button><button id="oHold" type="button" title="Giữ để xem ảnh gốc">Xem gốc</button><button id="oReset" type="button">Đặt lại</button><button id="oClose" type="button" aria-label="Đóng">✕</button></div>
+        <label for="oBr">Độ sáng <b id="ovBr"></b></label><input type="range" id="oBr" min="-30" max="30">
+        <label for="oCo">Tương phản <b id="ovCo"></b></label><input type="range" id="oCo" min="-30" max="30">
+        <label for="oWa">Tông ấm <b id="ovWa"></b></label><input type="range" id="oWa" min="-30" max="30">
+        <label for="oSm">Làm mịn da <b id="ovSm"></b></label><input type="range" id="oSm" min="0" max="100">
+      </div>
     </div>
     <div class="bar">
       <button id="bCam">Bật camera</button>
@@ -138,10 +160,12 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
     <section class="card">
       <h2>3. Kịch bản nhắc chữ</h2>
       <textarea id="script" placeholder="Dán kịch bản vào đây…"></textarea>
+      <div class="row" style="margin-top:10px"><button id="mAuto" class="on">Chạy đều theo tốc độ</button><button id="mVoice">Chạy theo giọng nói</button></div>
+      <p class="note" id="vNote"></p>
       <label for="rSp">Tốc độ chữ <b id="vSp"></b></label><input type="range" id="rSp" min="5" max="120" value="35">
       <label for="rFs">Cỡ chữ <b id="vFs"></b></label><input type="range" id="rFs" min="18" max="64" value="32">
       <div class="row" style="margin-top:10px"><button id="bAuto" class="on">Tự chạy khi quay</button><button id="bShow" class="on">Hiện chữ</button></div>
-      <p class="note">Đọc ngay vạch xanh để mắt luôn gần camera. Kịch bản và cài đặt được lưu trên máy này.</p>
+      <p class="note">Đọc ngay vạch xanh để mắt luôn gần camera. Chữ chỉ hiện trên màn hình, video xuất ra không có chữ. Kịch bản và cài đặt được lưu trên máy này.</p>
     </section>
 
     <section class="card out" id="out" hidden>
@@ -164,8 +188,10 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
 {
 const $=id=>document.getElementById(id);
 const stage=$('stage'),view=$('view'),src=$('src'),ptxt=$('ptxt'),prompt=$('prompt'),sc=$('script');
-const S={v:true,q:1080,fps:30,mirror:true,cd:true,auto:true,meter:true,fx:true,facing:'user'};
+const S={v:true,q:1080,fps:30,mirror:true,cd:true,auto:true,meter:true,fx:true,facing:'user',mode:'auto'};
 let stream=null,rec=null,chunks=[],tick=null,playing=false,offset=0,lastT=0,dlUrl=null;
+let spans=[],words=[],cur=0,rcg=null,listening=false;
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'');
 let recMs=0,segStart=0,paused=false,wake=null,audioCtx=null,analyser=null,abuf=null;
 
 /* ---------- lưu cài đặt ---------- */
@@ -175,13 +201,28 @@ sc.value=store.get('script',sample);
 for(const k of['rSp','rFs','rBr','rCo','rWa','rSm']){const v=store.get(k,null);if(v!==null)$(k).value=v}
 Object.assign(S,store.get('S',{}));
 
+const OV=[['oBr','rBr'],['oCo','rCo'],['oWa','rWa'],['oSm','rSm']];
 const fmtSigned=v=>(v>0?'+':'')+v;
 function syncUI(){
- ptxt.textContent=sc.value;ptxt.style.fontSize=$('rFs').value+'px';
+ buildWords();ptxt.style.fontSize=$('rFs').value+'px';
  $('vFs').textContent=$('rFs').value+'px';$('vSp').textContent=$('rSp').value;
  $('vBr').textContent=fmtSigned(+$('rBr').value);$('vCo').textContent=fmtSigned(+$('rCo').value);
  $('vWa').textContent=fmtSigned(+$('rWa').value);$('vSm').textContent=$('rSm').value+'%';
+ for(const[o,r]of OV){$(o).value=$(r).value;$('ov'+o.slice(1)).textContent=$('v'+r.slice(1)).textContent}
  store.set('script',sc.value);for(const k of['rSp','rFs','rBr','rCo','rWa','rSm'])store.set(k,$(k).value);
+}
+let wordsText='';
+function buildWords(){
+ if(wordsText===sc.value)return;wordsText=sc.value;
+ ptxt.innerHTML='';spans=[];words=[];
+ const frag=document.createDocumentFragment();
+ for(const tok of sc.value.split(/(\s+)/)){
+  if(!tok)continue;
+  if(/^\s+$/.test(tok)){frag.appendChild(document.createTextNode(tok));continue}
+  const sp=document.createElement('span');sp.className='w';sp.textContent=tok;frag.appendChild(sp);
+  spans.push(sp);words.push(norm(tok));
+ }
+ ptxt.appendChild(frag);cur=0;
 }
 sc.addEventListener('input',syncUI);
 for(const k of['rSp','rFs','rBr','rCo','rWa','rSm'])$(k).addEventListener('input',syncUI);
@@ -189,7 +230,7 @@ for(const k of['rSp','rFs','rBr','rCo','rWa','rSm'])$(k).addEventListener('input
 const on=(id,v)=>$(id).classList.toggle('on',!!v);
 function syncButtons(){
  on('fV',S.v);on('fH',!S.v);on('q1080',S.q===1080);on('q720',S.q===720);on('f30',S.fps===30);on('f60',S.fps===60);
- on('bCd',S.cd);on('bAuto',S.auto);on('bMeter',S.meter);on('bFx',S.fx);on('bMir',S.mirror);
+ on('mAuto',S.mode==='auto');on('mVoice',S.mode==='voice');on('oFx',S.fx);on('bCd',S.cd);on('bAuto',S.auto);on('bMeter',S.meter);on('bFx',S.fx);on('bMir',S.mirror);
  stage.classList.toggle('v',S.v);stage.classList.toggle('h',!S.v);stage.classList.toggle('mir',S.mirror);
  $('fx').toggleAttribute('data-off',!S.fx);$('meter').classList.toggle('show',S.meter&&!!stream);
  const br=bitrate();$('qNote').textContent='Ghi hình '+(S.q===1080?'1920×1080':'1280×720')+(S.v?' (dọc)':' (ngang)')+', '+S.fps+' khung/giây, khoảng '+(br/1e6)+' Mbps (~'+Math.round(br/8/1e6*60)+' MB mỗi phút).';
@@ -208,6 +249,13 @@ $('bMeter').onclick=()=>{S.meter=!S.meter;syncButtons()};$('bFx').onclick=()=>{S
 $('bMir').onclick=()=>{S.mirror=!S.mirror;syncButtons()};
 $('bGrid').onclick=e=>{const g=$('grid').classList.toggle('show');on('bGrid',g)};
 $('bShow').onclick=()=>{const h=prompt.classList.toggle('hide');on('bShow',!h)};
+for(const[o,r]of OV)$(o).addEventListener('input',()=>{$(r).value=$(o).value;syncUI()});
+$('bFxOpen').onclick=()=>{const v=$('fxp').classList.toggle('show');on('bFxOpen',v);$('bFxOpen').setAttribute('aria-expanded',v)};
+$('oClose').onclick=()=>{$('fxp').classList.remove('show');on('bFxOpen',false);$('bFxOpen').setAttribute('aria-expanded',false)};
+$('oFx').onclick=()=>{S.fx=!S.fx;syncButtons()};
+$('oReset').onclick=()=>$('bFxReset').click();
+let hold=false;$('oHold').addEventListener('contextmenu',e=>e.preventDefault());const hOn=e=>{e.preventDefault();hold=true},hOff=()=>{hold=false};
+$('oHold').addEventListener('pointerdown',hOn);for(const ev of['pointerup','pointerleave','pointercancel'])$('oHold').addEventListener(ev,hOff);
 $('bFxReset').onclick=()=>{$('rBr').value=6;$('rCo').value=4;$('rWa').value=6;$('rSm').value=35;syncUI()};
 
 /* ---------- WebGL: cắt khung + làm đẹp ---------- */
@@ -263,7 +311,7 @@ function render(){
   const s=Math.max(W/vw,H/vh),cw=W/s/vw,ch=H/s/vh;
   gl.uniform4f(U.cr,(1-cw)/2,(1-ch)/2,cw,ch);
   gl.uniform2f(U.px,1/vw,1/vh);
-  const f=S.fx;
+  const f=S.fx&&!hold;
   gl.uniform1f(U.br,f?$('rBr').value/300:0);gl.uniform1f(U.co,f?$('rCo').value/100:0);
   gl.uniform1f(U.wa,f?$('rWa').value/600:0);gl.uniform1f(U.sm,f?$('rSm').value/100:0);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -322,18 +370,46 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- vòng vẽ ---------- */
 function loop(t){
  render();meterTick();
- if(playing){const dt=lastT?(t-lastT)/1000:0;offset+=Math.min(dt,.1)*(+$('rSp').value)}
+ const dt=lastT?Math.min((t-lastT)/1000,.1):0;
+ if(S.mode==='voice'){const sp=spans[Math.max(0,cur-1)];const tgt=sp&&cur>0?sp.offsetTop:0;offset+=(tgt-offset)*Math.min(1,dt*5)}
+ else if(playing){offset+=dt*(+$('rSp').value)}
  lastT=t;
  ptxt.style.transform='translateY('+(prompt.clientHeight*.34-offset)+'px)';
- if(playing&&offset>ptxt.scrollHeight){playing=false;updPlay()}
+ if(S.mode==='auto'&&playing&&offset>ptxt.scrollHeight){setPlay(false)}
  requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
 /* ---------- chữ nhắc ---------- */
-const updPlay=()=>{$('bPlay').textContent=playing?'⏸ Dừng chữ':'▶ Chạy chữ'};
-const togglePlay=()=>{playing=!playing;updPlay()};
-$('bPlay').onclick=togglePlay;$('bTop').onclick=()=>{offset=0;playing=false;updPlay()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const updPlay=()=>{$('bPlay').textContent=playing?(S.mode==='voice'?'⏸ Dừng nghe':'⏸ Dừng chữ'):(S.mode==='voice'?'🎙 Chạy theo giọng':'▶ Chạy chữ');$('vh').classList.toggle('show',playing&&S.mode==='voice')};
+function setPlay(v){playing=v;if(S.mode==='voice'){v?listenStart():listenStop()}updPlay()}
+const togglePlay=()=>setPlay(!playing);
+$('bPlay').onclick=togglePlay;
+$('bTop').onclick=()=>{offset=0;cur=0;markDone();setPlay(false)};
+function setMode(m){if(m===S.mode)return;setPlay(false);if(m==='voice'&&!SR){$('vNote').textContent='Trình duyệt này chưa hỗ trợ nhận giọng nói. Dùng Chrome (máy tính, Android) hoặc Safari (iPhone) bản mới.';return}S.mode=m;syncButtons();updPlay();
+ $('vNote').textContent=m==='voice'?'Chữ đi theo câu bạn đọc. Trình duyệt dùng dịch vụ nhận giọng nói của Google (Chrome) hoặc Apple (Safari), cần có mạng.':''}
+$('mAuto').onclick=()=>setMode('auto');$('mVoice').onclick=()=>setMode('voice');
+function markDone(){spans.forEach((sp,i)=>{sp.classList.toggle('done',i<cur);sp.classList.toggle('now',i===cur)})}
+function match(text){
+ const heard=text.split(/\s+/).map(norm).filter(Boolean);if(!heard.length||!words.length)return;
+ const tail=heard.slice(-4),n=tail.length;let best=-1,bestScore=0;
+ const lo=Math.max(0,cur-3),hi=Math.min(words.length,cur+40);
+ for(let j=lo;j<hi;j++){let sc=0;for(let k=0;k<n;k++){const wi=j-(n-1-k);if(wi>=0&&words[wi]===tail[k])sc+=1+k*.25}
+  if(sc>bestScore||(sc===bestScore&&sc>0&&Math.abs(j-cur)<Math.abs(best-cur))){bestScore=sc;best=j}}
+ const need=n>=3?2:1;
+ if(best>=0&&bestScore>=need&&best+1>=cur){cur=best+1;markDone()}
+}
+function listenStart(){
+ if(!SR||listening)return;
+ try{rcg=new SR();rcg.lang='vi-VN';rcg.continuous=true;rcg.interimResults=true;rcg.maxAlternatives=1;
+  rcg.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';match(t)};
+  rcg.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){listening=false;playing=false;updPlay();$('vNote').textContent='Không bật được nhận giọng nói ('+e.error+'). Kiểm tra quyền micro hoặc dùng chế độ chạy đều.'}};
+  rcg.onend=()=>{if(listening){try{rcg.start()}catch(err){}}};
+  listening=true;rcg.start();
+ }catch(e){listening=false}
+}
+function listenStop(){listening=false;try{rcg&&rcg.stop()}catch(e){}}
 
 /* ---------- quay ---------- */
 const pickType=()=>['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||'';
@@ -353,19 +429,19 @@ async function startRec(){
  $('badge').classList.add('show');$('badge').classList.remove('pause');
  tick=setInterval(()=>{$('badge').textContent=(paused?'⏸ ':'● ')+fmtT(elapsed())},250);
  $('bRec').textContent='⏹ Dừng quay';$('bPause').disabled=false;lockable.forEach(id=>$(id).disabled=true);
- if(S.auto){offset=0;playing=true;updPlay()}
+ if(S.auto){offset=0;cur=0;markDone();setPlay(true)}
  keepAwake();
 }
 function togglePause(){
  if(!rec)return;
- if(!paused){rec.pause();recMs+=Date.now()-segStart;paused=true;playing=false;$('bPause').textContent='▶ Quay tiếp';$('badge').classList.add('pause')}
- else{rec.resume();segStart=Date.now();paused=false;if(S.auto)playing=true;$('bPause').textContent='⏸ Tạm dừng';$('badge').classList.remove('pause')}
+ if(!paused){rec.pause();recMs+=Date.now()-segStart;paused=true;setPlay(false);$('bPause').textContent='▶ Quay tiếp';$('badge').classList.add('pause')}
+ else{rec.resume();segStart=Date.now();paused=false;if(S.auto)setPlay(true);$('bPause').textContent='⏸ Tạm dừng';$('badge').classList.remove('pause')}
  updPlay();
 }
 function stopRec(){if(rec&&rec.state!=='inactive'){if(!paused)recMs+=Date.now()-segStart;paused=false;rec.stop()}}
 function finish(){
  clearInterval(tick);$('badge').classList.remove('show','pause');
- const type=(rec.mimeType||'video/webm').split(';')[0];rec=null;playing=false;updPlay();
+ const type=(rec.mimeType||'video/webm').split(';')[0];rec=null;setPlay(false);
  $('bRec').textContent='⏺ Quay';$('bPause').disabled=true;$('bPause').textContent='⏸ Tạm dừng';lockable.forEach(id=>$(id).disabled=false);
  const blob=new Blob(chunks,{type});if(dlUrl)URL.revokeObjectURL(dlUrl);dlUrl=URL.createObjectURL(blob);
  const ext=type.includes('mp4')?'mp4':'webm',d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -388,7 +464,8 @@ document.addEventListener('keydown',e=>{
  else if(k==='ArrowDown'){e.preventDefault();$('rSp').value=+$('rSp').value-5;syncUI()}
 });
 
-syncUI();syncButtons();
+if(!SR&&S.mode==='voice')S.mode='auto';
+syncUI();syncButtons();updPlay();
 }
 </script>
 </body>
