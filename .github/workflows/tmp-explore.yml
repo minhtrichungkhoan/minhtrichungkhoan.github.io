@@ -1,0 +1,16 @@
+name: Tam - kham pha du lieu
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  x:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm install --no-save --ignore-scripts vnstock-js
+      - run: node scripts/tmp/explore.mjs
