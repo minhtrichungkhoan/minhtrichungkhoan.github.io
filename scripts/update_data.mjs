@@ -568,16 +568,21 @@ async function main() {
     const dates = [...cnt.entries()].filter(([, c]) => c >= Math.max(1, seen / 2)).map(([t]) => t).sort().slice(-21);
     if (dates.length >= 6) {
       const D = dates.length - 1, sec = {}; let frFromMin = null;
+      // dùng chung 20 ngành của bản đồ ngành; tổng toàn thị trường tính trên mọi mã
+      const SECOF = new Map(SECTOR_MAP.flatMap(([n, cs]) => cs.map((c) => [c, n])));
+      const ALL = Array(dates.length).fill(0);
       for (const fn of fs.readdirSync(pxDir)) {
         const d = readJ(path.join(pxDir, fn), null);
         if (!d || !d.s || !d.bars || d.s.length !== 3) continue;
-        const ind = d.ind || ({ bank: 'Ngân hàng', sec: 'Chứng khoán' })[d.g]; if (!ind) continue;
+        const ind = SECOF.get(d.s);
         const bm = new Map(d.bars.slice(-40).map((b) => [b[0], b]));
         const val = dates.map((t) => { const b = bm.get(t); return b ? b[4] * b[5] : 0; });
         const cl = dates.map((t) => bm.get(t)?.[4] ?? null);
         if (!cl[D]) continue;
         const avg = val.slice(0, D).reduce((x, y) => x + y, 0) / D;
         if (avg <= 0 && val[D] <= 0) continue;
+        val.forEach((v, i) => (ALL[i] += v));
+        if (!ind) continue;
         const ret = (k) => (cl[D - k] ? cl[D] / cl[D - k] - 1 : null);
         const fm = knSym?.[d.s] ? new Map([...knSym[d.s]].map(([t, v]) => [t, v * 1e6])) : new Map((d.fr || []).map((x) => [x[0], x[1]])); // khối ngoại ròng (đồng)
         const S = (sec[ind] ||= { name: ind, n: 0, val: Array(dates.length).fill(0), w: 0, r1: 0, r5: 0, r20: 0, w5: 0, w20: 0, f1: 0, f5: 0, f20: 0, rY: 0, wY: 0, fY: 0, top: [] });
@@ -594,7 +599,7 @@ async function main() {
         if (prevY && prevY[4]) { S.rY += (cl[D] / prevY[4] - 1) * w; S.wY += w; }
         S.top.push({ s: d.s, v: val[D], c: ret(1) != null ? ret(1) * 100 : null });
       }
-      const B = 1e9, tot = Object.values(sec).reduce((x, S) => x + S.val[D], 0) || 1;
+      const B = 1e9, tot = ALL[D] || 1, totAvg = ALL.slice(0, D).reduce((x, y) => x + y, 0) / D;
       const out = Object.values(sec).filter((S) => S.n >= 1).map((S) => {
         const avg = S.val.slice(0, D).reduce((x, y) => x + y, 0) / D;
         return {
@@ -604,7 +609,7 @@ async function main() {
           top: S.top.sort((a, b) => b.v - a.v).slice(0, 5).map((x) => ({ s: x.s, v: Math.round(x.v / B * 10) / 10, c: x.c != null ? Math.round(x.c * 100) / 100 : null })),
         };
       }).sort((a, b) => b.v - a.v);
-      fs.writeFileSync(path.join(root, 'sectors.json'), JSON.stringify({ updated, date: dates[D], dates, total: tot / B, hasForeign: !!knSym, mkt: (() => {
+      fs.writeFileSync(path.join(root, 'sectors.json'), JSON.stringify({ updated, date: dates[D], dates, total: tot / B, avg: totAvg / B, sys: 20, hasForeign: !!knSym, mkt: (() => {
         const fj = readJ(path.join(root, 'foreign.json'), null); if (!fj?.rows?.length) return null;
         const r = fj.rows, sum = (k) => r.slice(-k).reduce((a, x) => a + x[1], 0) / B;
         return { date: r.at(-1)[0], from: fj.from, f1: r.at(-1)[1] / B, f5: sum(5), f20: sum(20), fY: sum(r.length), spark: r.slice(-20).map((x) => Math.round(x[1] / B)) };
