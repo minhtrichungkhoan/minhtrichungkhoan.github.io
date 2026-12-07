@@ -1099,9 +1099,8 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       <div class="kn-ch"><h4 id="knChT">Mua/bán ròng từng phiên (tỷ đồng)</h4><div class="kn-bars" id="knBars" role="img" aria-label="Biểu đồ giá trị mua bán ròng của khối ngoại từng phiên"></div><div class="kn-ax" id="knAx"></div><p class="kn-tip" id="knTip">Rê chuột hoặc chạm vào cột để xem số liệu từng phiên.</p></div>
       <div class="kn-cols"><div><h4 class="up" id="knBuyT">Top mua ròng</h4><div id="knBuy"></div></div><div><h4 class="dn" id="knSellT">Top bán ròng</h4><div id="knSell"></div></div></div>
       <div class="kn-sec" id="knSecBox" hidden><h4 id="knSecT">Khối ngoại theo ngành</h4><div id="knSec"></div></div>
-      <p class="sf-note" id="knNote"></p>
     </div>
-    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. Khối ngoại là số liệu mua/bán ròng của toàn thị trường (HOSE, HNX, UPCoM), lũy kế từ ngày bắt đầu có số liệu. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất.</p>
+    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất.</p>
   </div>
 </section>
 
@@ -1825,10 +1824,7 @@ if('IntersectionObserver' in window){
    const M=j.mkt;
    const chips=()=>{const fvv=v=>v==null?'–':`<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${Math.abs(v)>=1?v.toLocaleString('vi-VN',{maximumFractionDigits:0}):v.toFixed(1)}<small class="u">tỷ</small></span>`;
      const up=j.sectors.filter(x=>(x.ratio||0)>=1.2).length;
-     const note=(M&&M.from)?` (từ ${M.from.slice(8,10)}/${M.from.slice(5,7)})`:'';
-     const fb=M&&M.spark?`<span class="fbars">${(()=>{const mx=Math.max(...M.spark.map(Math.abs))||1;return M.spark.map(v=>`<i class="${v>=0?'p':'n'}" style="height:${Math.max(2,Math.abs(v)/mx*22)}px"></i>`).join('')})()}</span>`:'';
      document.getElementById('sfChips').innerHTML=`<div class="sf-chip card"><small>Giá trị giao dịch · ${String(j.date).split('-').reverse().join('/')}</small><b>${fT(j.total)}</b></div>`
-      +(M?`<div class="sf-chip card"><small>Khối ngoại ròng ${per==='Y'?'1 phiên':perTxt()} · toàn thị trường</small><b>${fvv(M['f'+(per==='Y'?1:per)])}</b>${fb}</div><div class="sf-chip card"><small>Khối ngoại lũy kế${note}</small><b>${fvv(M.fY)}</b></div>`:'')
       +`<div class="sf-chip card"><small>Ngành dòng tiền tăng mạnh</small><b>${up}/${j.sectors.length}</b></div>`;};
    chips();
    draw();
@@ -1859,7 +1855,7 @@ if('IntersectionObserver' in window){
    const miss=P.miss||[];
    $k('knPer').innerHTML=(n===1?`Phiên <b>${dmy(P.to)}</b>`:`<b>${n} phiên</b> từ ${dmy(P.from)} đến ${dmy(P.to)}`)
      +(miss.length?` · <em>thiếu số liệu ${miss.length} phiên (${miss.map(dm).join(', ')}), không tính vào tổng</em>`:'')
-     +(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'');
+     +(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'')+(K.cumTxt||'');
    const ex=['HOSE','HNX','UPCoM'];
    $k('knChips').innerHTML=cell('Giá trị mua',nf(P.buy),'')+cell('Giá trị bán',nf(P.sell),'')
      +cell('Mua/bán ròng',(P.net>0?'+':'')+nf(P.net),P.net>=0?'up':'dn')
@@ -1887,7 +1883,7 @@ if('IntersectionObserver' in window){
  Promise.all([fetch('data/khoi-ngoai.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null),fetch('data/sectors.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,sc])=>{
    if(!j||!j.per||!j.days||!j.days.length)return;K=j;SC=sc;
    const box=$k('knBox');box.hidden=false;const sec=$k('dong-tien');if(sec)sec.hidden=false;
-   $k('knNote').textContent=`Số liệu khối ngoại lấy từ bảng giá cuối phiên (VietCap, qua thư viện vnstock-js), giá trị = khối lượng × giá bình quân, cập nhật ${j.updated}. Có số liệu từ ${dmy(j.from)}; ${j.missAll?`còn thiếu ${j.missAll}/${j.nAll} phiên (cột gạch xám trên biểu đồ)`:'đủ tất cả các phiên'}. Lũy kế từ ${dmy(j.from)}: ${j.cum>0?'mua':'bán'} ròng ${nf(Math.abs(j.cum))} tỷ đồng. Số liệu có thể chênh nhẹ với số công bố của sở giao dịch, nhất là phiên có giao dịch thỏa thuận lớn. Bấm vào mã để xem chi tiết.`;
+   const cumTxt=` · Lũy kế từ ${dmy(j.from)}: ${j.cum>=0?'mua':'bán'} ròng <b class="${j.cum>=0?'up':'dn'}">${nf(Math.abs(j.cum))} tỷ</b>`;K.cumTxt=cumTxt;
    draw();
    $k('knSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.n;document.querySelectorAll('#knSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()};
    $k('knBars').addEventListener('mouseover',tip);$k('knBars').addEventListener('click',tip);
