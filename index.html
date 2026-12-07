@@ -1875,7 +1875,7 @@ if('IntersectionObserver' in window){
    // theo ngành (từ dữ liệu dòng tiền ngành)
    if(SC&&SC.hasForeign&&n!=='Y'){const L=SC.sectors.map(x=>({nm:x.name,v:x['f'+n]})).filter(x=>x.v!=null&&Math.abs(x.v)>=0.05).sort((a,b)=>b.v-a.v);
      const m2=Math.max(...L.map(x=>Math.abs(x.v)),1);
-     $k('knSecBox').hidden=!L.length;$k('knSecT').textContent=`Khối ngoại ròng theo ngành, ${n===1?'phiên '+dm(SC.date):n+' phiên'} (tỷ đồng, ${SC.sectors.length} ngành, mã thuộc bản đồ ngành)`;
+     $k('knSecBox').hidden=!L.length;$k('knSecT').textContent=`Khối ngoại ròng theo ngành, ${n===1?'phiên '+dm(SC.date):n+' phiên'} (tỷ đồng, ${SC.sectors.length} ngành như bảng dòng tiền ngành)`;
      $k('knSec').innerHTML=L.map(x=>{const w=Math.abs(x.v)/m2*50;return `<div class="kn-s"><span>${x.nm}</span><div class="dv"><i style="${x.v>=0?`left:50%;width:${w}%;background:#34D399`:`right:50%;width:${w}%;background:#F87171`}"></i></div><span class="v ${x.v>=0?'up':'dn'}">${x.v>0?'+':''}${nf(x.v)}</span></div>`}).join('');}
  };
  const tip=e=>{const c=e.target.closest('#knBars>div');if(!c)return;const d=K.days[+c.dataset.i];
