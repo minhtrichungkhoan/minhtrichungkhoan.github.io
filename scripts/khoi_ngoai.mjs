@@ -39,7 +39,8 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
   const store = readJ(fStore, { v: 1, days: {} });
   const px = readJ(path.join(root, 'px', 'VNINDEX.json'), null);
   const sess = (px?.bars || []).map((b) => b[0]).filter((d) => d >= '2026-01-01');
-  const lastSess = sess.at(-1);
+  let lastSess = sess.at(-1);
+  const now = new Date(Date.now() + 7 * 3600e3), today = now.toISOString().slice(0, 10), wd = now.getUTCDay();
   const log = (debug.khoiNgoai = {});
 
   // 1) phiên hiện tại từ bảng giá (chỉ nhận khi ngày trùng phiên cuối của VN-Index)
@@ -55,7 +56,12 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
       if (f.buyValue - sb[0] > 1e6 || f.sellValue - sb[1] > 1e6) rows.push(['_' + ex, ex, f.buyValue - sb[0], f.sellValue - sb[1]]);
     }
     log.board = { date, rows: rows.length, lastSess };
-    if (date && rows.length > 50 && (!lastSess || date === lastSess)) store.days[date] = dayRec(rows, 'board');
+    // nhận số liệu nếu đúng phiên cuối của VN-Index, hoặc là phiên hôm nay (sau 15h, thứ 2–6) khi giá ngày chưa cập nhật
+    const todayOk = date === today && wd >= 1 && wd <= 5 && now.getUTCHours() >= 15;
+    if (date && rows.length > 50 && (!lastSess || date === lastSess || todayOk)) {
+      store.days[date] = dayRec(rows, 'board');
+      if (todayOk && lastSess && date > lastSess) { sess.push(date); lastSess = date; }
+    }
   } catch (e) { errors.knBoard = String(e.message || e).slice(0, 200); }
 
   // 2) bù phiên còn thiếu từ bản ghi lịch sử (chỉ đọc các tháng gần đây)
@@ -124,5 +130,14 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
   // giữ tệp cũ foreign.json (dùng cho ô tóm tắt khối ngoại): [ngày, ròng (đồng)]
   fs.writeFileSync(path.join(root, 'foreign.json'), JSON.stringify({ from: first, rows: dates.map((d) => [d, EX.reduce((s, e) => s + store.days[d].t[e][0] - store.days[d].t[e][1], 0) * 1e6]) }));
   log.out = { date: out.date, from: first, days: dates.length, miss: out.missAll };
+  // cập nhật luôn ô tóm tắt khối ngoại trong sectors.json (không chờ lượt lấy số liệu buổi tối)
+  try {
+    const fS = path.join(root, 'sectors.json'), sj = readJ(fS, null);
+    if (sj) {
+      const r = dates.map((d) => [d, EX.reduce((s, e) => s + store.days[d].t[e][0] - store.days[d].t[e][1], 0) / 1e3]), sum = (k) => r.slice(-k).reduce((a, x) => a + x[1], 0);
+      sj.mkt = { date: r.at(-1)[0], from: first, f1: r.at(-1)[1], f5: sum(5), f20: sum(20), fY: sum(r.length), spark: r.slice(-20).map((x) => Math.round(x[1])) };
+      fs.writeFileSync(fS, JSON.stringify(sj));
+    }
+  } catch {}
   return symMap;
 }

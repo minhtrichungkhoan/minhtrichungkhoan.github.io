@@ -57,6 +57,13 @@ jobs:
         env:
           HS_MIN: ${{ inputs.mode == 'hs' && '240' || '20' }}
         run: node scripts/hs_data.mjs ${{ inputs.mode == 'hs' && '--all' || '' }}
+      - name: Lay khoi ngoai cuoi phien
+        if: github.event.schedule == '5 8 * * 1-5' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'none')
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --ignore-scripts vnstock-js
+          node scripts/khoi_ngoai_run.mjs
       - name: Lay gia trong phien (DNSE)
         continue-on-error: true
         timeout-minutes: 8
