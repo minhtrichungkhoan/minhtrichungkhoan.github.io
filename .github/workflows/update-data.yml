@@ -2,7 +2,10 @@ name: Cap nhat so lieu tai chinh
 
 on:
   schedule:
-    - cron: "0 11 * * *"
+    # lượt lấy số liệu chính: 15h33 giờ VN thứ 2–6 (đặt lệch phút tròn để GitHub ít chạy trễ)
+    - cron: "33 8 * * 1-5"
+    # cuối tuần: lấy hồ sơ doanh nghiệp xoay vòng (11h07 giờ VN)
+    - cron: "7 4 * * 0,6"
     - cron: "30 1 * * 2-6"
     - cron: "20 13 * * 1-5"
     # giá trong phiên từ DNSE: 9h00–14h45 giờ VN mỗi 15 phút, và 15h05 chốt phiên
@@ -51,7 +54,7 @@ jobs:
         if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5' && github.event.schedule != '5 8 * * 1-5' && inputs.mode != 'hs'
         run: node scripts/update_data.mjs --mode=${{ inputs.mode || ((github.event.schedule == '30 1 * * 2-6' || github.event.schedule == '*/15 2-7 * * 1-5' || github.event.schedule == '5 8 * * 1-5') && 'none') || 'daily' }}
       - name: Lay ho so doanh nghiep
-        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'hs') || github.event.schedule == '0 11 * * *'
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'hs') || github.event.schedule == '20 13 * * 1-5' || github.event.schedule == '7 4 * * 0,6'
         continue-on-error: true
         timeout-minutes: 250
         env:
