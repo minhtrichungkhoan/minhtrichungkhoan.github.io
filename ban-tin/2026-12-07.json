@@ -1,0 +1,277 @@
+{
+"ngay": "07/12/2026",
+"thu": "Thứ Hai",
+"tieu_de": "VN-Index giảm nhẹ **1,75 điểm**, VHM lấy đi 3,56 điểm",
+"phu_de": "VIC, MCH đỡ chỉ số; bảo hiểm, thực phẩm, công nghệ dẫn dắt; khớp lệnh giảm 12%, khối ngoại mua ròng 96,9 tỷ",
+"diem_nhan": [
+"VN-Index giảm --1,75 điểm (−0,11%)-- về **1.657,80**, thấp nhất 1.646,67 trong phiên sáng; VHM (--−3,82%--) lấy đi **3,56 điểm**, VIC và MCH góp ++4,36 điểm++",
+"HOSE ++133 mã tăng++, --186 mã giảm--; 8/19 ngành tăng, bảo hiểm ++1,74%++, thực phẩm & đồ uống ++1,64%++, công nghệ ++1,51%++. Khớp lệnh HOSE **8.016 tỷ**, thấp hơn phiên trước --12%--",
+"Khối ngoại mua ròng ++96,9 tỷ++ toàn thị trường, tập trung HPG (**+76,5 tỷ**) và FPT (**+70,3 tỷ**); bán ròng FUEVFVND --64,3 tỷ--, FRT --43,6 tỷ--"
+],
+"chi_so": [
+[
+"VN-Index",
+"1.657,80",
+"-1,75 (-0,11%)",
+"8.016 tỷ"
+],
+[
+"HNX-Index",
+"226,51",
+"+0,84 (+0,37%)",
+"411 tỷ"
+],
+[
+"UPCoM-Index",
+"120,19",
+"-0,24 (-0,20%)",
+"187 tỷ"
+]
+],
+"chi_so_cot4": "GT KHỚP LỆNH",
+"chi_so_ghi_chu": "KL khớp HOSE **339,1 triệu cp**, bằng 70% TB20; phiên trước khớp 9.094 tỷ. P/E VN-Index **10,43 lần** (4/12)",
+"do_rong": {
+"san": "HOSE",
+"tang": 133,
+"dung": 59,
+"giam": 186,
+"ghi_chu": "HNX 63 tăng · 53 đứng · 75 giảm; UPCoM 124 tăng · 82 đứng · 106 giảm"
+},
+"dong_tien": [
+"**Sáng:** khớp lệnh HOSE 3.515 tỷ, thấp hơn sáng phiên trước 8%; chỉ số tạm dừng 1.655,45",
+"**Chiều:** thêm 4.501 tỷ (ATC 842 tỷ), chỉ số đi ngang quanh 1.651–1.657, đóng cửa 1.657,80",
+"**Cả ngày:** KL khớp HOSE bằng 70% trung bình 20 phiên"
+],
+"khoi_ngoai": {
+"tom_tat": "HOSE: mua **1.341,8 tỷ**, bán **1.291,1 tỷ**, mua ròng ++50,7 tỷ++. Toàn thị trường mua ròng ++96,9 tỷ++ (HNX +42,1 tỷ, UPCoM +4,2 tỷ). 13/20 phiên gần nhất bán ròng.",
+"mua": [
+[
+"HPG",
+"+76,5 tỷ"
+],
+[
+"FPT",
+"+70,3 tỷ"
+],
+[
+"CTG",
+"+45,2 tỷ"
+],
+[
+"TPB",
+"+38,8 tỷ"
+],
+[
+"MBB",
+"+34,4 tỷ"
+]
+],
+"ban": [
+[
+"FUEVFVND",
+"-64,3 tỷ"
+],
+[
+"FRT",
+"-43,6 tỷ"
+],
+[
+"ACB",
+"-39,4 tỷ"
+],
+[
+"HDB",
+"-24,6 tỷ"
+],
+[
+"VRE",
+"-17,0 tỷ"
+]
+]
+},
+"nganh": {
+"manh": [
+[
+"Bảo hiểm",
+"+1,74%"
+],
+[
+"Thực phẩm & Đồ uống",
+"+1,64%"
+],
+[
+"Công nghệ",
+"+1,51%"
+]
+],
+"yeu": [
+[
+"Viễn thông",
+"-1,42%"
+],
+[
+"Dầu khí",
+"-1,03%"
+],
+[
+"Y tế",
+"-0,46%"
+]
+]
+},
+"co_phieu": [
+[
+"KÉO",
+"++VIC +2,39++ · ++MCH +1,97++ · ++STB +0,43++ · ++GVR +0,37++ điểm · TLG, KLB, TVS ++tăng trần++, VRC ++6,54%++, MCH ++5,49%++"
+],
+[
+"GHÌ",
+"--VHM −3,56-- · --BID −0,88-- · --TCB −0,66-- · --VPB −0,41-- điểm · RYG --giảm sàn--, AAN --−4,91%--, ELC --−4,55%--, VAB --−4,27%--, VHM --−3,82%--"
+]
+],
+"mau_nen": [
+[
+"FRT",
+"--Bearish Harami-- tại vùng đỉnh 60 phiên · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+]
+],
+"su_kien": [
+[
+"VHM",
+"Giảm **3,82%**, khớp 654 tỷ cao nhất sàn, lấy đi 3,56 điểm"
+],
+[
+"LỊCH",
+"8/12 GDKHQ cổ tức AMY 2.000đ, BID cổ phiếu 100:17,1; 17/12 đáo hạn **VN30F1M**"
+],
+[
+"MWG",
+"Lùi ngày chốt quyền tạm ứng cổ tức hơn **2.500 tỷ**"
+],
+[
+"DOANH NGHIỆP",
+"BSR mua dầu Hải Thạch hơn **107 triệu USD**; MSB huy động 2.000 tỷ trái phiếu; NHNN hoán đổi 2 tỷ USD, bơm 48.896 tỷ"
+]
+],
+"carousel": {
+"tieu_de": "Vì sao VN-Index **giảm điểm** dù VIC, MCH tăng mạnh?",
+"mo_ta": "Riêng VHM lấy đi **3,56 điểm**, nhiều hơn phần VIC, MCH góp; HOSE 186 mã giảm",
+"gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 12%",
+"kn_rong": "+50,7 tỷ",
+"kn_ghi_chu": "Mua 1.341,8 · Bán 1.291,1 tỷ",
+"keo": [
+[
+"VIC",
+"+2,39"
+],
+[
+"MCH",
+"+1,97"
+],
+[
+"STB",
+"+0,43"
+],
+[
+"GVR",
+"+0,37"
+]
+],
+"de": [
+[
+"VHM",
+"-3,56"
+],
+[
+"BID",
+"-0,88"
+],
+[
+"TCB",
+"-0,66"
+],
+[
+"VPB",
+"-0,41"
+]
+],
+"tang": [
+[
+"TLG",
+"+6,84%"
+],
+[
+"KLB",
+"+6,80%"
+],
+[
+"TVS",
+"+6,80%"
+],
+[
+"VRC",
+"+6,54%"
+],
+[
+"MCH",
+"+5,49%"
+],
+[
+"STB",
+"+1,55%"
+]
+],
+"giam": [
+[
+"RYG",
+"-6,89%"
+],
+[
+"AAN",
+"-4,91%"
+],
+[
+"ELC",
+"-4,55%"
+],
+[
+"VAB",
+"-4,27%"
+],
+[
+"MZG",
+"-3,92%"
+],
+[
+"VHM",
+"-3,82%"
+]
+],
+"su_kien": [
+[
+"VHM",
+"Giảm **3,82%**, khớp 654 tỷ cao nhất sàn"
+],
+[
+"HPG",
+"Ngoại mua ròng **76,5 tỷ**"
+],
+[
+"FPT",
+"Ngoại mua ròng **70,3 tỷ**, khớp 566 tỷ"
+],
+[
+"MWG",
+"Lùi ngày chốt tạm ứng cổ tức **2.500 tỷ**"
+],
+[
+"BSR",
+"Mua dầu Hải Thạch **107 triệu USD**"
+],
+[
+"BID",
+"GDKHQ cổ tức cổ phiếu **100:17,1** ngày 8/12"
+]
+]
+}
+}

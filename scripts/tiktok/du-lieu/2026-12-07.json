@@ -1,0 +1,52 @@
+{
+"ngay": "07/12/2026",
+"thu": "Thứ Hai",
+"vnindex": {
+"diem": "1.657,80",
+"thay_doi": "-1,75 (-0,11%)",
+"ghi_chu": "Ngoại mua **96,9 tỷ**"
+},
+"tam_diem": [
+"VHM lấy đi **3,56 điểm**, VIC, MCH đỡ lại",
+"HOSE 186 mã giảm, bảo hiểm **+1,74%**",
+"Khớp lệnh HOSE **8.016 tỷ**, giảm 12%"
+],
+"tin": [
+{
+"ma": "VHM",
+"noi_dung": "Giảm **3,82%**, khớp 654 tỷ cao nhất sàn"
+},
+{
+"ma": "MCH",
+"noi_dung": "Tăng **5,49%**, góp 1,97 điểm"
+},
+{
+"ma": "VIC",
+"noi_dung": "Góp **2,39 điểm** cho VN-Index"
+},
+{
+"ma": "HPG",
+"noi_dung": "Ngoại mua ròng **76,5 tỷ**"
+},
+{
+"ma": "FPT",
+"noi_dung": "Ngoại mua ròng **70,3 tỷ**"
+},
+{
+"ma": "FRT",
+"noi_dung": "Ngoại bán ròng **43,6 tỷ**"
+},
+{
+"ma": "MWG",
+"noi_dung": "Lùi ngày chốt tạm ứng cổ tức **2.500 tỷ**"
+},
+{
+"ma": "BSR",
+"noi_dung": "Mua dầu Hải Thạch **107 triệu USD**"
+},
+{
+"ma": "BID",
+"noi_dung": "GDKHQ cổ tức cổ phiếu **100:17,1** ngày 8/12"
+}
+]
+}
