@@ -806,6 +806,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 /* mục Về tôi & Hoạt động gộp */
 .about-t{margin-top:4px}.ab-p{color:#CBD5E1;line-height:1.7;margin:0 0 18px;max-width:62ch}
 .hd-p .ab-p{margin-bottom:16px}
+.hd-p{margin-top:44px}.hd-h{font-size:22px;font-weight:800;margin:0 0 8px;color:#F1F5F9}@media(max-width:560px){.hd-p{margin-top:30px}.hd-h{font-size:19px}}
 /* gọn trên điện thoại */
 @media(max-width:560px){
   #lien-he .phone{font-size:34px;margin:6px 0 14px}
@@ -994,7 +995,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       </div>
       </div>
     </div>
-    <div class="hd-p"><p class="ab-p">Diễn giả các buổi livestream, hội thảo của FPTS và các chương trình hướng nghiệp cho sinh viên.</p>
+    <div class="hd-p"><h3 class="hd-h">Hoạt động &amp; dấu ấn</h3><p class="ab-p">Diễn giả các buổi livestream, hội thảo của FPTS và các chương trình hướng nghiệp cho sinh viên.</p>
     <div class="gal rv">
       <figure class="gi g-a" data-full="img/livestream.jpg"><img src="img/livestream.jpg" alt="Livestream FPTS: Bất động sản công nghiệp" loading="lazy" style="object-position:96% 40%"><span class="tag">Livestream</span><figcaption><b>Diễn giả livestream FPTS</b><span>“Bất động sản công nghiệp – Tái định vị góc nhìn từ quỹ đất đến năng lực dòng tiền”</span></figcaption></figure>
       <figure class="gi g-b" data-full="img/mentor.jpg"><img src="img/mentor.jpg" alt="Chia sẻ kiến thức đầu tư với sinh viên" loading="lazy" style="object-position:30% 40%"><figcaption><b>Chia sẻ kiến thức với sinh viên</b><span>Trao đổi về thị trường chứng khoán và nghề tư vấn đầu tư</span></figcaption></figure>
@@ -1570,7 +1571,7 @@ fetch('tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
   document.getElementById('tin-noi-bat').hidden=false}).catch(()=>{});
 
 /* thu gọn / mở rộng các mục (trừ Nhận định và Giới thiệu) */
-{const IDS=['hoat-dong','bao-cao-nganh','dong-tien','thi-truong','goc-nhin'];
+{const IDS=['bao-cao-nganh','dong-tien','thi-truong','goc-nhin'];
  const st=()=>{try{return JSON.parse(localStorage.getItem('secc')||'{}')}catch(e){return{}}};
  const save=o=>{try{localStorage.setItem('secc',JSON.stringify(o))}catch(e){}};
  const parts=sec=>{const lab=sec.querySelector('.label'),h=sec.querySelector('.sec-h');const keep=[lab,h].filter(Boolean);const out=[];
@@ -1688,8 +1689,8 @@ fetch('ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then
    box.scrollIntoView({behavior:'smooth',block:'nearest'})};
  if(f)f.addEventListener('submit',e=>{e.preventDefault();find(inp.value);inp.blur()});}
 
-/* ===== tab con: gom các khối trong mục 04 và 05 ===== */
-{const TABS={'hoat-dong':[['ve-toi','Về tôi',null],['hoat-dong-dau-an','Hoạt động & dấu ấn','.hd-p']],'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['chi-so','Chỉ số','#ixBox'],['dong-tien-nganh','Dòng tiền ngành',null]],
+/* ===== tab con: gom các khối trong mục Dòng tiền và Thị trường (mục Giới thiệu hiện liền một trang, không tách tab) ===== */
+{const TABS={'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['chi-so','Chỉ số','#ixBox'],['dong-tien-nganh','Dòng tiền ngành',null]],
   'thi-truong':[['tra-cuu','Tra cứu mã',null],['bo-loc','Bộ lọc cổ phiếu','#screener']]};
  const KEEP=el=>el.classList.contains('label')||el.classList.contains('sec-h')||el.classList.contains('sec-p')||el.classList.contains('disc-b')||el.classList.contains('dt-q')||el.id==='dtRes';
  const save=(k,v)=>{try{localStorage.setItem('tab-'+k,v)}catch(e){}},load=k=>{try{return localStorage.getItem('tab-'+k)}catch(e){return null}};

@@ -104,3 +104,31 @@ table.cmpt{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px
 @media(max-width:1100px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.ov{padding:16px 12px 50px}.ov h1{font-size:20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp{padding:11px 12px}.kp b{font-size:19px}.pf-grid{grid-template-columns:1fr}.srch input{width:100%}.srch{flex:1 1 100%}.ov-ctl{width:100%}.pf{padding:14px}.pf-code{font-size:24px}.pf-x{margin-left:0;width:100%;flex-wrap:wrap}.cmpt th,.cmpt td{padding:8px 9px;font-size:12.5px}.cmpt th:first-child,.cmpt td:first-child{min-width:92px}.tw{max-height:none}.vw .hint{display:none}.cmpt td:first-child small{display:none}}
 .ld[hidden]{display:none!important}
+/* chuyển bảng / biểu đồ cột */
+.vsw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mk{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mk[hidden],.tw[hidden],.bc[hidden]{display:none}
+.mk span{font-size:12.5px;color:#9FAAC2;margin-right:2px}
+.mk button{font:inherit;font-size:12.5px;border:1px solid #3A4870;background:transparent;color:#C3CCDD;padding:5px 12px;border-radius:999px;cursor:pointer}
+.mk button:hover{border-color:#22D3EE}
+.mk button[aria-pressed="true"]{border-color:#FBBF24;color:#0B1220;background:#FBBF24;font-weight:700}
+.bc{border-radius:16px;border:1px solid #3A4870;background:#24304D;padding:14px 14px 10px}
+.bc-h{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.bc-h>b{font-size:15px;color:#F1F5F9}
+.bc-h>span{font-size:12.5px;color:#9FAAC2}
+.bc-s{margin-left:auto}.bc-s b{color:#FBBF24}
+.mdk{display:inline-block;width:16px;border-top:2px dashed #F1F5F9;vertical-align:middle;margin-right:6px;opacity:.7}
+.bc-w{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bc-w svg{display:block}
+.bc .bv{font-size:11px;font-weight:600;fill:#E2E8F0;font-variant-numeric:tabular-nums}
+.bc .bv.on{fill:#FBBF24;font-weight:800}
+.bc .bl{font-size:12px;font-weight:700;fill:#C3CCDD}
+.bc .bl.on{fill:#FBBF24}
+.bc .br2{font-size:10px;fill:#6F7C99}
+.bc .md{stroke:#F1F5F9;stroke-opacity:.65;stroke-width:1.5;stroke-dasharray:5 4}
+.bc .z0{stroke:rgba(255,255,255,.18)}
+.bc g.bcol{cursor:pointer}
+.bc g.bcol:hover rect:not(.hit){fill-opacity:1;filter:brightness(1.15)}
+.bc g.bcol:hover .bl{fill:#F1F5F9}
+.bc-n{font-size:12.5px;color:#9FAAC2;margin:8px 0 0}
+@media(max-width:760px){.bc{padding:12px 8px 8px}.bc-s{margin-left:0}}

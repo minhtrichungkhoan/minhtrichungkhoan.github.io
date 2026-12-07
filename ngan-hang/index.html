@@ -39,7 +39,7 @@ iframe[hidden]{display:none}
 .ct a:focus-visible,.home:focus-visible{outline:2px solid var(--org2);outline-offset:2px}
 @media(max-width:1100px){.who{display:none}}
 @media(max-width:760px){.brand{display:none}.ct .n{display:none}.ct a.z .t{display:inline-block}.ct a.z .t::first-letter{text-transform:uppercase}header{gap:8px;padding-left:8px;padding-right:8px}nav{gap:4px;padding-left:8px}nav button{padding:7px 10px;font-size:13px}.ct{gap:6px}.ct a{padding:7px 10px;font-size:13px}}
-nav a.tab{font-weight:600;font-size:13px;flex:none;border:1px solid var(--nav-line);color:var(--nav-ink);text-decoration:none;padding:7px 16px;border-radius:999px}nav a.tab:hover{border-color:var(--org)}nav a.tab[aria-current="page"]{background:var(--org);border-color:var(--org);color:#0B1220}nav a.tab:focus-visible{outline:2px solid var(--org2);outline-offset:2px}@media(max-width:760px){nav a.tab{padding:7px 10px}}</style><link rel="stylesheet" href="/nganh/ov.css?v=2"></head><body>
+nav a.tab{font-weight:600;font-size:13px;flex:none;border:1px solid var(--nav-line);color:var(--nav-ink);text-decoration:none;padding:7px 16px;border-radius:999px}nav a.tab:hover{border-color:var(--org)}nav a.tab[aria-current="page"]{background:var(--org);border-color:var(--org);color:#0B1220}nav a.tab:focus-visible{outline:2px solid var(--org2);outline-offset:2px}@media(max-width:760px){nav a.tab{padding:7px 10px}}</style><link rel="stylesheet" href="/nganh/ov.css?v=3"></head><body>
 <header>
 <a class="home" href="/" title="Về trang chủ Lê Minh Trí"><span class="bk"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span><span class="brand">Lê Minh <b>Trí</b><small>Dữ liệu ngành Q3/2026</small></span></a>
 <nav aria-label="Chọn ngành"><a class="tab" href="/ngan-hang/" aria-current="page">Ngân hàng</a><a class="tab" href="/chung-khoan/">Chứng khoán</a></nav>
@@ -61,6 +61,6 @@ nav a.tab{font-weight:600;font-size:13px;flex:none;border:1px solid var(--nav-li
 (function(){var f=document.getElementById("f-bank");f.addEventListener("load",function(){f.classList.add("ok");var l=document.querySelector(".ld");if(l)setTimeout(function(){l.style.display="none"},400)});var loaded=false,ov=document.getElementById("ov"),ld=document.querySelector(".ld"),vw=document.querySelector(".vw");function show(v){var ct=v==="ct";ov.hidden=ct;f.hidden=!ct;[].forEach.call(vw.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(ct&&!loaded){loaded=true;if(ld){ld.hidden=false;ld.style.display=""}f.srcdoc=JSON.parse(document.getElementById("d-bank").textContent)}try{history.replaceState(null,"",location.pathname+location.search+(ct?"#chi-tiet":""))}catch(e){}}vw.addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(b)show(b.dataset.v)});if(location.hash==="#chi-tiet")show("ct");
 addEventListener("storage",function(e){if(e.key!=="vnb-theme"||!e.newValue)return;try{var d=f.contentDocument;if(d)d.documentElement.dataset.theme=e.newValue}catch(_){}});})();
 </script>
-<script src="/nganh/ov.js?v=3"></script>
+<script src="/nganh/ov.js?v=4"></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
