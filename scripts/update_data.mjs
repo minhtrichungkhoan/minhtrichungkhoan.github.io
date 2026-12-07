@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { khoiNgoai } from './khoi_ngoai.mjs';
 
 // ====== DANH SÁCH MÃ (thêm / bớt tuỳ ý) ======
 export const TICKERS = [
@@ -415,6 +416,7 @@ async function main() {
   let summary = readJ(path.join(root, 'summary.json'), {}); summary.items ||= {}; summary.idx ||= {};
   let symbols = readJ(path.join(root, 'symbols.json'), {});
   const errors = {};
+  let knSym = null;
   const updated = new Date(Date.now() + 7 * 3600e3).toISOString().replace('T', ' ').slice(0, 16);
 
   if (MODE !== 'none') {
@@ -445,22 +447,8 @@ async function main() {
       } catch (e) { errors[ix] = String(e.message || e).slice(0, 200); }
     }
 
-    // 2b) khối ngoại toàn thị trường từ đầu năm (1 lượt gọi)
-    try {
-      const yStart = new Date().getFullYear() + '-01-01';
-      const raw = await retry(() => vn.market.foreign({ range: { from: yStart }, exchange: 'ALL' })).catch(() => retry(() => vn.market.foreign({ range: 'ytd', exchange: 'ALL' })));
-      debug.marketForeignSample = clip(Array.isArray(raw) ? raw.slice(-2) : raw);
-      const recs = findRecords(raw) || [];
-      if (recs.length) {
-        const ks = Object.keys(recs[0]); const nk = Object.fromEntries(ks.map((x) => [norm(x), x]));
-        const dK = nk.time || nk.date || nk['trading date'] || ks.find((x) => /date|time/i.test(x));
-        const vK = nk['net value'] || nk['net buy value'] || ks.find((x) => /net.*val/i.test(x)) || ks.find((x) => /net/i.test(x));
-        if (dK && vK) {
-          const rows = recs.map((r) => [String(r[dK]).slice(0, 10), isNum(r[vK]) ? Math.round(Number(r[vK])) : 0]).filter((x) => x[0] >= yStart).sort((a, b) => (a[0] < b[0] ? -1 : 1));
-          fs.writeFileSync(path.join(root, 'foreign.json'), JSON.stringify({ from: rows[0]?.[0], rows }));
-        }
-      }
-    } catch (e) { errors.marketForeign = String(e.message || e).slice(0, 200); }
+    // 2b) khối ngoại: bảng giá cuối phiên + bản ghi lịch sử -> data/khoi-ngoai.json (xem scripts/khoi_ngoai.mjs)
+    try { knSym = await khoiNgoai(vn, root, errors, debug, updated); } catch (e) { errors.khoiNgoai = String(e.message || e).slice(0, 200); }
 
     await fptsIndices(vn, root, errors, debug, updated);
 
@@ -591,7 +579,7 @@ async function main() {
         const avg = val.slice(0, D).reduce((x, y) => x + y, 0) / D;
         if (avg <= 0 && val[D] <= 0) continue;
         const ret = (k) => (cl[D - k] ? cl[D] / cl[D - k] - 1 : null);
-        const fm = new Map((d.fr || []).map((x) => [x[0], x[1]]));
+        const fm = knSym?.[d.s] ? new Map([...knSym[d.s]].map(([t, v]) => [t, v * 1e6])) : new Map((d.fr || []).map((x) => [x[0], x[1]])); // khối ngoại ròng (đồng)
         const S = (sec[ind] ||= { name: ind, n: 0, val: Array(dates.length).fill(0), w: 0, r1: 0, r5: 0, r20: 0, w5: 0, w20: 0, f1: 0, f5: 0, f20: 0, rY: 0, wY: 0, fY: 0, top: [] });
         S.n++; val.forEach((v, i) => (S.val[i] += v));
         const w = Math.max(avg, 1);
@@ -616,7 +604,7 @@ async function main() {
           top: S.top.sort((a, b) => b.v - a.v).slice(0, 5).map((x) => ({ s: x.s, v: Math.round(x.v / B * 10) / 10, c: x.c != null ? Math.round(x.c * 100) / 100 : null })),
         };
       }).sort((a, b) => b.v - a.v);
-      fs.writeFileSync(path.join(root, 'sectors.json'), JSON.stringify({ updated, date: dates[D], dates, total: tot / B, mkt: (() => {
+      fs.writeFileSync(path.join(root, 'sectors.json'), JSON.stringify({ updated, date: dates[D], dates, total: tot / B, hasForeign: !!knSym, mkt: (() => {
         const fj = readJ(path.join(root, 'foreign.json'), null); if (!fj?.rows?.length) return null;
         const r = fj.rows, sum = (k) => r.slice(-k).reduce((a, x) => a + x[1], 0) / B;
         return { date: r.at(-1)[0], from: fj.from, f1: r.at(-1)[1] / B, f5: sum(5), f20: sum(20), fY: sum(r.length), spark: r.slice(-20).map((x) => Math.round(x[1] / B)) };

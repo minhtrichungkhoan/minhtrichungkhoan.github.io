@@ -332,6 +332,41 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .sf-x button{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer}
 .sf-x button span{margin-left:6px;font-weight:500}
 .sf-note{color:var(--muted);font-size:12.5px;margin-top:12px}
+/* thống kê khối ngoại */
+.kn.card{border-radius:20px;padding:18px 20px;margin-top:18px}
+.kn-per{color:var(--muted);font-size:13px;margin:2px 0 12px}.kn-per b{color:var(--ink);font-weight:700}.kn-per em{font-style:normal;color:#FBBF24}
+.kn-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kn-chip{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.kn-chip small{display:block;color:var(--muted);font-size:12.5px}.kn-chip b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kn-chip .u{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.kn-ex{display:grid;gap:3px;margin-top:4px;font-size:13px;font-variant-numeric:tabular-nums}.kn-ex span{display:flex;justify-content:space-between;gap:8px}.kn-ex i{font-style:normal;color:var(--muted)}
+.kn .up{color:#34D399}.kn .dn{color:#F87171}
+.kn-ch{margin-top:16px}.kn-ch h4,.kn-cols h4,.kn-sec h4{font-size:14.5px;font-weight:700;margin-bottom:8px}
+.kn-bars{display:flex;align-items:center;gap:2px;height:120px;position:relative;border-bottom:1px solid var(--line)}
+.kn-bars>div{flex:1;height:100%;position:relative;min-width:3px}
+.kn-bars>div i{position:absolute;left:0;right:0;border-radius:2px}
+.kn-bars>div i.p{background:#34D399;bottom:50%}.kn-bars>div i.n{background:#F87171;top:50%}
+.kn-bars>div i.x{top:calc(50% - 3px);height:6px;background:repeating-linear-gradient(90deg,#64748B 0 2px,transparent 2px 4px)}
+.kn-bars>div.sel i{box-shadow:0 0 0 1px #FBBF24}
+.kn-bars::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(255,255,255,.15)}
+.kn-ax{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:4px}
+.kn-tip{color:var(--muted);font-size:12.5px;min-height:18px;margin-top:4px}.kn-tip b{color:var(--ink)}
+.kn-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.kn-cols h4.up{color:#34D399}.kn-cols h4.dn{color:#F87171}
+.kn-r{display:grid;grid-template-columns:22px 86px minmax(0,1fr) 120px;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.kn-r>small{color:var(--muted);font-size:12px;text-align:right}
+.kn-r a{color:var(--ink);font-weight:800;text-decoration:none}.kn-r a:hover{color:var(--gold2)}.kn-r .ex{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.kn-r .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}.kn-r .bar i{display:block;height:100%;border-radius:4px}
+.kn-r .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kn-r .v small{display:block;white-space:nowrap;color:var(--muted);font-size:11px;font-weight:500}
+.kn-sec{margin-top:18px}
+.kn-s{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;align-items:center;gap:10px;padding:4px 0;font-size:13.5px}
+.kn-s .dv{position:relative;height:10px}.kn-s .dv::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--line)}
+.kn-s .dv i{position:absolute;top:0;height:100%;border-radius:3px}
+.kn-s .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kn-empty{color:var(--muted);font-size:13px;padding:8px 0}
+@media(max-width:800px){.kn-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-cols{grid-template-columns:1fr}}
+@media(max-width:600px){.kn.card{padding:14px 12px}.kn-chip{padding:8px 10px}.kn-chip b{font-size:16px}.kn-r{grid-template-columns:18px 72px minmax(0,1fr) 104px;gap:6px;font-size:13px}.kn-s{grid-template-columns:110px minmax(0,1fr) 72px;font-size:12.5px}.kn-bars{height:96px}}
 @media(max-width:900px){.sf-h{display:none}.sf-r{grid-template-columns:1fr auto;gap:6px 12px}.sf-r .sf-bar{grid-column:1/-1}.sf-r .sf-sp{display:none}.sf-r .num,.sf-r .rt{text-align:left}}
 
 
@@ -1057,7 +1092,16 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
     </div>
     <div class="sf-tbl card rv"><div class="sf-h"><span>Ngành</span><span>Giá trị giao dịch (tỷ đồng)</span><span>So với TB 20 phiên</span><span id="sfHc">% giá 1 phiên</span><span>GTGD 20 phiên</span></div><div id="sfBody"></div><button type="button" class="sf-more" id="sfMore" hidden></button></div>
     <div class="lc-card card" id="sfCmpBox" hidden><div class="lc-h"><h3>So sánh giá trị giao dịch theo ngành</h3><div class="ix-seg" id="sfCmpSeg"><button type="button" data-m="v" class="on">Tỷ đồng</button><button type="button" data-m="s">% toàn thị trường</button></div></div><p class="lc-note" id="sfCmpN"></p><div class="lc-ks" id="sfCmpK"></div><div class="lc-c" id="sfCmp"></div></div>
-    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. Khối ngoại là số liệu mua/bán ròng của toàn thị trường (HOSE, HNX, UPCoM), lũy kế từ phiên đầu năm. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất.</p>
+    <div class="kn card" id="knBox" hidden>
+      <div class="lc-h"><h3>Thống kê khối ngoại</h3><div class="ix-seg" id="knSeg"><button type="button" data-n="1" class="on">1 phiên</button><button type="button" data-n="5">5 phiên</button><button type="button" data-n="20">20 phiên</button></div></div>
+      <p class="kn-per" id="knPer"></p>
+      <div class="kn-chips" id="knChips"></div>
+      <div class="kn-ch"><h4 id="knChT">Mua/bán ròng từng phiên (tỷ đồng)</h4><div class="kn-bars" id="knBars" role="img" aria-label="Biểu đồ giá trị mua bán ròng của khối ngoại từng phiên"></div><div class="kn-ax" id="knAx"></div><p class="kn-tip" id="knTip">Rê chuột hoặc chạm vào cột để xem số liệu từng phiên.</p></div>
+      <div class="kn-cols"><div><h4 class="up" id="knBuyT">Top mua ròng</h4><div id="knBuy"></div></div><div><h4 class="dn" id="knSellT">Top bán ròng</h4><div id="knSell"></div></div></div>
+      <div class="kn-sec" id="knSecBox" hidden><h4 id="knSecT">Khối ngoại theo ngành</h4><div id="knSec"></div></div>
+      <p class="sf-note" id="knNote"></p>
+    </div>
+    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. Khối ngoại là số liệu mua/bán ròng của toàn thị trường (HOSE, HNX, UPCoM), lũy kế từ ngày bắt đầu có số liệu. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất.</p>
   </div>
 </section>
 
@@ -1781,10 +1825,10 @@ if('IntersectionObserver' in window){
    const M=j.mkt;
    const chips=()=>{const fvv=v=>v==null?'–':`<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${Math.abs(v)>=1?v.toLocaleString('vi-VN',{maximumFractionDigits:0}):v.toFixed(1)}<small class="u">tỷ</small></span>`;
      const up=j.sectors.filter(x=>(x.ratio||0)>=1.2).length;
-     const note=(M&&M.from&&M.from.slice(5)>'01-05')?` (từ ${M.from.slice(8,10)}/${M.from.slice(5,7)})`:'';
+     const note=(M&&M.from)?` (từ ${M.from.slice(8,10)}/${M.from.slice(5,7)})`:'';
      const fb=M&&M.spark?`<span class="fbars">${(()=>{const mx=Math.max(...M.spark.map(Math.abs))||1;return M.spark.map(v=>`<i class="${v>=0?'p':'n'}" style="height:${Math.max(2,Math.abs(v)/mx*22)}px"></i>`).join('')})()}</span>`:'';
      document.getElementById('sfChips').innerHTML=`<div class="sf-chip card"><small>Giá trị giao dịch · ${String(j.date).split('-').reverse().join('/')}</small><b>${fT(j.total)}</b></div>`
-      +(M?`<div class="sf-chip card"><small>Khối ngoại ròng ${per==='Y'?'1 phiên':perTxt()} · toàn thị trường</small><b>${fvv(M['f'+(per==='Y'?1:per)])}</b>${fb}</div><div class="sf-chip card"><small>Khối ngoại lũy kế từ đầu năm${note}</small><b>${fvv(M.fY)}</b></div>`:'')
+      +(M?`<div class="sf-chip card"><small>Khối ngoại ròng ${per==='Y'?'1 phiên':perTxt()} · toàn thị trường</small><b>${fvv(M['f'+(per==='Y'?1:per)])}</b>${fb}</div><div class="sf-chip card"><small>Khối ngoại lũy kế${note}</small><b>${fvv(M.fY)}</b></div>`:'')
       +`<div class="sf-chip card"><small>Ngành dòng tiền tăng mạnh</small><b>${up}/${j.sectors.length}</b></div>`;};
    chips();
    draw();
@@ -1803,6 +1847,51 @@ if('IntersectionObserver' in window){
    document.getElementById('sfBody').onclick=e=>{const t=e.target.closest('.sf-x button');if(t){chart(t.dataset.s);document.getElementById('thi-truong').scrollIntoView({behavior:'smooth'});return}const r=e.target.closest('.sf-r');if(r)r.classList.toggle('open')};
  }).catch(()=>{});}
 
+
+/* ===== thống kê khối ngoại ===== */
+{const $k=id=>document.getElementById(id);let K=null,SC=null,n=1;
+ const dm=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';const dmy=d=>d?d.split('-').reverse().join('/'):'';
+ const nf=(v,dg=1)=>Math.abs(v)>=100?Math.round(v).toLocaleString('vi-VN'):v.toLocaleString('vi-VN',{minimumFractionDigits:0,maximumFractionDigits:dg});
+ const sg=v=>`<span class="${v>=0?'up':'dn'}">${v>0?'+':''}${nf(v)}</span>`;
+ const cell=(t,v,cls,u='tỷ')=>`<div class="kn-chip"><small>${t}</small><b class="${cls||''}">${v}<span class="u">${u}</span></b></div>`;
+ const link=s=>/^[A-Z0-9]{3}$/.test(s)?`<a href="/tra-cuu/?ma=${s}">${s}</a>`:`<b>${s}</b>`;
+ const draw=()=>{const P=K.per[n];if(!P)return;
+   const miss=P.miss||[];
+   $k('knPer').innerHTML=(n===1?`Phiên <b>${dmy(P.to)}</b>`:`<b>${n} phiên</b> từ ${dmy(P.from)} đến ${dmy(P.to)}`)
+     +(miss.length?` · <em>thiếu số liệu ${miss.length} phiên (${miss.map(dm).join(', ')}), không tính vào tổng</em>`:'')
+     +(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'');
+   const ex=['HOSE','HNX','UPCoM'];
+   $k('knChips').innerHTML=cell('Giá trị mua',nf(P.buy),'')+cell('Giá trị bán',nf(P.sell),'')
+     +cell('Mua/bán ròng',(P.net>0?'+':'')+nf(P.net),P.net>=0?'up':'dn')
+     +`<div class="kn-chip"><small>Ròng theo sàn (tỷ)</small><div class="kn-ex">${ex.map((e,i)=>`<span><i>${e}</i>${sg(P.ex[i])}</span>`).join('')}</div></div>`;
+   const row=(x,i,mx,up)=>`<div class="kn-r"><small>${i+1}</small><div>${link(x[0])}<span class="ex">${x[1]==='UPCOM'?'UPCoM':x[1]}</span></div><div class="bar" title="Mua ${nf(x[3])} tỷ · Bán ${nf(x[4])} tỷ"><i style="width:${Math.max(3,Math.abs(x[2])/mx*100)}%;background:${up?'#34D399':'#F87171'}"></i></div><div class="v ${up?'up':'dn'}">${x[2]>0?'+':''}${nf(x[2],2)}<small>M ${nf(x[3])} · B ${nf(x[4])}</small></div></div>`;
+   const B=P.top.buy,S=P.top.sell,mx=Math.max(...B.map(x=>Math.abs(x[2])),...S.map(x=>Math.abs(x[2])),1);
+   const per=n===1?'phiên '+dm(P.to):n+' phiên';
+   $k('knBuyT').textContent=`Top 10 mua ròng ${per} (tỷ đồng)`;$k('knSellT').textContent=`Top 10 bán ròng ${per} (tỷ đồng)`;
+   $k('knBuy').innerHTML=B.length?B.map((x,i)=>row(x,i,mx,true)).join(''):'<p class="kn-empty">Chưa có số liệu.</p>';
+   $k('knSell').innerHTML=S.length?S.map((x,i)=>row(x,i,mx,false)).join(''):'<p class="kn-empty">Chưa có số liệu.</p>';
+   // biểu đồ từng phiên: tô đậm các phiên thuộc khoảng đang xem
+   const D=K.days,dmx=Math.max(...D.filter(d=>d[1]!=null).map(d=>Math.abs(d[3])),1);const inW=d=>d>=P.from&&d<=P.to;
+   $k('knBars').innerHTML=D.map((d,i)=>{const sel=inW(d[0])?' sel':'';if(d[1]==null)return `<div class="${sel.trim()}" data-i="${i}"><i class="x"></i></div>`;
+     const h=Math.max(1,Math.abs(d[3])/dmx*50);return `<div class="${sel.trim()}" data-i="${i}"><i class="${d[3]>=0?'p':'n'}" style="height:${h}%"></i></div>`}).join('');
+   $k('knChT').textContent=`Mua/bán ròng từng phiên, ${D.length} phiên gần nhất (tỷ đồng)`;
+   $k('knAx').innerHTML=`<span>${dmy(D[0][0])}</span><span>${dmy(D.at(-1)[0])}</span>`;
+   // theo ngành (từ dữ liệu dòng tiền ngành)
+   if(SC&&SC.hasForeign&&n!=='Y'){const L=SC.sectors.map(x=>({nm:x.name,v:x['f'+n]})).filter(x=>x.v!=null&&Math.abs(x.v)>=0.05).sort((a,b)=>b.v-a.v);
+     const m2=Math.max(...L.map(x=>Math.abs(x.v)),1);
+     $k('knSecBox').hidden=!L.length;$k('knSecT').textContent=`Khối ngoại ròng theo ngành, ${n===1?'phiên '+dm(SC.date):n+' phiên'} (tỷ đồng, ${SC.sectors.length} ngành, mã thuộc bản đồ ngành)`;
+     $k('knSec').innerHTML=L.map(x=>{const w=Math.abs(x.v)/m2*50;return `<div class="kn-s"><span>${x.nm}</span><div class="dv"><i style="${x.v>=0?`left:50%;width:${w}%;background:#34D399`:`right:50%;width:${w}%;background:#F87171`}"></i></div><span class="v ${x.v>=0?'up':'dn'}">${x.v>0?'+':''}${nf(x.v)}</span></div>`}).join('');}
+ };
+ const tip=e=>{const c=e.target.closest('#knBars>div');if(!c)return;const d=K.days[+c.dataset.i];
+   $k('knTip').innerHTML=d[1]==null?`Phiên <b>${dmy(d[0])}</b>: chưa có số liệu`:`Phiên <b>${dmy(d[0])}</b>: mua ${nf(d[1])} tỷ · bán ${nf(d[2])} tỷ · ròng ${sg(d[3])} tỷ (HOSE ${sg(d[4])} · HNX ${sg(d[5])} · UPCoM ${sg(d[6])})`};
+ Promise.all([fetch('data/khoi-ngoai.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null),fetch('data/sectors.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,sc])=>{
+   if(!j||!j.per||!j.days||!j.days.length)return;K=j;SC=sc;
+   const box=$k('knBox');box.hidden=false;const sec=$k('dong-tien');if(sec)sec.hidden=false;
+   $k('knNote').textContent=`Số liệu khối ngoại lấy từ bảng giá cuối phiên (VietCap, qua thư viện vnstock-js), giá trị = khối lượng × giá bình quân, cập nhật ${j.updated}. Có số liệu từ ${dmy(j.from)}; ${j.missAll?`còn thiếu ${j.missAll}/${j.nAll} phiên (cột gạch xám trên biểu đồ)`:'đủ tất cả các phiên'}. Lũy kế từ ${dmy(j.from)}: ${j.cum>0?'mua':'bán'} ròng ${nf(Math.abs(j.cum))} tỷ đồng. Số liệu có thể chênh nhẹ với số công bố của sở giao dịch, nhất là phiên có giao dịch thỏa thuận lớn. Bấm vào mã để xem chi tiết.`;
+   draw();
+   $k('knSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.n;document.querySelectorAll('#knSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+   $k('knBars').addEventListener('mouseover',tip);$k('knBars').addEventListener('click',tip);
+ }).catch(()=>{});}
 
 
 /* xem ảnh lớn */
