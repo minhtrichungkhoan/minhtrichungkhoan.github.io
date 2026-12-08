@@ -292,7 +292,7 @@ async function pool(items, n, fn) {
 
 // Giữ nến ngày cho 3 năm gần nhất, gộp nến tuần cho giai đoạn cũ hơn (giảm dung lượng)
 // chỉ báo phân tích kỹ thuật cho bộ lọc cổ phiếu (tính trên giá đóng cửa ngày)
-// trả về [giá, %so MA20, %so MA50, %so MA200, RSI14, MACD-signal, tín hiệu MACD (1 cắt lên / -1 cắt xuống trong 3 phiên), KL/TB20, %cách đỉnh 52 tuần, vượt đỉnh 20 phiên (1/0), %20 phiên, GTGD TB20 (tỷ), ngày]
+// trả về [giá, %so MA20, %so MA50, %so MA200, RSI14, MACD-signal, tín hiệu MACD (1 cắt lên / -1 cắt xuống trong 3 phiên), KL/TB20, %cách đỉnh 52 tuần, vượt đỉnh 20 phiên (1/0), %20 phiên, GTGD TB20 (tỷ), ngày, cắt MA50, cắt MA200]
 export function taOf(bars) {
   const b = (bars || []).filter((x) => x && x[4] > 0); if (b.length < 60) return null;
   const cl = b.map((x) => x[4]), n = cl.length, L = cl[n - 1];
@@ -308,10 +308,12 @@ export function taOf(bars) {
   const hi = Math.max(...b.slice(-250).map((r) => r[2] || r[4]));
   const prev20 = Math.max(...cl.slice(-21, -1));
   const val20 = b.slice(-20).reduce((a, r) => a + r[4] * (r[5] || 0), 0) / 20 / 1e9;
+  // giá cắt MA trong phiên cuối: 1 cắt lên, -1 cắt xuống, 0 không
+  const xma = (k) => { if (n < k + 1) return 0; const m1 = cl.slice(-k).reduce((a, v) => a + v, 0) / k, m0 = cl.slice(-k - 1, -1).reduce((a, v) => a + v, 0) / k; const p = cl[n - 2]; return p <= m0 && L > m1 ? 1 : p >= m0 && L < m1 ? -1 : 0; };
   const r1 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10) / 10);
   return [Math.round(L), pct(sma(20)), pct(sma(50)), pct(sma(200)), r1(rsi), r1((mac[n - 1] - sig[n - 1]) / L * 1000), x,
     v20 > 0 ? Math.round(vol[n - 1] / v20 * 100) / 100 : null, r1((L / hi - 1) * 100), L > prev20 ? 1 : 0,
-    n > 21 ? r1((L / cl[n - 21] - 1) * 100) : null, r1(val20), b[n - 1][0]];
+    n > 21 ? r1((L / cl[n - 21] - 1) * 100) : null, r1(val20), b[n - 1][0], xma(50), xma(200)];
 }
 
 export function compactBars(bars) {
@@ -583,7 +585,7 @@ async function main() {
       debug.sectorMap = out.map((x) => x.n + ':' + x.s.length).join(', ');
     }
   } catch (e) { errors.sectorMap = String(e.message || e).slice(0, 200); }
-  fs.writeFileSync(path.join(root, 'ta.json'), JSON.stringify({ updated, cols: ['c', 'ma20', 'ma50', 'ma200', 'rsi', 'macd', 'mx', 'vr', 'hi52', 'bo20', 'r20', 'val20', 'd'], rows: taAll }));
+  fs.writeFileSync(path.join(root, 'ta.json'), JSON.stringify({ updated, cols: ['c', 'ma20', 'ma50', 'ma200', 'rsi', 'macd', 'mx', 'vr', 'hi52', 'bo20', 'r20', 'val20', 'd', 'x50', 'x200'], rows: taAll }));
   debug.taCount = Object.keys(taAll).length;
   fs.writeFileSync(path.join(root, 'rank.json'), JSON.stringify({ updated, cols: ['s', 'pe', 'pb', 'roe', 'nm', 'cap'], groups: rank }));
   // dòng tiền theo ngành: giá trị giao dịch (giá đóng cửa × khối lượng), biến động giá, khối ngoại ròng

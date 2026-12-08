@@ -680,6 +680,17 @@ small.u{font-size:.62em;font-weight:600;color:var(--muted);margin-left:.3em;lett
 @media(max-width:1000px){.sc-f.sc-ta{grid-template-columns:repeat(3,minmax(0,1fr))}.sc-f.sc-ta label:first-child{grid-column:auto}}
 @media(max-width:560px){.sc-f.sc-ta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sc-t td.up{color:#34D399}.sc-t td.dn{color:#F87171}
+.sig{margin-top:28px;border-radius:20px;padding:22px 24px}.sig h3 small{font-size:13px;font-weight:600;color:var(--gold2);margin-left:6px}
+.sig-c{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sig-c label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600}
+.sig-c select{min-height:36px;border-radius:10px;border:1px solid var(--line);background:#1F2942;color:var(--ink);font:inherit;font-size:13px;padding:0 8px}
+.sig-m{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.sig-m button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:8px 14px;cursor:pointer;min-height:36px}.sig-m button.on{background:rgba(34,211,238,.14);color:var(--gold2)}
+.sig-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.sg{border:1px solid var(--line);border-top:3px solid #34D399;border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}.sg.neg{border-top-color:#F87171}
+.sg-h{display:flex;justify-content:space-between;align-items:center}.sg-h b{font-size:15px}.sg-h em{font-style:normal;font-weight:800;font-size:13px;padding:2px 9px;border-radius:999px;background:rgba(52,211,153,.14);color:#34D399}.sg.neg .sg-h em{background:rgba(248,113,113,.14);color:#F87171}
+.sg p{color:var(--muted);font-size:12px;margin:3px 0 10px}
+.sg-l{display:flex;flex-wrap:wrap;gap:6px}.sg-l a{display:inline-flex;align-items:baseline;gap:6px;padding:5px 9px;border-radius:9px;background:#1F2942;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12px}.sg-l a:hover{border-color:var(--gold2)}.sg-l a b{font-size:13px}.sg-l a span{color:var(--muted)}.sg-l a small{color:#C4B5FD;font-size:11px}.sg-l i{color:var(--muted);font-size:12px;align-self:center}
+.sig-n{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:560px){.sig{padding:18px 16px}}
 
 /* thẻ kết quả: bố cục cố định */
 .qinfo{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:16px 24px}
@@ -1147,6 +1158,13 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       <p><span data-i="askA">Bạn đang quan tâm mã</span> <b id="askCode" style="color:var(--gold2)">FPT</b>?</p>
       <a data-goatcounter-click="zalo" class="btn btn-zalo" href="https://zalo.me/0833703936" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span data-i="askB">Hỏi anh Trí qua Zalo</span></a>
     </div>
+    <div class="sig card" id="sig">
+      <div class="sc-h"><div><h3>Tín hiệu cuối phiên <small id="sigD"></small></h3><p>Tự động quét toàn thị trường sau mỗi phiên theo MA, MACD, RSI và khối lượng</p></div>
+        <div class="sig-c"><div class="sig-m" id="sigM"><button type="button" data-m="all" class="on">Tất cả mã</button><button type="button" data-m="wl" id="sigWl">Mã tôi theo dõi</button></div>
+        <label>GTGD TB20 ≥<select id="sigV"><option value="1">1 tỷ</option><option value="3" selected>3 tỷ</option><option value="10">10 tỷ</option><option value="50">50 tỷ</option></select></label></div></div>
+      <div class="sig-b" id="sigB"><div class="sc-empty">Đang tải…</div></div>
+      <p class="sig-n">Tín hiệu kỹ thuật được tính tự động từ giá đóng cửa, chỉ để tham khảo, không phải khuyến nghị mua/bán. Bấm vào mã để xem đồ thị.</p>
+    </div>
     <div class="sc card" id="screener">
       <div class="sc-h"><div><h3>Bộ lọc cổ phiếu</h3><p>Lọc toàn thị trường theo chỉ số tài chính quý gần nhất và tín hiệu phân tích kỹ thuật</p></div>
         <div class="sc-pre" id="scPre"><button type="button" data-p="val">Giá trị: P/E &lt; 10, ROE &gt; 15%</button><button type="button" data-p="bank">Ngân hàng ROE cao</button><button type="button" data-p="big">Vốn hoá lớn, P/B thấp</button><button type="button" data-p="nm">Biên lợi nhuận cao</button><button type="button" data-p="up" class="t">Xu hướng tăng</button><button type="button" data-p="bo" class="t">Bứt phá khối lượng</button><button type="button" data-p="macd" class="t">MACD cắt lên</button><button type="button" data-p="os" class="t">RSI quá bán</button></div></div>
@@ -1580,6 +1598,35 @@ Promise.all([fetch('data/nhan-dinh-cu.json',{cache:'no-cache'}).then(r=>r.ok?r.j
   box.hidden=false;document.getElementById('nhan-dinh').hidden=false;
   if(!document.getElementById('ndTitle').textContent&&!document.getElementById('ndList').children.length){document.querySelector('#nhan-dinh .nd-t').textContent='Nhận định thị trường';}}).catch(()=>{});
 
+/* ===== tín hiệu cuối phiên (data/ta.json) ===== */
+{const box=document.getElementById('sig');if(box){let T=null,mode='all',minV=3;
+ const G=[['bo','Bứt phá kèm khối lượng','Vượt đỉnh 20 phiên, khối lượng ≥ 1,5 lần TB20',a=>a[9]===1&&a[7]>=1.5,'vr',1],
+  ['mu','MACD cắt lên','MACD cắt lên đường tín hiệu trong 3 phiên gần nhất',a=>a[6]===1,'rsi',1],
+  ['m50u','Giá cắt lên MA50','Phiên cuối đóng cửa vượt lên trên MA50',a=>a[13]===1,'r20',1],
+  ['m200u','Giá cắt lên MA200','Phiên cuối đóng cửa vượt lên trên MA200',a=>a[14]===1,'r20',1],
+  ['os','RSI quá bán','RSI (14) dưới 30, theo dõi khả năng hồi phục',a=>a[4]!=null&&a[4]<30,'rsi',1],
+  ['m50d','Giá thủng MA50','Phiên cuối đóng cửa xuống dưới MA50',a=>a[13]===-1,'r20',0],
+  ['m200d','Giá thủng MA200','Phiên cuối đóng cửa xuống dưới MA200',a=>a[14]===-1,'r20',0],
+  ['md','MACD cắt xuống','MACD cắt xuống đường tín hiệu trong 3 phiên gần nhất',a=>a[6]===-1,'rsi',0],
+  ['ob','RSI quá mua','RSI (14) trên 70, cẩn trọng điều chỉnh',a=>a[4]!=null&&a[4]>70,'rsi',0]];
+ const nv=(v,d=1)=>v==null?'–':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:d});
+ const met=(k,a)=>k==='vr'?'KL x'+nv(a[7],1):k==='rsi'?'RSI '+nv(a[4]):k==='r20'?(a[10]>0?'+':'')+nv(a[10])+'% 20p':'';
+ const draw=()=>{const R=T&&T.rows||{};const ds=Object.values(R).map(r=>r[12]).filter(Boolean).sort();const d=ds.length?ds[ds.length-1]:null;
+   if(!d){document.getElementById('sigB').innerHTML='<div class="sc-empty">Dữ liệu tín hiệu đang được tạo, sẽ có sau lượt cập nhật cuối phiên (khoảng 15h40 các ngày thứ 2–6).</div>';return}
+   document.getElementById('sigD').textContent='Phiên '+d.split('-').reverse().join('/');
+   const wl=wlGet();const sw=document.getElementById('sigWl');sw.textContent=`Mã tôi theo dõi (${wl.length})`;
+   document.querySelectorAll('#sigM button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+   let C=Object.entries(R).filter(([s,a])=>a[12]===d&&(a[11]??0)>=minV);if(mode==='wl')C=C.filter(([s])=>wl.includes(s));
+   if(mode==='wl'&&!wl.length){document.getElementById('sigB').innerHTML='<div class="sc-empty">Chưa có mã theo dõi. Ở trang Tra cứu mã, bấm ☆ cạnh mã cổ phiếu để thêm vào danh sách theo dõi.</div>';return}
+   document.getElementById('sigB').innerHTML=G.map(([k,t,ds,f,mk,pos])=>{const L=C.filter(([,a])=>f(a)).sort((x,y)=>(y[1][11]||0)-(x[1][11]||0));
+     return `<div class="sg ${pos?'pos':'neg'}"><div class="sg-h"><b>${t}</b><em>${L.length}</em></div><p>${ds}</p><div class="sg-l">${L.length?L.slice(0,40).map(([s,a])=>`<a href="/tra-cuu/?ma=${s}" data-s="${s}"><b>${s}</b><span>${nv(a[0],0)}</span><small>${met(mk,a)}</small></a>`).join('')+(L.length>40?`<i>+${L.length-40} mã</i>`:''):'<i>Không có mã</i>'}</div></div>`}).join('')};
+ const load=()=>T?Promise.resolve(T):fetch('data/ta.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>(T=j||{rows:{}}));
+ document.getElementById('sigM').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;draw()};
+ document.getElementById('sigV').onchange=e=>{minV=+e.target.value;draw()};
+ document.getElementById('sigB').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(!a)return;e.preventDefault();chart(a.dataset.s);document.getElementById('thi-truong').scrollIntoView({behavior:'smooth'})});
+ const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();load().then(draw)}},{rootMargin:'400px'});io.observe(box);
+ window.addEventListener('storage',e=>{if(e.key==='wl'&&T)draw()});}}
+
 /* ===== bộ lọc cổ phiếu (data/rank.json + data/ta.json) ===== */
 {const IN=id=>document.getElementById(id);let ALL=null,TAD=null,sortK='cap',sortAsc=false,limit=20;
  const TAF=['taTr','taRsi','taMacd','taVol','taHi','taVal'];
@@ -1774,7 +1821,7 @@ fetch('ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then
 
 /* ===== tab con: gom các khối trong mục Dòng tiền và Thị trường (mục Giới thiệu hiện liền một trang, không tách tab) ===== */
 {const TABS={'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['chi-so','Chỉ số','#ixBox'],['dong-tien-nganh','Dòng tiền ngành',null],['khoi-ngoai','Khối ngoại','#knBox']],
-  'thi-truong':[['tra-cuu','Tra cứu mã',null],['bo-loc','Bộ lọc cổ phiếu','#screener']]};
+  'thi-truong':[['tra-cuu','Tra cứu mã',null],['bo-loc','Bộ lọc cổ phiếu','#screener'],['tin-hieu','Tín hiệu cuối phiên','#sig']]};
  const KEEP=el=>el.classList.contains('label')||el.classList.contains('sec-h')||el.classList.contains('sec-p')||el.classList.contains('disc-b')||el.classList.contains('dt-q')||el.id==='dtRes';
  const save=(k,v)=>{try{localStorage.setItem('tab-'+k,v)}catch(e){}},load=k=>{try{return localStorage.getItem('tab-'+k)}catch(e){return null}};
  for(const [sid,defs] of Object.entries(TABS)){const sec=document.getElementById(sid);if(!sec)continue;const wrap=sec.querySelector('.wrap');if(!wrap)continue;
