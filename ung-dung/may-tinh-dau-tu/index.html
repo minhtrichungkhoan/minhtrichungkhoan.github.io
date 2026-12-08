@@ -62,6 +62,11 @@ tr.hl td{background:rgba(251,191,36,.10)}
 .seg button[aria-pressed=true]{border-color:var(--vio);background:rgba(167,139,250,.18);color:#E9E2FF;font-weight:700}
 .bar{height:10px;border-radius:6px;background:#141B2E;overflow:hidden;margin-top:8px;display:flex}
 .bar span{display:block;height:100%}
+.ct{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);background:rgba(34,211,238,.05)}
+.ct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0B1220;background:radial-gradient(circle,#FDE68A,#FBBF24 70%)}
+.ct .tx{flex:1 1 220px;font-size:13.5px;line-height:1.45}.ct .tx b{font-size:14px}.ct .tx small{display:block;color:var(--mute);font-size:12.5px}
+.ct .ac{display:flex;gap:8px}.ct .ac a{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.ct .ac a.z{background:#0068FF;border-color:#0068FF;color:#fff}
 footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:520px){.f{grid-template-columns:1fr 1fr}.k b{font-size:18px}.k.big b{font-size:22px}th,td{padding:7px 4px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -112,6 +117,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
           <p class="hint">Chưa tính phí. Lỗ càng sâu, mức tăng cần để gỡ lại càng lớn. Số phiên trần tính theo biên độ của sàn đã chọn.</p>
           <div class="tw"><table id="ll-tbl"></table></div>
         </div>
+        <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Đang lỗ, chưa biết nên giữ hay cắt? Gửi mã và giá vốn, Minh Trí xem giúp.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-ll">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-ll">Gọi</a></span></div>
       </div>
     </div>
   </section>
@@ -134,6 +140,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       <div>
         <div class="kpis" id="tb-out"></div>
         <div class="box">Bình quân giá xuống chỉ nên làm khi lý do mua ban đầu vẫn còn đúng. Mua thêm vào mã đang giảm làm danh mục tập trung hơn và tăng rủi ro nếu giá giảm tiếp.</div>
+        <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Trước khi mua thêm để bình quân giá, nhắn Minh Trí kiểm tra sức khoẻ doanh nghiệp.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-tb">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-tb">Gọi</a></span></div>
       </div>
     </div>
   </section>
@@ -158,7 +165,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
         </div>
         <p class="note">Nhập % sẽ tự điền giá cắt lỗ, chốt lời ở trên.</p>
       </div>
-      <div><div class="kpis" id="rr-out"></div></div>
+      <div><div class="kpis" id="rr-out"></div><div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Cần điểm mua, cắt lỗ, chốt lời theo phân tích kỹ thuật? Nhắn Minh Trí.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-rr">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-rr">Gọi</a></span></div></div>
     </div>
   </section>
 
@@ -179,6 +186,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       <div>
         <div class="kpis" id="ts-out"></div>
         <div class="card" style="margin-top:14px"><h2>Nhiều phiên liên tiếp</h2><p class="hint">Giá nếu tăng trần hoặc giảm sàn liên tục (đã làm tròn theo bước giá).</p><div class="tw"><table id="ts-tbl"></table></div></div>
+        <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Muốn nhận bản tin thị trường và mã đáng chú ý mỗi ngày? Kết nối Zalo với Minh Trí.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-ts">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-ts">Gọi</a></span></div>
       </div>
     </div>
   </section>
@@ -204,6 +212,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       <div>
         <div class="kpis" id="mg-out"></div>
         <div class="card" style="margin-top:14px"><h2>Giá biến động thì tài khoản ra sao</h2><p class="hint">Đã trừ lãi vay theo số ngày, chưa tính phí, thuế.</p><div class="tw"><table id="mg-tbl"></table></div></div>
+        <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Hỏi lãi suất ký quỹ, danh mục cho vay tại FPTS: nhắn Minh Trí để được báo mức mới nhất.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-mg">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-mg">Gọi</a></span></div>
       </div>
     </div>
   </section>
@@ -225,7 +234,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
         </div>
         <p class="note">VD: cổ tức tiền 10% = 1.000 đ/CP; thưởng 15% = 100 CP nhận thêm 15 CP; quyền mua 20% = 100 CP được mua thêm 20 CP. Nếu nhiều quyền khác ngày GDKHQ, tính lần lượt từng đợt. Giá thực tế do Sở giao dịch công bố, làm tròn theo bước giá.</p>
       </div>
-      <div><div class="kpis" id="dc-out"></div></div>
+      <div><div class="kpis" id="dc-out"></div><div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Cần lịch chốt quyền, cổ tức các mã bạn nắm giữ? Minh Trí gửi giúp.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-dc">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-dc">Gọi</a></span></div></div>
     </div>
   </section>
 
@@ -252,6 +261,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       <div>
         <div class="kpis" id="lk-out"></div>
         <div class="card" style="margin-top:14px"><h2>Theo từng năm</h2><div class="tw"><table id="lk-tbl"></table></div></div>
+        <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Muốn lập kế hoạch tích sản cổ phiếu theo mục tiêu riêng? Trò chuyện với Minh Trí.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-lk">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-lk">Gọi</a></span></div>
       </div>
     </div>
   </section>
@@ -276,6 +286,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       <div>
         <div class="kpis" id="ph-out"></div>
         <div class="card" style="margin-top:14px"><h2>Chênh lệch theo tần suất giao dịch</h2><p class="hint">Phí tiết kiệm mỗi năm so với mức phí khác 1, cùng số vốn.</p><div class="tw"><table id="ph-tbl"></table></div></div>
+        <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Mở tài khoản FPTS phí 0,1%, được Minh Trí hỗ trợ trực tiếp.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-ph">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-ph">Gọi</a></span></div>
       </div>
     </div>
   </section>
