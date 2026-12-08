@@ -1,0 +1,271 @@
+{
+"ngay": "08/12/2026",
+"thu": "Thứ Ba",
+"tieu_de": "VN-Index giảm **14,84 điểm**, khối ngoại bán ròng 1.990 tỷ",
+"phu_de": "VCB, MCH, VHM lấy đi 7,55 điểm; MCH giảm sàn, bị bán ròng 1.881 tỷ chủ yếu qua thỏa thuận; khớp lệnh tăng 34%",
+"diem_nhan": [
+"VN-Index giảm --14,84 điểm (−0,90%)-- về **1.642,96**, cao nhất 1.665,49 đầu phiên, thấp nhất 1.636,17 quanh 14h30; VCB, MCH, VHM lấy đi --7,55 điểm--, VIC và GAS góp ++2,31 điểm++",
+"HOSE ++82 mã tăng++, --239 mã giảm--; 7/19 ngành tăng, công nghệ ++0,89%++; thực phẩm & đồ uống --−2,38%--, viễn thông --−2,01%--. Khớp lệnh HOSE **10.720 tỷ**, cao hơn phiên trước ++34%++",
+"Khối ngoại bán ròng --1.990,3 tỷ-- trên HOSE, trong đó MCH --1.881,4 tỷ-- (chủ yếu thỏa thuận); mua ròng FPT (**+223,3 tỷ**), E1VFVN30 (**+193,9 tỷ**)"
+],
+"chi_so": [
+[
+"VN-Index",
+"1.642,96",
+"-14,84 (-0,90%)",
+"10.720 tỷ"
+],
+[
+"HNX-Index",
+"223,39",
+"-3,12 (-1,38%)",
+"563 tỷ"
+],
+[
+"UPCoM-Index",
+"119,45",
+"-0,74 (-0,62%)",
+"231 tỷ"
+]
+],
+"chi_so_cot4": "GT KHỚP LỆNH",
+"chi_so_ghi_chu": "KL khớp HOSE **493,8 triệu cp**, bằng 106% TB20; phiên trước khớp 8.016 tỷ. P/E VN-Index **10,44 lần** (7/12)",
+"do_rong": {
+"san": "HOSE",
+"tang": 82,
+"dung": 43,
+"giam": 239,
+"ghi_chu": "HNX 46 tăng · 51 đứng · 84 giảm; UPCoM 79 tăng · 95 đứng · 124 giảm"
+},
+"dong_tien": [
+"**Sáng:** khớp lệnh HOSE 4.911 tỷ, cao hơn sáng phiên trước 40%; chỉ số tạm dừng 1.650,07",
+"**Chiều:** thêm 5.809 tỷ (ATC 961 tỷ), chỉ số giảm dần, chạm 1.636,17 rồi đóng cửa 1.642,96",
+"**Cả ngày:** KL khớp HOSE bằng 106% trung bình 20 phiên"
+],
+"khoi_ngoai": {
+"tom_tat": "HOSE: mua **2.822,7 tỷ**, bán **4.813,0 tỷ**, bán ròng --1.990,3 tỷ--. Toàn thị trường bán ròng --1.974,2 tỷ-- (HNX +20,4 tỷ, UPCoM −4,4 tỷ). 13/20 phiên gần nhất bán ròng, tổng −14.149 tỷ.",
+"mua": [
+[
+"FPT",
+"+223,3 tỷ"
+],
+[
+"E1VFVN30",
+"+193,9 tỷ"
+],
+[
+"DMX",
+"+83,6 tỷ"
+],
+[
+"MBB",
+"+44,3 tỷ"
+],
+[
+"GAS",
+"+28,1 tỷ"
+]
+],
+"ban": [
+[
+"MCH",
+"-1.881,4 tỷ"
+],
+[
+"VIC",
+"-78,0 tỷ"
+],
+[
+"STB",
+"-73,3 tỷ"
+],
+[
+"VCB",
+"-60,3 tỷ"
+],
+[
+"SHB",
+"-58,3 tỷ"
+]
+]
+},
+"nganh": {
+"manh": [
+[
+"Công nghệ",
+"+0,89%"
+],
+[
+"Dịch vụ tiện ích",
+"+0,45%"
+],
+[
+"Đồ dùng cá nhân & gia dụng",
+"+0,35%"
+]
+],
+"yeu": [
+[
+"Thực phẩm & Đồ uống",
+"-2,38%"
+],
+[
+"Viễn thông",
+"-2,01%"
+],
+[
+"Tài nguyên",
+"-2,00%"
+]
+]
+},
+"co_phieu": [
+[
+"KÉO",
+"++VIC +1,61++ · ++GAS +0,70++ · ++MSB +0,47++ · ++VPL +0,45++ điểm · KLB, DAH ++tăng trần++, TVS ++6,36%++, MSB ++4,08%++"
+],
+[
+"GHÌ",
+"--VCB −3,37-- · --MCH −2,65-- · --VHM −1,53-- · --VPB −0,93-- điểm · MCH --giảm sàn--, VVS --−6,91%--, PNJ --−6,33%--, NKG --−6,19%--, KDH --−5,13%--"
+]
+],
+"su_kien": [
+[
+"MCH",
+"Giảm sàn, khối ngoại bán ròng **1.881 tỷ** chủ yếu qua thỏa thuận"
+],
+[
+"FPT",
+"Tăng 1,27%, khớp **1.076 tỷ** cao nhất sàn, ngoại mua ròng 223,3 tỷ"
+],
+[
+"LỊCH",
+"9/12 GDKHQ VHC 3.000đ, DRL 1.500đ, AFX cổ phiếu 100:30; rạng sáng 10/12 kết quả họp Fed; 11/12 GDKHQ DMX 2.000đ; 17/12 đáo hạn **VN30F1M**"
+],
+[
+"DOANH NGHIỆP",
+"TLG: đối tác Nhật chào mua 18,19% vốn; DMX doanh thu 11 tháng **123.785 tỷ** (+27%); Mexico áp thuế chống bán phá giá tôn mạ HPG, NKG, HSG"
+]
+],
+"carousel": {
+"tieu_de": "Vì sao khối ngoại **bán ròng gần 2.000 tỷ** trong một phiên?",
+"mo_ta": "Riêng MCH bị bán ròng **1.881 tỷ**, chủ yếu qua thỏa thuận; MCH giảm sàn",
+"gt_ghi_chu": "Khớp lệnh HOSE, cao hơn phiên trước 34%",
+"kn_rong": "-1.990,3 tỷ",
+"kn_ghi_chu": "Mua 2.822,7 · Bán 4.813,0 tỷ",
+"keo": [
+[
+"VIC",
+"+1,61"
+],
+[
+"GAS",
+"+0,70"
+],
+[
+"MSB",
+"+0,47"
+],
+[
+"VPL",
+"+0,45"
+]
+],
+"de": [
+[
+"VCB",
+"-3,37"
+],
+[
+"MCH",
+"-2,65"
+],
+[
+"VHM",
+"-1,53"
+],
+[
+"VPB",
+"-0,93"
+]
+],
+"tang": [
+[
+"KLB",
+"+6,97%"
+],
+[
+"DAH",
+"+6,81%"
+],
+[
+"TVS",
+"+6,36%"
+],
+[
+"RYG",
+"+4,44%"
+],
+[
+"MSB",
+"+4,08%"
+],
+[
+"VPI",
+"+3,49%"
+]
+],
+"giam": [
+[
+"MCH",
+"-6,99%"
+],
+[
+"VVS",
+"-6,91%"
+],
+[
+"CSM",
+"-6,57%"
+],
+[
+"PNJ",
+"-6,33%"
+],
+[
+"NKG",
+"-6,19%"
+],
+[
+"KDH",
+"-5,13%"
+]
+],
+"su_kien": [
+[
+"MCH",
+"Ngoại bán ròng **1.881 tỷ**, giảm sàn"
+],
+[
+"FPT",
+"Khớp **1.076 tỷ**, ngoại mua 223,3 tỷ"
+],
+[
+"VCB",
+"Giảm 3,93%, lấy đi **3,37 điểm**"
+],
+[
+"DMX",
+"Ngoại mua ròng **83,6 tỷ**"
+],
+[
+"TLG",
+"Đối tác Nhật chào mua **18,19%** vốn"
+],
+[
+"VHC",
+"GDKHQ cổ tức **3.000đ** ngày 9/12"
+]
+]
+}
+}

@@ -1,0 +1,52 @@
+{
+"ngay": "08/12/2026",
+"thu": "Thứ Ba",
+"vnindex": {
+"diem": "1.642,96",
+"thay_doi": "-14,84 (-0,90%)",
+"ghi_chu": "Ngoại bán **1.974 tỷ**"
+},
+"tam_diem": [
+"VCB, MCH, VHM lấy đi **7,55 điểm**",
+"HOSE 239 mã giảm, thực phẩm **−2,38%**",
+"Khớp lệnh HOSE **10.720 tỷ**, tăng 34%"
+],
+"tin": [
+{
+"ma": "MCH",
+"noi_dung": "Giảm sàn, ngoại bán ròng **1.881 tỷ**"
+},
+{
+"ma": "VCB",
+"noi_dung": "Giảm 3,93%, lấy đi **3,37 điểm**"
+},
+{
+"ma": "FPT",
+"noi_dung": "Khớp **1.076 tỷ**, ngoại mua 223,3 tỷ"
+},
+{
+"ma": "VIC",
+"noi_dung": "Góp **1,61 điểm** cho VN-Index"
+},
+{
+"ma": "MSB",
+"noi_dung": "Tăng **4,08%**, khớp 126 tỷ"
+},
+{
+"ma": "DMX",
+"noi_dung": "Doanh thu 11 tháng **123.785 tỷ**"
+},
+{
+"ma": "TLG",
+"noi_dung": "Đối tác Nhật chào mua **18,19%** vốn"
+},
+{
+"ma": "NKG",
+"noi_dung": "Giảm **6,19%**, bị Mexico áp thuế"
+},
+{
+"ma": "VHC",
+"noi_dung": "GDKHQ cổ tức **3.000đ** ngày 9/12"
+}
+]
+}

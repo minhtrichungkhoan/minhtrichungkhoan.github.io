@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 08/12/2026
+Ảnh: 2026-12-08.png
+Tiêu đề: VN-Index giảm 14,84 điểm về 1.642,96; khối ngoại bán ròng 1.974,2 tỷ, tập trung MCH
+- VN-Index giảm 14,84 điểm (−0,90%) về 1.642,96 điểm, thấp nhất 1.636,17; VCB, MCH, VHM lấy đi 7,55 điểm, VIC và GAS góp 2,31 điểm
+- Khớp lệnh HOSE 10.720 tỷ, cao hơn phiên trước 34%; HOSE 82 mã tăng, 239 mã giảm; công nghệ +0,89%, thực phẩm & đồ uống −2,38%
+- Khối ngoại bán ròng 1.974,2 tỷ toàn thị trường, riêng MCH 1.881,4 tỷ chủ yếu qua thỏa thuận; mua ròng nhiều nhất FPT (223,3 tỷ), E1VFVN30 (193,9 tỷ)
+---
 Ngày: 07/12/2026
 Ảnh: 2026-12-07.png
 Tiêu đề: VN-Index giảm nhẹ 1,75 điểm về 1.657,80, VHM lấy đi 3,56 điểm; khối ngoại mua ròng 96,9 tỷ
