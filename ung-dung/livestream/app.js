@@ -126,22 +126,23 @@ const calcEval=()=>{EVA={};if(!SM||!SM.sectors)return;const vni=SM.vni||[];const
     if(tad){let n=0,a50=0,a200=0;const rs=[];for(const r of s.s){const a=TA.rows[r[0]];if(!a||a[12]!==tad)continue;n++;if(a[2]>0)a50++;if(a[3]>0)a200++;if(a[4]!=null)rs.push(a[4])}
       if(n){e.ta=n;e.m50=a50/n*100;e.m200=a200/n*100;e.rsi=med(rs)}}
     e.pe=med(s.s.map(r=>RK[r[0]]?RK[r[0]][1]:null).filter(v=>v!=null&&v>0&&v<200));e.pb=med(s.s.map(r=>RK[r[0]]?RK[r[0]][2]:null).filter(v=>v!=null&&v>0));e.roe=med(s.s.map(r=>RK[r[0]]?RK[r[0]][3]:null));
-    /* chấm điểm: xu hướng giá, so với VN-Index, độ rộng, lợi nhuận */
-    let sc=0;const why=[];
-    if(e.r20!=null){sc+=e.r20>0?1:-1;why.push(`1 tháng (20 phiên) ${e.r20>0?'tăng':'giảm'} ${vn(Math.abs(e.r20),1)}%`)}
-    if(e.r60!=null){sc+=e.r60>0?1:-1;why.push(`3 tháng (60 phiên) ${e.r60>0?'tăng':'giảm'} ${vn(Math.abs(e.r60),1)}%`)}
-    if(e.r20!=null&&R0.r20!=null){const d=e.r20-R0.r20;if(Math.abs(d)>=1){sc+=d>0?1:-1;why.push(`${d>0?'Mạnh':'Yếu'} hơn VN-Index ${vn(Math.abs(d),1)} điểm % trong 1 tháng`)}else why.push('Đi cùng nhịp VN-Index trong 1 tháng')}
-    if(e.m50!=null){if(e.m50>=60){sc++;why.push(`${vn(e.m50,0)}% số mã nằm trên MA50, độ rộng tốt`)}else if(e.m50<=40){sc--;why.push(`Chỉ ${vn(e.m50,0)}% số mã nằm trên MA50, độ rộng yếu`)}else why.push(`${vn(e.m50,0)}% số mã nằm trên MA50`)}
-    if(up+dn>=3){if(up>=dn*1.5){sc++;why.push(`Lợi nhuận ${q||'quý gần nhất'}: ${up} mã tăng trưởng, ${dn} mã đi lùi so với cùng kỳ`)}else if(dn>=up*1.5){sc--;why.push(`Lợi nhuận ${q||'quý gần nhất'}: chỉ ${up} mã tăng trưởng, ${dn} mã đi lùi so với cùng kỳ`)}else why.push(`Lợi nhuận ${q||'quý gần nhất'}: ${up} mã tăng, ${dn} mã giảm so với cùng kỳ, phân hoá`)}
-    const fx=SEC[s.n];if(fx){if(fx.ratio!=null&&!SECP)why.push(`Thanh khoản phiên gần nhất bằng ${vn(fx.ratio,2)} lần trung bình 20 phiên`);if(fx.f20!=null&&Math.abs(fx.f20)>=1)why.push(`Khối ngoại ${fx.f20>0?'mua':'bán'} ròng ${vn(Math.abs(fx.f20),0)} tỷ trong 20 phiên`)}
-    if(e.rsi!=null){if(e.rsi>=70)why.push(`RSI trung vị ${vn(e.rsi,0)}: vùng quá mua, dễ rung lắc`);else if(e.rsi<=30)why.push(`RSI trung vị ${vn(e.rsi,0)}: vùng quá bán`)}
+    /* chấm điểm: xu hướng giá, so với VN-Index, độ rộng, lợi nhuận. why: [nhãn, nội dung, dấu +1/-1/0] */
+    let sc=0;const why=[];const add=(l,t,v)=>{sc+=v;why.push([l,t,v])};
+    if(e.r20!=null)add('Xu hướng 1 tháng',`${e.r20>0?'Tăng':'Giảm'} ${vn(Math.abs(e.r20),1)}% trong 20 phiên`,e.r20>0?1:-1);
+    if(e.r60!=null)add('Xu hướng 3 tháng',`${e.r60>0?'Tăng':'Giảm'} ${vn(Math.abs(e.r60),1)}% trong 60 phiên`,e.r60>0?1:-1);
+    if(e.r20!=null&&R0.r20!=null){const d=e.r20-R0.r20;add('So với VN-Index',Math.abs(d)>=1?`${d>0?'Mạnh':'Yếu'} hơn ${vn(Math.abs(d),1)} điểm % trong 1 tháng`:'Đi cùng nhịp thị trường',Math.abs(d)>=1?(d>0?1:-1):0)}
+    if(e.m50!=null)add('Độ rộng',`${vn(e.m50,0)}% số mã nằm trên MA50`,e.m50>=60?1:e.m50<=40?-1:0);
+    if(up+dn>=3)add(`Lợi nhuận ${q||'quý gần nhất'}`,`${up} mã tăng trưởng, ${dn} mã đi lùi so với cùng kỳ`,up>=dn*1.5?1:dn>=up*1.5?-1:0);
+    const fx=SEC[s.n];if(fx){if(fx.ratio!=null&&!SECP)why.push(['Thanh khoản',`Bằng ${vn(fx.ratio,2)} lần trung bình 20 phiên`,null]);if(fx.f20!=null&&Math.abs(fx.f20)>=1)why.push(['Khối ngoại 20 phiên',`${fx.f20>0?'Mua':'Bán'} ròng ${vn(Math.abs(fx.f20),0)} tỷ`,null])}
+    if(e.rsi!=null&&(e.rsi>=70||e.rsi<=30))why.push(['RSI trung vị',`${vn(e.rsi,0)}: ${e.rsi>=70?'vùng quá mua, dễ rung lắc':'vùng quá bán'}`,null]);
     e.sc=sc;e.lv=sc>=3?['Tích cực','up']:sc>=1?['Khá tích cực','up']:sc<=-3?['Tiêu cực','dn']:sc<=-1?['Kém tích cực','dn']:['Trung tính','fl'];e.why=why;EVA[s.n]=e}};
-const evalHtml=n=>{const e=EVA[n];if(!e)return '';const f=(v,d=1)=>v==null?'–':sg(v).replace(/,\d+%/,m=>m);
+const evalHtml=n=>{const e=EVA[n];if(!e)return '';const f=v=>v==null?'–':sg(v);
   const cell=(l,v,c)=>`<div><small>${l}</small><b class="${c||''}">${v}</b></div>`;
-  return `<article class="evc"><div class="mt">ĐÁNH GIÁ CHUNG <span class="lvb ${e.lv[1]}">${e.lv[0]}</span><small>điểm ${e.sc>0?'+':''}${e.sc}</small></div>
-   <ul>${e.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+  const ic=v=>v==null?'<i class="ei nf">i</i>':v>0?'<i class="ei up">▲</i>':v<0?'<i class="ei dn">▼</i>':'<i class="ei fl">●</i>';
+  return `<article class="evc"><div class="evh"><span>ĐÁNH GIÁ CHUNG</span><span class="lvb ${e.lv[1]}">${e.lv[0]}</span><small>Điểm ${e.sc>0?'+':''}${e.sc}</small></div>
+   <div class="evw">${e.why.map(([l,t,v])=>`<div class="${v==null?'k-nf':v>0?'k-up':v<0?'k-dn':'k-fl'}">${ic(v)}<span><small>${esc(l)}</small>${esc(t)}</span></div>`).join('')}</div>
    <div class="evm">${cell('1 phiên',f(e.r1),cl(e.r1))}${cell('1 tuần',f(e.r5),cl(e.r5))}${cell('1 tháng',f(e.r20),cl(e.r20))}${cell('3 tháng',f(e.r60),cl(e.r60))}${cell('VN-Index 1 tháng',f(e.vni.r20),cl(e.vni.r20))}${cell('Trên MA50',e.m50==null?'–':vn(e.m50,0)+'%')}${cell('Trên MA200',e.m200==null?'–':vn(e.m200,0)+'%')}${cell('P/E trung vị',e.pe==null?'–':vn(e.pe,1)+'x')}${cell('P/B trung vị',e.pb==null?'–':vn(e.pb,2)+'x')}${cell('ROE trung vị',e.roe==null?'–':vn(Math.abs(e.roe)<=1.5?e.roe*100:e.roe,1)+'%')}</div>
-   <p class="evn">Tự động tính từ giá đóng cửa (bình quân theo vốn hoá ${e.n} mã), tỷ lệ mã trên MA50, lợi nhuận quý so với cùng kỳ. Mỗi tiêu chí +1 hoặc −1 điểm. Chỉ để tham khảo, không phải khuyến nghị.</p></article>`};
+   <p class="evn">Tự động tính từ giá (bình quân theo vốn hoá ${e.n} mã), độ rộng, lợi nhuận quý. Tiêu chí ▲ cộng 1 điểm, ▼ trừ 1 điểm; ô ⓘ chỉ để tham khảo. Không phải khuyến nghị.</p></article>`};
 const rankHtml=()=>{const L=Object.entries(EVA).filter(([,e])=>e.r20!=null).sort((a,b)=>b[1].r20-a[1].r20);if(!L.length)return '';
   return `<div class="sd"><h4>Sức mạnh ngành 1 tháng</h4><div class="mv">${L.map(([n,e])=>`<b style="font-size:15px">${esc(n)}</b><span class="lvs ${e.lv[1]}">${e.lv[0]}</span><em class="${cl(e.r20)}">${sg(e.r20)}</em>`).join('')}</div></div>`};
 
