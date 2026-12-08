@@ -585,6 +585,21 @@ async function main() {
       debug.sectorMap = out.map((x) => x.n + ':' + x.s.length).join(', ');
     }
   } catch (e) { errors.sectorMap = String(e.message || e).slice(0, 200); }
+  // lịch sự kiện cho bảng tin livestream: gom sự kiện (cổ tức, phát hành, ĐHCĐ...) có ngày GDKHQ từ 3 ngày trước đến 30 ngày tới, đọc từ hồ sơ doanh nghiệp data/hs
+  try {
+    const hsDir = path.join(root, 'hs');
+    if (fs.existsSync(hsDir)) {
+      const vnNow = new Date(Date.now() + 7 * 3600e3), dstr = (t) => new Date(t).toISOString().slice(0, 10);
+      const lo = dstr(vnNow.getTime() - 3 * 864e5), hi = dstr(vnNow.getTime() + 30 * 864e5), seen = new Set(), ev = [];
+      for (const fn of fs.readdirSync(hsDir)) {
+        if (!/^[A-Z0-9]{3}\.json$/.test(fn)) continue; const d = readJ(path.join(hsDir, fn), null); const s = fn.slice(0, 3);
+        for (const e of d?.ev || []) { const x = String(e[1] || '').slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(x) || x < lo || x > hi) continue; const k = s + x + e[2]; if (seen.has(k)) continue; seen.add(k); ev.push([s, x, e[2] || '', e[3] || '', String(e[0] || '').slice(0, 10)]); }
+      }
+      ev.sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : a[0] < b[0] ? -1 : 1));
+      fs.writeFileSync(path.join(root, 'lich-su-kien.json'), JSON.stringify({ updated, from: lo, to: hi, cols: ['s', 'gdkhq', 'loai', 'tieu_de', 'ngay_cong_bo'], items: ev }));
+      debug.lichSuKien = ev.length;
+    }
+  } catch (e) { errors.lichSuKien = String(e.message || e).slice(0, 200); }
   fs.writeFileSync(path.join(root, 'ta.json'), JSON.stringify({ updated, cols: ['c', 'ma20', 'ma50', 'ma200', 'rsi', 'macd', 'mx', 'vr', 'hi52', 'bo20', 'r20', 'val20', 'd', 'x50', 'x200'], rows: taAll }));
   debug.taCount = Object.keys(taAll).length;
   fs.writeFileSync(path.join(root, 'rank.json'), JSON.stringify({ updated, cols: ['s', 'pe', 'pb', 'roe', 'nm', 'cap'], groups: rank }));

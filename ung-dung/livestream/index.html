@@ -87,6 +87,37 @@ a{color:var(--acc)}
 .mv em{font-style:normal;font-weight:800;text-align:right}
 .sd + .sd{margin-top:12px}
 .ft{color:var(--mute);font-size:13px;margin-top:22px}
+
+.tl.evt{border-color:#5B4B8C;background:linear-gradient(135deg,#2E2A52,#24304D)}.tl.evt b{color:#C4B5FD}
+.tl.sig{border-color:#2B6B7A;background:linear-gradient(135deg,#1E3A4A,#24304D)}.tl.sig b{color:var(--acc)}
+.tl .rp{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;color:#0B1220;background:var(--yel);border-radius:6px;padding:1px 7px}
+.rpc{background:linear-gradient(135deg,#3A3420,#24304D);border:1px solid #6B5A2A;border-left:4px solid var(--yel);border-radius:14px;padding:16px 18px}
+.rpc .mt{font-size:13px;color:#E8D9A8;margin-bottom:6px;font-weight:700;letter-spacing:.02em}
+.rpc h3{margin:0 0 6px;font-size:clamp(20px,1.8vw,24px)}
+.rpc p{margin:0;white-space:pre-line;font-size:clamp(16px,1.3vw,18px);color:#EDE6D2}
+.rpc ul{margin:6px 0 0;padding-left:20px;font-size:clamp(16px,1.3vw,18px);color:#EDE6D2}
+.nt-box textarea{width:100%;min-height:150px;resize:vertical;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;line-height:1.5}
+.nt-box textarea:focus{outline:2px solid var(--acc)}
+.nt-box small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.chips button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mute)}.chips button.on{background:rgba(34,211,238,.14);border-color:var(--acc);color:var(--acc)}
+.ev-d{margin:4px 0 8px;font-size:18px;font-weight:800;color:var(--yel)}.ev-d small{color:var(--mute);font-weight:600;font-size:14px;margin-left:8px}
+.ev{display:grid;grid-template-columns:64px minmax(0,190px) minmax(0,1fr);gap:4px 14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:17px}
+.ev b{font-size:19px}.ev span{color:var(--pur);font-weight:700;font-size:15px}.ev em{font-style:normal;color:#DCE3EE}
+.ev i{grid-column:2/-1;font-style:normal;color:var(--mute);font-size:13px}
+@media(max-width:700px){.ev{grid-template-columns:56px minmax(0,1fr)}.ev em{grid-column:1/-1}}
+.sgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.sg{border:1px solid var(--line);border-top:3px solid var(--up);border-radius:14px;padding:14px 16px;background:var(--card)}.sg.neg{border-top-color:var(--dn)}
+.sg-h{display:flex;justify-content:space-between;align-items:center}.sg-h b{font-size:19px}.sg-h em{font-style:normal;font-weight:800;padding:2px 10px;border-radius:999px;background:rgba(52,211,153,.14);color:var(--up)}.sg.neg .sg-h em{background:rgba(248,113,113,.14);color:var(--dn)}
+.sg p{color:var(--mute);font-size:13px;margin:3px 0 10px}
+.sg-l{display:flex;flex-wrap:wrap;gap:6px}.sg-l span{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:15px}.sg-l span b{font-size:16px}.sg-l span small{color:#C4B5FD;margin-left:6px}.sg-l i{color:var(--mute);font-size:13px}
+.tk{position:fixed;left:0;right:0;bottom:0;height:46px;background:linear-gradient(90deg,#0B1220,#141C30);border-top:2px solid var(--yel);overflow:hidden;z-index:50;display:flex;align-items:center}
+.tk .lb{flex:none;height:100%;display:flex;align-items:center;padding:0 16px;background:var(--yel);color:#0B1220;font-weight:800;font-size:15px;z-index:1}
+.tk .vw{flex:1;overflow:hidden;height:100%;display:flex;align-items:center}
+.tk .tr{flex:none;display:inline-flex;white-space:nowrap;gap:48px;padding-left:100%;font-size:19px;font-weight:600;animation:tk linear infinite}
+.tk .tr span{flex:none}.tk .tr span b{color:var(--yel);margin-right:8px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+body.tk-on .app{padding-bottom:80px}
+@media (prefers-reduced-motion:reduce){.tk .tr{animation-duration:0s!important;padding-left:16px}}
 </style>
 </head>
 <body>
@@ -107,6 +138,7 @@ a{color:var(--acc)}
     <a class="br" href="/ung-dung/"><i>T</i>Bảng tin livestream</a>
     <span class="dt" id="today"></span>
     <span class="sp"></span>
+    <button class="bt" id="tkb" type="button">Chữ chạy: Tắt</button>
     <button class="bt" id="fs" type="button">Toàn màn hình</button>
     <button class="bt" id="rl" type="button">Tải lại tin</button>
   </header>
@@ -118,130 +150,10 @@ a{color:var(--acc)}
 
   <section id="det" class="dv" hidden></section>
 
+  <div class="tk" id="tk" hidden><div class="lb">ĐIỂM TIN</div><div class="vw"><div class="tr" id="tkr"></div></div></div>
   <p class="ft">Tin tổng hợp trong 4 ngày gần nhất. Biến động ngành tính theo giá đóng cửa phiên gần nhất, bình quân theo vốn hoá các mã trong ngành. Phím ← → để chuyển ngành, Esc để quay lại.</p>
 </div>
 
-<script>
-(()=>{
-const HASH='ad5c7921901551b4cb43355af31d67b59bf0f2f0e7fc85335a74682e824d104a';
-const KEY='ls-ok';
-const $=id=>document.getElementById(id);
-const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const open=()=>{$('lock').hidden=true;$('app').hidden=false;start()};
-try{if(localStorage.getItem(KEY)===HASH){open()}}catch(e){}
-$('lf').onsubmit=async e=>{e.preventDefault();const h=await sha($('pw').value.trim());if(h===HASH){try{localStorage.setItem(KEY,HASH)}catch(e){}open()}else{$('le').textContent='Mật khẩu chưa đúng.';$('pw').select()}};
-
-/* ngành: cùng danh sách 20 ngành của bản đồ ngành trên trang chủ */
-const SECT=[
- ['Ngân hàng','VCB BID CTG TCB MBB VPB ACB HDB STB SHB VIB TPB LPB MSB OCB EIB SSB NAB BAB ABB VAB BVB KLB SGB PGB NVB'],
- ['Chứng khoán','SSI VND VCI HCM SHS MBS VIX FTS BSI CTS VDS ORS AGR TVS BVS APS EVS DSC TCI SBS IVS PSI HBS'],
- ['Bất động sản','VHM VIC VRE NVL PDR DXG DIG KDH NLG NTL CEO HDC TCH HDG SCR QCG CRE HQC LDG DXS AGG TDH ITC NBB VPI SJS HPX IJC KHG TIG HAR DRH'],
- ['BĐS KCN','KBC IDC SZC BCM VGC PHR SIP LHG D2D TIP NTC SZL ITA'],
- ['Xây dựng','CTD HBC VCG CII FCN LCG HHV C4G HUT DPG HTN VNE SCG CTI TV2 PVX'],
- ['VLXD','HT1 BCC KSB VLB DHA BMP NTP PLC CVT VCS PTB'],
- ['Thép','HPG HSG NKG TLH POM SMC VGS TVN'],
- ['Dầu khí','GAS PLX PVD PVS BSR OIL PVC PVB PVO'],
- ['Điện nước','POW NT2 REE PC1 GEG GEX QTP PPC HND VSH SBA BWE TDM CHP TBC PGV GEE'],
- ['Hàng không','VJC HVN ACV SCS AST NCT SAS SGN'],
- ['Cảng biển','GMD HAH VSC PHP SGP VOS VTO PVT TCL STG CDN DVP SKG VTP'],
- ['Công nghệ VT','FPT CMG ELC ITD VGI CTR FOX SGT ICT ONE TTN HPT'],
- ['Bán lẻ','MWG PNJ FRT DGW PET HAX'],
- ['Tiêu dùng','VNM SAB MSN MCH KDC QNS SBT LSS BHN MML'],
- ['Nông nghiệp - Cao su','DBC HAG BAF PAN DPR GVR TRC HNG LTG'],
- ['Hóa chất - Phân bón','DGC DCM DPM CSV LAS BFC DDV VAF SFG'],
- ['Thủy sản','VHC ANV IDI FMC MPC CMX ACL ABT'],
- ['Dệt may','TCM MSH STK TNG GIL VGT ADS'],
- ['Dược','DHG IMP DBD DCL AMV TRA DVN DMC JVC OPC'],
- ['Bảo hiểm','BVH BMI MIG PVI PGI BIC VNR PTI ABI']].map(([n,c])=>[n,c.split(' ')]);
-const MAC='Vĩ mô, thị trường',OTH='Doanh nghiệp khác';
-/* tên nhóm ở đầu tiêu đề tin (trước dấu ·) → ngành */
-const ALIAS={'ngan hang':'Ngân hàng','chung khoan':'Chứng khoán','bat dong san':'Bất động sản','bds':'Bất động sản','bds kcn':'BĐS KCN','khu cong nghiep':'BĐS KCN','kcn':'BĐS KCN','xay dung':'Xây dựng','dau tu cong':'Xây dựng','vlxd':'VLXD','vat lieu xay dung':'VLXD','xi mang':'VLXD','thep':'Thép','dau khi':'Dầu khí','xang dau':'Dầu khí','dien':'Điện nước','dien nuoc':'Điện nước','nang luong':'Điện nước','hang khong':'Hàng không','san bay':'Hàng không','cang bien':'Cảng biển','van tai bien':'Cảng biển','logistics':'Cảng biển','cong nghe':'Công nghệ VT','cong nghe vt':'Công nghệ VT','vien thong':'Công nghệ VT','ban le':'Bán lẻ','tieu dung':'Tiêu dùng','thuc pham':'Tiêu dùng','do uong':'Tiêu dùng','nong nghiep':'Nông nghiệp - Cao su','cao su':'Nông nghiệp - Cao su','chan nuoi':'Nông nghiệp - Cao su','hoa chat':'Hóa chất - Phân bón','phan bon':'Hóa chất - Phân bón','thuy san':'Thủy sản','det may':'Dệt may','duoc':'Dược','y te':'Dược','bao hiem':'Bảo hiểm'};
-const nk=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').trim();
-const C2S={};SECT.forEach(([n,cs])=>cs.forEach(c=>C2S[c]=n));
-const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const vn=(v,d=2)=>Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
-const sg=v=>v==null?'':(v>0?'+':'')+vn(v)+'%';
-const cl=v=>v==null?'':v>0?'up':v<0?'dn':'fl';
-
-let NEWS=[],SM=null,ORDER=[],CUR=null,CH={};
-const nowVN=()=>new Date(Date.now()+7*3600e3);
-const dk=s=>{const m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?Date.UTC(+m[3],m[2]-1,+m[1]):null};
-
-const parse=t=>{const out=[];const td=nowVN(),today=Date.UTC(td.getUTCFullYear(),td.getUTCMonth(),td.getUTCDate());
-  for(const blk of t.split(/^\s*---\s*$/m)){const it={li:[],codes:[]};let last=null;
-    for(let line of blk.split(/\r?\n/)){if(/^\s*#/.test(line))continue;const m=line.match(/^\s*([^:]{2,12}):\s*(.*)$/);const k=m?nk(m[1]):'';
-      if(k==='ngay'){it.d=m[2].trim();last=null}else if(k==='tieu de'){it.t=m[2].trim();last=null}else if(k==='noi dung'){it.p=m[2].trim();last='p'}
-      else if(k==='ma'){it.codes=m[2].toUpperCase().split(/[^A-Z0-9]+/).filter(c=>c.length===3);last=null}
-      else if(k==='nguon'||k==='zalo'){last=null}
-      else{const x=line.trim();if(!x)continue;if(/^[-•*+]\s*/.test(x))it.li.push(x.replace(/^[-•*+]\s*/,''));else if(last==='p')it.p+=' '+x}}
-    if(!it.t)continue;const d=dk(it.d);if(d!=null&&(today-d)/864e5>=4)continue;it.ts=d||0;it.isNew=d===today;out.push(it)}
-  return out};
-
-const classify=it=>{const parts=it.t.split(/\s+·\s+/);const pre=parts.length>1?parts[0].trim():'';
-  if(/^[A-Z0-9]{3}$/.test(pre))return {s:C2S[pre]||OTH,code:pre};
-  if(pre){const a=ALIAS[nk(pre)];if(a)return {s:a};const hit=SECT.find(([n])=>nk(n)===nk(pre));if(hit)return {s:hit[0]};return {s:MAC}}
-  if(it.codes.length===1)return {s:C2S[it.codes[0]]||OTH,code:it.codes[0]};
-  return {s:MAC}};
-
-/* biến động ngành phiên gần nhất, bình quân theo vốn hoá */
-const sectorChg=()=>{CH={};const MV={};if(!SM||!SM.sectors)return;
-  for(const s of SM.sectors){let w=0,a=0;const mv=[];
-    for(const r of s.s){const c=r[5]||[];const L=c[c.length-1],P=c[c.length-2];if(!L||!P)continue;const ch=(L/P-1)*100;mv.push([r[0],L,ch]);const cap=r[1]||0;if(cap>0){w+=cap;a+=cap*ch}}
-    CH[s.n]=w>0?a/w:null;MV[s.n]=mv}
-  CH.__mv=MV};
-
-const tile=(n,i)=>{const list=NEWS.filter(x=>x.s===n),ch=CH[n];const isM=n===MAC;
-  const col=ch==null?'transparent':ch>0?'var(--up)':ch<0?'var(--dn)':'var(--ref)';
-  return `<button type="button" class="tl${isM?' mac':''}${list.length?'':' zero'}" data-i="${i}"><span class="bar" style="background:${isM?'var(--yel)':col}"></span><b>${esc(n)}</b>${!isM&&ch!=null?`<span class="ch ${cl(ch)}">${sg(ch)}</span>`:''}<span class="ct">${list.length?`<em>${list.length}</em> tin nổi bật`:'Chưa có tin'}</span></button>`};
-
-const drawHome=()=>{$('grid').innerHTML=ORDER.map(tile).join('')};
-
-const drawDet=i=>{CUR=i;const n=ORDER[i],list=NEWS.filter(x=>x.s===n),ch=CH[n],mv=(CH.__mv||{})[n]||[];
-  const px={};for(const [c,L,v] of mv)px[c]=v;
-  const items=list.length?list.map(it=>`<article class="it"><div class="mt">${it.isNew?'<span class="new">Mới</span>':''}<span>${esc(it.d||'')}</span></div><h3>${esc(it.t)}</h3>${it.p?`<p>${esc(it.p)}</p>`:''}${it.li.length?`<ul>${it.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${it.codes.length?`<div class="cs">${it.codes.map(c=>`<span>${c}${px[c]!=null?`<i class="${cl(px[c])}">${sg(px[c])}</i>`:''}</span>`).join('')}</div>`:''}</article>`).join(''):'<div class="em">Chưa có thông tin nổi bật của ngành trong 4 ngày gần nhất.</div>';
-  let side='';
-  if(n!==MAC&&mv.length){const s=[...mv].sort((a,b)=>b[2]-a[2]);const up=s.filter(x=>x[2]>0).slice(0,5),dn=s.filter(x=>x[2]<0).reverse().slice(0,5);
-    const row=([c,L,v])=>`<b>${c}</b><span>${vn(L,0)}</span><em class="${cl(v)}">${sg(v)}</em>`;
-    const nu=mv.filter(x=>x[2]>0).length,nd=mv.filter(x=>x[2]<0).length;
-    side=`<div class="sd"><h4>Độ rộng ngành phiên gần nhất</h4><div class="mv"><b class="up">${nu} tăng</b><span></span><em class="dn">${nd} giảm</em></div></div>`+
-      (up.length?`<div class="sd"><h4>Tăng mạnh nhất</h4><div class="mv">${up.map(row).join('')}</div></div>`:'')+
-      (dn.length?`<div class="sd"><h4>Giảm mạnh nhất</h4><div class="mv">${dn.map(row).join('')}</div></div>`:'')}
-  if(n===MAC){side=$('ix').innerHTML?`<div class="sd"><h4>Chỉ số phiên gần nhất</h4><div class="mv">${IXR.map(([k,x])=>`<b>${k}</b><span>${vn(x.c)}</span><em class="${cl(x.chp)}">${sg(x.chp)}</em>`).join('')}</div></div>`:''}
-  $('det').innerHTML=`<div class="dh"><button type="button" class="bk" id="bk">← Các ngành</button><h2>${esc(n)}</h2>${n!==MAC&&ch!=null?`<span class="ch ${cl(ch)}">${sg(ch)}</span>`:''}<span class="sp"></span><div class="nv"><button type="button" id="pv">← Trước</button><button type="button" id="nx">Sau →</button></div></div>
-    <div class="dg"><div class="nw">${items}</div><aside>${side}</aside></div>`;
-  $('home').hidden=true;$('det').hidden=false;window.scrollTo({top:0});
-  $('bk').onclick=back;$('pv').onclick=()=>drawDet((i-1+ORDER.length)%ORDER.length);$('nx').onclick=()=>drawDet((i+1)%ORDER.length)};
-const back=()=>{CUR=null;$('det').hidden=true;$('home').hidden=false};
-
-let IXR=[];
-const load=()=>Promise.all([
-  fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
-  fetch('/data/sector-map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch('/data/summary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
-]).then(([t,sm,su])=>{
-  SM=sm;sectorChg();
-  NEWS=parse(t).map(it=>Object.assign(it,classify(it))).sort((a,b)=>b.ts-a.ts);
-  const names=SECT.map(x=>x[0]);
-  /* ngành có tin lên trước, rồi theo thứ tự cố định */
-  const cnt=n=>NEWS.filter(x=>x.s===n).length;
-  ORDER=[MAC,...names.filter(n=>cnt(n)).sort((a,b)=>cnt(b)-cnt(a)),...names.filter(n=>!cnt(n))];
-  if(cnt(OTH))ORDER.splice(1+names.filter(n=>cnt(n)).length,0,OTH);
-  const LB={VNINDEX:'VN-Index',VN30:'VN30',HNXINDEX:'HNX-Index',HNXIndex:'HNX-Index',UPCOM:'UPCoM'};
-  IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];
-  const dd=su&&su.idx&&Object.values(su.idx)[0]&&Object.values(su.idx)[0].t;
-  $('ix').innerHTML=IXR.map(([k,x])=>`<div><small>${k}</small><b>${vn(x.c)}</b><span class="${cl(x.chp)}">${sg(x.chp)}</span></div>`).join('')+(dd?`<div class="nt">Đóng cửa ${dd.split('-').reverse().join('/')}</div>`:'');
-  if(CUR!=null&&CUR<ORDER.length)drawDet(CUR);else drawHome()});
-
-function start(){
-  const d=nowVN();const W=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
-  $('today').textContent=`${W[d.getUTCDay()]}, ${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`;
-  $('grid').onclick=e=>{const b=e.target.closest('.tl');if(b)drawDet(+b.dataset.i)};
-  $('rl').onclick=load;
-  $('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
-  document.addEventListener('keydown',e=>{if(CUR==null)return;if(e.key==='Escape')back();else if(e.key==='ArrowRight')drawDet((CUR+1)%ORDER.length);else if(e.key==='ArrowLeft')drawDet((CUR-1+ORDER.length)%ORDER.length)});
-  load();
-}
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
