@@ -52,7 +52,7 @@ const sg=v=>v==null?'':(v>0?'+':'')+vn(v)+'%';
 const cl=v=>v==null?'':v>0?'up':v<0?'dn':'fl';
 const dmy=s=>String(s||'').slice(0,10).split('-').reverse().join('/');
 
-let RK={},EVA={},NEWS=[],RP=[],RPU='',SM=null,TA=null,EV=null,ORDER=[],CUR=null,CH={},MV={},IXR=[],EVF='',SIGV=3;
+let SECP='',SEC={},MKT=null,SECD='',BT=null,ND=null,RK={},EVA={},NEWS=[],RP=[],RPU='',SM=null,TA=null,EV=null,ORDER=[],CUR=null,CH={},MV={},IXR=[],EVF='',SIGV=3;
 const nowVN=()=>new Date(Date.now()+7*3600e3);
 const dk=s=>{const m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?Date.UTC(+m[3],m[2]-1,+m[1]):null};
 
@@ -103,6 +103,18 @@ const EVK=[['dh','Đại hội cổ đông',x=>/dai hoi|dhcd|dhdcd/.test(x)],['t
 const evKind=e=>{const x=nk(e[2]+' '+e[3]);const k=EVK.find(k=>k[2](x));return k?k[0]:'khac'};
 const evList=()=>{if(!EV||!EV.items)return [];const td=nowVN().toISOString().slice(0,10);return EV.items.filter(e=>e[1]>=td)};
 
+/* bản tin cuối phiên (ban-tin/danh-sach.txt) và nhận định hôm nay (nhan-dinh.txt) của trang chủ */
+const parseBlocks=t=>{const out=[];for(const blk of String(t||'').split(/^\s*---\s*$/m)){const it={li:[]};
+  for(const line of blk.split(/\r?\n/)){if(/^\s*#/.test(line))continue;const m=line.match(/^\s*([^:]{2,12}):\s*(.*)$/);const k=m?nk(m[1]):'';
+    if(k==='ngay')it.d=m[2].trim();else if(k==='tieu de')it.t=m[2].trim();else if(k==='anh')it.img=m[2].trim();else if(k==='ma chu y')it.codes=m[2].trim();
+    else{const x=line.trim();if(/^[-•*+]\s*/.test(x))it.li.push(x.replace(/^[-•*+]\s*/,''))}}
+  if(it.d||it.t||it.li.length)out.push(it)}return out};
+const blockHtml=(lab,b,img)=>!b?'':`<article class="rpc" style="border-left-color:var(--acc);background:linear-gradient(135deg,#1F3346,#24304D);border-color:#2F5568"><div class="mt" style="color:#9FDCEA">${lab}${b.d?' · '+esc(b.d):''}</div>${b.t?`<h3>${esc(b.t)}</h3>`:''}${b.li.length?`<ul>${b.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${b.codes?`<p style="margin-top:8px"><b>Mã chú ý:</b> ${esc(b.codes)}</p>`:''}${img&&b.img?`<img src="/ban-tin/${encodeURI(b.img)}" alt="" style="margin-top:12px;max-width:100%;border-radius:10px;display:block" loading="lazy">`:''}</article>`;
+const ty=v=>v==null?'–':(v>0?'+':'')+vn(v,1)+' tỷ';
+/* dòng tiền ngành (data/sectors.json của mục Dòng tiền) */
+const flowHtml=n=>{const x=SEC[n];if(!x)return '';const r=(l,v,c)=>`<b style="font-size:15px;font-weight:600">${l}</b><span></span><em class="${c||''}">${v}</em>`;
+  return `<div class="sd"><h4>Dòng tiền ngành${SECD?' · '+dmy(SECD):''}${SECP?` <span style="color:var(--yel)">(tạm tính lúc ${SECP}, phiên chưa kết thúc)</span>`:''}</h4><div class="mv">${r('GTGD phiên',vn(x.v,0)+' tỷ')}${r('So với TB 20 phiên',vn(x.ratio,2)+' lần',x.ratio>=1.2?'up':x.ratio<=0.8?'dn':'')}${r('Tỷ trọng thị trường',vn(x.share,1)+'%')}${r('Khối ngoại 1 phiên',ty(x.f1),cl(x.f1))}${r('Khối ngoại 5 phiên',ty(x.f5),cl(x.f5))}${r('Khối ngoại 20 phiên',ty(x.f20),cl(x.f20))}</div>${x.top&&x.top.length?`<h4 style="margin-top:12px">Mã hút tiền nhất</h4><div class="mv">${x.top.slice(0,5).map(t=>`<b>${t.s}</b><span>${vn(t.v,1)} tỷ</span><em class="${cl(t.c)}">${sg(t.c)}</em>`).join('')}</div>`:''}</div>`};
+const mktHtml=()=>!MKT?'':`<div class="sd"><h4>Khối ngoại toàn thị trường${MKT.date?' · '+dmy(MKT.date):''}</h4><div class="mv">${[['1 phiên',MKT.f1],['5 phiên',MKT.f5],['20 phiên',MKT.f20],['Từ đầu năm',MKT.fY]].filter(x=>x[1]!=null).map(([l,v])=>`<b style="font-size:15px;font-weight:600">${l}</b><span></span><em class="${cl(v)}">${ty(v)}</em>`).join('')}</div></div>`;
 /* ===== đánh giá chung từng ngành: tính tự động từ số liệu, theo quy tắc cố định ===== */
 const med=a=>{const b=a.filter(x=>x!=null&&Number.isFinite(x)).sort((x,y)=>x-y);if(!b.length)return null;const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
 const calcEval=()=>{EVA={};if(!SM||!SM.sectors)return;const vni=SM.vni||[];const vr=k=>vni.length>k&&vni[vni.length-1-k]?(vni[vni.length-1]/vni[vni.length-1-k]-1)*100:null;
@@ -121,6 +133,7 @@ const calcEval=()=>{EVA={};if(!SM||!SM.sectors)return;const vni=SM.vni||[];const
     if(e.r20!=null&&R0.r20!=null){const d=e.r20-R0.r20;if(Math.abs(d)>=1){sc+=d>0?1:-1;why.push(`${d>0?'Mạnh':'Yếu'} hơn VN-Index ${vn(Math.abs(d),1)} điểm % trong 1 tháng`)}else why.push('Đi cùng nhịp VN-Index trong 1 tháng')}
     if(e.m50!=null){if(e.m50>=60){sc++;why.push(`${vn(e.m50,0)}% số mã nằm trên MA50, độ rộng tốt`)}else if(e.m50<=40){sc--;why.push(`Chỉ ${vn(e.m50,0)}% số mã nằm trên MA50, độ rộng yếu`)}else why.push(`${vn(e.m50,0)}% số mã nằm trên MA50`)}
     if(up+dn>=3){if(up>=dn*1.5){sc++;why.push(`Lợi nhuận ${q||'quý gần nhất'}: ${up} mã tăng trưởng, ${dn} mã đi lùi so với cùng kỳ`)}else if(dn>=up*1.5){sc--;why.push(`Lợi nhuận ${q||'quý gần nhất'}: chỉ ${up} mã tăng trưởng, ${dn} mã đi lùi so với cùng kỳ`)}else why.push(`Lợi nhuận ${q||'quý gần nhất'}: ${up} mã tăng, ${dn} mã giảm so với cùng kỳ, phân hoá`)}
+    const fx=SEC[s.n];if(fx){if(fx.ratio!=null&&!SECP)why.push(`Thanh khoản phiên gần nhất bằng ${vn(fx.ratio,2)} lần trung bình 20 phiên`);if(fx.f20!=null&&Math.abs(fx.f20)>=1)why.push(`Khối ngoại ${fx.f20>0?'mua':'bán'} ròng ${vn(Math.abs(fx.f20),0)} tỷ trong 20 phiên`)}
     if(e.rsi!=null){if(e.rsi>=70)why.push(`RSI trung vị ${vn(e.rsi,0)}: vùng quá mua, dễ rung lắc`);else if(e.rsi<=30)why.push(`RSI trung vị ${vn(e.rsi,0)}: vùng quá bán`)}
     e.sc=sc;e.lv=sc>=3?['Tích cực','up']:sc>=1?['Khá tích cực','up']:sc<=-3?['Tiêu cực','dn']:sc<=-1?['Kém tích cực','dn']:['Trung tính','fl'];e.why=why;EVA[s.n]=e}};
 const evalHtml=n=>{const e=EVA[n];if(!e)return '';const f=(v,d=1)=>v==null?'–':sg(v).replace(/,\d+%/,m=>m);
@@ -162,14 +175,14 @@ const drawDet=(i,keep)=>{CUR=i;const n=ORDER[i];let html='';
         return `<div class="sg ${pos?'':'neg'}"><div class="sg-h"><b>${t}</b><em>${L.length}</em></div><p>${ds}</p><div class="sg-l">${L.length?L.slice(0,30).map(([s,a])=>`<span><b>${s}</b><small>${met(a)}</small></span>`).join('')+(L.length>30?`<i>+${L.length-30} mã</i>`:''):'<i>Không có mã</i>'}</div></div>`}).join('')}</div>`
       :'<div class="em">Tín hiệu kỹ thuật được tính sau lượt cập nhật cuối phiên (khoảng 15h40 thứ 2–6). Dữ liệu sẽ có từ lượt cập nhật tới.</div>')}
   else{const list=NEWS.filter(x=>x.s===n),rp=RP.filter(x=>x.s===n),ch=CH[n],mv=MV[n]||[];
-    let side=noteHtml(n);
+    let side=noteHtml(n)+(n!==MAC?flowHtml(n):mktHtml());
     if(n!==MAC&&mv.length){const s=[...mv].sort((a,b)=>b[2]-a[2]);const up=s.filter(x=>x[2]>0).slice(0,5),dn=s.filter(x=>x[2]<0).reverse().slice(0,5);
       const row=([c,L,v])=>`<b>${c}</b><span>${vn(L,0)}</span><em class="${cl(v)}">${sg(v)}</em>`;
       side+=`<div class="sd"><h4>Độ rộng ngành phiên gần nhất</h4><div class="mv"><b class="up">${mv.filter(x=>x[2]>0).length} tăng</b><span></span><em class="dn">${mv.filter(x=>x[2]<0).length} giảm</em></div></div>`+
         (up.length?`<div class="sd"><h4>Tăng mạnh nhất</h4><div class="mv">${up.map(row).join('')}</div></div>`:'')+(dn.length?`<div class="sd"><h4>Giảm mạnh nhất</h4><div class="mv">${dn.map(row).join('')}</div></div>`:'')}
     if(n===MAC)side+=rankHtml();if(n===MAC&&IXR.length)side+=`<div class="sd"><h4>Chỉ số phiên gần nhất</h4><div class="mv">${IXR.map(([k,x])=>`<b>${k}</b><span>${vn(x.c)}</span><em class="${cl(x.chp)}">${sg(x.chp)}</em>`).join('')}</div></div>`;
     html=head(i,n,n!==MAC&&ch!=null?`<span class="ch ${cl(ch)}">${sg(ch)}</span>`:'')+
-      `<div class="dg"><div class="nw">${evalHtml(n)}${rpHtml(rp)}${list.length?newsHtml(list):'<div class="em">Chưa có thông tin nổi bật trong 4 ngày gần nhất.</div>'}</div><aside>${side}</aside></div>`}
+      `<div class="dg"><div class="nw">${n===MAC?blockHtml('NHẬN ĐỊNH HÔM NAY',ND)+blockHtml('BẢN TIN CUỐI PHIÊN',BT,1):''}${evalHtml(n)}${rpHtml(rp)}${list.length?newsHtml(list):'<div class="em">Chưa có thông tin nổi bật trong 4 ngày gần nhất.</div>'}</div><aside>${side}</aside></div>`}
   $('det').innerHTML=html;$('home').hidden=true;$('det').hidden=false;if(!keep)window.scrollTo({top:0});
   $('bk').onclick=back;$('pv').onclick=()=>drawDet((i-1+ORDER.length)%ORDER.length);$('nx').onclick=()=>drawDet((i+1)%ORDER.length);
   const nt=$('note');if(nt)nt.oninput=()=>ls.set('ls-note-'+n,nt.value);
@@ -188,8 +201,12 @@ const loadRp=async()=>{RP=[];RPU='';const e=await getJ('bao-cao.enc.json');if(!e
     RP=(j.items||[]).map(r=>Object.assign(r,{s:secOf(r.n)||r.n})).sort((a,b)=>(dk(b.d)||0)-(dk(a.d)||0))}catch(err){/* khoá cũ hoặc tệp đổi mật khẩu */}};
 const load=()=>Promise.all([
   fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
-  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json'),loadRp()
-]).then(([t,sm,su,ta,ev,rk,lv])=>{
+  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json'),getJ('/data/sectors.json'),
+  fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
+  fetch('/nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),loadRp()
+]).then(([t,sm,su,ta,ev,rk,lv,sx,bt,nd])=>{
+  SEC={};MKT=sx&&sx.mkt||null;SECD=sx&&sx.date||'';SECP='';{const u=String(sx&&sx.updated||'');if(SECD&&u.slice(0,10)===SECD&&u.slice(11,16)<'15:00')SECP=u.slice(11,16)}if(sx&&sx.sectors)for(const x of sx.sectors)SEC[x.name]=x;
+  BT=parseBlocks(bt)[0]||null;ND=parseBlocks(nd)[0]||null;if(ND&&!ND.t&&!ND.li.length)ND=null;
   SM=sm;applyLive(lv);TA=ta;EV=ev;RK={};if(rk&&rk.groups)for(const rows of Object.values(rk.groups))for(const r of rows)RK[r[0]]=r;PX=sectorChg();calcEval();
   NEWS=parse(t).map(it=>Object.assign(it,classify(it))).sort((a,b)=>b.ts-a.ts);
   const names=SECT.map(x=>x[0]);const cnt=n=>NEWS.filter(x=>x.s===n).length+RP.filter(x=>x.s===n).length*2;
