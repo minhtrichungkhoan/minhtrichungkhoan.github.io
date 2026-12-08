@@ -1,0 +1,19 @@
+{
+  "nam": 2026,
+  "nguon": "Cục Thống kê (Bộ Tài chính), báo cáo tình hình kinh tế – xã hội hằng tháng. Số tháng là số sơ bộ công bố lần đầu; số lũy kế đã gồm điều chỉnh các tháng trước nên có thể lệch nhẹ so với tổng các tháng.",
+  "cap_nhat": "03/12/2026",
+  "ghi_chu": "Đơn vị: tỷ USD. xk/nk: kim ngạch tháng; lk_xk/lk_nk: lũy kế từ đầu năm; tg_xk/tg_nk: % tăng lũy kế so với cùng kỳ.",
+  "thang": [
+    {"t": 1,  "xk": 43.19, "nk": 44.97, "lk_xk": 43.19,  "lk_nk": 44.97,  "tg_xk": 29.7, "tg_nk": 49.2},
+    {"t": 2,  "xk": 33.06, "nk": 34.10, "lk_xk": 76.36,  "lk_nk": 79.34,  "tg_xk": 18.3, "tg_nk": 26.3},
+    {"t": 3,  "xk": 46.44, "nk": 47.11, "lk_xk": 122.93, "lk_nk": 126.57, "tg_xk": 19.1, "tg_nk": 27.0},
+    {"t": 4,  "xk": 45.52, "nk": 48.80, "lk_xk": 168.53, "lk_nk": 175.64, "tg_xk": 19.7, "tg_nk": 28.7},
+    {"t": 5,  "xk": 46.93, "nk": 52.14, "lk_xk": 215.66, "lk_nk": 229.46, "tg_xk": 19.5, "tg_nk": 30.8},
+    {"t": 6,  "xk": 50.79, "nk": 53.43, "lk_xk": 266.52, "lk_nk": 283.17, "tg_xk": 21.0, "tg_nk": 33.4},
+    {"t": 7,  "xk": 53.08, "nk": 56.67, "lk_xk": 319.53, "lk_nk": 340.05, "tg_xk": 21.7, "tg_nk": 34.8},
+    {"t": 8,  "xk": 54.79, "nk": 54.91, "lk_xk": 374.84, "lk_nk": 395.30, "tg_xk": 22.4, "tg_nk": 35.3},
+    {"t": 9,  "xk": 59.48, "nk": 58.21, "lk_xk": 434.30, "lk_nk": 453.72, "tg_xk": 24.5, "tg_nk": 36.7},
+    {"t": 10, "xk": 64.67, "nk": 57.36, "lk_xk": 499.24, "lk_nk": 511.31, "tg_xk": 27.5, "tg_nk": 37.4},
+    {"t": 11, "xk": 65.32, "nk": 61.08, "lk_xk": 564.68, "lk_nk": 572.49, "tg_xk": 31.0, "tg_nk": 39.5}
+  ]
+}
