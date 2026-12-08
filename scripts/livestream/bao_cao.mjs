@@ -1,8 +1,6 @@
-// Báo cáo ngành cho Bảng tin livestream (/ung-dung/livestream/), được MÃ HOÁ bằng mật khẩu của trang.
-// Bản rõ KHÔNG lưu trong repo. Trên web chỉ có tệp đã mã hoá: ung-dung/livestream/bao-cao.enc.json
-//
-// Mã hoá:   LS_PASS='<mật khẩu>' node scripts/livestream/bao_cao.mjs ma-hoa  <tệp báo cáo .txt>
-// Giải mã:  LS_PASS='<mật khẩu>' node scripts/livestream/bao_cao.mjs giai-ma [tệp .txt để ghi ra]
+// Báo cáo ngành cho Bảng tin thị trường (/ung-dung/livestream/): ung-dung/livestream/bao-cao.json
+// Chạy:  node scripts/livestream/bao_cao.mjs <tệp báo cáo .txt>     (ghi đè toàn bộ bằng nội dung tệp)
+//        node scripts/livestream/bao_cao.mjs --xuat [tệp .txt]      (xuất nội dung hiện có ra dạng chữ để sửa)
 //
 // Mẫu tệp .txt (mỗi mục cách nhau bằng dòng ---):
 //   Ngành: Thép            (tên ngành như trên bảng tin, hoặc "Vĩ mô, thị trường")
@@ -16,15 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const OUT = path.join(ROOT, 'ung-dung', 'livestream', 'bao-cao.enc.json');
-// muối cố định: trình duyệt lưu khoá đã tạo để không phải nhập lại mật khẩu
-export const SALT = 'minhtri-livestream-v1', ITER = 210000;
-const { subtle } = globalThis.crypto;
-const b64 = (u) => Buffer.from(u).toString('base64'), ub64 = (s) => new Uint8Array(Buffer.from(s, 'base64'));
-async function key(pass) {
-  const base = await subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
-  return subtle.deriveKey({ name: 'PBKDF2', salt: new TextEncoder().encode(SALT), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-}
+const OUT = path.join(ROOT, 'ung-dung', 'livestream', 'bao-cao.json');
 const nk = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').trim();
 export function parse(t) {
   const items = [];
@@ -43,21 +33,14 @@ export function parse(t) {
 }
 const toTxt = (items) => items.map((x) => [`Ngành: ${x.n}`, x.d && `Ngày: ${x.d}`, x.t && `Tiêu đề: ${x.t}`, x.p && `Nội dung: ${x.p}`, ...x.li.map((l) => `- ${l}`)].filter(Boolean).join('\n')).join('\n---\n') + '\n';
 
-const [cmd, file] = process.argv.slice(2);
-const pass = process.env.LS_PASS;
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  if (!pass) { console.error('Thiếu mật khẩu: đặt biến LS_PASS'); process.exit(1); }
-  const k = await key(pass);
-  if (cmd === 'ma-hoa') {
-    const items = file ? parse(fs.readFileSync(file, 'utf8')) : [];
-    const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
-    const plain = JSON.stringify({ updated: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), items });
-    const ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(plain)));
-    fs.writeFileSync(OUT, JSON.stringify({ v: 1, iv: b64(iv), ct: b64(ct) }));
-    console.log('đã mã hoá', items.length, 'mục →', path.relative(ROOT, OUT));
-  } else if (cmd === 'giai-ma') {
-    const e = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-    const j = JSON.parse(new TextDecoder().decode(await subtle.decrypt({ name: 'AES-GCM', iv: ub64(e.iv) }, k, ub64(e.ct))));
-    const txt = toTxt(j.items); if (file) { fs.writeFileSync(file, txt); console.log('đã ghi', j.items.length, 'mục →', file); } else process.stdout.write(txt);
-  } else { console.error('Lệnh: ma-hoa <tệp.txt> | giai-ma [tệp.txt]'); process.exit(1); }
+  const [a, b] = process.argv.slice(2);
+  if (a === '--xuat') {
+    const j = JSON.parse(fs.readFileSync(OUT, 'utf8')); const txt = toTxt(j.items || []);
+    if (b) fs.writeFileSync(b, txt); else process.stdout.write(txt);
+  } else {
+    const items = a ? parse(fs.readFileSync(a, 'utf8')) : [];
+    fs.writeFileSync(OUT, JSON.stringify({ updated: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), items }, null, 1));
+    console.log('đã ghi', items.length, 'mục →', path.relative(ROOT, OUT));
+  }
 }

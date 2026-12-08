@@ -2,6 +2,7 @@
 // Mỗi trang con chỉ hiện các mục có data-pg trùng tên trang (xem CSS đầu index.html).
 // Chạy: node scripts/pages/build_pages.mjs   (GitHub Actions cũng tự chạy trước khi đăng trang)
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,6 +29,27 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 // đường dẫn tương đối -> tuyệt đối (trang con nằm trong thư mục riêng)
 const absPaths = (h) => h.replace(/(["'`(])((?:data|img|ban-tin|tiktok)\/|(?:live\.js|rp-addon\.js|nhan-dinh\.txt|tin-noi-bat\.txt|og\.jpg|favicon\.png|apple-touch-icon\.png)\b)/g, '$1/$2');
 
+// --toi-uu (chạy khi đăng trang trên GitHub Actions): tách CSS, JS lớn và ảnh nhúng base64 ra tệp riêng trong /assets
+// để trình duyệt tải một lần rồi dùng lại cho mọi trang; ghi đè cả /index.html (chỉ trong bản đăng, không sửa bản gốc trên repo)
+const TOI_UU = process.argv.includes('--toi-uu');
+const hash = (t) => crypto.createHash('md5').update(t).digest('hex').slice(0, 10);
+function toiUu(html) {
+  if (!TOI_UU) return html;
+  const A = path.join(ROOT, 'assets'); fs.mkdirSync(A, { recursive: true });
+  const put = (ext, body) => { const n = `site-${hash(body)}.${ext}`; fs.writeFileSync(path.join(A, n), body); return '/assets/' + n; };
+  // CSS lớn trong <head>
+  html = html.replace(/<style>([^<]*(?:<(?!\/style>)[^<]*)*)<\/style>/g, (m, css) => (css.length < 20000 ? m : `<link rel="stylesheet" href="${put('css', absPaths(css))}">`));
+  // JS lớn (khối chính cuối trang): vẫn chạy đúng thứ tự vì là <script src> không defer
+  html = html.replace(/<script>([^<]*(?:<(?!\/script>)[^<]*)*)<\/script>/g, (m, js) => (js.length < 20000 ? m : `<script src="${put('js', absPaths(js))}"></script>`));
+  // ảnh base64 lớn -> tệp ảnh, tải lười
+  html = html.replace(/<img([^>]*?)src="data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]{20000,})"([^>]*)>/g, (m, a1, typ, b64, a2) => {
+    const buf = Buffer.from(b64, 'base64'); const n = `img-${hash(b64)}.${typ === 'jpeg' ? 'jpg' : typ}`;
+    fs.writeFileSync(path.join(A, n), buf); const lazy = /loading=/.test(a1 + a2) ? '' : ' loading="lazy"';
+    return `<img${a1}src="/assets/${n}"${lazy}${a2}>`;
+  });
+  return html;
+}
+
 for (const [pg, meta] of Object.entries(PAGES)) {
   let h = SRC;
   h = h.replace("window.PG='home'", `window.PG='${pg}'`);
@@ -37,8 +59,14 @@ for (const [pg, meta] of Object.entries(PAGES)) {
   h = h.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(meta.desc)}">`);
   h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}/${pg}/">`);
   h = absPaths(h);
+  h = toiUu(h);
   h = h.replace('<!DOCTYPE html>', `<!DOCTYPE html>\n<!-- Tệp tạo tự động từ /index.html bằng scripts/pages/build_pages.mjs — đừng sửa trực tiếp -->`);
   fs.mkdirSync(path.join(ROOT, pg), { recursive: true });
   fs.writeFileSync(path.join(ROOT, pg, 'index.html'), h);
   console.log('đã tạo', pg + '/index.html', (h.length / 1024).toFixed(0) + ' KB');
+}
+if (TOI_UU) {
+  const root = toiUu(SRC);
+  fs.writeFileSync(path.join(ROOT, 'index.html'), root);
+  console.log('đã tối ưu index.html', (root.length / 1024).toFixed(0) + ' KB');
 }

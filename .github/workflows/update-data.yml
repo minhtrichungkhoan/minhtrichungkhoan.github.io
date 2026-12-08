@@ -98,7 +98,7 @@ jobs:
           const ij=J("data/indices.json");console.log("indices dates:",ij?Object.keys(ij.hist||{}).length:null);
           '
       - name: Tao trang con tu index.html
-        run: node scripts/pages/build_pages.mjs
+        run: node scripts/pages/build_pages.mjs --toi-uu
       - name: Dong goi trang
         run: |
           mkdir -p _site

@@ -1,0 +1,11 @@
+{
+ "_huong_dan": "Điền đường dẫn kênh và danh sách phát YouTube vào các ô url. Danh sách phát có dạng https://www.youtube.com/playlist?list=... thì trang sẽ tự nhúng video mới nhất.",
+ "youtube": "",
+ "tiktok": "https://www.tiktok.com/@minhtrifpts",
+ "danh_sach_phat": [
+  {"ten": "Cà Phê Chứng Khoán", "lich": "Livestream 7h30–9h00 các ngày trong tuần", "mo_ta": "Điểm tin thế giới và trong nước đầu ngày, giải đáp nhanh xu hướng cổ phiếu.", "url": ""},
+  {"ten": "Đọc Vị Doanh Nghiệp", "lich": "Livestream 8h30–10h00 cuối tuần", "mo_ta": "Phân tích sâu một doanh nghiệp hoặc một ngành.", "url": ""},
+  {"ten": "PTKT Thực Chiến", "lich": "Video", "mo_ta": "Áp mẫu hình nến, chỉ báo kỹ thuật vào cổ phiếu đang giao dịch.", "url": ""},
+  {"ten": "Chứng Khoán Không Khó", "lich": "Video", "mo_ta": "Kiến thức đầu tư nền tảng, dễ hiểu cho người mới.", "url": ""}
+ ]
+}
