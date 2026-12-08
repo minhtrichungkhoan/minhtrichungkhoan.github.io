@@ -13,6 +13,27 @@ const HIST = 'https://raw.githubusercontent.com/ttqteo/vnstock-js/master/data/fo
 const tr = (v) => Math.round((Number(v) || 0) / 1e6); // đồng -> triệu đồng
 const ty = (v, d = 1) => Math.round(v / 1e3 * 10 ** d) / 10 ** d; // triệu -> tỷ
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+// phiên điền tay (src 'tay'): chỉ có số ròng toàn thị trường (net, triệu) và ròng theo sàn nếu biết (ex), không có mua/bán, không có từng mã
+const netOf = (x) => (x.t ? EX.reduce((s, e) => s + x.t[e][0] - x.t[e][1], 0) : x.net || 0);
+const exOf = (x, i) => (x.t ? x.t[EX[i]][0] - x.t[EX[i]][1] : x.ex?.[i] ?? 0);
+const vnNum = (s) => { const v = parseFloat(String(s).replace(/\s/g, '').replace(/\./g, '').replace(',', '.').replace(/[−–]/g, '-')); return Number.isFinite(v) ? v : null; };
+// đọc khoi-ngoai-bo-sung.txt ở thư mục gốc: các phiên nguồn tự động bị thiếu, điền tay từ bản tin cuối phiên
+function readManual(file) {
+  const out = {};
+  let txt = ''; try { txt = fs.readFileSync(file, 'utf8'); } catch { return out; }
+  for (const blk of txt.split(/^\s*---\s*$/m)) {
+    const it = {};
+    for (const line of blk.split(/\r?\n/)) {
+      if (/^\s*#/.test(line)) continue;
+      const m = line.match(/^\s*([^:]{2,20}):\s*(.*)$/); if (!m) continue;
+      const k = m[1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim(), v = m[2].trim();
+      if (k === 'ngay') { const d = v.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (d) it.d = `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}`; }
+      else if (k === 'rong') it.net = vnNum(v); else if (k === 'hose') it.h = vnNum(v); else if (k === 'hnx') it.x = vnNum(v); else if (k === 'upcom') it.u = vnNum(v); else if (k === 'nguon') it.src = v;
+    }
+    if (it.d && it.net != null) out[it.d] = { src: 'tay', net: Math.round(it.net * 1e3), ex: [it.h, it.x, it.u].map((v) => (v == null ? null : Math.round(v * 1e3))), from: it.src || '' };
+  }
+  return out;
+}
 
 // rows: [[mã, sàn, mua(đồng), bán(đồng)], ...] -> bản ghi một phiên
 function dayRec(rows, src) {
@@ -81,6 +102,15 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
     log.hist = { months, add };
   } catch (e) { errors.knHist = String(e.message || e).slice(0, 200); }
 
+  // 2b) phiên điền tay: chỉ dùng khi nguồn tự động không có phiên đó
+  try {
+    const man = readManual(path.join(root, '..', 'khoi-ngoai-bo-sung.txt'));
+    let add = 0;
+    for (const [d, rec] of Object.entries(man)) { if (store.days[d] && store.days[d].src !== 'tay') continue; if (sess.length && !sess.includes(d)) continue; store.days[d] = rec; add++; }
+    for (const d of Object.keys(store.days)) if (store.days[d].src === 'tay' && !man[d]) delete store.days[d]; // đã xoá khỏi tệp thì bỏ
+    log.tay = add;
+  } catch (e) { errors.knTay = String(e.message || e).slice(0, 200); }
+
   // gọn kho: bỏ chi tiết từng mã của phiên cũ
   const dates = Object.keys(store.days).sort();
   dates.slice(0, -KEEP_ROWS).forEach((d) => { delete store.days[d].r; });
@@ -94,6 +124,7 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
   const days = all.slice(-60).map((d) => {
     const x = store.days[d];
     if (!x) return [d, null];
+    if (!x.t) return [d, null, null, ty(x.net), ...(x.ex || [null, null, null]).map((v) => (v == null ? null : ty(v))), 'tay'];
     const ex = EX.map((e) => x.t[e][0] - x.t[e][1]);
     const b = EX.reduce((a, e) => a + x.t[e][0], 0), s = EX.reduce((a, e) => a + x.t[e][1], 0);
     return [d, ty(b), ty(s), ty(b - s), ...ex.map((v) => ty(v))];
@@ -104,10 +135,13 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
   for (const n of [1, 5, 20]) {
     const ds = all.slice(-n), have = ds.filter((d) => store.days[d]?.r);
     const acc = new Map();
-    let B = 0, S = 0; const exN = [0, 0, 0];
+    let B = 0, S = 0, N = 0; const exN = [0, 0, 0];
+    const tay = ds.filter((d) => store.days[d] && !store.days[d].t);
+    for (const d of tay) { const x = store.days[d]; N += x.net; EX.forEach((e, i) => { exN[i] += exOf(x, i); }); }
     for (const d of have) {
       const x = store.days[d];
       EX.forEach((e, i) => { B += x.t[e][0]; S += x.t[e][1]; exN[i] += x.t[e][0] - x.t[e][1]; });
+      N += x.t ? netOf(x) : 0;
       for (const [s, ei, b, se] of x.r) {
         if (s[0] === '_') continue;
         const a = acc.get(s) || [ei, 0, 0]; a[1] += b; a[2] += se; acc.set(s, a);
@@ -118,12 +152,12 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
     for (const [s, [, b, se]] of acc) (perSym[s] ||= [null, null, null])[wi] = ty(b - se, 2);
     const L = [...acc.entries()].map(([s, [ei, b, se]]) => [s, EX[ei] || '', ty(b - se, 2), ty(b, 1), ty(se, 1)]).sort((a, b) => b[2] - a[2]);
     per[n] = {
-      n: ds.length, have: have.length, miss: ds.filter((d) => !store.days[d]),
-      from: ds[0], to: ds.at(-1), buy: ty(B), sell: ty(S), net: ty(B - S), ex: exN.map((v) => ty(v)),
+      n: ds.length, have: have.length + tay.length, miss: ds.filter((d) => !store.days[d]),
+      from: ds[0], to: ds.at(-1), buy: ty(B), sell: ty(S), net: ty(N), ex: exN.map((v) => ty(v)), tay,
       top: { buy: L.filter((x) => x[2] > 0).slice(0, 10), sell: L.filter((x) => x[2] < 0).slice(-10).reverse() },
     };
   }
-  const tot = dates.filter((d) => !sess.length || sess.includes(d)).reduce((a, d) => a + EX.reduce((s, e) => s + store.days[d].t[e][0] - store.days[d].t[e][1], 0), 0);
+  const tot = dates.filter((d) => !sess.length || sess.includes(d)).reduce((a, d) => a + netOf(store.days[d]), 0);
   const out = {
     updated, date: dates.at(-1), from: first, last: lastSess,
     missAll: all.filter((d) => !store.days[d]).length, nAll: all.length, cum: ty(tot),
@@ -133,13 +167,13 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
   // khối ngoại ròng từng mã theo đúng khoảng phiên của khoi-ngoai.json (dùng cho ô Tra nhanh mã của bảng tin livestream)
   fs.writeFileSync(path.join(root, 'kn-ma.json'), JSON.stringify({ updated, w: Object.fromEntries([1, 5, 20].map((n) => [n, [per[n].from, per[n].to, per[n].have, per[n].n]])), rows: perSym }));
   // giữ tệp cũ foreign.json (dùng cho ô tóm tắt khối ngoại): [ngày, ròng (đồng)]
-  fs.writeFileSync(path.join(root, 'foreign.json'), JSON.stringify({ from: first, rows: dates.map((d) => [d, EX.reduce((s, e) => s + store.days[d].t[e][0] - store.days[d].t[e][1], 0) * 1e6]) }));
+  fs.writeFileSync(path.join(root, 'foreign.json'), JSON.stringify({ from: first, rows: dates.map((d) => [d, netOf(store.days[d]) * 1e6]) }));
   log.out = { date: out.date, from: first, days: dates.length, miss: out.missAll };
   // cập nhật luôn ô tóm tắt khối ngoại trong sectors.json (không chờ lượt lấy số liệu buổi tối)
   try {
     const fS = path.join(root, 'sectors.json'), sj = readJ(fS, null);
     if (sj) {
-      const r = dates.map((d) => [d, EX.reduce((s, e) => s + store.days[d].t[e][0] - store.days[d].t[e][1], 0) / 1e3]), sum = (k) => r.slice(-k).reduce((a, x) => a + x[1], 0);
+      const r = dates.map((d) => [d, netOf(store.days[d]) / 1e3]), sum = (k) => r.slice(-k).reduce((a, x) => a + x[1], 0);
       sj.mkt = { date: r.at(-1)[0], from: first, f1: r.at(-1)[1], f5: sum(5), f20: sum(20), fY: sum(r.length), spark: r.slice(-20).map((x) => Math.round(x[1])) };
       fs.writeFileSync(fS, JSON.stringify(sj));
     }

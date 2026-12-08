@@ -117,8 +117,8 @@ const flowHtml=n=>{const x=SEC[n];if(!x)return '';const r=(l,v,c)=>`<b style="fo
 /* khối ngoại toàn thị trường: cùng tệp và cách tính với mục Dòng tiền (data/khoi-ngoai.json) */
 const mktHtml=()=>{if(!KN)return '';const u=String(KN.updated||''),part=KN.last&&u.slice(0,10)===KN.last&&u.slice(11,16)<'15:00'?u.slice(11,16):'';
   const row=k=>{const x=KN.per[k];if(!x)return '';const lab=k==1?'Phiên '+dmy(x.to).slice(0,5):`${k} phiên (${dmy(x.from).slice(0,5)}–${dmy(x.to).slice(0,5)})`;
-    return `<b style="font-size:15px;font-weight:600">${lab}</b><span>${x.miss&&x.miss.length?`thiếu ${x.miss.length} phiên`:''}</span><em class="${cl(x.net)}">${ty(x.net)}</em>`};
-  return `<div class="sd"><h4>Khối ngoại toàn thị trường${part?` <span style="color:var(--yel)">(tạm tính lúc ${part}, phiên chưa kết thúc)</span>`:''}</h4><div class="mv">${row(1)}${row(5)}${row(20)}</div><p class="q0" style="margin:8px 0 0;font-size:12px">Cùng số liệu với mục Dòng tiền. Khoảng thời gian có phiên thiếu số liệu thì chỉ cộng các phiên có số liệu.</p></div>`};
+    return `<b style="font-size:15px;font-weight:600">${lab}</b><span>${[x.miss&&x.miss.length?`thiếu ${x.miss.length} phiên`:'',x.tay&&x.tay.length?`${x.tay.length} phiên điền tay`:''].filter(Boolean).join(' · ')}</span><em class="${cl(x.net)}">${ty(x.net)}</em>`};
+  return `<div class="sd"><h4>Khối ngoại toàn thị trường${part?` <span style="color:var(--yel)">(tạm tính lúc ${part}, phiên chưa kết thúc)</span>`:''}</h4><div class="mv">${row(1)}${row(5)}${row(20)}</div><p class="q0" style="margin:8px 0 0;font-size:12px">Cùng số liệu với mục Dòng tiền. Phiên điền tay lấy từ bản tin cuối phiên.</p></div>`};
 /* ===== đánh giá chung từng ngành: tính tự động từ số liệu, theo quy tắc cố định ===== */
 const med=a=>{const b=a.filter(x=>x!=null&&Number.isFinite(x)).sort((x,y)=>x-y);if(!b.length)return null;const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
 const calcEval=()=>{EVA={};if(!SM||!SM.sectors)return;const vni=SM.vni||[];const vr=k=>vni.length>k&&vni[vni.length-1-k]?(vni[vni.length-1]/vni[vni.length-1-k]-1)*100:null;

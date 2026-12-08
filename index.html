@@ -1943,10 +1943,10 @@ if('IntersectionObserver' in window){
  const draw=()=>{const P=K.per[n];if(!P)return;
    const miss=P.miss||[];
    $k('knPer').innerHTML=(n===1?`Phiên <b>${dmy(P.to)}</b>`:`<b>${n} phiên</b> từ ${dmy(P.from)} đến ${dmy(P.to)}`)
-     +(miss.length?` · <em>thiếu số liệu ${miss.length} phiên (${miss.map(dm).join(', ')}), không tính vào tổng</em>`:'')
+     +(miss.length?` · <em>thiếu số liệu ${miss.length} phiên (${miss.map(dm).join(', ')}), không tính vào tổng</em>`:'')+(P.tay&&P.tay.length?` · <em>${P.tay.length} phiên điền tay từ bản tin (${P.tay.map(dm).join(', ')}): chỉ có số ròng, không có giá trị mua/bán và chi tiết từng mã</em>`:'')
      +(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'')+(K.cumTxt||'');
    const ex=['HOSE','HNX','UPCoM'];
-   $k('knChips').innerHTML=cell('Giá trị mua',nf(P.buy),'')+cell('Giá trị bán',nf(P.sell),'')
+   const tn=P.tay&&P.tay.length?' (trừ phiên điền tay)':'';$k('knChips').innerHTML=cell('Giá trị mua'+tn,nf(P.buy),'')+cell('Giá trị bán'+tn,nf(P.sell),'')
      +cell('Mua/bán ròng',(P.net>0?'+':'')+nf(P.net),P.net>=0?'up':'dn')
      +`<div class="kn-chip"><small>Ròng theo sàn (tỷ)</small><div class="kn-ex">${ex.map((e,i)=>`<span><i>${e}</i>${sg(P.ex[i])}</span>`).join('')}</div></div>`;
    const row=(x,i,mx,up)=>`<div class="kn-r"><small>${i+1}</small><div>${link(x[0])}<span class="ex">${x[1]==='UPCOM'?'UPCoM':x[1]}</span></div><div class="bar" title="Mua ${nf(x[3])} tỷ · Bán ${nf(x[4])} tỷ"><i style="width:${Math.max(3,Math.abs(x[2])/mx*100)}%;background:${up?'#34D399':'#F87171'}"></i></div><div class="v ${up?'up':'dn'}">${x[2]>0?'+':''}${nf(x[2],2)}<small>M ${nf(x[3])} · B ${nf(x[4])}</small></div></div>`;
@@ -1958,8 +1958,8 @@ if('IntersectionObserver' in window){
    // biểu đồ từng phiên: tô đậm các phiên thuộc khoảng đang xem
    const D=K.days.slice(-rng),off=K.days.length-D.length,inW=d=>d>=P.from&&d<=P.to;
    // thang đo: phiên đột biến (lớn hơn 2,5 lần mức thường) bị cắt ngọn và ghi số, để các phiên khác không bị bẹp
-   const ab=D.filter(d=>d[1]!=null).map(d=>Math.abs(d[3])).sort((a,b)=>a-b);const q=ab.length?ab[Math.floor(ab.length*0.85)]||ab.at(-1):1;const dmx=Math.max(1,Math.min(ab.at(-1)||1,q*2.5));
-   $k('knBars').innerHTML=D.map((d,j)=>{const i=j+off,sel=inW(d[0])?'sel':'';if(d[1]==null)return `<div class="${sel}" data-i="${i}" title="${dmy(d[0])}: chưa có số liệu"><i class="x"></i></div>`;
+   const ab=D.filter(d=>d[3]!=null).map(d=>Math.abs(d[3])).sort((a,b)=>a-b);const q=ab.length?ab[Math.floor(ab.length*0.85)]||ab.at(-1):1;const dmx=Math.max(1,Math.min(ab.at(-1)||1,q*2.5));
+   $k('knBars').innerHTML=D.map((d,j)=>{const i=j+off,sel=inW(d[0])?'sel':'';if(d[3]==null)return `<div class="${sel}" data-i="${i}" title="${dmy(d[0])}: chưa có số liệu"><i class="x"></i></div>`;
      const v=Math.abs(d[3]),cut=v>dmx,h=Math.max(1,Math.min(v,dmx)/dmx*46),k=d[3]>=0?'p':'n';
      return `<div class="${sel}" data-i="${i}"><i class="${k}${cut?' cut':''}" style="height:${h}%"></i>${cut?`<b class="cv ${k}" style="${k==='p'?'bottom':'top'}:${50+h}%">${d[3]>0?'+':''}${nf(d[3],0)}</b>`:''}</div>`}).join('');
    $k('knChT').textContent=`Mua/bán ròng từng phiên (tỷ đồng)`;
@@ -1971,7 +1971,7 @@ if('IntersectionObserver' in window){
      $k('knSec').innerHTML=L.map(x=>{const w=Math.abs(x.v)/m2*50;return `<div class="kn-s"><span>${x.nm}</span><div class="dv"><i style="${x.v>=0?`left:50%;width:${w}%;background:#34D399`:`right:50%;width:${w}%;background:#F87171`}"></i></div><span class="v ${x.v>=0?'up':'dn'}">${x.v>0?'+':''}${nf(x.v)}</span></div>`}).join('');}
  };
  const tip=e=>{const c=e.target.closest('#knBars>div');if(!c)return;const d=K.days[+c.dataset.i];
-   $k('knTip').innerHTML=d[1]==null?`Phiên <b>${dmy(d[0])}</b>: chưa có số liệu`:`Phiên <b>${dmy(d[0])}</b>: mua ${nf(d[1])} tỷ · bán ${nf(d[2])} tỷ · ròng ${sg(d[3])} tỷ (HOSE ${sg(d[4])} · HNX ${sg(d[5])} · UPCoM ${sg(d[6])})`};
+   $k('knTip').innerHTML=d[3]==null?`Phiên <b>${dmy(d[0])}</b>: chưa có số liệu`:d[1]==null?`Phiên <b>${dmy(d[0])}</b>: ròng ${sg(d[3])} tỷ${d[4]!=null?` (HOSE ${sg(d[4])})`:''} · điền tay từ bản tin, không có giá trị mua/bán`:`Phiên <b>${dmy(d[0])}</b>: mua ${nf(d[1])} tỷ · bán ${nf(d[2])} tỷ · ròng ${sg(d[3])} tỷ (HOSE ${sg(d[4])} · HNX ${sg(d[5])} · UPCoM ${sg(d[6])})`};
  Promise.all([fetch('data/khoi-ngoai.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null),fetch('data/sectors.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,sc])=>{
    if(!j||!j.per||!j.days||!j.days.length)return;K=j;SC=sc;
    const box=$k('knBox');box.hidden=false;const sec=$k('dong-tien');if(sec)sec.hidden=false;

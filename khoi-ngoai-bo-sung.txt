@@ -1,0 +1,25 @@
+# ===== KHỐI NGOẠI ĐIỀN TAY =====
+# Dùng cho các phiên mà nguồn tự động bị thiếu số liệu khối ngoại.
+# Mỗi phiên cách nhau bằng một dòng chỉ có 3 dấu gạch ngang: ---
+# Đơn vị: tỷ đồng. Số âm là bán ròng, số dương là mua ròng. Viết số kiểu Việt Nam (1.234,5).
+# Ròng: toàn thị trường (bắt buộc). HOSE / HNX / UPCoM: điền nếu biết, không biết thì bỏ trống.
+# Phiên điền tay chỉ có số ròng, không có giá trị mua/bán và không có chi tiết từng mã.
+# Nếu sau này nguồn tự động có lại phiên đó thì số tự động được ưu tiên.
+
+Ngày: 16/11/2026
+Ròng: 12,5
+Nguồn: Báo Đầu tư Chứng khoán (tinnhanhchungkhoan.vn), phiên 16/11
+---
+Ngày: 23/11/2026
+Ròng: -437,6
+Nguồn: Bản tin cuối phiên 23/11 trên trang
+---
+Ngày: 30/11/2026
+Ròng: -643,3
+HOSE: -629,9
+Nguồn: Bản tin cuối phiên 30/11 trên trang
+---
+Ngày: 04/12/2026
+Ròng: 218,2
+HOSE: 164,7
+Nguồn: Bản tin cuối phiên 04/12 trên trang
