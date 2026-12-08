@@ -6,6 +6,18 @@
 # Phiên điền tay chỉ có số ròng, không có giá trị mua/bán và không có chi tiết từng mã.
 # Nếu sau này nguồn tự động có lại phiên đó thì số tự động được ưu tiên.
 
+Ngày: 02/11/2026
+Ròng: -454,4
+UPCoM: -0,97
+Nguồn: Báo Đầu tư Chứng khoán (tinnhanhchungkhoan.vn), phiên 2/11
+---
+Ngày: 09/11/2026
+Ròng: -823,7
+HOSE: -806,8
+HNX: -12,23
+UPCoM: -4,68
+Nguồn: Báo Đầu tư Chứng khoán (tinnhanhchungkhoan.vn), phiên 9/11
+---
 Ngày: 16/11/2026
 Ròng: 12,5
 Nguồn: Báo Đầu tư Chứng khoán (tinnhanhchungkhoan.vn), phiên 16/11
