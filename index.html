@@ -674,6 +674,12 @@ small.u{font-size:.62em;font-weight:600;color:var(--muted);margin-left:.3em;lett
 .sc-t .cd{display:inline-flex;align-items:center;gap:8px;font-weight:800}.sc-t .cd .lg{width:24px;height:24px;border-radius:6px;font-size:8px}
 .sc-more{margin-top:10px;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(34,211,238,.06);color:var(--gold2);font:inherit;font-weight:600;cursor:pointer}
 .sc-empty{color:var(--muted);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.sc-pre button.t{background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.38);color:#C4B5FD}.sc-pre button.t:hover{background:rgba(167,139,250,.2)}
+.sc-tah{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 8px;padding-top:12px;border-top:1px dashed var(--line)}.sc-tah b{font-size:14px;color:#C4B5FD;font-weight:800}.sc-tah span{color:var(--muted);font-size:12px}
+.sc-f.sc-ta{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1000px){.sc-f.sc-ta{grid-template-columns:repeat(3,minmax(0,1fr))}.sc-f.sc-ta label:first-child{grid-column:auto}}
+@media(max-width:560px){.sc-f.sc-ta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc-t td.up{color:#34D399}.sc-t td.dn{color:#F87171}
 
 /* thẻ kết quả: bố cục cố định */
 .qinfo{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:16px 24px}
@@ -1142,8 +1148,8 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       <a data-goatcounter-click="zalo" class="btn btn-zalo" href="https://zalo.me/0833703936" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span data-i="askB">Hỏi anh Trí qua Zalo</span></a>
     </div>
     <div class="sc card" id="screener">
-      <div class="sc-h"><div><h3>Bộ lọc cổ phiếu</h3><p>Lọc toàn thị trường theo chỉ số tài chính quý gần nhất</p></div>
-        <div class="sc-pre" id="scPre"><button type="button" data-p="val">Giá trị: P/E &lt; 10, ROE &gt; 15%</button><button type="button" data-p="bank">Ngân hàng ROE cao</button><button type="button" data-p="big">Vốn hoá lớn, P/B thấp</button><button type="button" data-p="nm">Biên lợi nhuận cao</button></div></div>
+      <div class="sc-h"><div><h3>Bộ lọc cổ phiếu</h3><p>Lọc toàn thị trường theo chỉ số tài chính quý gần nhất và tín hiệu phân tích kỹ thuật</p></div>
+        <div class="sc-pre" id="scPre"><button type="button" data-p="val">Giá trị: P/E &lt; 10, ROE &gt; 15%</button><button type="button" data-p="bank">Ngân hàng ROE cao</button><button type="button" data-p="big">Vốn hoá lớn, P/B thấp</button><button type="button" data-p="nm">Biên lợi nhuận cao</button><button type="button" data-p="up" class="t">Xu hướng tăng</button><button type="button" data-p="bo" class="t">Bứt phá khối lượng</button><button type="button" data-p="macd" class="t">MACD cắt lên</button><button type="button" data-p="os" class="t">RSI quá bán</button></div></div>
       <div class="sc-f" id="scF">
         <label>Ngành<select id="scInd"><option value="">Tất cả ngành</option></select></label>
         <label>ROE tối thiểu (%)<input id="scRoe" type="number" inputmode="decimal" placeholder="VD: 15"></label>
@@ -1152,6 +1158,15 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
         <label>Biên LN ròng tối thiểu (%)<input id="scNm" type="number" inputmode="decimal" placeholder="VD: 10"></label>
         <label>Vốn hoá tối thiểu (tỷ)<input id="scCap" type="number" inputmode="numeric" placeholder="VD: 5000"></label>
         <button type="button" class="sc-clr" id="scClr">Xoá lọc</button>
+      </div>
+      <div class="sc-tah"><b>Phân tích kỹ thuật</b><span id="scTaD">giá đóng cửa phiên gần nhất</span></div>
+      <div class="sc-f sc-ta" id="scTa">
+        <label>Xu hướng giá<select id="taTr"><option value="">Không lọc</option><option value="ma20">Giá trên MA20</option><option value="ma50">Giá trên MA50</option><option value="ma200">Giá trên MA200</option><option value="stack">Giá &gt; MA20 &gt; MA50 &gt; MA200</option><option value="dn200">Giá dưới MA200</option></select></label>
+        <label>RSI (14)<select id="taRsi"><option value="">Không lọc</option><option value="lt30">Quá bán (&lt; 30)</option><option value="30_50">30 – 50</option><option value="50_70">50 – 70</option><option value="gt70">Quá mua (&gt; 70)</option></select></label>
+        <label>MACD<select id="taMacd"><option value="">Không lọc</option><option value="xup">Cắt lên đường tín hiệu (3 phiên)</option><option value="up">Nằm trên đường tín hiệu</option><option value="dn">Nằm dưới đường tín hiệu</option><option value="xdn">Cắt xuống đường tín hiệu (3 phiên)</option></select></label>
+        <label>Khối lượng phiên cuối<select id="taVol"><option value="">Không lọc</option><option value="1.5">&gt; 1,5 lần TB 20 phiên</option><option value="2">&gt; 2 lần TB 20 phiên</option></select></label>
+        <label>Vùng giá<select id="taHi"><option value="">Không lọc</option><option value="bo20">Vượt đỉnh 20 phiên</option><option value="hi5">Cách đỉnh 52 tuần ≤ 5%</option><option value="lo30">Giảm &gt; 30% từ đỉnh 52 tuần</option></select></label>
+        <label>GTGD TB20 tối thiểu (tỷ)<input id="taVal" type="number" inputmode="decimal" placeholder="VD: 10"></label>
       </div>
       <div class="sc-res" id="scRes"></div>
     </div>
@@ -1209,7 +1224,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
   <div class="wrap">
     <p>© 2026 Lê Minh Trí · Tư vấn đầu tư chứng khoán, Công ty Cổ phần Chứng khoán FPT (FPTS) · CCHN Quản lý quỹ 002059/QLQ</p>
     <p>0833.70.3936 · <a data-goatcounter-click="tiktok" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener" style="color:var(--gold)">TikTok @minhtrifpts</a></p>
-    <p class="f-src">Nguồn dữ liệu: VietCap (qua vnstock-js) · Chỉ số HOSE, HNX qua FPTS · Tự động cập nhật mỗi ngày</p>
+    <p class="f-src">Chỉ số HOSE, HNX qua FPTS · Tự động cập nhật mỗi ngày</p>
     <p data-i="disc">Thông tin trên trang mang tính giới thiệu và thể hiện quan điểm cá nhân, không phải khuyến nghị mua bán chứng khoán. Số liệu được tổng hợp từ nguồn công khai, có thể có sai sót hoặc độ trễ. Đầu tư chứng khoán luôn có rủi ro.</p>
   </div>
 </footer>
@@ -1565,28 +1580,48 @@ Promise.all([fetch('data/nhan-dinh-cu.json',{cache:'no-cache'}).then(r=>r.ok?r.j
   box.hidden=false;document.getElementById('nhan-dinh').hidden=false;
   if(!document.getElementById('ndTitle').textContent&&!document.getElementById('ndList').children.length){document.querySelector('#nhan-dinh .nd-t').textContent='Nhận định thị trường';}}).catch(()=>{});
 
-/* ===== bộ lọc cổ phiếu (data/rank.json) ===== */
-{const IN=id=>document.getElementById(id);let ALL=null,sortK='cap',sortAsc=false,limit=20;
- const ensure=()=>ALL?Promise.resolve(ALL):loadRank().then(j=>{if(!j||!j.groups)return null;ALL=[];for(const [g,rows] of Object.entries(j.groups))for(const r of rows)ALL.push({s:r[0],g:RK_NAME[g]||g,pe:r[1],pb:r[2],roe:r[3],nm:r[4],cap:r[5]});
+/* ===== bộ lọc cổ phiếu (data/rank.json + data/ta.json) ===== */
+{const IN=id=>document.getElementById(id);let ALL=null,TAD=null,sortK='cap',sortAsc=false,limit=20;
+ const TAF=['taTr','taRsi','taMacd','taVol','taHi','taVal'];
+ const loadTa=()=>fetch('data/ta.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ const ensure=()=>ALL?Promise.resolve(ALL):Promise.all([loadRank(),loadTa()]).then(([j,t])=>{if(!j||!j.groups)return null;ALL=[];const T=t&&t.rows||{};
+   const ds=Object.values(T).map(r=>r[12]).filter(Boolean).sort();TAD=ds.length?ds[ds.length-1]:null;
+   for(const [g,rows] of Object.entries(j.groups))for(const r of rows){const a=T[r[0]];ALL.push({s:r[0],g:RK_NAME[g]||g,pe:r[1],pb:r[2],roe:r[3],nm:r[4],cap:r[5],ta:a||null,rsi:a?a[4]:null,r20:a?a[10]:null})}
    const seen=new Set();ALL=ALL.filter(x=>!seen.has(x.s)&&seen.add(x.s));
-   IN('scInd').innerHTML='<option value="">Tất cả ngành</option>'+[...new Set(ALL.map(x=>x.g))].sort((a,b)=>a.localeCompare(b,'vi')).map(g=>`<option>${g}</option>`).join('');return ALL});
+   IN('scInd').innerHTML='<option value="">Tất cả ngành</option>'+[...new Set(ALL.map(x=>x.g))].sort((a,b)=>a.localeCompare(b,'vi')).map(g=>`<option>${g}</option>`).join('');
+   const dd=TAD?TAD.split('-').reverse().join('/'):'';IN('scTaD').textContent=TAD?`giá đóng cửa phiên ${dd}`:'chưa có dữ liệu, sẽ có sau lượt cập nhật cuối phiên';return ALL});
  const num=id=>{const v=parseFloat(String(IN(id).value).replace(',','.'));return Number.isFinite(v)?v:null};
  const pc=v=>v==null?'–':(Math.abs(v)<=1.5?v*100:v).toFixed(1)+'%';
+ const nv=v=>v==null?'–':String(v).replace('.',',');
+ const taOk=(x,f)=>{const any=f.tr||f.rsi||f.macd||f.vol||f.hi||f.val!=null;if(!any)return true;const a=x.ta;if(!a)return false;
+   const [,m20,m50,m200,rsi,macd,mx,vr,hi52,bo20,,val20]=a;
+   if(f.tr==='ma20'&&!(m20>0))return false;if(f.tr==='ma50'&&!(m50>0))return false;if(f.tr==='ma200'&&!(m200>0))return false;if(f.tr==='dn200'&&!(m200!=null&&m200<0))return false;
+   if(f.tr==='stack'){if(m20==null||m50==null||m200==null)return false;const c=100,p20=c/(1+m20/100),p50=c/(1+m50/100),p200=c/(1+m200/100);if(!(c>p20&&p20>p50&&p50>p200))return false}
+   if(f.rsi){if(rsi==null)return false;if(f.rsi==='lt30'&&!(rsi<30))return false;if(f.rsi==='30_50'&&!(rsi>=30&&rsi<50))return false;if(f.rsi==='50_70'&&!(rsi>=50&&rsi<=70))return false;if(f.rsi==='gt70'&&!(rsi>70))return false}
+   if(f.macd==='xup'&&mx!==1)return false;if(f.macd==='xdn'&&mx!==-1)return false;if(f.macd==='up'&&!(macd>0))return false;if(f.macd==='dn'&&!(macd<0))return false;
+   if(f.vol&&!(vr!=null&&vr>=+f.vol))return false;
+   if(f.hi==='bo20'&&bo20!==1)return false;if(f.hi==='hi5'&&!(hi52!=null&&hi52>=-5))return false;if(f.hi==='lo30'&&!(hi52!=null&&hi52<=-30))return false;
+   if(f.val!=null&&!(val20!=null&&val20>=f.val))return false;return true};
  const run=()=>ensure().then(A=>{const box=IN('scRes');if(!A){box.innerHTML='<div class="sc-empty">Chưa có dữ liệu bộ lọc, vui lòng quay lại sau.</div>';return}
    const ind=IN('scInd').value,roe=num('scRoe'),pe=num('scPe'),pb=num('scPb'),nm=num('scNm'),cap=num('scCap');
-   const any=ind||[roe,pe,pb,nm,cap].some(v=>v!=null);if(!any){box.innerHTML='<div class="sc-empty">Chọn một bộ lọc mẫu ở trên, hoặc nhập điều kiện để bắt đầu.</div>';return}
-   let L=A.filter(x=>(!ind||x.g===ind)&&(roe==null||(x.roe!=null&&x.roe*100>=roe))&&(pe==null||(x.pe!=null&&x.pe>0&&x.pe<=pe))&&(pb==null||(x.pb!=null&&x.pb>0&&x.pb<=pb))&&(nm==null||(x.nm!=null&&x.nm*100>=nm))&&(cap==null||(x.cap!=null&&x.cap>=cap)));
+   const f={tr:IN('taTr').value,rsi:IN('taRsi').value,macd:IN('taMacd').value,vol:IN('taVol').value,hi:IN('taHi').value,val:num('taVal')};
+   const anyTa=f.tr||f.rsi||f.macd||f.vol||f.hi||f.val!=null;
+   const any=ind||anyTa||[roe,pe,pb,nm,cap].some(v=>v!=null);if(!any){box.innerHTML='<div class="sc-empty">Chọn một bộ lọc mẫu ở trên, hoặc nhập điều kiện để bắt đầu.</div>';return}
+   if(anyTa&&!TAD){box.innerHTML='<div class="sc-empty">Dữ liệu phân tích kỹ thuật đang được tạo, sẽ có sau lượt cập nhật cuối phiên. Bạn vẫn lọc được theo chỉ số tài chính.</div>';return}
+   let L=A.filter(x=>(!ind||x.g===ind)&&(roe==null||(x.roe!=null&&x.roe*100>=roe))&&(pe==null||(x.pe!=null&&x.pe>0&&x.pe<=pe))&&(pb==null||(x.pb!=null&&x.pb>0&&x.pb<=pb))&&(nm==null||(x.nm!=null&&x.nm*100>=nm))&&(cap==null||(x.cap!=null&&x.cap>=cap))&&taOk(x,f));
    L.sort((a,b)=>{const va=a[sortK],vb=b[sortK];if(va==null)return 1;if(vb==null)return -1;return sortAsc?va-vb:vb-va});
-   const H=[['s','Mã'],['g','Ngành'],['pe','P/E'],['pb','P/B'],['roe','ROE'],['nm','Biên LN ròng'],['cap','Vốn hoá']];
-   box.innerHTML=L.length?`<p class="cnt">Tìm thấy <b>${L.length}</b> mã · bấm tiêu đề cột để sắp xếp, bấm vào dòng để xem chi tiết</p><div class="sc-tw"><table class="sc-t"><thead><tr>${H.map(([k,t])=>`<th data-k="${k}" class="${k===sortK?'on':''}">${t}${k===sortK?(sortAsc?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${L.slice(0,limit).map(x=>`<tr data-s="${x.s}"><td><span class="cd">${logo(x.s)}${x.s}</span></td><td>${x.g}</td><td>${x.pe!=null&&x.pe>0?x.pe.toFixed(1)+'x':'–'}</td><td>${x.pb!=null&&x.pb>0?x.pb.toFixed(2)+'x':'–'}</td><td>${pc(x.roe)}</td><td>${pc(x.nm)}</td><td>${x.cap!=null?fmtBig(x.cap*1e9):'–'}</td></tr>`).join('')}</tbody></table></div>${L.length>limit?`<button type="button" class="sc-more" id="scMore">Xem thêm ${Math.min(20,L.length-limit)} mã ▾</button>`:''}`
+   const H=[['s','Mã'],['g','Ngành'],['pe','P/E'],['pb','P/B'],['roe','ROE'],['nm','Biên LN ròng'],['cap','Vốn hoá'],['rsi','RSI'],['r20','20 phiên']];
+   box.innerHTML=L.length?`<p class="cnt">Tìm thấy <b>${L.length}</b> mã · bấm tiêu đề cột để sắp xếp, bấm vào dòng để xem chi tiết</p><div class="sc-tw"><table class="sc-t"><thead><tr>${H.map(([k,t])=>`<th data-k="${k}" class="${k===sortK?'on':''}">${t}${k===sortK?(sortAsc?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${L.slice(0,limit).map(x=>`<tr data-s="${x.s}"><td><span class="cd">${logo(x.s)}${x.s}</span></td><td>${x.g}</td><td>${x.pe!=null&&x.pe>0?x.pe.toFixed(1)+'x':'–'}</td><td>${x.pb!=null&&x.pb>0?x.pb.toFixed(2)+'x':'–'}</td><td>${pc(x.roe)}</td><td>${pc(x.nm)}</td><td>${x.cap!=null?fmtBig(x.cap*1e9):'–'}</td><td class="${x.rsi==null?'':x.rsi>70?'dn':x.rsi<30?'up':''}">${nv(x.rsi)}</td><td class="${x.r20>0?'up':x.r20<0?'dn':''}">${x.r20==null?'–':(x.r20>0?'+':'')+nv(x.r20)+'%'}</td></tr>`).join('')}</tbody></table></div>${L.length>limit?`<button type="button" class="sc-more" id="scMore">Xem thêm ${Math.min(20,L.length-limit)} mã ▾</button>`:''}`
      :'<div class="sc-empty">Không có mã nào thoả tất cả điều kiện. Thử nới lỏng bớt một điều kiện.</div>';
    box.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='s'||k==='g')return;if(sortK===k)sortAsc=!sortAsc;else{sortK=k;sortAsc=k==='pe'||k==='pb'}run()});
    box.querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{chart(tr.dataset.s);document.getElementById('thi-truong').scrollIntoView({behavior:'smooth'})});
    const m=IN('scMore');if(m)m.onclick=()=>{limit+=20;run()}});
- const PRE={val:{scRoe:15,scPe:10,_s:['roe',false]},bank:{scInd:'Ngân hàng',scRoe:15,_s:['roe',false]},big:{scCap:50000,scPb:2,_s:['cap',false]},nm:{scNm:20,scRoe:10,_s:['nm',false]}};
- const clear=()=>['scRoe','scPe','scPb','scNm','scCap'].forEach(id=>IN(id).value='');
+ const PRE={val:{scRoe:15,scPe:10,_s:['roe',false]},bank:{scInd:'Ngân hàng',scRoe:15,_s:['roe',false]},big:{scCap:50000,scPb:2,_s:['cap',false]},nm:{scNm:20,scRoe:10,_s:['nm',false]},
+   up:{taTr:'stack',taRsi:'50_70',taVal:5,_s:['r20',false]},bo:{taHi:'bo20',taVol:'1.5',taVal:5,_s:['r20',false]},macd:{taMacd:'xup',taVal:5,_s:['cap',false]},os:{taRsi:'lt30',taVal:5,_s:['rsi',true]}};
+ const clear=()=>{['scRoe','scPe','scPb','scNm','scCap',...TAF].forEach(id=>IN(id).value='')};
  IN('scPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;ensure().then(()=>{clear();IN('scInd').value='';const p=PRE[b.dataset.p];for(const [k,v] of Object.entries(p))if(k!=='_s')IN(k).value=v;[sortK,sortAsc]=p._s;limit=20;run()})};
- IN('scF').addEventListener('input',()=>{limit=20;clearTimeout(window.__sc);window.__sc=setTimeout(run,250)});
+ const onF=()=>{limit=20;clearTimeout(window.__sc);window.__sc=setTimeout(run,250)};
+ IN('scF').addEventListener('input',onF);IN('scTa').addEventListener('input',onF);IN('scTa').addEventListener('change',onF);
  IN('scClr').onclick=()=>{clear();IN('scInd').value='';run()};
  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();ensure().then(run)}},{rootMargin:'400px'});io.observe(IN('screener'));}
 

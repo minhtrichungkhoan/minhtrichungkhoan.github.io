@@ -162,7 +162,7 @@
     var off = (H.off || []).map(function (o) { return '<tr><td>' + esc(o[0]) + '</td><td class="wrap">' + esc(o[1]) + '</td><td>' + (o[2] ? pc(o[2], 2) : '–') + '</td></tr>'; }).join('');
     return '<div class="hs-g2"><div><div class="hs-sub">Hoạt động kinh doanh & sản phẩm chính</div><div class="hs-txt" id="hsTxt">' + esc(short || txt) + '</div>' +
       (short ? '<button type="button" class="hs-more" id="hsMore">Xem đầy đủ ▾</button>' : '') + kv +
-      '<p class="hs-note">Nguồn mô tả do VietCap biên soạn. Cơ cấu doanh thu theo từng sản phẩm, mảng kinh doanh chưa có trong nguồn dữ liệu tự động; với ngân hàng và công ty chứng khoán xem tab "Cơ cấu thu nhập".</p></div>' +
+      '<p class="hs-note">Cơ cấu doanh thu theo từng sản phẩm, mảng kinh doanh chưa có trong nguồn dữ liệu tự động; với ngân hàng và công ty chứng khoán xem tab "Cơ cấu thu nhập".</p></div>' +
       '<div><div class="hs-sub">Cổ đông lớn</div>' + (own ? '<div class="hs-tw"><table class="hs-tb"><thead><tr><th>Cổ đông</th><th>Tỷ lệ</th><th>Cập nhật</th></tr></thead><tbody>' + own + '</tbody></table></div><p class="hs-note">Ngày cập nhật màu nhạt: số liệu đã cũ, tỷ lệ thực tế có thể đã thay đổi.</p>' : '<p class="hs-note">Chưa có dữ liệu.</p>') +
       '<div class="hs-sub" style="margin-top:14px">Ban lãnh đạo</div>' + (off ? '<div class="hs-tw"><table class="hs-tb"><thead><tr><th>Họ tên</th><th>Chức vụ</th><th>Sở hữu</th></tr></thead><tbody>' + off + '</tbody></table></div>' : '<p class="hs-note">Chưa có dữ liệu.</p>') + '</div></div>';
   }
@@ -266,7 +266,7 @@
     var d = derive(), q = quick(d), tabs = TABS(d.k);
     if (!tabs.some(function (t) { return t[0] === TAB; })) TAB = 'tq';
     var body = TAB === 'tq' ? tabTQ(d) : TAB === 'kq' ? tabKQ(d) : TAB === 'cc' ? tabCC(d) : TAB === 'dt' ? tabDT(d) : TAB === 'sk' ? tabSK() : tabKN();
-    box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ & phân tích sâu ' + esc(CODE) + '</h3><small>BCTC năm hợp nhất · đơn vị tỷ đồng · cập nhật ' + dmy(H.upd) + ' · nguồn VietCap</small></div>' +
+    box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ & phân tích sâu ' + esc(CODE) + '</h3><small>BCTC năm hợp nhất · đơn vị tỷ đồng · cập nhật ' + dmy(H.upd) + '</small></div>' +
       (q.length ? '<div class="hs-q">' + q.map(function (x) { return '<span class="' + x[1] + '">' + esc(x[0]) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="hs-t" role="tablist">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (TAB === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' +
       '<div id="hsBody">' + body + '</div>' +

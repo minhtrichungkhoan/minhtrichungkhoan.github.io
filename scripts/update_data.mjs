@@ -291,6 +291,29 @@ async function pool(items, n, fn) {
 }
 
 // Giữ nến ngày cho 3 năm gần nhất, gộp nến tuần cho giai đoạn cũ hơn (giảm dung lượng)
+// chỉ báo phân tích kỹ thuật cho bộ lọc cổ phiếu (tính trên giá đóng cửa ngày)
+// trả về [giá, %so MA20, %so MA50, %so MA200, RSI14, MACD-signal, tín hiệu MACD (1 cắt lên / -1 cắt xuống trong 3 phiên), KL/TB20, %cách đỉnh 52 tuần, vượt đỉnh 20 phiên (1/0), %20 phiên, GTGD TB20 (tỷ), ngày]
+export function taOf(bars) {
+  const b = (bars || []).filter((x) => x && x[4] > 0); if (b.length < 60) return null;
+  const cl = b.map((x) => x[4]), n = cl.length, L = cl[n - 1];
+  const sma = (k) => (n >= k ? cl.slice(-k).reduce((a, v) => a + v, 0) / k : null);
+  const pct = (m) => (m ? Math.round((L / m - 1) * 1000) / 10 : null);
+  let g = 0, l = 0; for (let i = 1; i <= 14; i++) { const d = cl[i] - cl[i - 1]; if (d > 0) g += d; else l -= d; } g /= 14; l /= 14;
+  for (let i = 15; i < n; i++) { const d = cl[i] - cl[i - 1]; g = (g * 13 + Math.max(d, 0)) / 14; l = (l * 13 + Math.max(-d, 0)) / 14; }
+  const rsi = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+  const ema = (arr, k) => { const a = 2 / (k + 1); const o = []; let e = arr[0]; for (const v of arr) { e = v * a + e * (1 - a); o.push(e); } return o; };
+  const e12 = ema(cl, 12), e26 = ema(cl, 26), mac = cl.map((_, i) => e12[i] - e26[i]), sig = ema(mac, 9), hist = mac.map((v, i) => v - sig[i]);
+  let x = 0; for (let i = n - 3; i < n; i++) { if (hist[i - 1] <= 0 && hist[i] > 0) x = 1; else if (hist[i - 1] >= 0 && hist[i] < 0) x = -1; }
+  const vol = b.map((r) => r[5] || 0), v20 = vol.slice(-21, -1).reduce((a, v) => a + v, 0) / 20;
+  const hi = Math.max(...b.slice(-250).map((r) => r[2] || r[4]));
+  const prev20 = Math.max(...cl.slice(-21, -1));
+  const val20 = b.slice(-20).reduce((a, r) => a + r[4] * (r[5] || 0), 0) / 20 / 1e9;
+  const r1 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10) / 10);
+  return [Math.round(L), pct(sma(20)), pct(sma(50)), pct(sma(200)), r1(rsi), r1((mac[n - 1] - sig[n - 1]) / L * 1000), x,
+    v20 > 0 ? Math.round(vol[n - 1] / v20 * 100) / 100 : null, r1((L / hi - 1) * 100), L > prev20 ? 1 : 0,
+    n > 21 ? r1((L / cl[n - 21] - 1) * 100) : null, r1(val20), b[n - 1][0]];
+}
+
 export function compactBars(bars) {
   if (bars.length < 800) return bars;
   const cut = bars.length - 780, old = bars.slice(0, cut), recent = bars.slice(cut), wk = [];
@@ -510,11 +533,12 @@ async function main() {
 
   // 4) trung vị theo ngành + file tổng hợp số liệu quý
   const med = (a) => { const b = a.filter((x) => x != null && Number.isFinite(x)).sort((x, y) => x - y); if (!b.length) return null; const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
-  const grp = {}, finAll = {}, rank = {};
+  const grp = {}, finAll = {}, rank = {}, taAll = {};
   const SM_CODES = new Set(SECTOR_MAP.flatMap(([, c]) => c)), SM_DATA = {};
   for (const fn of fs.readdirSync(pxDir)) {
     const d = readJ(path.join(pxDir, fn), null); if (!d || !d.s) continue;
     if (d.fin) finAll[d.s] = d.fin;
+    if (d.s.length === 3 && d.bars?.length) { try { const t = taOf(d.bars); if (t) taAll[d.s] = t; } catch {} }
     if (!d.ratios) continue;
     const nmOf = (f) => { if (!f?.rev || !f?.np) return null; const n = f.np.slice(-4), v = f.rev.slice(-4); if (n.length < 4 || n.some((x) => x == null) || v.some((x) => x == null)) return null; const sv = v.reduce((a, b) => a + b, 0); return sv > 0 ? n.reduce((a, b) => a + b, 0) / sv : null; };
     const rr = { ...d.ratios }; if (rr.nm == null) rr.nm = nmOf(d.fin);
@@ -559,6 +583,8 @@ async function main() {
       debug.sectorMap = out.map((x) => x.n + ':' + x.s.length).join(', ');
     }
   } catch (e) { errors.sectorMap = String(e.message || e).slice(0, 200); }
+  fs.writeFileSync(path.join(root, 'ta.json'), JSON.stringify({ updated, cols: ['c', 'ma20', 'ma50', 'ma200', 'rsi', 'macd', 'mx', 'vr', 'hi52', 'bo20', 'r20', 'val20', 'd'], rows: taAll }));
+  debug.taCount = Object.keys(taAll).length;
   fs.writeFileSync(path.join(root, 'rank.json'), JSON.stringify({ updated, cols: ['s', 'pe', 'pb', 'roe', 'nm', 'cap'], groups: rank }));
   // dòng tiền theo ngành: giá trị giao dịch (giá đóng cửa × khối lượng), biến động giá, khối ngoại ròng
   try {
