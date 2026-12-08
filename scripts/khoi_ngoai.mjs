@@ -99,6 +99,7 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
     return [d, ty(b), ty(s), ty(b - s), ...ex.map((v) => ty(v))];
   });
   const per = {};
+  const perSym = {}; // mã -> [ròng 1, 5, 20 phiên] (tỷ), cùng khoảng phiên với per
   const symMap = {}; // mã -> Map(ngày -> ròng, triệu)
   for (const n of [1, 5, 20]) {
     const ds = all.slice(-n), have = ds.filter((d) => store.days[d]?.r);
@@ -113,6 +114,8 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
         if (n === 20) (symMap[s] ||= new Map()).set(d, b - se);
       }
     }
+    const wi = [1, 5, 20].indexOf(n);
+    for (const [s, [, b, se]] of acc) (perSym[s] ||= [null, null, null])[wi] = ty(b - se, 2);
     const L = [...acc.entries()].map(([s, [ei, b, se]]) => [s, EX[ei] || '', ty(b - se, 2), ty(b, 1), ty(se, 1)]).sort((a, b) => b[2] - a[2]);
     per[n] = {
       n: ds.length, have: have.length, miss: ds.filter((d) => !store.days[d]),
@@ -127,6 +130,8 @@ export async function khoiNgoai(vn, root, errors, debug, updated) {
     days, per,
   };
   fs.writeFileSync(path.join(root, 'khoi-ngoai.json'), JSON.stringify(out));
+  // khối ngoại ròng từng mã theo đúng khoảng phiên của khoi-ngoai.json (dùng cho ô Tra nhanh mã của bảng tin livestream)
+  fs.writeFileSync(path.join(root, 'kn-ma.json'), JSON.stringify({ updated, w: Object.fromEntries([1, 5, 20].map((n) => [n, [per[n].from, per[n].to, per[n].have, per[n].n]])), rows: perSym }));
   // giữ tệp cũ foreign.json (dùng cho ô tóm tắt khối ngoại): [ngày, ròng (đồng)]
   fs.writeFileSync(path.join(root, 'foreign.json'), JSON.stringify({ from: first, rows: dates.map((d) => [d, EX.reduce((s, e) => s + store.days[d].t[e][0] - store.days[d].t[e][1], 0) * 1e6]) }));
   log.out = { date: out.date, from: first, days: dates.length, miss: out.missAll };

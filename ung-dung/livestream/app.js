@@ -52,7 +52,7 @@ const sg=v=>v==null?'':(v>0?'+':'')+vn(v)+'%';
 const cl=v=>v==null?'':v>0?'up':v<0?'dn':'fl';
 const dmy=s=>String(s||'').slice(0,10).split('-').reverse().join('/');
 
-let LV=null,SYMS=null,SECP='',SEC={},MKT=null,SECD='',BT=null,ND=null,RK={},EVA={},NEWS=[],RP=[],RPU='',SM=null,TA=null,EV=null,ORDER=[],CUR=null,CH={},MV={},IXR=[],EVF='',SIGV=3;
+let KN=null,LV=null,SYMS=null,SECP='',SEC={},MKT=null,SECD='',BT=null,ND=null,RK={},EVA={},NEWS=[],RP=[],RPU='',SM=null,TA=null,EV=null,ORDER=[],CUR=null,CH={},MV={},IXR=[],EVF='',SIGV=3;
 const nowVN=()=>new Date(Date.now()+7*3600e3);
 const dk=s=>{const m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?Date.UTC(+m[3],m[2]-1,+m[1]):null};
 
@@ -114,7 +114,11 @@ const ty=v=>v==null?'–':(v>0?'+':'')+vn(v,1)+' tỷ';
 /* dòng tiền ngành (data/sectors.json của mục Dòng tiền) */
 const flowHtml=n=>{const x=SEC[n];if(!x)return '';const r=(l,v,c)=>`<b style="font-size:15px;font-weight:600">${l}</b><span></span><em class="${c||''}">${v}</em>`;
   return `<div class="sd"><h4>Dòng tiền ngành${SECD?' · '+dmy(SECD):''}${SECP?` <span style="color:var(--yel)">(tạm tính lúc ${SECP}, phiên chưa kết thúc)</span>`:''}</h4><div class="mv">${r('GTGD phiên',vn(x.v,0)+' tỷ')}${r('So với TB 20 phiên',vn(x.ratio,2)+' lần',x.ratio>=1.2?'up':x.ratio<=0.8?'dn':'')}${r('Tỷ trọng thị trường',vn(x.share,1)+'%')}${r('Khối ngoại 1 phiên',ty(x.f1),cl(x.f1))}${r('Khối ngoại 5 phiên',ty(x.f5),cl(x.f5))}${r('Khối ngoại 20 phiên',ty(x.f20),cl(x.f20))}</div>${x.top&&x.top.length?`<h4 style="margin-top:12px">Mã hút tiền nhất</h4><div class="mv">${x.top.slice(0,5).map(t=>`<b>${t.s}</b><span>${vn(t.v,1)} tỷ</span><em class="${cl(t.c)}">${sg(t.c)}</em>`).join('')}</div>`:''}</div>`};
-const mktHtml=()=>!MKT?'':`<div class="sd"><h4>Khối ngoại toàn thị trường${MKT.date?' · '+dmy(MKT.date):''}</h4><div class="mv">${[['1 phiên',MKT.f1],['5 phiên',MKT.f5],['20 phiên',MKT.f20],['Từ đầu năm',MKT.fY]].filter(x=>x[1]!=null).map(([l,v])=>`<b style="font-size:15px;font-weight:600">${l}</b><span></span><em class="${cl(v)}">${ty(v)}</em>`).join('')}</div></div>`;
+/* khối ngoại toàn thị trường: cùng tệp và cách tính với mục Dòng tiền (data/khoi-ngoai.json) */
+const mktHtml=()=>{if(!KN)return '';const u=String(KN.updated||''),part=KN.last&&u.slice(0,10)===KN.last&&u.slice(11,16)<'15:00'?u.slice(11,16):'';
+  const row=k=>{const x=KN.per[k];if(!x)return '';const lab=k==1?'Phiên '+dmy(x.to).slice(0,5):`${k} phiên (${dmy(x.from).slice(0,5)}–${dmy(x.to).slice(0,5)})`;
+    return `<b style="font-size:15px;font-weight:600">${lab}</b><span>${x.miss&&x.miss.length?`thiếu ${x.miss.length} phiên`:''}</span><em class="${cl(x.net)}">${ty(x.net)}</em>`};
+  return `<div class="sd"><h4>Khối ngoại toàn thị trường${part?` <span style="color:var(--yel)">(tạm tính lúc ${part}, phiên chưa kết thúc)</span>`:''}</h4><div class="mv">${row(1)}${row(5)}${row(20)}${KN.cum!=null&&KN.from?`<b style="font-size:15px;font-weight:600">Lũy kế từ ${dmy(KN.from)}</b><span></span><em class="${cl(KN.cum)}">${ty(KN.cum)}</em>`:''}</div><p class="q0" style="margin:8px 0 0;font-size:12px">Cùng số liệu với mục Dòng tiền. Khoảng thời gian có phiên thiếu số liệu thì chỉ cộng các phiên có số liệu.</p></div>`};
 /* ===== đánh giá chung từng ngành: tính tự động từ số liệu, theo quy tắc cố định ===== */
 const med=a=>{const b=a.filter(x=>x!=null&&Number.isFinite(x)).sort((x,y)=>x-y);if(!b.length)return null;const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
 const calcEval=()=>{EVA={};if(!SM||!SM.sectors)return;const vni=SM.vni||[];const vr=k=>vni.length>k&&vni[vni.length-1-k]?(vni[vni.length-1]/vni[vni.length-1-k]-1)*100:null;
@@ -225,7 +229,10 @@ const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/
     const mx=Math.max(...F.np.map(v=>Math.abs(v||0)))||1;
     kq=`<div class="qb"><h4>Kết quả kinh doanh ${qf(F.q[n-1])}</h4><div class="qm" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>${esc(F.revLabel||'Doanh thu')}</small><b>${ty2(rv)}</b>${yo(yoy(F.rev))}</div><div><small>LNST cổ đông mẹ</small><b class="${cl(last)}">${ty2(last)}</b>${yo(yoy(F.np))}</div></div>
       <div class="qq">${F.q.map((q,i)=>{const v=F.np[i];return `<div><i style="height:${Math.max(4,Math.abs(v||0)/mx*54)}px;background:${(v||0)>=0?'var(--acc)':'var(--dn)'}"></i><b>${v==null?'–':vn(v,0)}</b><small>${esc(q)}</small></div>`}).join('')}</div>${ttm!=null?`<p class="q0" style="margin:8px 0 0">LNST 4 quý gần nhất: <b style="color:var(--ink)">${vn(ttm,0)} tỷ</b></p>`:''}</div>`}
-  const hf=hs&&hs.f;const kn=hf&&hf.n>=5?`<div class="qb"><h4>Khối ngoại${hf.last?' · đến '+dmy(hf.last):''}</h4><div class="qm">${[['5 phiên',hf.d5],['20 phiên',hf.d20],['60 phiên',hf.d60]].map(([l,v])=>`<div><small>Ròng ${l}</small><b class="${cl(v)}">${v==null?'–':(v>0?'+':'')+vn(v,1)+' tỷ'}</b></div>`).join('')}</div></div>`:'';
+  const hf=hs&&hs.f;let kn='';const km=await getJ('/data/kn-ma.json');
+  if(km&&km.rows&&km.w){const v3=km.rows[code]||[0,0,0];
+    const cells=[1,5,20].map((k,i)=>{const w=km.w[k];if(!w)return '';const v=v3[i];return `<div><small>${k==1?'Phiên '+dmy(w[1]).slice(0,5):k+' phiên ('+dmy(w[0]).slice(0,5)+'–'+dmy(w[1]).slice(0,5)+')'}</small><b class="${cl(v)}">${v==null?'0 tỷ':(v>0?'+':'')+vn(v,1)+' tỷ'}</b></div>`}).join('');
+    kn=`<div class="qb"><h4>Khối ngoại ròng</h4><div class="qm">${cells}</div><p class="q0" style="margin:8px 0 0;font-size:12px">Cùng số liệu và khoảng phiên với mục Dòng tiền.</p></div>`}
   const own=(hs&&hs.own||[]).filter(o=>o[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,3);
   const ow=own.length?`<div class="qb"><h4>Cổ đông lớn</h4><div class="qe" style="grid-template-columns:minmax(0,1fr) auto">${own.map(o=>`<span>${esc(o[0])}</span><b>${vn(o[1]*100,2)}%</b>`).join('')}</div></div>`:'';
   const hn=(hs&&hs.news||[]).slice(0,3);
@@ -258,10 +265,11 @@ const loadRp=async()=>{RP=[];RPU='';const e=await getJ('bao-cao.enc.json');if(!e
     RP=(j.items||[]).map(r=>Object.assign(r,{s:secOf(r.n)||r.n})).sort((a,b)=>(dk(b.d)||0)-(dk(a.d)||0))}catch(err){/* khoá cũ hoặc tệp đổi mật khẩu */}};
 const load=()=>Promise.all([
   fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
-  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json'),getJ('/data/sectors.json'),
+  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json'),getJ('/data/sectors.json'),getJ('/data/khoi-ngoai.json'),
   fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
   fetch('/nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),loadRp()
-]).then(([t,sm,su,ta,ev,rk,lv,sx,bt,nd])=>{
+]).then(([t,sm,su,ta,ev,rk,lv,sx,kn,bt,nd])=>{
+  KN=kn&&kn.per?kn:null;
   SEC={};MKT=sx&&sx.mkt||null;SECD=sx&&sx.date||'';SECP='';{const u=String(sx&&sx.updated||'');if(SECD&&u.slice(0,10)===SECD&&u.slice(11,16)<'15:00')SECP=u.slice(11,16)}if(sx&&sx.sectors)for(const x of sx.sectors)SEC[x.name]=x;
   BT=parseBlocks(bt)[0]||null;ND=parseBlocks(nd)[0]||null;if(ND&&!ND.t&&!ND.li.length)ND=null;
   LV=lv;SM=sm;applyLive(lv);TA=ta;EV=ev;RK={};if(rk&&rk.groups)for(const rows of Object.values(rk.groups))for(const r of rows)RK[r[0]]=r;PX=sectorChg();calcEval();
