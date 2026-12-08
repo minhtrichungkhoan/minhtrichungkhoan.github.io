@@ -71,6 +71,12 @@ const classify=it=>{const parts=it.t.split(/\s+·\s+/);const pre=parts.length>1?
   if(it.codes.length===1)return {s:C2S[it.codes[0]]||OTH,code:it.codes[0]};
   return {s:MAC}};
 
+/* giá trong phiên (data/live.json, máy chủ lấy từ DNSE khoảng 15 phút/lần): ghép vào chuỗi giá đóng cửa của bản đồ ngành */
+const applyLive=lv=>{if(!SM||!SM.sectors||!lv)return;const days=SM.days||[];const last=days[days.length-1];
+  const put=(arr,d,c)=>{if(!arr||!c)return;if(!last||d===last)arr[arr.length-1]=c;else if(d>last){arr.push(c);arr.shift()}};
+  for(const s of SM.sectors)for(const r of s.s){const b=lv.st&&lv.st[r[0]];if(!b||!b.length)continue;const L=b[b.length-1];put(r[5],L[0],L[4])}
+  const v=lv.idx&&lv.idx.VNINDEX;if(v&&SM.vni)put(SM.vni,v.d,v.c);
+  const ld=v&&v.d;if(ld&&last&&ld>last){days.push(ld);days.shift()}};
 /* biến động ngành phiên gần nhất, bình quân theo vốn hoá */
 const sectorChg=()=>{CH={};MV={};const px={};if(!SM||!SM.sectors)return px;
   for(const s of SM.sectors){let w=0,a=0;const mv=[];
@@ -140,7 +146,7 @@ const newsHtml=list=>list.map(it=>`<article class="it"><div class="mt">${it.isNe
 const rpHtml=list=>list.map(r=>`<article class="rpc"><div class="mt">BÁO CÁO NGÀNH${r.d?' · '+esc(r.d):''}</div>${r.t?`<h3>${esc(r.t)}</h3>`:''}${r.p?`<p>${esc(r.p)}</p>`:''}${r.li&&r.li.length?`<ul>${r.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</article>`).join('');
 const noteHtml=n=>`<div class="sd nt-box"><h4>Ghi chú của tôi</h4><textarea id="note" placeholder="Gõ ý chính sẽ nói về ${esc(n)}…">${esc(ls.get('ls-note-'+n)||'')}</textarea><small>Tự lưu trên trình duyệt này, chỉ máy này thấy.</small></div>`;
 
-const drawDet=i=>{CUR=i;const n=ORDER[i];let html='';
+const drawDet=(i,keep)=>{CUR=i;const n=ORDER[i];let html='';
   if(n===EVT){const L=evList();const cnt=k=>L.filter(e=>evKind(e)===k).length;
     const F=L.filter(e=>!EVF||evKind(e)===EVF);const by={};F.forEach(e=>(by[e[1]]||=[]).push(e));
     const W=['CN','T2','T3','T4','T5','T6','T7'];
@@ -164,7 +170,7 @@ const drawDet=i=>{CUR=i;const n=ORDER[i];let html='';
     if(n===MAC)side+=rankHtml();if(n===MAC&&IXR.length)side+=`<div class="sd"><h4>Chỉ số phiên gần nhất</h4><div class="mv">${IXR.map(([k,x])=>`<b>${k}</b><span>${vn(x.c)}</span><em class="${cl(x.chp)}">${sg(x.chp)}</em>`).join('')}</div></div>`;
     html=head(i,n,n!==MAC&&ch!=null?`<span class="ch ${cl(ch)}">${sg(ch)}</span>`:'')+
       `<div class="dg"><div class="nw">${evalHtml(n)}${rpHtml(rp)}${list.length?newsHtml(list):'<div class="em">Chưa có thông tin nổi bật trong 4 ngày gần nhất.</div>'}</div><aside>${side}</aside></div>`}
-  $('det').innerHTML=html;$('home').hidden=true;$('det').hidden=false;window.scrollTo({top:0});
+  $('det').innerHTML=html;$('home').hidden=true;$('det').hidden=false;if(!keep)window.scrollTo({top:0});
   $('bk').onclick=back;$('pv').onclick=()=>drawDet((i-1+ORDER.length)%ORDER.length);$('nx').onclick=()=>drawDet((i+1)%ORDER.length);
   const nt=$('note');if(nt)nt.oninput=()=>ls.set('ls-note-'+n,nt.value);
   const ef=$('evf');if(ef)ef.onclick=e=>{const b=e.target.closest('button');if(b){EVF=b.dataset.k;drawDet(i)}};
@@ -182,19 +188,22 @@ const loadRp=async()=>{RP=[];RPU='';const e=await getJ('bao-cao.enc.json');if(!e
     RP=(j.items||[]).map(r=>Object.assign(r,{s:secOf(r.n)||r.n})).sort((a,b)=>(dk(b.d)||0)-(dk(a.d)||0))}catch(err){/* khoá cũ hoặc tệp đổi mật khẩu */}};
 const load=()=>Promise.all([
   fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
-  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),loadRp()
-]).then(([t,sm,su,ta,ev,rk])=>{
-  SM=sm;TA=ta;EV=ev;RK={};if(rk&&rk.groups)for(const rows of Object.values(rk.groups))for(const r of rows)RK[r[0]]=r;PX=sectorChg();calcEval();
+  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json'),loadRp()
+]).then(([t,sm,su,ta,ev,rk,lv])=>{
+  SM=sm;applyLive(lv);TA=ta;EV=ev;RK={};if(rk&&rk.groups)for(const rows of Object.values(rk.groups))for(const r of rows)RK[r[0]]=r;PX=sectorChg();calcEval();
   NEWS=parse(t).map(it=>Object.assign(it,classify(it))).sort((a,b)=>b.ts-a.ts);
   const names=SECT.map(x=>x[0]);const cnt=n=>NEWS.filter(x=>x.s===n).length+RP.filter(x=>x.s===n).length*2;
   const has=names.filter(n=>cnt(n)).sort((a,b)=>cnt(b)-cnt(a));
   ORDER=[MAC,EVT,SIG,...has];if(NEWS.some(x=>x.s===OTH))ORDER.push(OTH);ORDER.push(...names.filter(n=>!cnt(n)));
-  const LB={VNINDEX:'VN-Index',VN30:'VN30',HNXINDEX:'HNX-Index',HNXIndex:'HNX-Index',UPCOM:'UPCoM'};
-  IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];
-  const dd=IXR.length&&IXR[0][1].t;
-  $('ix').innerHTML=IXR.map(([k,x])=>`<div><small>${k}</small><b>${vn(x.c)}</b><span class="${cl(x.chp)}">${sg(x.chp)}</span></div>`).join('')+(dd?`<div class="nt">Đóng cửa ${dmy(dd)}</div>`:'');
+  const LB={VNINDEX:'VN-Index',VN30:'VN30',HNXINDEX:'HNX-Index',HNX:'HNX-Index',HNXIndex:'HNX-Index',UPCOM:'UPCoM',VN30F1M:'VN30F1M'};
+  let note='';
+  if(lv&&lv.idx&&Object.keys(lv.idx).length){IXR=Object.entries(lv.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,{c:x.c,chp:x.p?(x.c/x.p-1)*100:null,t:x.d}]);
+    const t=new Date((lv.updated+7*3600)*1000);note=`Cập nhật ${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')} ${dmy(IXR[0][1].t)}`}
+  else{IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];const dd=IXR.length&&IXR[0][1].t;note=dd?`Đóng cửa ${dmy(dd)}`:''}
+  $('ix').innerHTML=IXR.map(([k,x])=>`<div><small>${k}</small><b>${vn(x.c)}</b><span class="${cl(x.chp)}">${sg(x.chp)}</span></div>`).join('')+(note?`<div class="nt">${note}</div>`:'');
   drawTicker();
-  if(CUR!=null&&CUR<ORDER.length)drawDet(CUR);else drawHome()});
+  if(document.activeElement&&document.activeElement.id==='note')return;
+  if(CUR!=null&&CUR<ORDER.length)drawDet(CUR,true);else drawHome()});
 
 function start(){
   const d=nowVN();const W=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
@@ -205,5 +214,7 @@ function start(){
   $('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
   document.addEventListener('keydown',e=>{if(CUR==null||e.target.tagName==='TEXTAREA')return;if(e.key==='Escape')back();else if(e.key==='ArrowRight')drawDet((CUR+1)%ORDER.length);else if(e.key==='ArrowLeft')drawDet((CUR-1+ORDER.length)%ORDER.length)});
   load();
+  /* trong giờ giao dịch tự tải lại số liệu mỗi 60 giây */
+  setInterval(()=>{const d=nowVN(),wd=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();if(wd>=1&&wd<=5&&m>=535&&m<=920&&!document.hidden)load()},60000);
 }
 })();
