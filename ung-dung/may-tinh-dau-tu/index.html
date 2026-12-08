@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Máy tính đầu tư | Ứng dụng hỗ trợ</title>
+<meta name="description" content="Tính lãi lỗ sau phí và thuế, giá hoà vốn, % cần tăng để về vốn, giá vốn trung bình khi mua thêm, cắt lỗ chốt lời, trần sàn, ký quỹ margin, giá điều chỉnh quyền, lãi kép.">
+<meta name="theme-color" content="#1A2238">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1A2238;--card:#24304D;--card2:#1F2943;--line:#34426A;--ink:#F1F5F9;--mute:#AAB4C8;--acc:#22D3EE;--vio:#A78BFA;--gold:#FBBF24;--up:#34D399;--dn:#F87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;font-size:14px}.top b{font-size:15px}
+main{max-width:1080px;margin:auto;padding:20px max(4vw,14px) 48px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px;max-width:70ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:500;font-size:14.5px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#0B1220;font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{font-size:17px;margin:0 0 4px}.card h3{font-size:15px;margin:18px 0 8px;color:var(--vio)}
+.hint{color:var(--mute);font-size:13px;margin:0 0 12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f .w{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#141B2E;font-variant-numeric:tabular-nums;font-size:16px}
+input:focus{border-color:var(--acc)}
+.row{display:flex;gap:8px;align-items:flex-end}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.a{background:rgba(34,211,238,.15);border-color:var(--acc);color:var(--acc)}
+.btn.x{min-height:40px;padding:0 10px;color:var(--dn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.k small{display:block;color:var(--mute);font-size:12.5px}
+.k b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-word}
+.k i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:2px}
+.k.big{grid-column:1/-1}.k.big b{font-size:26px}
+.up{color:var(--up)!important}.dn{color:var(--dn)!important}.gd{color:var(--gold)!important}.cy{color:var(--acc)!important}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--mute);font-weight:500;font-size:12.5px}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:rgba(251,191,36,.10)}
+.tw{overflow-x:auto}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.msg{font-size:13px;margin-top:6px;color:var(--mute)}
+.box{border-left:3px solid var(--gold);background:rgba(251,191,36,.08);padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;margin-top:12px}
+.lots td input{min-height:40px;padding:6px 8px}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#141B2E;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--vio);background:rgba(167,139,250,.18);color:#E9E2FF;font-weight:700}
+.bar{height:10px;border-radius:6px;background:#141B2E;overflow:hidden;margin-top:8px;display:flex}
+.bar span{display:block;height:100%}
+footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:520px){.f{grid-template-columns:1fr 1fr}.k b{font-size:18px}.k.big b{font-size:22px}th,td{padding:7px 4px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/ung-dung/">← Ứng dụng hỗ trợ</a><b>Máy tính đầu tư</b></header>
+<main>
+  <h1>Máy tính đầu tư</h1>
+  <p class="lead">Nhập số, kết quả tự tính ngay. Giá nhập theo đồng (25.500) hoặc nghìn đồng (25,5) đều được. Phí giao dịch sửa một lần ở thẻ Lãi lỗ, các thẻ khác dùng chung.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Chọn công cụ">
+    <button role="tab" data-t="ll" aria-selected="true">Lãi lỗ &amp; về vốn</button>
+    <button role="tab" data-t="tb">Giá vốn trung bình</button>
+    <button role="tab" data-t="rr">Cắt lỗ, chốt lời</button>
+    <button role="tab" data-t="ts">Trần, sàn</button>
+    <button role="tab" data-t="mg">Ký quỹ (margin)</button>
+    <button role="tab" data-t="dc">Cổ tức, quyền mua</button>
+    <button role="tab" data-t="lk">Lãi kép, tích sản</button>
+  </nav>
+
+  <!-- 1. LÃI LỖ -->
+  <section class="pane on" id="p-ll" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Lãi lỗ sau phí, thuế</h2>
+        <p class="hint">Tính số tiền thực nhận khi bán, giá hoà vốn và % cần tăng để về vốn.</p>
+        <div class="f">
+          <div class="w"><label for="ll-code">Mã cổ phiếu (không bắt buộc)</label>
+            <div class="row"><input id="ll-code" maxlength="5" placeholder="VD: FPT" autocapitalize="characters" style="text-transform:uppercase"><button class="btn a" id="ll-get" type="button">Lấy giá</button></div>
+            <div class="msg" id="ll-msg"></div></div>
+          <div><label for="ll-p0">Giá mua (đ)</label><input id="ll-p0" class="px" inputmode="decimal" value="25.000"></div>
+          <div><label for="ll-q">Khối lượng (CP)</label><input id="ll-q" class="nm" inputmode="numeric" value="1.000"></div>
+          <div><label for="ll-p1">Giá hiện tại / giá bán (đ)</label><input id="ll-p1" class="px" inputmode="decimal" value="21.500"></div>
+          <div><label for="ll-g">Muốn lãi (%)</label><input id="ll-g" inputmode="decimal" value="10"></div>
+          <div><label for="fee-b">Phí mua (%)</label><input id="fee-b" class="fee" inputmode="decimal" value="0,15"></div>
+          <div><label for="fee-s">Phí bán (%)</label><input id="fee-s" class="fee" inputmode="decimal" value="0,15"></div>
+          <div><label for="tax-s">Thuế bán (%)</label><input id="tax-s" class="fee" inputmode="decimal" value="0,1"></div>
+          <div><label for="ll-ex">Sàn</label><select id="ll-ex" class="ex"><option value="HOSE">HOSE</option><option value="HNX">HNX</option><option value="UPCOM">UPCoM</option></select></div>
+        </div>
+        <p class="note">Phí mua, bán: sửa theo biểu phí công ty chứng khoán của bạn (máy lưu lại cho lần sau). Thuế bán 0,1% trên giá trị bán theo Luật Thuế TNCN.</p>
+      </div>
+      <div>
+        <div class="kpis" id="ll-out"></div>
+        <div class="card" style="margin-top:14px">
+          <h2>Lỗ bao nhiêu thì cần tăng bao nhiêu để về vốn</h2>
+          <p class="hint">Chưa tính phí. Lỗ càng sâu, mức tăng cần để gỡ lại càng lớn. Số phiên trần tính theo biên độ của sàn đã chọn.</p>
+          <div class="tw"><table id="ll-tbl"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GIÁ VỐN TRUNG BÌNH -->
+  <section class="pane" id="p-tb" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Các lần mua</h2>
+        <p class="hint">Thêm từng lần mua, máy tính giá vốn trung bình (có và không tính phí mua).</p>
+        <div class="tw"><table class="lots"><thead><tr><th>#</th><th>Giá (đ)</th><th>KL (CP)</th><th></th></tr></thead><tbody id="tb-rows"></tbody></table></div>
+        <button class="btn a" id="tb-add" type="button" style="margin-top:10px">+ Thêm lần mua</button>
+        <h3>Mua thêm để kéo giá vốn</h3>
+        <div class="f">
+          <div><label for="tb-p">Giá mua thêm (đ)</label><input id="tb-p" class="px" inputmode="decimal" value="20.000"></div>
+          <div><label for="tb-t">Giá vốn muốn về (đ)</label><input id="tb-t" class="px" inputmode="decimal" value="22.000"></div>
+          <div class="w"><label for="tb-q">Hoặc: thử mua thêm số CP</label><input id="tb-q" class="nm" inputmode="numeric" placeholder="VD: 500"></div>
+        </div>
+      </div>
+      <div>
+        <div class="kpis" id="tb-out"></div>
+        <div class="box">Bình quân giá xuống chỉ nên làm khi lý do mua ban đầu vẫn còn đúng. Mua thêm vào mã đang giảm làm danh mục tập trung hơn và tăng rủi ro nếu giá giảm tiếp.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CẮT LỖ, CHỐT LỜI -->
+  <section class="pane" id="p-rr" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Kế hoạch giao dịch</h2>
+        <p class="hint">Đặt điểm cắt lỗ, chốt lời trước khi mua; máy tính tỷ lệ lời/lỗ và số CP nên mua theo mức rủi ro chịu được.</p>
+        <div class="f">
+          <div class="w"><label for="rr-p">Giá mua (đ)</label><input id="rr-p" class="px" inputmode="decimal" value="30.000"></div>
+          <div><label for="rr-sl">Giá cắt lỗ (đ)</label><input id="rr-sl" class="px" inputmode="decimal" value="28.000"></div>
+          <div><label for="rr-tp">Giá chốt lời (đ)</label><input id="rr-tp" class="px" inputmode="decimal" value="36.000"></div>
+          <div><label for="rr-nav">Tổng vốn tài khoản (đ)</label><input id="rr-nav" class="nm" inputmode="numeric" value="200.000.000"></div>
+          <div><label for="rr-risk">Chấp nhận mất tối đa (% vốn)</label><input id="rr-risk" inputmode="decimal" value="2"></div>
+        </div>
+        <h3>Hoặc đặt theo %</h3>
+        <div class="f">
+          <div><label for="rr-slp">Cắt lỗ (%)</label><input id="rr-slp" inputmode="decimal" placeholder="VD: 7"></div>
+          <div><label for="rr-tpp">Chốt lời (%)</label><input id="rr-tpp" inputmode="decimal" placeholder="VD: 20"></div>
+        </div>
+        <p class="note">Nhập % sẽ tự điền giá cắt lỗ, chốt lời ở trên.</p>
+      </div>
+      <div><div class="kpis" id="rr-out"></div></div>
+    </div>
+  </section>
+
+  <!-- 4. TRẦN SÀN -->
+  <section class="pane" id="p-ts" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Giá trần, giá sàn</h2>
+        <p class="hint">Cổ phiếu giao dịch bình thường: HOSE ±7%, HNX ±10%, UPCoM ±15% so với giá tham chiếu. Ngày đầu niêm yết, ngày giao dịch lại sau tạm ngừng có biên độ riêng.</p>
+        <div class="f">
+          <div class="w"><label for="ts-code">Mã cổ phiếu (không bắt buộc)</label>
+            <div class="row"><input id="ts-code" maxlength="5" placeholder="VD: HPG" style="text-transform:uppercase"><button class="btn a" id="ts-get" type="button">Lấy giá</button></div>
+            <div class="msg" id="ts-msg"></div></div>
+          <div><label for="ts-ref">Giá tham chiếu (đ)</label><input id="ts-ref" class="px" inputmode="decimal" value="26.350"></div>
+          <div><label for="ts-ex">Sàn</label><select id="ts-ex" class="ex"><option value="HOSE">HOSE</option><option value="HNX">HNX</option><option value="UPCOM">UPCoM</option></select></div>
+        </div>
+      </div>
+      <div>
+        <div class="kpis" id="ts-out"></div>
+        <div class="card" style="margin-top:14px"><h2>Nhiều phiên liên tiếp</h2><p class="hint">Giá nếu tăng trần hoặc giảm sàn liên tục (đã làm tròn theo bước giá).</p><div class="tw"><table id="ts-tbl"></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MARGIN -->
+  <section class="pane" id="p-mg" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Ký quỹ (margin)</h2>
+        <p class="hint">Tính sức mua, tiền lãi vay và mức giá bị gọi ký quỹ. Các tỷ lệ mặc định chỉ là ví dụ, sửa theo hợp đồng và danh mục ký quỹ của công ty chứng khoán.</p>
+        <div class="f">
+          <div><label for="mg-e">Vốn tự có (đ)</label><input id="mg-e" class="nm" inputmode="numeric" value="100.000.000"></div>
+          <div><label for="mg-p">Giá mua (đ)</label><input id="mg-p" class="px" inputmode="decimal" value="25.000"></div>
+          <div><label for="mg-im">Tỷ lệ ký quỹ ban đầu (%)</label><input id="mg-im" inputmode="decimal" value="50"></div>
+          <div><label for="mg-use">Dùng bao nhiêu % sức vay</label><input id="mg-use" inputmode="decimal" value="100"></div>
+          <div><label for="mg-r">Lãi suất vay (%/năm)</label><input id="mg-r" inputmode="decimal" value="12"></div>
+          <div><label for="mg-d">Số ngày vay</label><input id="mg-d" inputmode="numeric" value="30"></div>
+          <div><label for="mg-mm">Tỷ lệ duy trì, bị gọi KQ (%)</label><input id="mg-mm" inputmode="decimal" value="40"></div>
+          <div><label for="mg-fs">Tỷ lệ bị bán giải chấp (%)</label><input id="mg-fs" inputmode="decimal" value="30"></div>
+        </div>
+        <p class="note">Tỷ lệ ký quỹ = (Tài sản − Nợ vay) / Tài sản.</p>
+      </div>
+      <div>
+        <div class="kpis" id="mg-out"></div>
+        <div class="card" style="margin-top:14px"><h2>Giá biến động thì tài khoản ra sao</h2><p class="hint">Đã trừ lãi vay theo số ngày, chưa tính phí, thuế.</p><div class="tw"><table id="mg-tbl"></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CỔ TỨC, QUYỀN -->
+  <section class="pane" id="p-dc" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Giá điều chỉnh ngày giao dịch không hưởng quyền</h2>
+        <p class="hint">Giá tham chiếu ngày GDKHQ được điều chỉnh khi doanh nghiệp trả cổ tức, thưởng cổ phiếu, phát hành quyền mua. Mệnh giá 10.000 đ/CP.</p>
+        <div class="f">
+          <div><label for="dc-p">Giá đóng cửa trước GDKHQ (đ)</label><input id="dc-p" class="px" inputmode="decimal" value="30.000"></div>
+          <div><label for="dc-q">Số CP đang có</label><input id="dc-q" class="nm" inputmode="numeric" value="1.000"></div>
+          <div><label for="dc-d">Cổ tức tiền (% mệnh giá)</label><input id="dc-d" inputmode="decimal" value="10"></div>
+          <div><label for="dc-a">Cổ tức / thưởng bằng CP (%)</label><input id="dc-a" inputmode="decimal" value="15"></div>
+          <div><label for="dc-b">Quyền mua (%)</label><input id="dc-b" inputmode="decimal" value="0"></div>
+          <div><label for="dc-pb">Giá mua quyền (đ)</label><input id="dc-pb" class="px" inputmode="decimal" value="10.000"></div>
+          <div class="w"><label for="dc-t">Thuế TNCN cổ tức tiền (%)</label><input id="dc-t" inputmode="decimal" value="5"></div>
+        </div>
+        <p class="note">VD: cổ tức tiền 10% = 1.000 đ/CP; thưởng 15% = 100 CP nhận thêm 15 CP; quyền mua 20% = 100 CP được mua thêm 20 CP. Nếu nhiều quyền khác ngày GDKHQ, tính lần lượt từng đợt. Giá thực tế do Sở giao dịch công bố, làm tròn theo bước giá.</p>
+      </div>
+      <div><div class="kpis" id="dc-out"></div></div>
+    </div>
+  </section>
+
+  <!-- 7. LÃI KÉP -->
+  <section class="pane" id="p-lk" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Tích sản định kỳ</h2>
+        <p class="hint">Mỗi tháng góp thêm một khoản, lợi nhuận được tái đầu tư. Lợi nhuận là giả định, không phải cam kết.</p>
+        <div class="f">
+          <div><label for="lk-pv">Vốn ban đầu (đ)</label><input id="lk-pv" class="nm" inputmode="numeric" value="50.000.000"></div>
+          <div><label for="lk-c">Góp mỗi tháng (đ)</label><input id="lk-c" class="nm" inputmode="numeric" value="5.000.000"></div>
+          <div><label for="lk-r">Lợi nhuận giả định (%/năm)</label><input id="lk-r" inputmode="decimal" value="12"></div>
+          <div><label for="lk-n">Số năm</label><input id="lk-n" inputmode="numeric" value="10"></div>
+          <div class="w"><label for="lk-s">So với gửi tiết kiệm (%/năm)</label><input id="lk-s" inputmode="decimal" value="5"></div>
+        </div>
+        <h3>Lợi nhuận bình quân năm (CAGR)</h3>
+        <div class="f">
+          <div><label for="cg-a">Giá trị ban đầu (đ)</label><input id="cg-a" class="nm" inputmode="numeric" value="100.000.000"></div>
+          <div><label for="cg-b">Giá trị hiện tại (đ)</label><input id="cg-b" class="nm" inputmode="numeric" value="180.000.000"></div>
+          <div class="w"><label for="cg-n">Số năm nắm giữ (VD: 3,5)</label><input id="cg-n" inputmode="decimal" value="4"></div>
+        </div>
+      </div>
+      <div>
+        <div class="kpis" id="lk-out"></div>
+        <div class="card" style="margin-top:14px"><h2>Theo từng năm</h2><div class="tw"><table id="lk-tbl"></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Công cụ chỉ để tham khảo, không phải khuyến nghị đầu tư. Kết quả có thể chênh nhỏ so với sổ lệnh do cách làm tròn phí, thuế của từng công ty chứng khoán.</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---- số kiểu Việt Nam ---- */
+function num(s){
+  s=String(s==null?'':s).replace(/\s|đ|%/g,'');
+  if(!s)return NaN;
+  var hasD=s.indexOf('.')>=0,hasC=s.indexOf(',')>=0;
+  if(hasD&&hasC)s=s.replace(/\./g,'').replace(',','.');
+  else if(hasC)s=s.replace(',','.');
+  else if(hasD&&/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  var v=parseFloat(s);return isFinite(v)?v:NaN;
+}
+function px(id){var v=num($(id).value);if(v>0&&v<1000)v=v*1000;return v} /* 25,5 → 25.500 đ */
+function v(id){return num($(id).value)}
+function pc(id){var x=num($(id).value);return isFinite(x)?x/100:0}
+function f0(x){return isFinite(x)?Math.round(x).toLocaleString('vi-VN'):'–'}
+function fp(x,d){if(!isFinite(x))return '–';d=d==null?2:d;return (x*100).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d})+'%'}
+function fs(x){return (x>0?'+':'')+f0(x)}
+function fps(x,d){return (x>0?'+':'')+fp(x,d)}
+function cls(x){return x>0?'up':x<0?'dn':''}
+function money(x){if(!isFinite(x))return '–';var a=Math.abs(x);if(a>=1e9)return (x/1e9).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ';if(a>=1e6)return (x/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' triệu';return f0(x)+' đ'}
+function K(label,val,sub,c,big){return '<div class="k'+(big?' big':'')+'"><small>'+label+'</small><b class="'+(c||'')+'">'+val+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>'}
+
+/* ---- bước giá, biên độ ---- */
+var BAND={HOSE:.07,HNX:.10,UPCOM:.15};
+function tick(p,ex){if(ex==='HOSE')return p<10000?10:p<50000?50:100;return 100}
+function floorT(p,ex){var t=tick(p,ex);var r=Math.floor(p/t+1e-9)*t;var t2=tick(r,ex);return Math.floor(r/t2+1e-9)*t2}
+function ceilT(p,ex){var t=tick(p,ex);var r=Math.ceil(p/t-1e-9)*t;var t2=tick(r,ex);return Math.ceil(r/t2-1e-9)*t2}
+function ceilP(ref,ex){return floorT(ref*(1+BAND[ex]),ex)}
+function floorP(ref,ex){return ceilT(ref*(1-BAND[ex]),ex)}
+
+/* ---- định dạng ô khi rời ô ---- */
+document.querySelectorAll('input.px,input.nm').forEach(function(el){
+  el.addEventListener('blur',function(){var x=el.classList.contains('px')?px(el.id):num(el.value);if(isFinite(x)&&el.value.trim()!=='')el.value=f0(x)});
+});
+
+/* ---- phí dùng chung, lưu máy ---- */
+['fee-b','fee-s','tax-s'].forEach(function(id){var s=LS.get('mt-'+id);if(s!=null&&s!=='')$(id).value=s;$(id).addEventListener('input',function(){LS.set('mt-'+id,$(id).value)})});
+function fees(){return {b:pc('fee-b'),s:pc('fee-s'),t:pc('tax-s')}}
+var exS=LS.get('mt-ex');document.querySelectorAll('select.ex').forEach(function(s){if(exS)s.value=exS;s.addEventListener('change',function(){LS.set('mt-ex',s.value);document.querySelectorAll('select.ex').forEach(function(o){o.value=s.value});calcAll()})});
+
+/* ---- lấy giá gần nhất từ dữ liệu trên web ---- */
+var liveP=null;
+function live(){if(!liveP)liveP=fetch('/data/live.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});return liveP}
+function lastPrice(code){
+  return live().then(function(j){
+    var a=j&&j.st&&j.st[code];
+    if(a&&a.length){var b=a[a.length-1];return {p:b[4],ref:a.length>1?a[a.length-2][4]:null,d:b[0]}}
+    return fetch('/data/px/'+code+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(x){
+      if(x&&x.bars&&x.bars.length){var b=x.bars[x.bars.length-1],pv=x.bars[x.bars.length-2];return {p:b[4],ref:pv?pv[4]:null,d:b[0]}}return null}).catch(function(){return null});
+  });
+}
+function dmy(d){var a=String(d).split('-');return a.length===3?a[2]+'/'+a[1]+'/'+a[0]:d}
+function hook(btn,inp,msg,cb){
+  $(btn).addEventListener('click',function(){
+    var c=$(inp).value.trim().toUpperCase();if(!/^[A-Z0-9]{3,5}$/.test(c)){$(msg).textContent='Nhập mã 3 ký tự, VD: FPT';return}
+    $(msg).textContent='Đang lấy giá…';
+    lastPrice(c).then(function(r){if(!r){$(msg).textContent='Chưa có dữ liệu giá của '+c+' trên web, bạn nhập tay giúp mình.';return}cb(r);$(msg).textContent=c+': giá đóng cửa/khớp gần nhất '+f0(r.p)+' đ, ngày '+dmy(r.d)+'.';calcAll()});
+  });
+  $(inp).addEventListener('keydown',function(e){if(e.key==='Enter')$(btn).click()});
+}
+hook('ll-get','ll-code','ll-msg',function(r){$('ll-p1').value=f0(r.p)});
+hook('ts-get','ts-code','ts-msg',function(r){$('ts-ref').value=f0(r.p)});
+
+/* ===== 1. Lãi lỗ ===== */
+function calcLL(){
+  var F=fees(),p0=px('ll-p0'),q=v('ll-q'),p1=px('ll-p1'),g=pc('ll-g'),ex=$('ll-ex').value,o=$('ll-out');
+  if(!(p0>0&&q>0&&p1>0)){o.innerHTML=K('Kết quả','Nhập giá mua, khối lượng, giá hiện tại','','',1);return}
+  var cost=p0*q*(1+F.b),sellV=p1*q,net=sellV*(1-F.s-F.t),pl=net-cost,r=pl/cost;
+  var be=p0*(1+F.b)/(1-F.s-F.t),beT=ceilT(be,ex),need=beT/p1-1;
+  var tgt=ceilT(p0*(1+F.b)*(1+g)/(1-F.s-F.t),ex),needT=tgt/p1-1;
+  var ceilN=need>0?Math.ceil(Math.log(1+need)/Math.log(1+BAND[ex])):0;
+  o.innerHTML=
+    K('Lãi / lỗ ròng nếu bán ở '+f0(p1)+' đ',fs(pl)+' đ',fps(r)+' trên vốn bỏ ra',cls(pl),1)+
+    K('Vốn bỏ ra (gồm phí mua)',money(cost),f0(cost)+' đ')+
+    K('Tiền thực nhận khi bán',money(net),'Phí '+f0(sellV*F.s)+' đ, thuế '+f0(sellV*F.t)+' đ')+
+    K('Giá hoà vốn',f0(beT)+' đ','Bán từ giá này trở lên mới không lỗ','gd')+
+    K('Cần tăng để về vốn',need>0?fps(need):'Đã có lãi',need>0?'Khoảng '+ceilN+' phiên trần '+ex+' liên tiếp':'Giá hiện tại đã trên giá hoà vốn',need>0?'dn':'up')+
+    K('Giá cần bán để lãi '+(g*100).toLocaleString('vi-VN')+'%',f0(tgt)+' đ',needT>0?'Còn cách giá hiện tại '+fps(needT):'Đã đạt mục tiêu','cy');
+  var rows='<thead><tr><th>Đang lỗ</th><th>Cần tăng</th><th>Số phiên trần '+ex+'</th></tr></thead><tbody>';
+  var cur=p1/p0-1;
+  [.05,.1,.15,.2,.3,.4,.5,.6,.7,.8].forEach(function(x){var nd=x/(1-x);var hl=cur<0&&Math.abs(-cur-x)<.025?' class="hl"':'';rows+='<tr'+hl+'><td>−'+fp(x,0)+'</td><td class="dn">+'+fp(nd,1)+'</td><td>'+Math.ceil(Math.log(1+nd)/Math.log(1+BAND[ex]))+'</td></tr>'});
+  if(cur<0)rows+='<tr class="hl"><td>Bạn: '+fp(cur,1)+'</td><td class="dn">+'+fp(p0/p1-1,1)+'</td><td>'+Math.ceil(Math.log(p0/p1)/Math.log(1+BAND[ex]))+'</td></tr>';
+  $('ll-tbl').innerHTML=rows+'</tbody>';
+}
+
+/* ===== 2. Giá vốn trung bình ===== */
+var lots=[];
+try{lots=JSON.parse(LS.get('mt-lots')||'null')||null}catch(e){lots=null}
+if(!lots||!lots.length)lots=[['28.000','1.000'],['24.000','1.000']];
+function drawLots(){
+  $('tb-rows').innerHTML=lots.map(function(l,i){return '<tr><td>'+(i+1)+'</td><td><input inputmode="decimal" data-i="'+i+'" data-k="0" value="'+l[0]+'" aria-label="Giá lần '+(i+1)+'"></td><td><input inputmode="numeric" data-i="'+i+'" data-k="1" value="'+l[1]+'" aria-label="Khối lượng lần '+(i+1)+'"></td><td>'+(lots.length>1?'<button class="btn x" data-del="'+i+'" type="button" aria-label="Xoá lần '+(i+1)+'">✕</button>':'')+'</td></tr>'}).join('');
+}
+$('tb-rows').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;lots[+t.dataset.i][+t.dataset.k]=t.value;LS.set('mt-lots',JSON.stringify(lots));calcTB()});
+$('tb-rows').addEventListener('focusout',function(e){var t=e.target;if(t.dataset.i==null)return;var x=num(t.value);if(t.dataset.k==='0'&&x>0&&x<1000)x*=1000;if(isFinite(x)){t.value=f0(x);lots[+t.dataset.i][+t.dataset.k]=t.value;LS.set('mt-lots',JSON.stringify(lots))}});
+$('tb-rows').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;lots.splice(+b.dataset.del,1);LS.set('mt-lots',JSON.stringify(lots));drawLots();calcTB()});
+$('tb-add').addEventListener('click',function(){lots.push(['','']);drawLots();calcTB();var ins=$('tb-rows').querySelectorAll('input');ins[ins.length-2].focus()});
+function calcTB(){
+  var F=fees(),Q=0,V=0,Vf=0;
+  lots.forEach(function(l){var p=num(l[0]);if(p>0&&p<1000)p*=1000;var q=num(l[1]);if(p>0&&q>0){Q+=q;V+=p*q;Vf+=p*q*(1+F.b)}});
+  var o=$('tb-out');if(!Q){o.innerHTML=K('Kết quả','Nhập ít nhất một lần mua','','',1);return}
+  var A=Vf/Q,A0=V/Q,P=px('tb-p'),T=px('tb-t'),qt=v('tb-q');
+  var h=K('Giá vốn trung bình (gồm phí mua)',f0(A)+' đ','Chưa tính phí: '+f0(A0)+' đ','gd',1)+K('Tổng khối lượng',f0(Q)+' CP','')+K('Tổng tiền đã bỏ ra',money(Vf),f0(Vf)+' đ');
+  if(P>0){
+    var Pf=P*(1+F.b);
+    if(T>0){
+      if(T<A&&T>Pf){var q=Math.ceil(Q*(A-T)/(T-Pf)/100)*100;var nA=(Vf+q*Pf)/(Q+q);
+        h+=K('Cần mua thêm ở giá '+f0(P)+' đ',f0(q)+' CP','Cần thêm '+money(q*Pf)+' · giá vốn mới '+f0(nA)+' đ (làm tròn lô 100)','cy');}
+      else if(T>=A)h+=K('Giá vốn muốn về','Đã thấp hơn mục tiêu','Giá vốn hiện tại '+f0(A)+' đ đã ≤ '+f0(T)+' đ');
+      else h+=K('Không thể đạt','Giá vốn muốn về phải cao hơn giá mua thêm','Mua thêm bao nhiêu thì giá vốn cũng chỉ tiến sát '+f0(Pf)+' đ, không xuống dưới được','dn');
+    }
+    if(qt>0){var nA2=(Vf+qt*Pf)/(Q+qt);h+=K('Mua thêm '+f0(qt)+' CP ở '+f0(P)+' đ','Giá vốn mới '+f0(nA2)+' đ','Giảm '+fp(1-nA2/A)+' · cần thêm '+money(qt*Pf));}
+    var be=ceilT(A/(1-F.s-F.t),$('ll-ex').value);h+=K('Giá hoà vốn sau phí bán, thuế',f0(be)+' đ','Từ giá vốn hiện tại','');
+  }
+  o.innerHTML=h;
+}
+
+/* ===== 3. Cắt lỗ, chốt lời ===== */
+$('rr-slp').addEventListener('input',function(){var p=px('rr-p'),x=pc('rr-slp');if(p>0&&x>0){$('rr-sl').value=f0(ceilT(p*(1-x),$('ts-ex').value));calcRR()}});
+$('rr-tpp').addEventListener('input',function(){var p=px('rr-p'),x=pc('rr-tpp');if(p>0&&x>0){$('rr-tp').value=f0(floorT(p*(1+x),$('ts-ex').value));calcRR()}});
+function calcRR(){
+  var F=fees(),p=px('rr-p'),sl=px('rr-sl'),tp=px('rr-tp'),nav=v('rr-nav'),rk=pc('rr-risk'),o=$('rr-out');
+  if(!(p>0&&sl>0&&tp>0)){o.innerHTML=K('Kết quả','Nhập giá mua, cắt lỗ, chốt lời','','',1);return}
+  if(sl>=p){o.innerHTML=K('Kiểm tra lại','Giá cắt lỗ phải thấp hơn giá mua','','dn',1);return}
+  var lossPS=p*(1+F.b)-sl*(1-F.s-F.t),gainPS=tp*(1-F.s-F.t)-p*(1+F.b),R=gainPS/lossPS,wr=1/(1+R);
+  var h=K('Tỷ lệ lời / lỗ (R:R)','1 : '+(isFinite(R)?R.toLocaleString('vi-VN',{maximumFractionDigits:2}):'–'),R>=2?'Tốt: lời gấp '+R.toFixed(1).replace('.',',')+' lần lỗ':R>=1?'Tạm được, nên tìm điểm mua tốt hơn':'Lời ít hơn lỗ, cân nhắc bỏ qua',R>=2?'up':R>=1?'gd':'dn',1)+
+    K('Cắt lỗ',fp(sl/p-1),'Mất '+f0(lossPS)+' đ/CP sau phí','dn')+K('Chốt lời','+'+fp(tp/p-1),'Lãi '+f0(gainPS)+' đ/CP sau phí','up')+
+    K('Tỷ lệ thắng tối thiểu',fp(wr,0),'Thắng ít hơn mức này thì về lâu dài thua lỗ');
+  if(nav>0&&rk>0){
+    var risk=nav*rk,q=Math.floor(risk/lossPS/100)*100,cap=Math.floor(nav/(p*(1+F.b))/100)*100,lim=q>cap;if(lim)q=cap;
+    h+=K('Số CP nên mua',f0(q)+' CP',lim?'Đã giới hạn theo tổng vốn':'Lô chẵn 100 CP','cy')+K('Giá trị lệnh',money(q*p*(1+F.b)),fp(q*p*(1+F.b)/nav,1)+' tổng vốn')+
+      K('Nếu chạm cắt lỗ','−'+money(q*lossPS),fp(q*lossPS/nav)+' tổng vốn','dn')+K('Nếu chạm chốt lời','+'+money(q*gainPS),fps(q*gainPS/nav)+' tổng vốn','up');
+  }
+  o.innerHTML=h;
+}
+
+/* ===== 4. Trần sàn ===== */
+function calcTS(){
+  var r=px('ts-ref'),ex=$('ts-ex').value,o=$('ts-out');
+  if(!(r>0)){o.innerHTML=K('Kết quả','Nhập giá tham chiếu','','',1);$('ts-tbl').innerHTML='';return}
+  var c=ceilP(r,ex),f=floorP(r,ex);
+  o.innerHTML=K('Giá trần',f0(c)+' đ','+'+fp(c/r-1),'up')+K('Giá sàn',f0(f)+' đ',fp(f/r-1),'cy')+K('Bước giá tại tham chiếu',f0(tick(r,ex))+' đ',ex==='HOSE'?'HOSE: dưới 10.000 đ là 10 đ; 10.000–49.950 đ là 50 đ; từ 50.000 đ là 100 đ':'HNX, UPCoM: 100 đ')+K('Biên độ '+ex,'±'+fp(BAND[ex],0),'Cổ phiếu giao dịch bình thường');
+  var a=r,b=r,rows='<thead><tr><th>Phiên</th><th>Trần liên tiếp</th><th>Cộng dồn</th><th>Sàn liên tiếp</th><th>Cộng dồn</th></tr></thead><tbody>';
+  for(var i=1;i<=7;i++){a=ceilP(a,ex);b=floorP(b,ex);rows+='<tr><td>'+i+'</td><td class="up">'+f0(a)+'</td><td class="up">+'+fp(a/r-1,1)+'</td><td class="dn">'+f0(b)+'</td><td class="dn">'+fp(b/r-1,1)+'</td></tr>'}
+  $('ts-tbl').innerHTML=rows+'</tbody>';
+}
+
+/* ===== 5. Margin ===== */
+function calcMG(){
+  var E=v('mg-e'),p=px('mg-p'),im=pc('mg-im'),use=pc('mg-use'),r=pc('mg-r'),d=v('mg-d'),mm=pc('mg-mm'),fsr=pc('mg-fs'),o=$('mg-out');
+  if(!(E>0&&p>0&&im>0&&im<=1)){o.innerHTML=K('Kết quả','Nhập vốn, giá, tỷ lệ ký quỹ (1–100%)','','',1);$('mg-tbl').innerHTML='';return}
+  var Lmax=E/im-E,L=Lmax*Math.min(Math.max(use,0),1),A=E+L,q=Math.floor(A/p/100)*100;A=q*p;L=Math.max(A-E,0);
+  var it=L*r*(d>0?d:0)/365,lev=A/E;
+  var callP=L>0&&mm<1?L/(q*(1-mm)):0,fsP=L>0&&fsr<1?L/(q*(1-fsr)):0;
+  o.innerHTML=K('Sức mua tối đa',money(E/im),'Đòn bẩy tối đa '+(1/im).toLocaleString('vi-VN',{maximumFractionDigits:2})+' lần','cy',1)+
+    K('Mua được',f0(q)+' CP','Giá trị '+money(A)+' · đòn bẩy '+lev.toLocaleString('vi-VN',{maximumFractionDigits:2})+' lần')+
+    K('Tiền vay',money(L),f0(L)+' đ')+K('Lãi vay '+f0(d)+' ngày',money(it),f0(L*r/365)+' đ mỗi ngày','dn')+
+    K('Giá hoà vốn tính cả lãi vay',f0(ceilT(p+it/(q||1),$('ll-ex').value))+' đ','Chưa tính phí, thuế','gd')+
+    (L>0?K('Giá bị gọi ký quỹ',f0(callP)+' đ','Giá giảm '+fp(1-callP/p,1)+' là phải nộp thêm tiền','dn')+K('Giá bị bán giải chấp',f0(fsP)+' đ','Giá giảm '+fp(1-fsP/p,1)+' là bị bán','dn'):K('Không vay','Không có rủi ro gọi ký quỹ','',''));
+  var rows='<thead><tr><th>Giá thay đổi</th><th>Giá</th><th>Lãi/lỗ</th><th>Trên vốn tự có</th><th>Tỷ lệ KQ</th></tr></thead><tbody>';
+  [-.3,-.2,-.15,-.1,-.05,0,.05,.1,.2,.3].forEach(function(x){var P=p*(1+x),As=q*P,pl=q*(P-p)-it,eq=As-L,rt=As>0?eq/As:0;var w=L>0&&rt<fsr?'dn':L>0&&rt<mm?'gd':'';rows+='<tr><td class="'+cls(x)+'">'+(x>0?'+':'')+fp(x,0)+'</td><td>'+f0(P)+'</td><td class="'+cls(pl)+'">'+money(pl)+'</td><td class="'+cls(pl)+'">'+fps(pl/E,1)+'</td><td class="'+w+'">'+fp(rt,0)+'</td></tr>'});
+  $('mg-tbl').innerHTML=rows+'</tbody>';
+}
+
+/* ===== 6. Cổ tức, quyền ===== */
+function calcDC(){
+  var p=px('dc-p'),q=v('dc-q')||0,D=pc('dc-d')*10000,a=pc('dc-a'),b=pc('dc-b'),pb=px('dc-pb')||0,t=pc('dc-t'),o=$('dc-out');
+  if(!(p>0)){o.innerHTML=K('Kết quả','Nhập giá trước GDKHQ','','',1);return}
+  var adj=(p-D+pb*b)/(1+a+b),ex=$('ll-ex').value;
+  var h=K('Giá tham chiếu điều chỉnh',f0(adj)+' đ','Giảm '+f0(p-adj)+' đ ('+fp(adj/p-1)+') so với '+f0(p)+' đ','gd',1);
+  if(q>0){
+    var ns=Math.floor(q*a),nr=Math.floor(q*b),cash=q*D*(1-t);
+    if(D>0)h+=K('Cổ tức tiền thực nhận',money(cash),f0(D)+' đ/CP, đã trừ thuế '+fp(t,0)+' ('+f0(q*D*t)+' đ)','up');
+    if(a>0)h+=K('CP thưởng / cổ tức CP nhận thêm',f0(ns)+' CP','Phần lẻ dưới 1 CP thường bị huỷ hoặc trả bằng tiền tuỳ phương án');
+    if(b>0)h+=K('Quyền mua được thêm',f0(nr)+' CP','Cần nộp '+money(nr*pb)+' nếu thực hiện quyền','cy');
+    var tot=q+ns+(b>0?nr:0),costBefore=q*p,after=tot*adj+cash-(b>0?nr*pb:0);
+    h+=K('Tổng CP sau quyền',f0(tot)+' CP',b>0?'Tính cả CP mua theo quyền':'')+
+      K('Giá trị trước / sau',money(costBefore)+' → '+money(after),'Sau = CP × giá điều chỉnh + cổ tức tiền − tiền mua quyền. Chênh lệch '+fs(after-costBefore)+' đ do thuế cổ tức');
+    if(q*D>0||a>0)h+=K('Giá vốn mới mỗi CP (tham khảo)',f0((costBefore-cash+(b>0?nr*pb:0))/tot)+' đ','Giá vốn cũ '+f0(p)+' đ, trừ cổ tức tiền, chia cho số CP mới');
+  }
+  o.innerHTML=h;
+}
+
+/* ===== 7. Lãi kép ===== */
+function calcLK(){
+  var pv=v('lk-pv')||0,c=v('lk-c')||0,r=pc('lk-r'),n=Math.min(Math.max(Math.round(v('lk-n')||0),0),60),s=pc('lk-s'),o=$('lk-out');
+  function fv(rate,m){var rm=Math.pow(1+rate,1/12)-1;return rm?pv*Math.pow(1+rm,m)+c*(Math.pow(1+rm,m)-1)/rm:pv+c*m}
+  var h='';
+  if(n>0){
+    var F=fv(r,n*12),S=fv(s,n*12),put=pv+c*n*12;
+    h+=K('Sau '+n+' năm có',money(F),f0(F)+' đ','gd',1)+K('Tổng tiền tự góp',money(put),'')+K('Tiền lãi tạo ra',money(F-put),'Gấp '+(F/put).toLocaleString('vi-VN',{maximumFractionDigits:2})+' lần tiền góp','up')+
+      K('Nếu gửi tiết kiệm '+fp(s,1),money(S),'Ít hơn '+money(F-S)+' so với đầu tư '+fp(r,1)+'/năm','cy')+
+      K('Vốn tăng gấp đôi sau',r>0?(Math.log(2)/Math.log(1+r)).toLocaleString('vi-VN',{maximumFractionDigits:1})+' năm':'–','Với lợi nhuận '+fp(r,1)+'/năm, chưa tính góp thêm');
+    var rows='<thead><tr><th>Năm</th><th>Đã góp</th><th>Giá trị</th><th>Tiết kiệm</th></tr></thead><tbody>';
+    for(var y=1;y<=n;y++){if(n>15&&y%5&&y!==n&&y>3)continue;rows+='<tr><td>'+y+'</td><td>'+money(pv+c*12*y)+'</td><td class="gd">'+money(fv(r,12*y))+'</td><td>'+money(fv(s,12*y))+'</td></tr>'}
+    $('lk-tbl').innerHTML=rows+'</tbody>';
+  }else $('lk-tbl').innerHTML='';
+  var a=v('cg-a'),b=v('cg-b'),yr=v('cg-n');
+  if(a>0&&b>0&&yr>0){var cg=Math.pow(b/a,1/yr)-1;h+=K('Lợi nhuận bình quân năm (CAGR)',fps(cg),'Tổng '+fps(b/a-1)+' trong '+yr.toLocaleString('vi-VN')+' năm',cls(cg));}
+  o.innerHTML=h;
+}
+
+function calcAll(){calcLL();calcTB();calcRR();calcTS();calcMG();calcDC();calcLK()}
+var map={ll:calcLL,tb:calcTB,rr:calcRR,ts:calcTS,mg:calcMG,dc:calcDC,lk:calcLK};
+Object.keys(map).forEach(function(k){var p=$('p-'+k);p.addEventListener('input',function(e){if(e.target.closest('#tb-rows'))return;if(e.target.classList.contains('fee'))calcAll();else map[k]()});p.addEventListener('change',function(){map[k]()})});
+
+/* ---- thẻ ---- */
+var tabs=document.querySelectorAll('.tabs button');
+function show(t){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});try{history.replaceState(null,'','#'+t)}catch(e){}}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t);b.scrollIntoView({block:'nearest',inline:'center'})})});
+var h0=location.hash.slice(1);if(map[h0])show(h0);
+
+drawLots();calcAll();
+})();
+</script>
+<script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
