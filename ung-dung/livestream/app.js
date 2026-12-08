@@ -199,7 +199,7 @@ const spark=bars=>{const c=bars.map(b=>b[4]).filter(Boolean);if(c.length<2)retur
   return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pt}" fill="none" stroke="${up?'#34D399':'#F87171'}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`};
 const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<3)return;
   const qo=$('qo'),qc=$('qc');qc.innerHTML=`<div class="q0">Đang tải ${code}…</div>`;qo.hidden=false;
-  const [px,sy]=await Promise.all([getJ(`/data/px/${code}.json`),loadSyms()]);
+  const [px,sy,hs]=await Promise.all([getJ(`/data/px/${code}.json`),loadSyms(),getJ(`/data/hs/${code}.json`)]);
   let bars=(px&&px.bars||[]).slice(-120);const lb=LV&&LV.st&&LV.st[code];
   if(lb&&lb.length){for(const b of lb){const i=bars.findIndex(x=>x[0]===b[0]);if(i>=0)bars[i]=b;else if(!bars.length||b[0]>bars[bars.length-1][0])bars.push(b)}}
   const sym=sy&&sy[code];
@@ -217,6 +217,18 @@ const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/
     if(a[4]!=null)t.push(`<span class="${a[4]>70?'n':a[4]<30?'p':''}">RSI ${vn(a[4],0)}${a[4]>70?' · quá mua':a[4]<30?' · quá bán':''}</span>`);
     if(a[8]!=null)t.push(`<span>Cách đỉnh 52 tuần ${vn(a[8],1)}%</span>`);
     tags=`<div class="qb"><h4>Tín hiệu kỹ thuật · phiên ${dmy(a[12])}</h4><div class="qs">${t.join('')}</div></div>`}
+  const qf=x=>{const m=String(x||'').match(/Q(\d)\/(\d{2,4})/);return m?`Q${m[1]}/${m[2].length===2?'20'+m[2]:m[2]}`:''};
+  const F=px&&px.fin;const qLab=qf(px&&px.ratios&&px.ratios.q)||qf(F&&F.q&&F.q[F.q.length-1]);
+  const yoy=(a)=>a&&a.length>=5&&a[a.length-5]>0&&a[a.length-1]!=null?(a[a.length-1]/a[a.length-5]-1)*100:null;
+  let kq='';if(F&&F.q&&F.np&&F.np.length){const n=F.np.length,last=F.np[n-1],rv=F.rev&&F.rev[n-1];const ttm=n>=4&&F.np.slice(-4).every(v=>v!=null)?F.np.slice(-4).reduce((a,b)=>a+b,0):null;
+    const ty2=v=>v==null?'–':vn(v,0)+' tỷ';const yo=v=>v==null?'':`<small style="display:inline;margin-left:6px" class="${cl(v)}">${sg(v)} so cùng kỳ</small>`;
+    const mx=Math.max(...F.np.map(v=>Math.abs(v||0)))||1;
+    kq=`<div class="qb"><h4>Kết quả kinh doanh ${qf(F.q[n-1])}</h4><div class="qm" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>${esc(F.revLabel||'Doanh thu')}</small><b>${ty2(rv)}</b>${yo(yoy(F.rev))}</div><div><small>LNST cổ đông mẹ</small><b class="${cl(last)}">${ty2(last)}</b>${yo(yoy(F.np))}</div></div>
+      <div class="qq">${F.q.map((q,i)=>{const v=F.np[i];return `<div><i style="height:${Math.max(4,Math.abs(v||0)/mx*54)}px;background:${(v||0)>=0?'var(--acc)':'var(--dn)'}"></i><b>${v==null?'–':vn(v,0)}</b><small>${esc(q)}</small></div>`}).join('')}</div>${ttm!=null?`<p class="q0" style="margin:8px 0 0">LNST 4 quý gần nhất: <b style="color:var(--ink)">${vn(ttm,0)} tỷ</b></p>`:''}</div>`}
+  const hf=hs&&hs.f;const kn=hf&&hf.n>=5?`<div class="qb"><h4>Khối ngoại${hf.last?' · đến '+dmy(hf.last):''}</h4><div class="qm">${[['5 phiên',hf.d5],['20 phiên',hf.d20],['60 phiên',hf.d60]].map(([l,v])=>`<div><small>Ròng ${l}</small><b class="${cl(v)}">${v==null?'–':(v>0?'+':'')+vn(v,1)+' tỷ'}</b></div>`).join('')}</div></div>`:'';
+  const own=(hs&&hs.own||[]).filter(o=>o[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const ow=own.length?`<div class="qb"><h4>Cổ đông lớn</h4><div class="qe" style="grid-template-columns:minmax(0,1fr) auto">${own.map(o=>`<span>${esc(o[0])}</span><b>${vn(o[1]*100,2)}%</b>`).join('')}</div></div>`:'';
+  const hn=(hs&&hs.news||[]).slice(0,3);
   const news=NEWS.filter(x=>x.code===code||(x.codes||[]).includes(code)).slice(0,6);
   const evs=(EV&&EV.items||[]).filter(e=>e[0]===code);
   const rp=sec?RP.filter(x=>x.s===sec).slice(0,1):[];
@@ -224,10 +236,10 @@ const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/
      <div class="pr">${L?`<b>${vn(L[4],0)}</b><span class="${cl(ch)}">${sg(ch)}</span><small>${dmy(L[0])}${LV&&lb?' · giá trong phiên':''}</small>`:''}</div><button type="button" class="x" id="qx" aria-label="Đóng">×</button></div>
    <div class="qg"><div>
      <div class="qb"><h4>Diễn biến 120 phiên</h4>${spark(bars)}<div class="qm" style="margin-top:10px">${cell('1 tuần',sg(ret(5)),cl(ret(5)))}${cell('1 tháng',sg(ret(20)),cl(ret(20)))}${cell('3 tháng',sg(ret(60)),cl(ret(60)))}</div></div>
-     <div class="qb"><h4>Định giá, hiệu quả (quý gần nhất)</h4><div class="qm">${cell('P/E',r&&r[1]>0?vn(r[1],1)+'x':'–')}${cell('P/B',r&&r[2]>0?vn(r[2],2)+'x':'–')}${cell('ROE',r?pc(r[3]):'–')}${cell('Biên LN ròng',r?pc(r[4]):'–')}${cell('Vốn hoá',r&&r[5]?vn(r[5],0)+' tỷ':'–')}${cell('KL phiên',L&&L[5]?vn(L[5],0):'–')}</div></div>
-     ${tags}
+     <div class="qb"><h4>Định giá, hiệu quả${qLab?' · theo BCTC '+qLab:''}</h4><div class="qm">${cell('P/E',r&&r[1]>0?vn(r[1],1)+'x':'–')}${cell('P/B',r&&r[2]>0?vn(r[2],2)+'x':'–')}${cell('ROE',r?pc(r[3]):'–')}${cell('Biên LN ròng',r?pc(r[4]):'–')}${cell('Vốn hoá',r&&r[5]?vn(r[5],0)+' tỷ':'–')}${cell('KL phiên',L&&L[5]?vn(L[5],0):'–')}</div></div>
+     ${kq}${tags}
    </div><div>
-     <div class="qb"><h4>Tin liên quan (4 ngày)</h4>${news.length?`<div class="qn">${news.map(x=>`<div><small>${esc(x.d||'')}</small><b>${esc(x.t)}</b></div>`).join('')}</div>`:'<div class="q0">Không có tin nổi bật về mã này.</div>'}</div>
+     <div class="qb"><h4>Tin liên quan (4 ngày)</h4>${news.length?`<div class="qn">${news.map(x=>`<div><small>${esc(x.d||'')}</small><b>${esc(x.t)}</b></div>`).join('')}</div>`:'<div class="q0">Không có tin nổi bật về mã này trong 4 ngày.</div>'}${hn.length?`<h4 style="margin-top:12px">Tin doanh nghiệp gần đây</h4><div class="qn">${hn.map(x=>`<div style="border-left-color:var(--pur)"><small>${dmy(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div>`:''}</div>${kn}${ow}
      <div class="qb"><h4>Sự kiện sắp tới</h4>${evs.length?`<div class="qe">${evs.map(e=>`<b>${dmy(e[1])}</b><span>${esc(e[2])}${e[3]&&e[3]!==e[2]?': '+esc(e[3]):''}</span>`).join('')}</div>`:'<div class="q0">Chưa có sự kiện trong 30 ngày tới.</div>'}</div>
      ${sec&&EVA[sec]?`<div class="qb"><h4>Ngành ${esc(sec)}</h4><div class="qs"><span class="${EVA[sec].lv[1]==='up'?'p':EVA[sec].lv[1]==='dn'?'n':''}">${EVA[sec].lv[0]}</span>${CH[sec]!=null?`<span class="${CH[sec]>0?'p':CH[sec]<0?'n':''}">Hôm nay ${sg(CH[sec])}</span>`:''}${EVA[sec].r20!=null?`<span>1 tháng ${sg(EVA[sec].r20)}</span>`:''}${rp.length?'<span>Có báo cáo ngành</span>':''}</div></div>`:''}
    </div></div>
