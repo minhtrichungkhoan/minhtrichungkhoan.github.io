@@ -52,7 +52,7 @@ const sg=v=>v==null?'':(v>0?'+':'')+vn(v)+'%';
 const cl=v=>v==null?'':v>0?'up':v<0?'dn':'fl';
 const dmy=s=>String(s||'').slice(0,10).split('-').reverse().join('/');
 
-let SECP='',SEC={},MKT=null,SECD='',BT=null,ND=null,RK={},EVA={},NEWS=[],RP=[],RPU='',SM=null,TA=null,EV=null,ORDER=[],CUR=null,CH={},MV={},IXR=[],EVF='',SIGV=3;
+let LV=null,SYMS=null,SECP='',SEC={},MKT=null,SECD='',BT=null,ND=null,RK={},EVA={},NEWS=[],RP=[],RPU='',SM=null,TA=null,EV=null,ORDER=[],CUR=null,CH={},MV={},IXR=[],EVF='',SIGV=3;
 const nowVN=()=>new Date(Date.now()+7*3600e3);
 const dk=s=>{const m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?Date.UTC(+m[3],m[2]-1,+m[1]):null};
 
@@ -191,6 +191,50 @@ const drawDet=(i,keep)=>{CUR=i;const n=ORDER[i];let html='';
   const sv=$('sgv');if(sv)sv.onclick=e=>{const b=e.target.closest('button');if(b){SIGV=+b.dataset.v;drawDet(i)}}};
 const back=()=>{CUR=null;$('det').hidden=true;$('home').hidden=false;drawHome()};
 
+
+/* ===== tra nhanh mã (cho lúc khán giả hỏi) ===== */
+const loadSyms=()=>SYMS?Promise.resolve(SYMS):getJ('/data/symbols.json').then(j=>(SYMS=j||{}));
+const spark=bars=>{const c=bars.map(b=>b[4]).filter(Boolean);if(c.length<2)return '';const mn=Math.min(...c),mx=Math.max(...c),w=600,h=90;
+  const pt=c.map((v,i)=>`${(i/(c.length-1)*w).toFixed(1)},${(h-4-(v-mn)/(mx-mn||1)*(h-8)).toFixed(1)}`).join(' ');const up=c[c.length-1]>=c[0];
+  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pt}" fill="none" stroke="${up?'#34D399':'#F87171'}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`};
+const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<3)return;
+  const qo=$('qo'),qc=$('qc');qc.innerHTML=`<div class="q0">Đang tải ${code}…</div>`;qo.hidden=false;
+  const [px,sy]=await Promise.all([getJ(`/data/px/${code}.json`),loadSyms()]);
+  let bars=(px&&px.bars||[]).slice(-120);const lb=LV&&LV.st&&LV.st[code];
+  if(lb&&lb.length){for(const b of lb){const i=bars.findIndex(x=>x[0]===b[0]);if(i>=0)bars[i]=b;else if(!bars.length||b[0]>bars[bars.length-1][0])bars.push(b)}}
+  const sym=sy&&sy[code];
+  if(!bars.length&&!sym&&!RK[code]){qc.innerHTML=`<div class="qh"><div><div class="cd">${code}</div><div class="nm">Không tìm thấy mã này trong dữ liệu của trang.</div></div><span class="pr"></span><button type="button" class="x" id="qx" aria-label="Đóng">×</button></div>`;$('qx').onclick=closeQ;return}
+  const L=bars[bars.length-1],P=bars[bars.length-2];const ch=L&&P?(L[4]/P[4]-1)*100:null;
+  const sec=C2S[code];const r=RK[code];const a=TA&&TA.rows&&TA.rows[code];
+  const pc=v=>v==null?'–':vn(Math.abs(v)<=1.5?v*100:v,1)+'%';
+  const cell=(l,v,c)=>`<div><small>${l}</small><b class="${c||''}">${v}</b></div>`;
+  const ret=k=>bars.length>k&&bars[bars.length-1-k]?(L[4]/bars[bars.length-1-k][4]-1)*100:null;
+  /* tín hiệu kỹ thuật */
+  let tags='';if(a){const t=[];const pos=(x,y)=>t.push(`<span class="${y?'p':'n'}">${x}</span>`);
+    if(a[1]!=null)pos(a[1]>0?'Trên MA20':'Dưới MA20',a[1]>0);if(a[2]!=null)pos(a[2]>0?'Trên MA50':'Dưới MA50',a[2]>0);if(a[3]!=null)pos(a[3]>0?'Trên MA200':'Dưới MA200',a[3]>0);
+    if(a[6]===1)pos('MACD vừa cắt lên',1);else if(a[6]===-1)pos('MACD vừa cắt xuống',0);else if(a[5]!=null)pos(a[5]>0?'MACD trên tín hiệu':'MACD dưới tín hiệu',a[5]>0);
+    if(a[9]===1)pos('Vượt đỉnh 20 phiên',1);if(a[7]!=null&&a[7]>=1.5)pos(`KL gấp ${vn(a[7],1)} lần TB20`,1);
+    if(a[4]!=null)t.push(`<span class="${a[4]>70?'n':a[4]<30?'p':''}">RSI ${vn(a[4],0)}${a[4]>70?' · quá mua':a[4]<30?' · quá bán':''}</span>`);
+    if(a[8]!=null)t.push(`<span>Cách đỉnh 52 tuần ${vn(a[8],1)}%</span>`);
+    tags=`<div class="qb"><h4>Tín hiệu kỹ thuật · phiên ${dmy(a[12])}</h4><div class="qs">${t.join('')}</div></div>`}
+  const news=NEWS.filter(x=>x.code===code||(x.codes||[]).includes(code)).slice(0,6);
+  const evs=(EV&&EV.items||[]).filter(e=>e[0]===code);
+  const rp=sec?RP.filter(x=>x.s===sec).slice(0,1):[];
+  qc.innerHTML=`<div class="qh"><div><div class="cd">${code}</div><div class="nm">${sym&&sym.n?esc(sym.n)+' · ':''}${sym&&sym.ex?esc(sym.ex)+' · ':''}${sec?`<b>${esc(sec)}</b>`:''}</div></div>
+     <div class="pr">${L?`<b>${vn(L[4],0)}</b><span class="${cl(ch)}">${sg(ch)}</span><small>${dmy(L[0])}${LV&&lb?' · giá trong phiên':''}</small>`:''}</div><button type="button" class="x" id="qx" aria-label="Đóng">×</button></div>
+   <div class="qg"><div>
+     <div class="qb"><h4>Diễn biến 120 phiên</h4>${spark(bars)}<div class="qm" style="margin-top:10px">${cell('1 tuần',sg(ret(5)),cl(ret(5)))}${cell('1 tháng',sg(ret(20)),cl(ret(20)))}${cell('3 tháng',sg(ret(60)),cl(ret(60)))}</div></div>
+     <div class="qb"><h4>Định giá, hiệu quả (quý gần nhất)</h4><div class="qm">${cell('P/E',r&&r[1]>0?vn(r[1],1)+'x':'–')}${cell('P/B',r&&r[2]>0?vn(r[2],2)+'x':'–')}${cell('ROE',r?pc(r[3]):'–')}${cell('Biên LN ròng',r?pc(r[4]):'–')}${cell('Vốn hoá',r&&r[5]?vn(r[5],0)+' tỷ':'–')}${cell('KL phiên',L&&L[5]?vn(L[5],0):'–')}</div></div>
+     ${tags}
+   </div><div>
+     <div class="qb"><h4>Tin liên quan (4 ngày)</h4>${news.length?`<div class="qn">${news.map(x=>`<div><small>${esc(x.d||'')}</small><b>${esc(x.t)}</b></div>`).join('')}</div>`:'<div class="q0">Không có tin nổi bật về mã này.</div>'}</div>
+     <div class="qb"><h4>Sự kiện sắp tới</h4>${evs.length?`<div class="qe">${evs.map(e=>`<b>${dmy(e[1])}</b><span>${esc(e[2])}${e[3]&&e[3]!==e[2]?': '+esc(e[3]):''}</span>`).join('')}</div>`:'<div class="q0">Chưa có sự kiện trong 30 ngày tới.</div>'}</div>
+     ${sec&&EVA[sec]?`<div class="qb"><h4>Ngành ${esc(sec)}</h4><div class="qs"><span class="${EVA[sec].lv[1]==='up'?'p':EVA[sec].lv[1]==='dn'?'n':''}">${EVA[sec].lv[0]}</span>${CH[sec]!=null?`<span class="${CH[sec]>0?'p':CH[sec]<0?'n':''}">Hôm nay ${sg(CH[sec])}</span>`:''}${EVA[sec].r20!=null?`<span>1 tháng ${sg(EVA[sec].r20)}</span>`:''}${rp.length?'<span>Có báo cáo ngành</span>':''}</div></div>`:''}
+   </div></div>
+   <div class="qf">${sec?`<button type="button" id="qsec">Mở ngành ${esc(sec)} →</button>`:''}<a class="bt" style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;text-decoration:none" href="/tra-cuu/?ma=${code}" target="_blank" rel="noopener">Đồ thị đầy đủ ↗</a></div>
+   <p class="ft" style="margin-top:10px">Số liệu tham khảo từ dữ liệu của trang, không phải khuyến nghị mua/bán.</p>`;
+  $('qx').onclick=closeQ;const bs=$('qsec');if(bs)bs.onclick=()=>{closeQ();const i=ORDER.indexOf(sec);if(i>=0)drawDet(i)}};
+const closeQ=()=>{$('qo').hidden=true;$('qi').value=''};
 /* chữ chạy */
 const drawTicker=()=>{const on=ls.get('ls-tk')==='1';$('tk').hidden=!on;document.body.classList.toggle('tk-on',on);$('tkb').textContent='Chữ chạy: '+(on?'Bật':'Tắt');if(!on)return;
   const parts=IXR.map(([k,x])=>`<span><b>${k}</b>${vn(x.c)} <i class="${cl(x.chp)}" style="font-style:normal">${sg(x.chp)}</i></span>`).concat(NEWS.slice(0,18).map(it=>`<span><b>●</b>${esc(it.t)}</span>`));
@@ -208,7 +252,7 @@ const load=()=>Promise.all([
 ]).then(([t,sm,su,ta,ev,rk,lv,sx,bt,nd])=>{
   SEC={};MKT=sx&&sx.mkt||null;SECD=sx&&sx.date||'';SECP='';{const u=String(sx&&sx.updated||'');if(SECD&&u.slice(0,10)===SECD&&u.slice(11,16)<'15:00')SECP=u.slice(11,16)}if(sx&&sx.sectors)for(const x of sx.sectors)SEC[x.name]=x;
   BT=parseBlocks(bt)[0]||null;ND=parseBlocks(nd)[0]||null;if(ND&&!ND.t&&!ND.li.length)ND=null;
-  SM=sm;applyLive(lv);TA=ta;EV=ev;RK={};if(rk&&rk.groups)for(const rows of Object.values(rk.groups))for(const r of rows)RK[r[0]]=r;PX=sectorChg();calcEval();
+  LV=lv;SM=sm;applyLive(lv);TA=ta;EV=ev;RK={};if(rk&&rk.groups)for(const rows of Object.values(rk.groups))for(const r of rows)RK[r[0]]=r;PX=sectorChg();calcEval();
   NEWS=parse(t).map(it=>Object.assign(it,classify(it))).sort((a,b)=>b.ts-a.ts);
   const names=SECT.map(x=>x[0]);const cnt=n=>NEWS.filter(x=>x.s===n).length+RP.filter(x=>x.s===n).length*2;
   const has=names.filter(n=>cnt(n)).sort((a,b)=>cnt(b)-cnt(a));
@@ -228,9 +272,11 @@ function start(){
   $('today').textContent=`${W[d.getUTCDay()]}, ${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`;
   $('grid').onclick=e=>{const b=e.target.closest('.tl');if(b)drawDet(+b.dataset.i)};
   $('rl').onclick=load;
+  $('qf').onsubmit=e=>{e.preventDefault();quick($('qi').value);$('qi').blur()};
+  $('qo').onclick=e=>{if(e.target.id==='qo')closeQ()};
   $('tkb').onclick=()=>{ls.set('ls-tk',ls.get('ls-tk')==='1'?'0':'1');drawTicker()};
   $('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
-  document.addEventListener('keydown',e=>{if(CUR==null||e.target.tagName==='TEXTAREA')return;if(e.key==='Escape')back();else if(e.key==='ArrowRight')drawDet((CUR+1)%ORDER.length);else if(e.key==='ArrowLeft')drawDet((CUR-1+ORDER.length)%ORDER.length)});
+  document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(!$('qo').hidden&&e.key==='Escape'){closeQ();return}if(e.key==='/'&&tg!=='INPUT'&&tg!=='TEXTAREA'){e.preventDefault();$('qi').focus();return}if(CUR==null||tg==='TEXTAREA'||tg==='INPUT'||!$('qo').hidden)return;if(e.key==='Escape')back();else if(e.key==='ArrowRight')drawDet((CUR+1)%ORDER.length);else if(e.key==='ArrowLeft')drawDet((CUR-1+ORDER.length)%ORDER.length)});
   load();
   /* trong giờ giao dịch tự tải lại số liệu mỗi 60 giây */
   setInterval(()=>{const d=nowVN(),wd=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();if(wd>=1&&wd<=5&&m>=535&&m<=920&&!document.hidden)load()},60000);
