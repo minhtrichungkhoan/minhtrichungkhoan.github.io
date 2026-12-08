@@ -81,6 +81,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
     <button role="tab" data-t="mg">Ký quỹ (margin)</button>
     <button role="tab" data-t="dc">Cổ tức, quyền mua</button>
     <button role="tab" data-t="lk">Lãi kép, tích sản</button>
+    <button role="tab" data-t="ph">So sánh phí</button>
   </nav>
 
   <!-- 1. LÃI LỖ -->
@@ -97,12 +98,12 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
           <div><label for="ll-q">Khối lượng (CP)</label><input id="ll-q" class="nm" inputmode="numeric" value="1.000"></div>
           <div><label for="ll-p1">Giá hiện tại / giá bán (đ)</label><input id="ll-p1" class="px" inputmode="decimal" value="21.500"></div>
           <div><label for="ll-g">Muốn lãi (%)</label><input id="ll-g" inputmode="decimal" value="10"></div>
-          <div><label for="fee-b">Phí mua (%)</label><input id="fee-b" class="fee" inputmode="decimal" value="0,15"></div>
-          <div><label for="fee-s">Phí bán (%)</label><input id="fee-s" class="fee" inputmode="decimal" value="0,15"></div>
+          <div><label for="fee-b">Phí mua (%)</label><input id="fee-b" class="fee" inputmode="decimal" value="0,1"></div>
+          <div><label for="fee-s">Phí bán (%)</label><input id="fee-s" class="fee" inputmode="decimal" value="0,1"></div>
           <div><label for="tax-s">Thuế bán (%)</label><input id="tax-s" class="fee" inputmode="decimal" value="0,1"></div>
           <div><label for="ll-ex">Sàn</label><select id="ll-ex" class="ex"><option value="HOSE">HOSE</option><option value="HNX">HNX</option><option value="UPCOM">UPCoM</option></select></div>
         </div>
-        <p class="note">Phí mua, bán: sửa theo biểu phí công ty chứng khoán của bạn (máy lưu lại cho lần sau). Thuế bán 0,1% trên giá trị bán theo Luật Thuế TNCN.</p>
+        <p class="note">Phí mua, bán mặc định 0,1% theo phí giao dịch FPTS; dùng công ty khác thì sửa theo biểu phí của bạn (máy lưu lại cho lần sau). Thuế bán 0,1% trên giá trị bán theo Luật Thuế TNCN.</p>
       </div>
       <div>
         <div class="kpis" id="ll-out"></div>
@@ -255,6 +256,30 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
     </div>
   </section>
 
+  <!-- 8. SO SÁNH PHÍ -->
+  <section class="pane" id="p-ph" role="tabpanel">
+    <div class="grid">
+      <div class="card">
+        <h2>Phí giao dịch tiết kiệm được</h2>
+        <p class="hint">Phí tính trên cả chiều mua và chiều bán. Giao dịch càng nhiều, chênh lệch phí càng lớn.</p>
+        <div class="f">
+          <div><label for="ph-v">Vốn giao dịch (đ)</label><input id="ph-v" class="nm" inputmode="numeric" value="500.000.000"></div>
+          <div><label for="ph-n">Số lần mua bán hết vốn / tháng</label><input id="ph-n" inputmode="decimal" value="2"></div>
+          <div class="w"><label for="ph-y">Tính trong (năm)</label><input id="ph-y" inputmode="decimal" value="1"></div>
+          <div><label for="ph-a">Phí FPTS (%)</label><input id="ph-a" inputmode="decimal" value="0,1"></div>
+          <div><label for="ph-b">Mức phí khác 1 (%)</label><input id="ph-b" inputmode="decimal" value="0,15"></div>
+          <div><label for="ph-c">Mức phí khác 2 (%)</label><input id="ph-c" inputmode="decimal" value="0,2"></div>
+          <div><label for="ph-d">Mức phí khác 3 (%)</label><input id="ph-d" inputmode="decimal" value="0,25"></div>
+        </div>
+        <p class="note">Mức phí khác: nhập theo biểu phí công ty bạn đang dùng hoặc muốn so sánh. "Mua bán hết vốn 1 lần" = mua đủ số vốn rồi bán ra hết. Thuế bán 0,1% như nhau ở mọi công ty nên không đưa vào so sánh.</p>
+      </div>
+      <div>
+        <div class="kpis" id="ph-out"></div>
+        <div class="card" style="margin-top:14px"><h2>Chênh lệch theo tần suất giao dịch</h2><p class="hint">Phí tiết kiệm mỗi năm so với mức phí khác 1, cùng số vốn.</p><div class="tw"><table id="ph-tbl"></table></div></div>
+      </div>
+    </div>
+  </section>
+
   <footer>Công cụ chỉ để tham khảo, không phải khuyến nghị đầu tư. Kết quả có thể chênh nhỏ so với sổ lệnh do cách làm tròn phí, thuế của từng công ty chứng khoán.</footer>
 </main>
 
@@ -299,7 +324,7 @@ document.querySelectorAll('input.px,input.nm').forEach(function(el){
 });
 
 /* ---- phí dùng chung, lưu máy ---- */
-['fee-b','fee-s','tax-s'].forEach(function(id){var s=LS.get('mt-'+id);if(s!=null&&s!=='')$(id).value=s;$(id).addEventListener('input',function(){LS.set('mt-'+id,$(id).value)})});
+['fee-b','fee-s','tax-s'].forEach(function(id){var s=LS.get('mt2-'+id);if(s!=null&&s!=='')$(id).value=s;$(id).addEventListener('input',function(){LS.set('mt2-'+id,$(id).value)})});
 function fees(){return {b:pc('fee-b'),s:pc('fee-s'),t:pc('tax-s')}}
 var exS=LS.get('mt-ex');document.querySelectorAll('select.ex').forEach(function(s){if(exS)s.value=exS;s.addEventListener('change',function(){LS.set('mt-ex',s.value);document.querySelectorAll('select.ex').forEach(function(o){o.value=s.value});calcAll()})});
 
@@ -464,8 +489,26 @@ function calcLK(){
   o.innerHTML=h;
 }
 
-function calcAll(){calcLL();calcTB();calcRR();calcTS();calcMG();calcDC();calcLK()}
-var map={ll:calcLL,tb:calcTB,rr:calcRR,ts:calcTS,mg:calcMG,dc:calcDC,lk:calcLK};
+/* ===== 8. So sánh phí ===== */
+function calcPH(){
+  var V=v('ph-v'),n=v('ph-n'),y=v('ph-y'),o=$('ph-out');
+  if(!(V>0&&n>0&&y>0)){o.innerHTML=K('Kết quả','Nhập vốn, số lần giao dịch, số năm','','',1);$('ph-tbl').innerHTML='';return}
+  var turn=V*2*n*12*y,A=pc('ph-a'),fa=turn*A;
+  var h=K('Tổng giá trị mua + bán trong '+y.toLocaleString('vi-VN')+' năm',money(turn),f0(turn)+' đ','',1)+K('Phí ở FPTS ('+fp(A,2).replace(/0+%$/,'%').replace(/,%$/,'%')+')',money(fa),f0(fa)+' đ','cy');
+  [['ph-b','Mức phí khác 1'],['ph-c','Mức phí khác 2'],['ph-d','Mức phí khác 3']].forEach(function(x){
+    var r=pc(x[0]);if(!(r>0))return;var fb=turn*r,d=fb-fa;
+    h+=K(x[1]+' ('+$(x[0]).value.trim()+'%)',money(fb),d>0?'FPTS tiết kiệm '+money(d)+' ('+fp(d/fb,0)+' tiền phí)':d<0?'Rẻ hơn FPTS '+money(-d):'Bằng FPTS',d>0?'up':'');
+  });
+  var rb=pc('ph-b');
+  if(rb>0){h+=K('Tiền phí tiết kiệm so với mức khác 1, tính trên vốn',fps(turn*(rb-A)/V/y,2)+'/năm','Giống như mỗi năm có thêm chừng ấy lợi nhuận, chưa tính lãi kép','gd');}
+  o.innerHTML=h;
+  var rows='<thead><tr><th>Mua bán hết vốn</th><th>Phí FPTS/năm</th><th>Phí mức khác 1/năm</th><th>Tiết kiệm/năm</th></tr></thead><tbody>';
+  [.5,1,2,4,8,12].forEach(function(k){var t=V*2*k*12;rows+='<tr'+(Math.abs(k-n)<1e-9?' class="hl"':'')+'><td>'+k.toLocaleString('vi-VN')+' lần/tháng</td><td>'+money(t*A)+'</td><td>'+(rb>0?money(t*rb):'–')+'</td><td class="up">'+(rb>0?money(t*(rb-A)):'–')+'</td></tr>'});
+  $('ph-tbl').innerHTML=rows+'</tbody>';
+}
+
+function calcAll(){calcLL();calcTB();calcRR();calcTS();calcMG();calcDC();calcLK();calcPH()}
+var map={ll:calcLL,tb:calcTB,rr:calcRR,ts:calcTS,mg:calcMG,dc:calcDC,lk:calcLK,ph:calcPH};
 Object.keys(map).forEach(function(k){var p=$('p-'+k);p.addEventListener('input',function(e){if(e.target.closest('#tb-rows'))return;if(e.target.classList.contains('fee'))calcAll();else map[k]()});p.addEventListener('change',function(){map[k]()})});
 
 /* ---- thẻ ---- */
