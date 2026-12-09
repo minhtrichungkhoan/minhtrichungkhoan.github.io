@@ -283,14 +283,33 @@ const xnkHtml=()=>{if(!XN)return '<div class="em">Chưa có số liệu xuất n
   /* 5. lịch và Hải quan */
   const HQ=XN.hai_quan||[],LC=XN.lich||[];
   const s5=(HQ.length||LC.length)?sect('xnk-lc','Số liệu Hải quan theo kỳ nửa tháng và lịch công bố',`${HQ.length?`<div class="xm" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${HQ.map(h=>{const b=h.xk-h.nk;return `<div><small>${esc(h.ky)}</small><b>XK ${u(h.xk)} · NK ${u(h.nk)}</b><i class="${cl(b)}">${b>=0?'Xuất siêu':'Nhập siêu'} ${u(Math.abs(b))} tỷ USD</i></div>`}).join('')}</div>`:''}${LC.length?`<div class="xl">${LC.map(x=>`<div><b>${esc(x.viec)}</b><span>${esc(x.khi)}</span></div>`).join('')}</div>`:''}`):'';
-  const nav=`<div class="chips xnav">${[['xnk-mt','Mục tiêu, cùng kỳ'],['xnk-ct','Từng tháng'],['xnk-mh','Mặt hàng'],['xnk-tt','Thị trường'],['xnk-kv','Khu vực'],['xnk-lc','Hải quan, lịch công bố'],['xnk-bs','Bảng số liệu']].map(([id,t])=>`<button type="button" data-go="${id}">${t}</button>`).join('')}</div>`;
+  /* 6. FDI */
+  const F=XN.fdi;const tr=v=>v<1?vn(v*1000,1)+' triệu':u(v)+' tỷ';
+  const fbar=(arr,col)=>{const mx=Math.max(...arr.map(x=>x.gt),.001);return `<div class="xfb">${arr.map(x=>`<div><span>${esc(x.ten)}</span><span class="bw"><i style="width:${Math.max(2,x.gt/mx*100)}%;background:${col}"></i></span><b>${tr(x.gt)}</b><small>${x.tt!=null?vn(x.tt,1)+'%':''}</small></div>`).join('')}</div>`};
+  const s6=F?sect('xnk-fdi',`Vốn đầu tư trực tiếp nước ngoài (FDI) · ${esc(F.ky)}`,`<div class="xm" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+    ${card('Tổng vốn đăng ký',u(F.tong_dk)+' tỷ USD',`<span class="up">+${vn(F.tg_tong_dk,1)}%</span> · cùng kỳ ${u(F.tong_dk_cung_ky)} tỷ USD`)}
+    ${card('Cấp mới',u(F.cap_moi.gt)+' tỷ USD',`${vn(F.cap_moi.du_an,0)} dự án (+${vn(F.cap_moi.tg_da,1)}%) · vốn +${vn(F.cap_moi.tg,1)}%`)}
+    ${card('Điều chỉnh tăng vốn',u(F.dieu_chinh.gt)+' tỷ USD',`${vn(F.dieu_chinh.luot,0)} lượt · +${vn(F.dieu_chinh.tg,1)}%`)}
+    ${card('Góp vốn, mua cổ phần',u(F.gop_von.gt)+' tỷ USD',`${vn(F.gop_von.luot,0)} lượt · +${vn(F.gop_von.tg,1)}%`)}
+    <div style="border-color:var(--yel)"><small>Vốn thực hiện (giải ngân)</small><b style="color:#34D399">${u(F.thuc_hien.gt)} tỷ USD</b><i>+${vn(F.thuc_hien.tg,1)}% · cùng kỳ ${u(F.thuc_hien.cung_ky)} tỷ USD · ${esc(F.thuc_hien.gc)}</i></div></div>
+    <p class="q0" style="font-size:13px;margin:8px 0 0">Góp vốn, mua cổ phần gồm ${vn(F.gop_von.tang_von_dl.luot,0)} lượt làm tăng vốn điều lệ (${u(F.gop_von.tang_von_dl.gt)} tỷ USD) và ${vn(F.gop_von.mua_cp.luot,0)} lượt mua lại cổ phần trong nước không tăng vốn điều lệ (${u(F.gop_von.mua_cp.gt)} tỷ USD).</p>
+    <div class="xfg">
+      <div><h5>Vốn thực hiện theo ngành</h5>${fbar(F.nganh_thuc_hien,'#34D399')}</div>
+      <div><h5>Vốn đăng ký theo ngành</h5>${fbar(F.nganh_dk,'#22D3EE')}<p class="sh">${esc(F.nganh_dk_gc)}</p></div>
+      <div><h5>Đối tác lớn (vốn cấp mới)</h5>${fbar(F.doi_tac_moi,'#F0D595')}<p class="sh">${esc(F.doi_tac_gc)}</p></div>
+      <div><h5>Địa phương dẫn đầu (tổng vốn đăng ký)</h5>${fbar(F.dia_phuong,'#A78BFA')}</div>
+      <div><h5>Góp vốn, mua cổ phần theo ngành</h5>${fbar(F.nganh_gop_von,'#FB923C')}</div>
+      ${F.ra_nuoc_ngoai?`<div><h5>Việt Nam đầu tư ra nước ngoài</h5><p class="sh" style="margin:0 0 6px">Tổng <b style="color:var(--ink)">${u(F.ra_nuoc_ngoai.tong)} tỷ USD</b> (gấp ${vn(F.ra_nuoc_ngoai.lan_tong,1)} lần cùng kỳ): cấp mới ${F.ra_nuoc_ngoai.moi_da} dự án ${u(F.ra_nuoc_ngoai.moi)} tỷ USD; ${F.ra_nuoc_ngoai.dc_luot} lượt điều chỉnh ${u(F.ra_nuoc_ngoai.dc)} tỷ USD · ${F.ra_nuoc_ngoai.so_nuoc} quốc gia nhận vốn</p>${fbar(F.ra_nuoc_ngoai.nuoc,'#F87171')}<p class="sh">${esc(F.ra_nuoc_ngoai.nganh)}</p></div>`:''}
+    </div>
+    <p class="q0" style="font-size:12px;margin:8px 0 0">Đơn vị: USD. Nguồn: ${esc(F.nguon)}</p>`):'';
+  const nav=`<div class="chips xnav">${[['xnk-mt','Mục tiêu, cùng kỳ'],['xnk-ct','Từng tháng'],['xnk-mh','Mặt hàng'],['xnk-tt','Thị trường'],['xnk-kv','Khu vực'],['xnk-fdi','FDI'],['xnk-lc','Hải quan, lịch công bố'],['xnk-bs','Bảng số liệu']].map(([id,t])=>`<button type="button" data-go="${id}">${t}</button>`).join('')}</div>`;
   return nav+`<div class="xg">
     <div class="xb"><h4>Tháng ${L.t}/${XN.nam}</h4><div class="xm">${card('Xuất khẩu',u(L.xk)+' tỷ USD',P?`${sg(mom(L.xk,P.xk))} so với tháng trước`:'')}${card('Nhập khẩu',u(L.nk)+' tỷ USD',P?`${sg(mom(L.nk,P.nk))} so với tháng trước`:'')}${card('Tổng kim ngạch',u(L.xk+L.nk)+' tỷ USD','')}<div><small>Cán cân thương mại</small>${bt(bL)}<i>tỷ USD</i></div></div></div>
     <div class="xb"><h4>Lũy kế ${L.t} tháng năm ${XN.nam}</h4><div class="xm">${card('Xuất khẩu',u(L.lk_xk)+' tỷ USD',L.tg_xk!=null?`+${vn(L.tg_xk,1)}% so với cùng kỳ`:'')}${card('Nhập khẩu',u(L.lk_nk)+' tỷ USD',L.tg_nk!=null?`+${vn(L.tg_nk,1)}% so với cùng kỳ`:'')}${card('Tổng kim ngạch',u(L.lk_xk+L.lk_nk)+' tỷ USD','')}<div><small>Cán cân thương mại</small>${bt(bY)}<i>tỷ USD</i></div></div></div>
   </div>
   ${s4}
   <div class="xb" id="xnk-ct" style="margin-top:14px"><h4>Kim ngạch từng tháng (tỷ USD) <span class="lg"><i style="background:#22D3EE"></i>Xuất khẩu <i style="background:#A78BFA"></i>Nhập khẩu <span style="color:#34D399">+ xuất siêu</span> / <span style="color:#F87171">− nhập siêu</span></span></h4>${svg}</div>
-  ${s1}${s2}${s3}${s5}
+  ${s1}${s2}${s3}${s6}${s5}
   <div class="xb" id="xnk-bs" style="margin-top:14px"><h4>Bảng số liệu (tỷ USD)</h4><div class="xtw"><table class="xt"><thead><tr><th>Tháng</th><th>Xuất khẩu</th><th>Nhập khẩu</th><th>Cán cân</th><th>XK lũy kế</th><th>NK lũy kế</th><th>Cán cân lũy kế</th><th>XK lũy kế so cùng kỳ</th><th>NK lũy kế so cùng kỳ</th></tr></thead><tbody>${rows}</tbody></table></div></div>
   <p class="ft">Nguồn: ${esc(XN.nguon)}${XN.nguon_chi_tiet?' '+esc(XN.nguon_chi_tiet):''}</p>`};
 /* chữ chạy */

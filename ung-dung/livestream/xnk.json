@@ -1,7 +1,7 @@
 {
  "nam": 2026,
  "nguon": "Cục Thống kê (Bộ Tài chính), báo cáo tình hình kinh tế – xã hội hằng tháng. Số tháng là số sơ bộ công bố lần đầu; số lũy kế đã gồm điều chỉnh các tháng trước nên có thể lệch nhẹ so với tổng các tháng.",
- "cap_nhat": "03/12/2026",
+ "cap_nhat": "09/12/2026",
  "ghi_chu": "Đơn vị: tỷ USD. xk/nk: kim ngạch tháng; lk_xk/lk_nk: lũy kế từ đầu năm; tg_xk/tg_nk: % tăng lũy kế so với cùng kỳ.",
  "thang": [
   {
@@ -326,5 +326,194 @@
    "khi": "Đầu tháng 1/2027 (các tháng trong năm thường công bố ngày 3–6 tháng sau)"
   }
  ],
- "nguon_chi_tiet": "Mặt hàng, thị trường, khu vực: Cục Thống kê, báo cáo 11 tháng 2026 (công bố 3/12/2026); riêng thủy sản, cà phê, gạo, nông lâm thủy sản theo Bộ Nông nghiệp và Môi trường. Kỳ nửa tháng: Cục Hải quan, số sơ bộ. Mã cổ phiếu gắn kèm chỉ để tra cứu nhanh, không phải khuyến nghị."
+ "nguon_chi_tiet": "Mặt hàng, thị trường, khu vực: Cục Thống kê, báo cáo 11 tháng 2026 (công bố 3/12/2026); riêng thủy sản, cà phê, gạo, nông lâm thủy sản theo Bộ Nông nghiệp và Môi trường. Kỳ nửa tháng: Cục Hải quan, số sơ bộ. Mã cổ phiếu gắn kèm chỉ để tra cứu nhanh, không phải khuyến nghị.",
+ "fdi": {
+  "ky": "11 tháng 2026 (đến 30/11/2026)",
+  "tong_dk": 58.11,
+  "tg_tong_dk": 72.5,
+  "tong_dk_cung_ky": 33.69,
+  "cap_moi": {
+   "du_an": 3815,
+   "gt": 31.59,
+   "tg_da": 3.2,
+   "tg": 98.0
+  },
+  "dieu_chinh": {
+   "luot": 1242,
+   "gt": 18.08,
+   "tg": 55.6
+  },
+  "gop_von": {
+   "luot": 2824,
+   "gt": 8.44,
+   "tg": 38.0,
+   "tang_von_dl": {
+    "luot": 892,
+    "gt": 3.34
+   },
+   "mua_cp": {
+    "luot": 1932,
+    "gt": 5.1
+   }
+  },
+  "thuc_hien": {
+   "gt": 26.8,
+   "tg": 13.6,
+   "cung_ky": 23.6,
+   "gc": "Cao nhất cùng kỳ 11 tháng của 5 năm qua"
+  },
+  "nganh_thuc_hien": [
+   {
+    "ten": "Công nghiệp chế biến, chế tạo",
+    "gt": 22.21,
+    "tt": 82.9
+   },
+   {
+    "ten": "Kinh doanh bất động sản",
+    "gt": 1.97,
+    "tt": 7.3
+   },
+   {
+    "ten": "Sản xuất, phân phối điện, khí đốt, nước",
+    "gt": 0.8357,
+    "tt": 3.1
+   }
+  ],
+  "nganh_dk": [
+   {
+    "ten": "Công nghiệp chế biến, chế tạo",
+    "gt": 26.28,
+    "tt": 52.9
+   },
+   {
+    "ten": "Kinh doanh bất động sản",
+    "gt": 7.38,
+    "tt": 14.9
+   },
+   {
+    "ten": "Các ngành khác",
+    "gt": 16.01,
+    "tt": 32.2
+   }
+  ],
+  "nganh_dk_gc": "Vốn cấp mới + điều chỉnh (49,67 tỷ USD). Riêng vốn cấp mới: chế biến, chế tạo 15,07 tỷ USD (47,8%); vận tải kho bãi 5,16 tỷ USD (16,3%).",
+  "nganh_gop_von": [
+   {
+    "ten": "Hoạt động chuyên môn, khoa học, công nghệ",
+    "gt": 2.79,
+    "tt": 33.1
+   },
+   {
+    "ten": "Bán buôn, bán lẻ; sửa chữa ô tô, xe máy",
+    "gt": 2.18,
+    "tt": 25.8
+   },
+   {
+    "ten": "Các ngành khác",
+    "gt": 3.47,
+    "tt": 41.1
+   }
+  ],
+  "doi_tac_moi": [
+   {
+    "ten": "Singapore",
+    "gt": 9.69,
+    "tt": 30.7
+   },
+   {
+    "ten": "Hàn Quốc",
+    "gt": 5.86,
+    "tt": 18.5
+   },
+   {
+    "ten": "Luxembourg",
+    "gt": 4.99,
+    "tt": 15.8
+   },
+   {
+    "ten": "Hồng Kông (Trung Quốc)",
+    "gt": 3.62,
+    "tt": 11.4
+   },
+   {
+    "ten": "Trung Quốc",
+    "gt": 2.89,
+    "tt": 9.2
+   },
+   {
+    "ten": "Nhật Bản",
+    "gt": 1.74,
+    "tt": 5.5
+   },
+   {
+    "ten": "Hà Lan",
+    "gt": 0.4584,
+    "tt": 1.5
+   }
+  ],
+  "doi_tac_gc": "83 quốc gia, vùng lãnh thổ có dự án cấp mới. Tính cả 3 hình thức: Singapore 13,94 tỷ USD (24%), Hàn Quốc 10,65 tỷ USD (18,3%).",
+  "dia_phuong": [
+   {
+    "ten": "TP. Hồ Chí Minh",
+    "gt": 20.52,
+    "tt": 35.3
+   },
+   {
+    "ten": "Thái Nguyên",
+    "gt": 8.24
+   },
+   {
+    "ten": "Bắc Ninh",
+    "gt": 4.8
+   },
+   {
+    "ten": "Hà Nội",
+    "gt": 4.59
+   },
+   {
+    "ten": "Hải Phòng",
+    "gt": 4.38
+   }
+  ],
+  "ra_nuoc_ngoai": {
+   "tong": 3.46,
+   "lan_tong": 3.1,
+   "moi_da": 135,
+   "moi": 1.88,
+   "lan_moi": 2.5,
+   "dc_luot": 36,
+   "dc": 1.58,
+   "lan_dc": 4.4,
+   "so_nuoc": 37,
+   "nuoc": [
+    {
+     "ten": "Lào",
+     "gt": 0.6721,
+     "tt": 19.4
+    },
+    {
+     "ten": "Cộng hòa Đô-mi-ni-ca",
+     "gt": 0.56,
+     "tt": 16.2
+    },
+    {
+     "ten": "Campuchia",
+     "gt": 0.4835,
+     "tt": 14.0
+    },
+    {
+     "ten": "Ấn Độ",
+     "gt": 0.3659,
+     "tt": 10.6
+    },
+    {
+     "ten": "Indonesia",
+     "gt": 0.3395,
+     "tt": 9.8
+    }
+   ],
+   "nganh": "Chuyên môn, khoa học công nghệ 689,0 triệu USD (19,9%); vận tải kho bãi 682,4 triệu USD (19,7%); điện, khí đốt 585,8 triệu USD (17,0%)."
+  },
+  "nguon": "Cục Thống kê (Bộ Tài chính), báo cáo kinh tế – xã hội tháng 11 và 11 tháng 2026, công bố 3/12/2026; địa phương và đối tác tính cả 3 hình thức theo báo cáo của Bộ Tài chính. Cùng kỳ 2025: tổng đăng ký 33,69 tỷ USD, thực hiện 23,6 tỷ USD (Cục Thống kê, công bố 6/12/2025)."
+ }
 }
