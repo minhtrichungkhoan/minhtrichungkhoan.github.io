@@ -1,4 +1,4 @@
-// Báo cáo ngành cho Bảng tin thị trường (/ung-dung/livestream/): ung-dung/livestream/bao-cao.json
+// Báo cáo ngành cho Bản tin thị trường (/ung-dung/livestream/): ung-dung/livestream/bao-cao.json
 // Chạy:  node scripts/livestream/bao_cao.mjs <tệp báo cáo .txt>     (ghi đè toàn bộ bằng nội dung tệp)
 //        node scripts/livestream/bao_cao.mjs --xuat [tệp .txt]      (xuất nội dung hiện có ra dạng chữ để sửa)
 //

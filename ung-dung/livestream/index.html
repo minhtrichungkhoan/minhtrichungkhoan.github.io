@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bảng tin thị trường: ngành, tín hiệu, lịch sự kiện, xuất nhập khẩu | Lê Minh Trí</title>
+<title>Bản tin thị trường: ngành, tín hiệu, lịch sự kiện, xuất nhập khẩu | Lê Minh Trí</title>
 <meta name="description" content="Tin nổi bật theo ngành, đánh giá ngành, tín hiệu kỹ thuật cuối phiên, lịch sự kiện cổ tức, đại hội cổ đông, xuất nhập khẩu từng tháng.">
 <meta name="theme-color" content="#1A2238">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -174,6 +174,10 @@ svg.sp{width:100%;height:90px;display:block}
 .xfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.xfg>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}.xfg h5{margin:0 0 8px;font-size:15px;color:var(--yel)}.xfg .sh{color:var(--mute);font-size:12px;margin:6px 0 0}
 .xfb{display:flex;flex-direction:column;gap:6px}.xfb>div{display:grid;grid-template-columns:40% minmax(0,1fr) 92px 44px;gap:8px;align-items:center;font-size:14px}.xfb .bw{height:9px;background:#1A2238;border-radius:6px;overflow:hidden}.xfb .bw i{display:block;height:100%;border-radius:6px}.xfb b{font-size:14px;white-space:nowrap;text-align:right}.xfb small{color:var(--mute);text-align:right}
 @media(max-width:860px){.xfg{grid-template-columns:minmax(0,1fr)}}
+/* watermark Minh Trí Chứng Khoán trên các khối có số liệu */
+.xb,.evc,.sgg,.qg,.evl,#det aside .sd:not(.nt-box){position:relative}.xb::after,.evc::after,.sgg::after,.qg::after,.evl::after,#det aside .sd:not(.nt-box)::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAzMDAgODAiPjxnIGZpbGw9IiNENEFFNUUiIGZpbGwtb3BhY2l0eT0iMC4xNiIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNENEFFNUUiIHN0cm9rZS1vcGFjaXR5PSIwLjE2IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI0MCIgeT0iNTIiIGZvbnQtc2l6ZT0iMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlQ8L3RleHQ+PHRleHQgeD0iODQiIHk9IjM2IiBmb250LXNpemU9IjIyIj5NSU5IIFRSw408L3RleHQ+PHRleHQgeD0iODQiIHk9IjYwIiBmb250LXNpemU9IjE3IiBsZXR0ZXItc3BhY2luZz0iMSI+Q0jhu6hORyBLSE/DgU48L3RleHQ+PC9nPjwvc3ZnPg==") center/min(280px,60%) auto no-repeat;opacity:.9;z-index:2}
+.upd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 12px;padding:7px 12px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:13px}.upd b{color:var(--ink);font-weight:600}.upd i{font-style:normal;color:var(--acc)}
+
 .xl{display:flex;flex-direction:column;gap:8px;margin-top:12px}.xl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--yel);border-radius:10px;padding:9px 12px;font-size:15px}.xl span{color:var(--mute)}
 @media(max-width:700px){.xl div{grid-template-columns:minmax(0,1fr)}}
 
@@ -212,7 +216,7 @@ svg.sp{width:100%;height:90px;display:block}
 
 <div class="app" id="app">
   <header class="hd">
-    <a class="br" href="/ung-dung/"><i>T</i>Bảng tin thị trường</a>
+    <a class="br" href="/ung-dung/"><i>T</i>Bản tin thị trường</a>
     <span class="dt" id="today"></span>
     <form class="qk" id="qf" autocomplete="off"><input id="qi" placeholder="Tra nhanh mã (phím /)" maxlength="10" aria-label="Tra nhanh mã cổ phiếu"><button type="submit">Tra</button></form>
     <span class="sp"></span>

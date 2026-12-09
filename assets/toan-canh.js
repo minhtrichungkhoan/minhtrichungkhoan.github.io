@@ -1,4 +1,4 @@
-/* Khối "Toàn cảnh thị trường" trên trang chủ: bản rút gọn của Bảng tin thị trường (/ung-dung/livestream/)
+/* Khối "Toàn cảnh thị trường" trên trang chủ: bản rút gọn của Bản tin thị trường (/ung-dung/livestream/)
    Dữ liệu: /data/sector-map.json, /data/ta.json, /data/lich-su-kien.json, /ung-dung/livestream/xnk.json */
 (function () {
   'use strict';

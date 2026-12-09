@@ -1,6 +1,6 @@
 {
  "nam": 2026,
- "nguon": "Cục Thống kê (Bộ Tài chính), báo cáo tình hình kinh tế – xã hội hằng tháng. Số tháng là số sơ bộ công bố lần đầu; số lũy kế đã gồm điều chỉnh các tháng trước nên có thể lệch nhẹ so với tổng các tháng.",
+ "nguon": "Cục Thống kê (Bộ Tài chính) và Cục Hải quan (số kỳ nửa tháng). Số liệu 11 tháng 2026 công bố 3/12/2026, số cùng kỳ 2025 công bố 6/12/2025.",
  "cap_nhat": "09/12/2026",
  "ghi_chu": "Đơn vị: tỷ USD. xk/nk: kim ngạch tháng; lk_xk/lk_nk: lũy kế từ đầu năm; tg_xk/tg_nk: % tăng lũy kế so với cùng kỳ.",
  "thang": [
@@ -311,7 +311,7 @@
    "khi": "Đầu tháng 1/2027 (các tháng trong năm thường công bố ngày 3–6 tháng sau)"
   }
  ],
- "nguon_chi_tiet": "Mặt hàng, thị trường, khu vực: Cục Thống kê, báo cáo 11 tháng 2026 (công bố 3/12/2026). Kỳ nửa tháng: Cục Hải quan, số sơ bộ. Mã cổ phiếu gắn kèm chỉ để tra cứu nhanh, không phải khuyến nghị.",
+ "nguon_chi_tiet": "Số tháng là số sơ bộ công bố lần đầu; số lũy kế đã gồm điều chỉnh các tháng trước nên có thể lệch nhẹ so với tổng các tháng. Mã cổ phiếu gắn kèm chỉ để tra cứu nhanh, không phải khuyến nghị.",
  "fdi": {
   "ky": "11 tháng 2026 (đến 30/11/2026)",
   "tong_dk": 58.11,
@@ -475,7 +475,6 @@
     }
    ],
    "nganh": "Chuyên môn, khoa học công nghệ 689,0 triệu USD (19,9%); vận tải kho bãi 682,4 triệu USD (19,7%); điện, khí đốt 585,8 triệu USD (17,0%)."
-  },
-  "nguon": "Cục Thống kê (Bộ Tài chính), báo cáo kinh tế – xã hội tháng 11 và 11 tháng 2026, công bố 3/12/2026. Cùng kỳ 2025: tổng đăng ký 33,69 tỷ USD, thực hiện 23,6 tỷ USD (Cục Thống kê, công bố 6/12/2025)."
+  }
  }
 }
