@@ -49,9 +49,15 @@ h1{font-size:22px;margin:0 0 4px;line-height:1.2}
  linear-gradient(to right,transparent calc(33.33% - 1px),rgba(255,255,255,.35) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,255,255,.35) 66.66%,transparent calc(66.66% + 1px)),
  linear-gradient(to bottom,transparent calc(33.33% - 1px),rgba(255,255,255,.35) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,255,255,.35) 66.66%,transparent calc(66.66% + 1px))}
 .grid.show{display:block}
-.prompt{--ln:34%;position:absolute;left:0;right:0;top:0;height:42%;overflow:hidden;background:rgba(10,14,28,.6);padding:0 6%;pointer-events:none}
+.prompt{--ln:34%;position:absolute;left:0;right:0;top:0;height:42%;overflow:hidden;background:rgba(10,14,28,.6);padding:0 6%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.prompt.drag{cursor:grabbing}
 .prompt.hide{display:none}
-.prompt .txt{white-space:pre-wrap;font-weight:600;line-height:1.35;text-align:center;will-change:transform}
+.prompt .txt{white-space:pre-wrap;font-weight:600;line-height:1.35;text-align:center;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.nudge{position:absolute;left:6px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:rgba(10,14,28,.7);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;line-height:1;touch-action:manipulation}
+.nudge.up{top:calc(var(--ln) - 46px)}.nudge.dn{top:calc(var(--ln) + 6px)}
+.prompt.hide .nudge{display:none}
+.dtip{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12px;color:#fff;background:rgba(0,0,0,.8);padding:3px 10px;border-radius:999px;white-space:nowrap;opacity:0;z-index:2;transition:opacity .3s;pointer-events:none}
+.dtip.show{opacity:1}
 .prompt.mt .txt{transform-origin:center}
 .prompt::after{content:"";position:absolute;left:0;right:0;top:var(--ln);border-top:2px solid rgba(34,211,238,.85)}
 .lh{position:absolute;right:6px;top:var(--ln);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(34,211,238,.9);color:#0B1220;display:grid;place-items:center;font-weight:800;font-size:18px;pointer-events:auto;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
@@ -100,7 +106,7 @@ kbd{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:
       <canvas id="view"></canvas>
       <div class="grid" id="grid"></div>
       <div class="msg" id="msg">Bấm <b>&nbsp;Bật camera&nbsp;</b> và cho phép dùng camera, micro.</div>
-      <div class="prompt" id="prompt"><div class="txt" id="ptxt"></div><div class="lh" id="lh" title="Kéo để dời vạch xanh" aria-label="Kéo để dời vạch xanh" role="slider">⇕</div><div class="vh" id="vh">🎙 Đang nghe giọng để chạy chữ</div></div>
+      <div class="prompt" id="prompt"><div class="txt" id="ptxt"></div><div class="lh" id="lh" title="Kéo để dời vạch xanh" aria-label="Kéo để dời vạch xanh" role="slider">⇕</div><button class="nudge up" id="nUp" type="button" title="Lùi 1 dòng" aria-label="Lùi lại 1 dòng">▲</button><button class="nudge dn" id="nDn" type="button" title="Tiến 1 dòng" aria-label="Tiến tới 1 dòng">▼</button><div class="vh" id="vh">🎙 Đang nghe giọng để chạy chữ</div><div class="dtip" id="dtip">Kéo chữ lên/xuống để chọn đoạn · chạm để chạy/dừng</div></div>
       <div class="badge" id="badge">● 00:00</div>
       <div class="meter" id="meter" title="Độ to micro"><i id="lvl"></i></div>
       <div class="info" id="info"></div>
@@ -124,7 +130,7 @@ kbd{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:
       <button id="bGrid">Lưới căn khung</button>
       <button id="bMir" class="on">Lật gương</button>
     </div>
-    <p class="keys">Phím tắt / remote: <kbd>Space</kbd> <kbd>→</kbd> <kbd>PgDn</kbd> chạy-dừng chữ · <kbd>R</kbd> <kbd>←</kbd> <kbd>PgUp</kbd> quay-dừng quay · <kbd>P</kbd> <kbd>B</kbd> tạm dừng-tiếp tục · <kbd>↑</kbd><kbd>↓</kbd> tốc độ chữ</p>
+    <p class="keys">Phím tắt / remote: <kbd>Space</kbd> <kbd>→</kbd> <kbd>PgDn</kbd> chạy-dừng chữ · <kbd>R</kbd> <kbd>←</kbd> <kbd>PgUp</kbd> quay-dừng quay · <kbd>P</kbd> <kbd>B</kbd> tạm dừng-tiếp tục · <kbd>↑</kbd><kbd>↓</kbd> tốc độ chữ · <kbd>Shift</kbd>+<kbd>↑</kbd><kbd>↓</kbd> lùi-tiến 1 dòng. Chữ chạy lố: kéo chữ trên khung lên/xuống (hoặc lăn chuột, bấm ▲▼) để chọn lại đoạn đang đọc.</p>
   </main>
 
 <style>
@@ -178,7 +184,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
       <label for="rLn">Vị trí vạch xanh <b id="vLn"></b></label><input type="range" id="rLn" min="5" max="90" value="34">
       <label for="rPh">Chiều cao vùng chữ <b id="vPh"></b></label><input type="range" id="rPh" min="20" max="80" value="42">
       <div class="row" style="margin-top:10px"><button id="bAuto" class="on">Tự chạy khi quay</button><button id="bShow" class="on">Hiện chữ</button><button id="bHl" class="on">Hiệu ứng chữ đang đọc</button></div>
-      <p class="note">Đọc ngay vạch xanh để mắt luôn gần camera. Hiệu ứng chữ đang đọc: chữ trên vạch xanh sáng màu và phóng to; khi chạy theo giọng nói, từ vừa đọc loé vàng rồi mờ dần. Có thể kéo nút ⇕ trên khung hình để dời vạch. Chữ chỉ hiện trên màn hình, video xuất ra không có chữ. Kịch bản và cài đặt được lưu trên máy này.</p>
+      <p class="note">Đọc ngay vạch xanh để mắt luôn gần camera. Hiệu ứng chữ đang đọc: chữ trên vạch xanh sáng màu và phóng to; khi chạy theo giọng nói, từ vừa đọc loé vàng rồi mờ dần. Có thể kéo nút ⇕ trên khung hình để dời vạch. Nếu chữ chạy lố hoặc chậm, kéo thẳng phần chữ lên/xuống (hoặc bấm ▲▼) để đưa đoạn cần đọc về vạch xanh; ở chế độ giọng nói, máy sẽ nghe tiếp từ đoạn bạn vừa chọn. Chạm nhẹ vào chữ để chạy/dừng. Chữ chỉ hiện trên màn hình, video xuất ra không có chữ. Kịch bản và cài đặt được lưu trên máy này.</p>
     </section>
 
     <section class="card out" id="out" hidden>
@@ -203,7 +209,10 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'),view=$('view'),src=$('src'),ptxt=$('ptxt'),prompt=$('prompt'),sc=$('script');
 const S={v:true,q:1080,fps:30,mirror:true,cd:true,auto:true,meter:true,fx:true,hl:true,facing:'user',mode:'auto'};
 let stream=null,rec=null,chunks=[],tick=null,playing=false,offset=0,lastT=0,dlUrl=null;
-let spans=[],words=[],cur=0,rcg=null,listening=false,lnTop=null,prevCur=0;
+let spans=[],words=[],cur=0,rcg=null,listening=false,lnIdx=-1,prevCur=0;
+/* bố cục dòng được tính một lần rồi dùng lại mỗi khung hình (đỡ giật) */
+let lines=null,spanLine=[],maxOff=0,pH=0,lnPx=0,spd=35,lastFs=null;
+let vel=0,fling=0,glide=null,drag=null;
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'');
 let recMs=0,segStart=0,paused=false,wake=null,audioCtx=null,analyser=null,abuf=null;
 
@@ -222,6 +231,8 @@ function syncUI(){
  $('vBr').textContent=fmtSigned(+$('rBr').value);$('vCo').textContent=fmtSigned(+$('rCo').value);
  $('vWa').textContent=fmtSigned(+$('rWa').value);$('vSm').textContent=$('rSm').value+'%';
  for(const[o,r]of OV){$(o).value=$(r).value;$('ov'+o.slice(1)).textContent=$('v'+r.slice(1)).textContent}
+ spd=+$('rSp').value;if($('rFs').value!==lastFs){lastFs=$('rFs').value;dirty()}
+ pH=prompt.clientHeight;lnPx=pH*$('rLn').value/100;
  prompt.style.setProperty('--ln',$('rLn').value+'%');prompt.style.height=$('rPh').value+'%';$('vLn').textContent=$('rLn').value+'%';$('vPh').textContent=$('rPh').value+'%';
  store.set('script',sc.value);for(const k of['rSp','rFs','rBr','rCo','rWa','rSm','rLn','rPh'])store.set(k,$(k).value);
 }
@@ -236,7 +247,7 @@ function buildWords(){
   const sp=document.createElement('span');sp.className='w';sp.textContent=tok;frag.appendChild(sp);
   spans.push(sp);words.push(norm(tok));
  }
- ptxt.appendChild(frag);cur=0;prevCur=0;lnTop=null;
+ ptxt.appendChild(frag);cur=0;prevCur=0;lnIdx=-1;lines=null;
 }
 sc.addEventListener('input',syncUI);
 for(const k of['rSp','rFs','rBr','rCo','rWa','rSm','rLn','rPh'])$(k).addEventListener('input',syncUI);
@@ -266,7 +277,7 @@ $('fV').onclick=()=>setOpt('v',true,true);$('fH').onclick=()=>setOpt('v',false,t
 $('q1080').onclick=()=>setOpt('q',1080,true);$('q720').onclick=()=>setOpt('q',720,true);
 $('f30').onclick=()=>setOpt('fps',30,true);$('f60').onclick=()=>setOpt('fps',60,true);
 $('bCd').onclick=()=>{S.cd=!S.cd;syncButtons()};$('bAuto').onclick=()=>{S.auto=!S.auto;syncButtons()};
-$('bMeter').onclick=()=>{S.meter=!S.meter;syncButtons()};$('bHl').onclick=()=>{S.hl=!S.hl;syncButtons()};$('bFx').onclick=()=>{S.fx=!S.fx;syncButtons()};
+$('bMeter').onclick=()=>{S.meter=!S.meter;syncButtons()};$('bHl').onclick=()=>{S.hl=!S.hl;syncButtons();dirty()};$('bFx').onclick=()=>{S.fx=!S.fx;syncButtons()};
 $('bMir').onclick=()=>{S.mirror=!S.mirror;syncButtons()};
 $('bGrid').onclick=e=>{const g=$('grid').classList.toggle('show');on('bGrid',g)};
 $('bShow').onclick=()=>{const h=prompt.classList.toggle('hide');on('bShow',!h)};
@@ -389,15 +400,24 @@ async function keepAwake(){try{if('wakeLock'in navigator&&!wake){wake=await navi
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&stream)keepAwake()});
 
 /* ---------- vòng vẽ ---------- */
+const hasRVFC='requestVideoFrameCallback'in HTMLVideoElement.prototype;let newFrame=true;
+if(hasRVFC){const f=()=>{newFrame=true;src.requestVideoFrameCallback(f)};src.requestVideoFrameCallback(f)}
+const clampO=v=>Math.max(0,Math.min(maxOff,v));
 function loop(t){
- render();meterTick();
- const dt=lastT?Math.min((t-lastT)/1000,.1):0;
- if(S.mode==='voice'){const sp=spans[Math.max(0,cur-1)];const tgt=sp&&cur>0?sp.offsetTop:0;offset+=(tgt-offset)*Math.min(1,dt*5)}
- else if(playing){offset+=dt*(+$('rSp').value)}
- lastT=t;
- if(S.hl&&S.mode==='auto'&&(playing||offset>0))lnMark(offset);else if(lnTop!==null)lnMark(-1);
- ptxt.style.transform='translateY('+(prompt.clientHeight*$('rLn').value/100-offset)+'px)';
- if(S.mode==='auto'&&playing&&offset>ptxt.scrollHeight){setPlay(false)}
+ /* chỉ vẽ lại camera khi có khung hình mới, để dành sức cho chữ chạy mượt */
+ if(!hasRVFC||newFrame||hold){render();newFrame=false}
+ meterTick();
+ const dt=lastT?Math.min((t-lastT)/1000,.1):0;lastT=t;
+ layout();
+ if(drag){/* đang kéo tay: giữ nguyên vị trí theo ngón tay */}
+ else if(glide!==null){offset+=(glide-offset)*Math.min(1,dt*12);if(Math.abs(glide-offset)<.5){offset=glide;glide=null;if(S.mode==='voice')syncCur()}}
+ else if(Math.abs(fling)>15){offset+=fling*dt;fling*=Math.exp(-dt*4)}
+ else if(S.mode==='voice'){fling=0;const i=Math.min(cur,spans.length-1);const tgt=cur>0&&i>=0?lines[spanLine[i]].top:0;offset+=(tgt-offset)*Math.min(1,dt*5)}
+ else{fling=0;const tv=playing?spd:0;vel+=(tv-vel)*Math.min(1,dt*3);if(!playing&&Math.abs(vel)<1)vel=0;offset+=vel*dt}
+ offset=clampO(offset);
+ if(S.hl&&S.mode==='auto'&&(playing||offset>0))lnMark(offset);else if(lnIdx>=0)lnMark(-1);
+ ptxt.style.transform='translate3d(0,'+(lnPx-offset).toFixed(2)+'px,0)';
+ if(S.mode==='auto'&&playing&&!drag&&offset>=maxOff){setPlay(false);vel=0}
  requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -408,7 +428,7 @@ const updPlay=()=>{$('bPlay').textContent=playing?(S.mode==='voice'?'⏸ Dừng 
 function setPlay(v){playing=v;if(S.mode==='voice'){v?listenStart():listenStop()}updPlay()}
 const togglePlay=()=>setPlay(!playing);
 $('bPlay').onclick=togglePlay;
-$('bTop').onclick=()=>{offset=0;cur=0;markDone();setPlay(false)};
+$('bTop').onclick=()=>{offset=0;vel=0;fling=0;glide=null;cur=0;markDone();setPlay(false)};
 function setMode(m){if(m===S.mode)return;setPlay(false);if(m==='voice'&&!SR){$('vNote').textContent='Trình duyệt này chưa hỗ trợ nhận giọng nói. Dùng Chrome (máy tính, Android) hoặc Safari (iPhone) bản mới.';return}S.mode=m;syncButtons();updPlay();markDone();
  $('vNote').textContent=m==='voice'?'Chữ đi theo câu bạn đọc. Trình duyệt dùng dịch vụ nhận giọng nói của Google (Chrome) hoặc Apple (Safari), cần có mạng.':''}
 $('mAuto').onclick=()=>setMode('auto');$('mVoice').onclick=()=>setMode('voice');
@@ -417,11 +437,20 @@ function markDone(){const v=S.mode==='voice';
  prevCur=cur;
  spans.forEach((sp,i)=>{sp.classList.toggle('done',v&&i<cur);sp.classList.toggle('now',v&&i===cur);if(!v)sp.classList.remove('pop')})}
 /* chạy đều: tô sáng và phóng to dòng chữ đang nằm trên vạch xanh */
+function dirty(){if(lnIdx>=0){spans.forEach(sp=>sp.classList.remove('ln'));lnIdx=-1}lines=null}
+function layout(){
+ if(lines)return;lines=[];spanLine=new Array(spans.length);let L=null;
+ spans.forEach((sp,i)=>{const t=sp.offsetTop,h=sp.offsetHeight;if(!L||t>L.top+L.h/2){L={top:t,h,a:i,b:i};lines.push(L)}else L.b=i;spanLine[i]=lines.length-1});
+ maxOff=Math.max(0,ptxt.scrollHeight);
+}
+function lineAt(y){layout();let lo=0,hi=lines.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(lines[m].top<=y+4){r=m;lo=m+1}else hi=m-1}return r}
 function lnMark(y){
- if(y<0){if(lnTop!==null){spans.forEach(sp=>sp.classList.remove('ln'));lnTop=null}return}
- let t=null;for(const sp of spans){const a=sp.offsetTop;if(a<=y&&a+sp.offsetHeight>y){t=a;break}if(a>y)break}
- if(t===lnTop)return;lnTop=t;
- spans.forEach(sp=>sp.classList.toggle('ln',t!==null&&sp.offsetTop===t))}
+ const i=y<0?-1:lineAt(y);if(i===lnIdx)return;
+ if(lnIdx>=0&&lines&&lines[lnIdx])for(let k=lines[lnIdx].a;k<=lines[lnIdx].b;k++)spans[k].classList.remove('ln');
+ lnIdx=i;if(i>=0)for(let k=lines[i].a;k<=lines[i].b;k++)spans[k].classList.add('ln');
+}
+/* chế độ giọng nói: sau khi kéo tay, nghe tiếp từ dòng đang nằm trên vạch xanh */
+function syncCur(){const i=lineAt(offset);cur=i>=0?lines[i].a:0;prevCur=cur;markDone()}
 function match(text){
  const heard=text.split(/\s+/).map(norm).filter(Boolean);if(!heard.length||!words.length)return;
  const tail=heard.slice(-4),n=tail.length;let best=-1,bestScore=0;
@@ -460,7 +489,7 @@ async function startRec(){
  $('badge').classList.add('show');$('badge').classList.remove('pause');
  tick=setInterval(()=>{$('badge').textContent=(paused?'⏸ ':'● ')+fmtT(elapsed())},250);
  $('bRec').textContent='⏹ Dừng quay';$('bPause').disabled=false;lockable.forEach(id=>$(id).disabled=true);
- if(S.auto){offset=0;cur=0;markDone();setPlay(true)}
+ if(S.auto){offset=0;vel=0;fling=0;glide=null;cur=0;markDone();setPlay(true)}
  keepAwake();
 }
 function togglePause(){
@@ -484,6 +513,40 @@ function finish(){
 $('bRec').onclick=()=>rec?stopRec():startRec();
 $('bPause').onclick=togglePause;
 
+/* ---------- kéo chữ bằng tay (chuột, cảm ứng, lăn chuột, nút ▲▼) ---------- */
+const lineH=()=>(+$('rFs').value)*1.35;
+function glideBy(d){fling=0;glide=clampO((glide===null?offset:glide)+d)}
+function nudge(n){glideBy(n*lineH())}
+$('nUp').onclick=()=>nudge(-1);$('nDn').onclick=()=>nudge(1);
+{let samples=[],tipT=null;
+ const tip=()=>{$('dtip').classList.add('show');clearTimeout(tipT);tipT=setTimeout(()=>$('dtip').classList.remove('show'),2500)};
+ prompt.addEventListener('pointerenter',tip);
+ prompt.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.lh,.nudge')||e.button>0)return;
+  drag={id:e.pointerId,y:e.clientY,o:offset,moved:false};samples=[[e.timeStamp,e.clientY]];fling=0;glide=null;
+  try{prompt.setPointerCapture(e.pointerId)}catch(err){}
+  prompt.classList.add('drag');
+ });
+ prompt.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dy)>6){drag.moved=true;vel=0;tip()}
+  if(drag.moved)offset=clampO(drag.o-dy);
+  samples.push([e.timeStamp,e.clientY]);if(samples.length>6)samples.shift();
+ });
+ const end=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  prompt.classList.remove('drag');const d=drag;drag=null;
+  if(!d.moved){if(e.type==='pointerup')togglePlay();return}
+  if(S.mode==='voice'){syncCur();return}
+  const a=samples[0],b=samples[samples.length-1],ms=b[0]-a[0];
+  if(ms>0&&ms<250&&e.timeStamp-b[0]<80)fling=Math.max(-3000,Math.min(3000,-(b[1]-a[1])/ms*1000));
+ };
+ prompt.addEventListener('pointerup',end);prompt.addEventListener('pointercancel',end);
+ prompt.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaMode===1?e.deltaY*lineH():e.deltaMode===2?e.deltaY*pH:e.deltaY;glideBy(d)},{passive:false});
+}
+if(window.ResizeObserver)new ResizeObserver(()=>{pH=prompt.clientHeight;lnPx=pH*$('rLn').value/100;dirty()}).observe(prompt);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dirty);
+
 /* ---------- phím tắt & remote Bluetooth ---------- */
 document.addEventListener('keydown',e=>{
  if(e.target===sc||e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&e.target.type!=='range')return;
@@ -491,6 +554,7 @@ document.addEventListener('keydown',e=>{
  if(k===' '||k==='ArrowRight'||k==='PageDown'||k==='Enter'){e.preventDefault();togglePlay()}
  else if(k==='r'||k==='R'||k==='ArrowLeft'||k==='PageUp'||k==='AudioVolumeUp'||k==='VolumeUp'){e.preventDefault();rec?stopRec():startRec()}
  else if(k==='p'||k==='P'||k==='b'||k==='B'||k==='.'){e.preventDefault();togglePause()}
+ else if(e.shiftKey&&(k==='ArrowUp'||k==='ArrowDown')){e.preventDefault();nudge(k==='ArrowUp'?-1:1)}
  else if(k==='ArrowUp'){e.preventDefault();$('rSp').value=+$('rSp').value+5;syncUI()}
  else if(k==='ArrowDown'){e.preventDefault();$('rSp').value=+$('rSp').value-5;syncUI()}
 });
