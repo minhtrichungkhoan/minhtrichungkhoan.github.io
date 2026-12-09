@@ -11,6 +11,99 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 
+Ngày: 09/12/2026
+Tiêu đề: Thị trường · VN-Index mất 14,84 điểm, thanh khoản tăng 34%
+Nội dung: Phiên 08/12, VN-Index giảm 14,84 điểm (−0,90%) xuống 1.642,96; HNX-Index giảm 1,38%, UPCoM-Index giảm 0,62%.
+- Khớp lệnh HOSE 10.720 tỷ đồng, tăng 34%; thỏa thuận 10.083 tỷ đồng
+- Độ rộng HOSE: 82 mã tăng, 239 mã giảm
+- VCB lấy đi 3,37 điểm, MCH 2,65 điểm
+Mã: VCB, MCH, VHM
+---
+Ngày: 09/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 1.974,2 tỷ đồng, tập trung MCH
+Nội dung: Phiên 08/12, khối ngoại bán ròng 1.974,2 tỷ đồng toàn thị trường, riêng MCH 1.881,4 tỷ đồng, chủ yếu qua thỏa thuận.
+- Mua ròng FPT 223,3 tỷ, E1VFVN30 193,9 tỷ, DMX 83,6 tỷ
+- Bán ròng VIC 78,0 tỷ, STB 73,3 tỷ, VCB 60,3 tỷ
+Mã: MCH, FPT, DMX, VIC
+---
+Ngày: 09/12/2026
+Tiêu đề: Cổ phiếu · MCH giảm sàn, PNJ −6,33%, NKG −6,19%
+Nội dung: Phiên 08/12, MCH giảm sàn; VVS −6,91%, PNJ −6,33%, NKG −6,19%, KDH −5,13%, VCB −3,93%.
+- Chiều tăng: KLB, DAH tăng trần; TVS +6,36%, MSB +4,08%
+- FPT +1,27%, khớp 1.076 tỷ đồng
+Mã: MCH, PNJ, NKG, KDH, VCB, KLB, MSB, FPT
+---
+Ngày: 09/12/2026
+Tiêu đề: Nhóm ngành · Thực phẩm & đồ uống giảm 2,38%
+Nội dung: Phiên 08/12 có 7 ngành tăng, 12 ngành giảm; thực phẩm & đồ uống −2,38%, viễn thông −2,01%, tài nguyên −2,00%.
+- Công nghệ +0,89%, tiện ích +0,45%
+---
+Ngày: 09/12/2026
+Tiêu đề: KBC · Quỹ PIF bán 5 triệu cổ phiếu
+Nội dung: Quỹ PIF bán 5 triệu cổ phiếu KBC, giảm sở hữu từ 50 triệu xuống 45 triệu cổ phiếu, không còn là cổ đông lớn.
+- Kinh Bắc phát sinh giao dịch mới với Tập đoàn Trump
+Mã: KBC
+---
+Ngày: 09/12/2026
+Tiêu đề: DMX · Cân nhắc IPO EraBlue tại Indonesia
+Nội dung: Điện Máy Xanh cho biết EraBlue đã đủ điều kiện và đang cân nhắc IPO, niêm yết tại Indonesia; chỉ còn chọn thời điểm.
+Mã: DMX
+---
+Ngày: 09/12/2026
+Tiêu đề: PNJ · Chính sách thu đổi mới, bổ nhiệm Phó Tổng Giám đốc
+Nội dung: PNJ ra chính sách mới từ tháng 12/2026 cho khách mua trước 01/12, thừa nhận nghĩa vụ thu đổi vượt xa nguồn lực hiện có.
+- Bổ nhiệm một kỹ sư công nghệ hạt nhân làm Phó Tổng Giám đốc
+Mã: PNJ
+---
+Ngày: 09/12/2026
+Tiêu đề: MSR · Chi hơn 3.000 tỷ đồng tạm ứng cổ tức 27,5%
+Nội dung: Masan High-Tech Materials tạm ứng cổ tức tỷ lệ 27,5% (2.750 đồng/cổ phiếu), chốt danh sách 18/12, thanh toán 25/12/2026.
+Mã: MSR
+---
+Ngày: 09/12/2026
+Tiêu đề: ACV · Long Thành có thể lùi khai thác đến 31/10/2027
+Nội dung: TCBS cho rằng sân bay Long Thành có thể khai thác thương mại từ 31/10/2027, chậm khoảng 10 tháng so với mốc ACV công bố.
+Mã: ACV
+---
+Ngày: 09/12/2026
+Tiêu đề: PDR · Thoái toàn bộ vốn tại Đồng Nai Riverside
+Nội dung: Phát Đạt chuyển nhượng 29,75 triệu cổ phần (35% vốn) tại Đồng Nai Riverside, không còn là công ty liên kết từ 07/12/2026.
+Mã: PDR
+---
+Ngày: 09/12/2026
+Tiêu đề: CII · Hướng tới nắm 20,1% vốn PC1
+Nội dung: CII hướng tới sở hữu 20,1% vốn PC1; tại ĐHĐCĐ bất thường, cổ đông nắm hơn 27 triệu quyền biểu quyết phản đối phương án tăng vốn bằng trái phiếu chuyển đổi.
+Mã: CII, PC1
+---
+Ngày: 09/12/2026
+Tiêu đề: VKC · Bị kê biên đất trụ sở và nhà xưởng
+Nội dung: Công ty do ông Đỗ Thành Nhân làm Chủ tịch bị cưỡng chế kê biên quyền sử dụng đất trụ sở tại phường Đông Hòa cùng loạt nhà xưởng.
+Mã: VKC
+---
+Ngày: 09/12/2026
+Tiêu đề: Ngân sách · Thu 11 tháng vượt dự toán 5,7%
+Nội dung: Thu ngân sách 11 tháng 2026 đạt 2,673 triệu tỷ đồng, vượt 5,7% dự toán năm; chi mới đạt 74%.
+---
+Ngày: 09/12/2026
+Tiêu đề: VNR · Chi gần 211 tỷ đồng tạm ứng cổ tức
+Nội dung: Vinare sắp chi gần 211 tỷ đồng tạm ứng cổ tức; SCIC và Swiss Re nhận gần 138 tỷ đồng.
+Mã: VNR
+---
+Ngày: 09/12/2026
+Tiêu đề: ORS · Đầu tư gần 300 tỷ đồng vào Nafoods
+Nội dung: Chứng khoán Tiên Phong đầu tư gần 300 tỷ đồng vào Nafoods.
+Mã: ORS, NAF
+---
+Ngày: 09/12/2026
+Tiêu đề: Quốc tế · Phố Wall hồi phục, Fed sắp công bố lãi suất
+Nội dung: Phiên 8/12, Dow Jones tăng 318 điểm lên 50.738, S&P 500 +0,48%, Nasdaq +0,84%; thị trường đánh giá xác suất Fed tăng 0,25 điểm % khoảng 95%.
+- Cổ phiếu Tesla giảm hơn 10% đầu tuần sau khi thương vụ sáp nhập đổ vỡ
+---
+Ngày: 09/12/2026
+Tiêu đề: Hàng hóa · Dầu tăng, vàng giảm
+Nội dung: Dầu Brent tăng 1,47 USD lên 90,9 USD/thùng, WTI tăng 1,07 USD lên 82,3 USD/thùng; vàng giao ngay giảm 0,3% còn 3.765 USD/ounce.
+- Vàng miếng SJC 132,5–136,5 triệu đồng/lượng
+---
 Ngày: 08/12/2026
 Tiêu đề: Thị trường · VN-Index giảm nhẹ về 1.657,80 phiên 07/12
 Nội dung: VN-Index giảm 1,75 điểm (−0,11%) xuống 1.657,80; HNX-Index tăng 0,37%, UPCoM-Index giảm 0,20%.
@@ -289,76 +382,4 @@ Ngày: 06/12/2026
 Tiêu đề: Quốc tế · Tuần tới Broadcom, Adobe công bố kết quả
 Nội dung: Broadcom và Adobe công bố kết quả kinh doanh ngày 9/12 sau giờ đóng cửa; Broadcom từng dự báo doanh thu quý khoảng 34,8 tỷ USD.
 - Fed công bố quyết định lãi suất cùng ngày 9/12
----
-Ngày: 05/12/2026
-Tiêu đề: Tiền số · Bitcoin thủng mốc 42.000 USD
-Nội dung: Bitcoin có lúc xuống 41.949 USD, thấp nhất từ tháng 2/2024, giảm khoảng 67% so với đỉnh gần 126.200 USD tháng 10/2025.
-- Thanh lý phái sinh gần 970 triệu USD trong 24 giờ đến 4/12
-- Các quỹ ETF bitcoin spot Mỹ rút ròng 715,6 triệu USD phiên 3/12
----
-Ngày: 05/12/2026
-Tiêu đề: VCB · 6 nhà đầu tư mua cổ phiếu giá 49.815 đồng
-Nội dung: Sáu nhà đầu tư mua cổ phiếu Vietcombank với giá 49.815 đồng/cổ phiếu, ngân hàng dự kiến thu gần 17.820 tỷ đồng.
-Mã: VCB
----
-Ngày: 05/12/2026
-Tiêu đề: Tỷ giá · DXY lùi về 104,76 điểm
-Nội dung: Sáng 5/12, Vietcombank bán USD 26.280 đồng, VietinBank 26.270 đồng, Agribank 26.350 đồng; tỷ giá trung tâm 25.700 đồng/USD.
-- DXY giảm 0,27% còn 104,76 điểm
----
-Ngày: 05/12/2026
-Tiêu đề: HOSE · Cổ phiếu HNX chuyển sang HOSE từ 28/12
-Nội dung: Dự kiến từ 28/12/2026, toàn bộ cổ phiếu HNX chuyển sang niêm yết và giao dịch tại HOSE, chia thành Bảng Chính và Bảng Tiêu chuẩn.
-- Tiêu chí Bảng Chính: vốn tối thiểu 1.000 tỷ đồng, free float tối thiểu 50%, FOL tối thiểu 50%
----
-Ngày: 05/12/2026
-Tiêu đề: HOSE · 382/411 doanh nghiệp niêm yết có lãi 9 tháng
-Nội dung: Chín tháng 2026, 382 trên 411 doanh nghiệp niêm yết trên HOSE có lãi, tổng lợi nhuận 623,7 nghìn tỷ đồng.
-- ROE bình quân 13,8%, cùng kỳ 9,9%
----
-Ngày: 05/12/2026
-Tiêu đề: Thị trường · Vốn hóa vượt 8 triệu tỷ đồng
-Nội dung: Tính đến 30/11/2026, vốn hóa toàn thị trường hơn 8 triệu tỷ đồng, tăng 37% so với đầu năm.
-- Giá trị giao dịch bình quân gần 22.000 tỷ đồng/phiên, giảm 17% so với 2025
----
-Ngày: 05/12/2026
-Tiêu đề: Dragon Capital · 2026 là năm "nấc cụt" của chứng khoán
-Nội dung: Chủ tịch Dragon Capital nhận định 2026 là một năm "nấc cụt" của chứng khoán Việt Nam, với khoảng 1,5 tỷ USD vốn ngoại rút ròng trong năm.
-- Dự báo lợi nhuận doanh nghiệp niêm yết 2027 tăng khoảng 10,4%
----
-Ngày: 05/12/2026
-Tiêu đề: VCG · Mua 53,1 triệu cổ phiếu GDT
-Nội dung: Vinaconex mua hơn 53,1 triệu cổ phiếu GDT trong đợt chào bán riêng lẻ, giá 10.000 đồng/cổ phiếu.
-Mã: VCG, GDT
----
-Ngày: 05/12/2026
-Tiêu đề: VND · Họp ĐHĐCĐ bất thường ngày 15/1/2027
-Nội dung: VNDirect tổ chức ĐHĐCĐ bất thường theo hình thức trực tuyến lúc 14h00 ngày 15/1/2027.
-Mã: VND
----
-Ngày: 05/12/2026
-Tiêu đề: TRA · Cổ tức tiền mặt 11,8%
-Nội dung: Traphaco giao dịch không hưởng quyền ngày 14/12, chốt danh sách 15/12, tổng tỷ lệ cổ tức tiền mặt 11,8%.
-- Thanh toán từ 25/12/2026
-Mã: TRA
----
-Ngày: 05/12/2026
-Tiêu đề: BMJ · Cổ đông lớn mua 4,2 triệu cổ phiếu
-Nội dung: Bà Phạm Thị Khánh An mua 4,2 triệu cổ phiếu BMJ ngày 02/12, nâng sở hữu lên hơn 26,01 triệu cổ phiếu (24,78%).
-Mã: BMJ
----
-Ngày: 05/12/2026
-Tiêu đề: YBM · Phó Tổng Giám đốc đăng ký mua 245.000 cổ phiếu
-Nội dung: Ông Phan Thế Tùng đăng ký mua 245.000 cổ phiếu YBM từ 08/12 đến 30/12, dự kiến nâng lên hơn 2,98 triệu cổ phiếu (9,29%).
-Mã: YBM
----
-Ngày: 05/12/2026
-Tiêu đề: TCO · Người phụ trách kế toán nâng sở hữu lên 3,49%
-Nội dung: Ông Phan Thế Quân mua hơn 820.000 cổ phiếu TCO từ 19/11 đến 25/11, nâng sở hữu lên 2 triệu cổ phiếu (3,49%).
-Mã: TCO
----
-Ngày: 05/12/2026
-Tiêu đề: ATS · Thoái vốn CPG, mua 20% Ngọc Kỳ Lân Ninh Thuận
-Nội dung: ATS bán 2,2 triệu cổ phần (11%) tại CTCP Đầu tư quản lý – Bất động sản CPG và mua 2,2 triệu cổ phần (20% vốn) tại CTCP Ngọc Kỳ Lân Ninh Thuận.
-Mã: ATS
 ---
