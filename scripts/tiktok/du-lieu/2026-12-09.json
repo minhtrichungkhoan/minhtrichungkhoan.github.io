@@ -1,0 +1,48 @@
+{
+"ngay": "09/12/2026",
+"thu": "Thứ Tư",
+"vnindex": {
+"diem": "1.671,98",
+"thay_doi": "+29,02 (+1,77%)",
+"ghi_chu": "Ngoại mua ròng 436 tỷ"
+},
+"tam_diem": [
+"VIC, VHM, VCB góp **18,24 điểm**",
+"HOSE 214 mã tăng, chứng khoán **+3,33%**",
+"Khớp lệnh HOSE **10.647 tỷ**"
+],
+"tin": [
+{
+"ma": "VIC",
+"noi_dung": "Góp **10,35 điểm** cho VN-Index"
+},
+{
+"ma": "VHM",
+"noi_dung": "Tăng **5,77%**, khớp 619 tỷ"
+},
+{
+"ma": "VCB",
+"noi_dung": "Tăng 3,46%, góp **2,83 điểm**"
+},
+{
+"ma": "FPT",
+"noi_dung": "Ngoại mua ròng **101,1 tỷ**"
+},
+{
+"ma": "VIX",
+"noi_dung": "Tăng **6,14%**, khớp 532 tỷ"
+},
+{
+"ma": "ORS",
+"noi_dung": "Tăng trần, rót **300 tỷ** vào Nafoods"
+},
+{
+"ma": "MCH",
+"noi_dung": "Giảm 3,07%, lấy đi **1,08 điểm**"
+},
+{
+"ma": "DMX",
+"noi_dung": "GDKHQ cổ tức **2.000đ** 11/12"
+}
+]
+}

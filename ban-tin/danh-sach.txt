@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 09/12/2026
+Ảnh: 2026-12-09.png
+Tiêu đề: VN-Index tăng 29,02 điểm lên 1.671,98; khối ngoại mua ròng 436,5 tỷ
+- VN-Index tăng 29,02 điểm (+1,77%) lên 1.671,98 điểm sau khi xuống thấp nhất 1.632,20 buổi sáng; VIC, VHM, VCB góp 18,24 điểm, MCH và GAS lấy đi 1,98 điểm
+- Khớp lệnh HOSE 10.647 tỷ, xấp xỉ phiên trước; HOSE 214 mã tăng, 113 mã giảm; dịch vụ tài chính +3,33%, du lịch & giải trí +3,05%, bất động sản +2,95%
+- Khối ngoại mua ròng 436,5 tỷ toàn thị trường (HOSE 405,4 tỷ), tập trung VIC (166,9 tỷ) và FPT (101,1 tỷ); bán ròng nhiều nhất HDB (58,9 tỷ)
+---
 Ngày: 08/12/2026
 Ảnh: 2026-12-08.png
 Tiêu đề: VN-Index giảm 14,84 điểm về 1.642,96; khối ngoại bán ròng 1.974,2 tỷ, tập trung MCH

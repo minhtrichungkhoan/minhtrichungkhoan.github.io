@@ -1,0 +1,271 @@
+{
+"ngay": "09/12/2026",
+"thu": "Thứ Tư",
+"tieu_de": "VN-Index tăng **29,02 điểm**, khối ngoại mua ròng 405 tỷ",
+"phu_de": "Đảo chiều từ đáy 1.632,20 buổi sáng; VIC, VHM, VCB góp 18,24 điểm; chứng khoán, bất động sản dẫn dắt",
+"diem_nhan": [
+"VN-Index tăng ++29,02 điểm (+1,77%)++ lên **1.671,98**, sát mức cao nhất phiên 1.672,33, sau khi xuống thấp nhất 1.632,20 buổi sáng; VIC, VHM, VCB góp ++18,24 điểm++, MCH và GAS lấy đi --1,98 điểm--",
+"HOSE ++214 mã tăng++, --113 mã giảm--; 13/19 ngành tăng, dịch vụ tài chính ++3,33%++, du lịch & giải trí ++3,05%++, bất động sản ++2,95%++. Khớp lệnh HOSE **10.647 tỷ**, xấp xỉ phiên trước",
+"Khối ngoại mua ròng ++405,4 tỷ++ trên HOSE sau phiên bán ròng 1.990 tỷ; mua ròng VIC (**+166,9 tỷ**), FPT (**+101,1 tỷ**); bán ròng HDB (--−58,9 tỷ--)"
+],
+"chi_so": [
+[
+"VN-Index",
+"1.671,98",
+"+29,02 (+1,77%)",
+"10.647 tỷ"
+],
+[
+"HNX-Index",
+"227,30",
+"+3,91 (+1,75%)",
+"674 tỷ"
+],
+[
+"UPCoM-Index",
+"119,33",
+"-0,12 (-0,10%)",
+"216 tỷ"
+]
+],
+"chi_so_cot4": "GT KHỚP LỆNH",
+"chi_so_ghi_chu": "KL khớp HOSE **521,3 triệu cp**, bằng 112% TB20; phiên trước khớp 10.720 tỷ. P/E VN-Index **10,36 lần** (8/12)",
+"do_rong": {
+"san": "HOSE",
+"tang": 214,
+"dung": 51,
+"giam": 113,
+"ghi_chu": "HNX 76 tăng · 56 đứng · 48 giảm; UPCoM 113 tăng · 78 đứng · 92 giảm"
+},
+"dong_tien": [
+"**Sáng:** khớp lệnh HOSE 5.094 tỷ, cao hơn sáng phiên trước 4%; chỉ số tạm dừng 1.639,52",
+"**Chiều:** thêm 5.553 tỷ (ATC 591 tỷ), chỉ số tăng liên tục từ 13h, vượt 1.670 lúc 14h15 và đóng cửa 1.671,98",
+"**Cả ngày:** KL khớp HOSE bằng 112% trung bình 20 phiên"
+],
+"khoi_ngoai": {
+"tom_tat": "HOSE: mua **2.078,3 tỷ**, bán **1.673,0 tỷ**, mua ròng ++405,4 tỷ++. Toàn thị trường mua ròng ++436,5 tỷ++ (HNX +30,1 tỷ, UPCoM +1,0 tỷ). 13/20 phiên gần nhất bán ròng, tổng −14.221 tỷ.",
+"mua": [
+[
+"VIC",
+"+166,9 tỷ"
+],
+[
+"FPT",
+"+101,1 tỷ"
+],
+[
+"VHM",
+"+43,2 tỷ"
+],
+[
+"VPB",
+"+38,7 tỷ"
+],
+[
+"MBB",
+"+32,6 tỷ"
+]
+],
+"ban": [
+[
+"HDB",
+"-58,9 tỷ"
+],
+[
+"CTG",
+"-40,0 tỷ"
+],
+[
+"BSR",
+"-34,8 tỷ"
+],
+[
+"BID",
+"-25,2 tỷ"
+],
+[
+"E1VFVN30",
+"-24,9 tỷ"
+]
+]
+},
+"nganh": {
+"manh": [
+[
+"Dịch vụ tài chính",
+"+3,33%"
+],
+[
+"Du lịch & Giải trí",
+"+3,05%"
+],
+[
+"Bất động sản",
+"+2,95%"
+]
+],
+"yeu": [
+[
+"Công nghệ",
+"-1,23%"
+],
+[
+"Dầu khí",
+"-1,22%"
+],
+[
+"Dịch vụ tiện ích",
+"-0,83%"
+]
+]
+},
+"co_phieu": [
+[
+"KÉO",
+"++VIC +10,35++ · ++VHM +5,06++ · ++VCB +2,83++ · ++VPL +1,73++ điểm · BSI, KLB, ORS, CTS, HDG ++tăng trần++, VIX ++6,14%++, GEX ++5,00%++"
+],
+[
+"GHÌ",
+"--MCH −1,08-- · --GAS −0,90-- · --BSR −0,41-- · --HDB −0,27-- điểm · HSL --−6,78%--, CTF --−4,71%--, CMG --−3,47%--, MCH --−3,07%--, GAS --−2,47%--"
+]
+],
+"su_kien": [
+[
+"VIC",
+"Tăng 2,73%, góp **10,35 điểm**, ngoại mua ròng 166,9 tỷ"
+],
+[
+"VHM",
+"Tăng 5,77%, khớp **619 tỷ** cao nhất sàn"
+],
+[
+"LỊCH",
+"Rạng sáng 10/12 kết quả họp Fed; 11/12 GDKHQ DMX 2.000đ; 17/12 đáo hạn **VN30F1M**; 18/12 MSR chốt quyền tạm ứng cổ tức 2.750đ"
+],
+[
+"DOANH NGHIỆP",
+"DMX cân nhắc IPO EraBlue tại Indonesia; ORS đầu tư gần **300 tỷ** vào Nafoods; PDR thoái toàn bộ vốn tại Đồng Nai Riverside; CII hướng tới 20,1% vốn PC1"
+]
+],
+"carousel": {
+"tieu_de": "Điều gì giúp VN-Index **tăng gần 30 điểm** từ đáy phiên?",
+"mo_ta": "VIC, VHM, VCB góp **18,24 điểm**; khối ngoại quay lại mua ròng **405 tỷ**",
+"gt_ghi_chu": "Khớp lệnh HOSE, xấp xỉ phiên trước",
+"kn_rong": "+405,4 tỷ",
+"kn_ghi_chu": "Mua 2.078,3 · Bán 1.673,0 tỷ",
+"keo": [
+[
+"VIC",
+"+10,35"
+],
+[
+"VHM",
+"+5,06"
+],
+[
+"VCB",
+"+2,83"
+],
+[
+"VPL",
+"+1,73"
+]
+],
+"de": [
+[
+"MCH",
+"-1,08"
+],
+[
+"GAS",
+"-0,90"
+],
+[
+"BSR",
+"-0,41"
+],
+[
+"HDB",
+"-0,27"
+]
+],
+"tang": [
+[
+"BSI",
+"+6,85%"
+],
+[
+"KLB",
+"+6,80%"
+],
+[
+"ORS",
+"+6,77%"
+],
+[
+"CTS",
+"+6,77%"
+],
+[
+"HDG",
+"+6,75%"
+],
+[
+"ABS",
+"+6,72%"
+]
+],
+"giam": [
+[
+"HSL",
+"-6,78%"
+],
+[
+"CTF",
+"-4,71%"
+],
+[
+"HID",
+"-4,07%"
+],
+[
+"BFC",
+"-3,64%"
+],
+[
+"CMG",
+"-3,47%"
+],
+[
+"TVS",
+"-3,42%"
+]
+],
+"su_kien": [
+[
+"VIC",
+"Góp **10,35 điểm**, ngoại mua 166,9 tỷ"
+],
+[
+"VHM",
+"Tăng **5,77%**, khớp 619 tỷ"
+],
+[
+"FPT",
+"Ngoại mua ròng **101,1 tỷ**"
+],
+[
+"VIX",
+"Tăng **6,14%**, khớp 532 tỷ"
+],
+[
+"ORS",
+"Tăng trần, đầu tư **300 tỷ** vào Nafoods"
+],
+[
+"DMX",
+"GDKHQ cổ tức **2.000đ** ngày 11/12"
+]
+]
+}
+}
