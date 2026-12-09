@@ -49,18 +49,19 @@ h1{font-size:22px;margin:0 0 4px;line-height:1.2}
  linear-gradient(to right,transparent calc(33.33% - 1px),rgba(255,255,255,.35) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,255,255,.35) 66.66%,transparent calc(66.66% + 1px)),
  linear-gradient(to bottom,transparent calc(33.33% - 1px),rgba(255,255,255,.35) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,255,255,.35) 66.66%,transparent calc(66.66% + 1px))}
 .grid.show{display:block}
-.prompt{--ln:34%;position:absolute;left:0;right:0;top:0;height:42%;overflow:hidden;background:rgba(10,14,28,.6);padding:0 6%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.prompt{--ln:34%;position:absolute;left:0;right:0;top:0;height:42%;overflow:hidden;background:rgba(10,14,28,.6);padding:0 36px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .prompt.drag{cursor:grabbing}
 .prompt.hide{display:none}
 .prompt .txt{white-space:pre-wrap;font-weight:600;line-height:1.35;text-align:center;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
-.nudge{position:absolute;left:6px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:rgba(10,14,28,.7);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;line-height:1;touch-action:manipulation}
-.nudge.up{top:calc(var(--ln) - 46px)}.nudge.dn{top:calc(var(--ln) + 6px)}
+.lh::before,.nudge::before{content:"";position:absolute;inset:-7px}
+.nudge{position:absolute;left:3px;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;background:rgba(10,14,28,.6);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:11px;line-height:1;touch-action:manipulation}
+.nudge.up{top:calc(var(--ln) - 34px)}.nudge.dn{top:calc(var(--ln) + 8px)}
 .prompt.hide .nudge{display:none}
 .dtip{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12px;color:#fff;background:rgba(0,0,0,.8);padding:3px 10px;border-radius:999px;white-space:nowrap;opacity:0;z-index:2;transition:opacity .3s;pointer-events:none}
 .dtip.show{opacity:1}
 .prompt.mt .txt{transform-origin:center}
 .prompt::after{content:"";position:absolute;left:0;right:0;top:var(--ln);border-top:2px solid rgba(34,211,238,.85)}
-.lh{position:absolute;right:6px;top:var(--ln);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(34,211,238,.9);color:#0B1220;display:grid;place-items:center;font-weight:800;font-size:18px;pointer-events:auto;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.lh{position:absolute;right:3px;top:var(--ln);transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(34,211,238,.8);color:#0B1220;display:grid;place-items:center;font-weight:800;font-size:13px;pointer-events:auto;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .prompt.hide .lh{display:none}
 .badge{position:absolute;top:10px;right:10px;background:var(--rec);color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px;display:none;white-space:nowrap}
 .badge.show{display:block}.badge.pause{background:#F59E0B}
