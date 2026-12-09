@@ -163,16 +163,15 @@
   },
   {
    "ten": "Thủy sản",
-   "gt": 11.46,
-   "tg": 11.0,
+   "gt": 11.48,
+   "tg": 11.1,
    "ma": [
     "VHC",
     "ANV",
     "FMC",
     "IDI",
     "MPC"
-   ],
-   "nguon": "Bộ Nông nghiệp và Môi trường"
+   ]
   },
   {
    "ten": "Sắt thép",
@@ -186,11 +185,9 @@
   },
   {
    "ten": "Cà phê",
-   "gt": 7.54,
-   "tg": -5.4,
-   "ma": [],
-   "gc": "Khối lượng tăng 18,3% nhưng giá bình quân giảm 20,1%",
-   "nguon": "Bộ Nông nghiệp và Môi trường"
+   "gt": 7.5,
+   "tg": -5.3,
+   "ma": []
   },
   {
    "ten": "Hóa chất",
@@ -203,13 +200,11 @@
   },
   {
    "ten": "Gạo",
-   "gt": 3.68,
-   "tg": -4.6,
+   "gt": 3.6,
+   "tg": -4.2,
    "ma": [
     "LTG"
-   ],
-   "gc": "Khối lượng 7,6 triệu tấn, tăng 0,4%; giá giảm 4,9%",
-   "nguon": "Bộ Nông nghiệp và Môi trường"
+   ]
   }
  ],
  "mat_hang_nk": [
@@ -239,13 +234,6 @@
    "tg": 25.9
   }
  ],
- "nong_lam_thuy_san": {
-  "xk": 70.1,
-  "tg": 9.5,
-  "nk": 48.93,
-  "tg_nk": 10.1,
-  "nguon": "Bộ Nông nghiệp và Môi trường"
- },
  "thi_truong": {
   "xk_lon_nhat": {
    "ten": "Hoa Kỳ",
@@ -299,9 +287,6 @@
   "tg_nk_fdi": 45.9
  },
  "muc_tieu": {
-  "tg_xk": "15–16%",
-  "xk_can": "khoảng 546–550 tỷ USD",
-  "nguon": "Nghị quyết 01/NQ-CP ngày 8/1/2026 của Chính phủ",
   "can_can_cung_ky": 20.63
  },
  "hai_quan": [
@@ -326,7 +311,7 @@
    "khi": "Đầu tháng 1/2027 (các tháng trong năm thường công bố ngày 3–6 tháng sau)"
   }
  ],
- "nguon_chi_tiet": "Mặt hàng, thị trường, khu vực: Cục Thống kê, báo cáo 11 tháng 2026 (công bố 3/12/2026); riêng thủy sản, cà phê, gạo, nông lâm thủy sản theo Bộ Nông nghiệp và Môi trường. Kỳ nửa tháng: Cục Hải quan, số sơ bộ. Mã cổ phiếu gắn kèm chỉ để tra cứu nhanh, không phải khuyến nghị.",
+ "nguon_chi_tiet": "Mặt hàng, thị trường, khu vực: Cục Thống kê, báo cáo 11 tháng 2026 (công bố 3/12/2026). Kỳ nửa tháng: Cục Hải quan, số sơ bộ. Mã cổ phiếu gắn kèm chỉ để tra cứu nhanh, không phải khuyến nghị.",
  "fdi": {
   "ky": "11 tháng 2026 (đến 30/11/2026)",
   "tong_dk": 58.11,
@@ -451,30 +436,7 @@
     "tt": 1.5
    }
   ],
-  "doi_tac_gc": "83 quốc gia, vùng lãnh thổ có dự án cấp mới. Tính cả 3 hình thức: Singapore 13,94 tỷ USD (24%), Hàn Quốc 10,65 tỷ USD (18,3%).",
-  "dia_phuong": [
-   {
-    "ten": "TP. Hồ Chí Minh",
-    "gt": 20.52,
-    "tt": 35.3
-   },
-   {
-    "ten": "Thái Nguyên",
-    "gt": 8.24
-   },
-   {
-    "ten": "Bắc Ninh",
-    "gt": 4.8
-   },
-   {
-    "ten": "Hà Nội",
-    "gt": 4.59
-   },
-   {
-    "ten": "Hải Phòng",
-    "gt": 4.38
-   }
-  ],
+  "doi_tac_gc": "83 quốc gia, vùng lãnh thổ có dự án cấp mới.",
   "ra_nuoc_ngoai": {
    "tong": 3.46,
    "lan_tong": 3.1,
@@ -514,6 +476,6 @@
    ],
    "nganh": "Chuyên môn, khoa học công nghệ 689,0 triệu USD (19,9%); vận tải kho bãi 682,4 triệu USD (19,7%); điện, khí đốt 585,8 triệu USD (17,0%)."
   },
-  "nguon": "Cục Thống kê (Bộ Tài chính), báo cáo kinh tế – xã hội tháng 11 và 11 tháng 2026, công bố 3/12/2026; địa phương và đối tác tính cả 3 hình thức theo báo cáo của Bộ Tài chính. Cùng kỳ 2025: tổng đăng ký 33,69 tỷ USD, thực hiện 23,6 tỷ USD (Cục Thống kê, công bố 6/12/2025)."
+  "nguon": "Cục Thống kê (Bộ Tài chính), báo cáo kinh tế – xã hội tháng 11 và 11 tháng 2026, công bố 3/12/2026. Cùng kỳ 2025: tổng đăng ký 33,69 tỷ USD, thực hiện 23,6 tỷ USD (Cục Thống kê, công bố 6/12/2025)."
  }
 }
