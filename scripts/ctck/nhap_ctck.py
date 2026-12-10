@@ -14,7 +14,7 @@ import openpyxl
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'ctck')
 # chữ in hoa 3 ký tự hay gặp trong báo cáo nhưng không phải mã cổ phiếu (hoặc trùng mã nhưng mang nghĩa khác)
-STOP = set('ADP CPI CVD DXY EIA ETF FDI GDP GSO HCM HSC HSX IIP KCN LDR LNG MFN MUA OMO PCE PMI PPA PPI PPP RBI SBV TEU USD VAT VND YTD III FOL MSC CMA BHX WCM IEA FED ECB BOJ NIM TOI EPS ROE ROA CIR CAR NPL LNH TPB_'.split())
+STOP = set('ADP CPI CVD DXY EIA ETF FDI GDP GSO HCM HSC HSX IIP KCN LDR LNG MFN MUA OMO PCE PMI PPA PPI PPP RBI SBV TEU USD VAT VND YTD III FOL MSC CMA BHX WCM IEA FED ECB BOJ NIM TOI EPS ROE ROA CIR CAR NPL LNH HNX IPO BOT HRC FY3 LLR XNK ETC ASP ICT CCP'.split())
 CTCK_NAME = {'YUANTA': 'Yuanta', 'VDSC': 'VDS', 'BVSC': 'BVS'}
 TICK = re.compile(r'(?<![A-Za-z0-9À-ỹ])([A-Z][A-Z0-9]{2})(?![A-Za-z0-9À-ỹ])')
 
