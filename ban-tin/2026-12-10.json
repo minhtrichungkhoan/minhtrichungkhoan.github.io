@@ -1,0 +1,277 @@
+{
+"ngay": "10/12/2026",
+"thu": "Thứ Năm",
+"tieu_de": "VN-Index **đi ngang** ở 1.672,03, thanh khoản giảm 34%",
+"phu_de": "Hồi từ đáy 1.661,79 đầu phiên chiều; VIC góp 3,99 điểm, VCB, BID ghì; công nghệ, dầu khí tăng; khối ngoại bán ròng 60 tỷ",
+"diem_nhan": [
+"VN-Index tăng ++0,05 điểm++ lên **1.672,03**, sau khi xuống thấp nhất 1.661,79 đầu phiên chiều; VIC góp ++3,99 điểm++, VCB, BID, MCH lấy đi --2,40 điểm--",
+"HOSE ++147 mã tăng++, --161 mã giảm--; 9/19 ngành tăng, công nghệ ++1,66%++, dầu khí ++1,49%++; dịch vụ tài chính --−1,24%--. Khớp lệnh HOSE **7.005 tỷ**, thấp hơn phiên trước --34%--",
+"Khối ngoại bán ròng --60,0 tỷ-- trên HOSE; bán ròng VHM (--−61,7 tỷ--), VPL (--−48,6 tỷ--); mua ròng FPT (**+81,3 tỷ**), HPG (**+53,6 tỷ**)"
+],
+"chi_so": [
+[
+"VN-Index",
+"1.672,03",
+"+0,05 (+0,00%)",
+"7.005 tỷ"
+],
+[
+"HNX-Index",
+"227,64",
+"+0,34 (+0,15%)",
+"421 tỷ"
+],
+[
+"UPCoM-Index",
+"119,18",
+"-0,15 (-0,13%)",
+"150 tỷ"
+]
+],
+"chi_so_cot4": "GT KHỚP LỆNH",
+"chi_so_ghi_chu": "KL khớp HOSE **341,4 triệu cp**, bằng 75% TB20; phiên trước khớp 10.647 tỷ. P/E VN-Index **10,54 lần** (9/12)",
+"do_rong": {
+"san": "HOSE",
+"tang": 147,
+"dung": 60,
+"giam": 161,
+"ghi_chu": "HNX 53 tăng · 62 đứng · 56 giảm; UPCoM 128 tăng · 77 đứng · 77 giảm"
+},
+"dong_tien": [
+"**Sáng:** khớp lệnh HOSE 2.932 tỷ, thấp hơn sáng phiên trước 42%; chỉ số tạm dừng 1.664,24",
+"**Chiều:** thêm 4.073 tỷ (ATC 608 tỷ), chỉ số chạm 1.661,79 rồi hồi dần, đóng cửa 1.672,03",
+"**Cả ngày:** KL khớp HOSE bằng 75% trung bình 20 phiên"
+],
+"khoi_ngoai": {
+"tom_tat": "HOSE: mua **1.265,5 tỷ**, bán **1.325,5 tỷ**, bán ròng --60,0 tỷ--. Toàn thị trường bán ròng --31,6 tỷ-- (HNX +28,9 tỷ, UPCoM −0,5 tỷ). 14/20 phiên gần nhất bán ròng, tổng −14.354 tỷ.",
+"mua": [
+[
+"FPT",
+"+81,3 tỷ"
+],
+[
+"HPG",
+"+53,6 tỷ"
+],
+[
+"SHB",
+"+44,7 tỷ"
+],
+[
+"MSN",
+"+34,1 tỷ"
+],
+[
+"TCB",
+"+30,2 tỷ"
+]
+],
+"ban": [
+[
+"VHM",
+"-61,7 tỷ"
+],
+[
+"VPL",
+"-48,6 tỷ"
+],
+[
+"BSR",
+"-39,7 tỷ"
+],
+[
+"VCB",
+"-34,8 tỷ"
+],
+[
+"GEX",
+"-25,1 tỷ"
+]
+]
+},
+"nganh": {
+"manh": [
+[
+"Công nghệ",
+"+1,66%"
+],
+[
+"Dầu khí",
+"+1,49%"
+],
+[
+"Viễn thông",
+"+1,40%"
+]
+],
+"yeu": [
+[
+"Truyền thông",
+"-1,96%"
+],
+[
+"Dịch vụ tài chính",
+"-1,24%"
+],
+[
+"Y tế",
+"-1,10%"
+]
+]
+},
+"co_phieu": [
+[
+"KÉO",
+"++VIC +3,99++ · ++VPL +0,44++ · ++BSR +0,41++ · ++FPT +0,35++ điểm · CMG ++6,94%++, PAN ++6,82%++, HSG ++6,70%++, ELC ++6,67%++"
+],
+[
+"GHÌ",
+"--VCB −1,20-- · --BID −0,66-- · --MCH −0,54-- · --CTG −0,32-- điểm · VPI --−3,71%--, VCK --−2,33%--, GEX --−2,12%--, VIX --−2,07%--"
+]
+],
+"su_kien": [
+[
+"FPT",
+"Tăng 1,90%, khớp **473 tỷ** cao nhất sàn, ngoại mua ròng 81,3 tỷ"
+],
+[
+"VIC",
+"Tăng 1,02%, góp **3,99 điểm**"
+],
+[
+"LỊCH",
+"11/12 GDKHQ DMX 2.000đ; 17/12 đáo hạn **VN30F1M**; 18/12 MSR chốt tạm ứng cổ tức 2.750đ; 30/12 NTP chốt cổ tức 50%"
+],
+[
+"DOANH NGHIỆP",
+"FPT Telecom International làm đại lý ủy quyền Starlink; ACV kiện Bamboo Airways đòi gần **2.936 tỷ**; Fed tăng lãi suất lên 4–4,25%"
+]
+],
+"mau_nen": [
+[
+"HDB",
+"++Bullish Engulfing++ tại vùng đáy 60 phiên, đường MA200 · KL **1,8 lần** TB20 · chờ phiên sau xác nhận"
+]
+],
+"carousel": {
+"tieu_de": "VN-Index **đứng yên** dù có lúc mất hơn 10 điểm, vì sao?",
+"mo_ta": "VIC góp **3,99 điểm**, kéo chỉ số từ 1.661,79 về **1.672,03**",
+"gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 34%",
+"kn_rong": "-60,0 tỷ",
+"kn_ghi_chu": "Mua 1.265,5 · Bán 1.325,5 tỷ",
+"keo": [
+[
+"VIC",
+"+3,99"
+],
+[
+"VPL",
+"+0,44"
+],
+[
+"BSR",
+"+0,41"
+],
+[
+"FPT",
+"+0,35"
+]
+],
+"de": [
+[
+"VCB",
+"-1,20"
+],
+[
+"BID",
+"-0,66"
+],
+[
+"MCH",
+"-0,54"
+],
+[
+"CTG",
+"-0,32"
+]
+],
+"tang": [
+[
+"CMG",
+"+6,94%"
+],
+[
+"HSL",
+"+6,91%"
+],
+[
+"PAN",
+"+6,82%"
+],
+[
+"HSG",
+"+6,70%"
+],
+[
+"ELC",
+"+6,67%"
+],
+[
+"VVS",
+"+6,07%"
+]
+],
+"giam": [
+[
+"VPI",
+"-3,71%"
+],
+[
+"DLG",
+"-2,96%"
+],
+[
+"LPS",
+"-2,54%"
+],
+[
+"EVG",
+"-2,40%"
+],
+[
+"VCK",
+"-2,33%"
+],
+[
+"GEX",
+"-2,12%"
+]
+],
+"su_kien": [
+[
+"FPT",
+"Khớp **473 tỷ**, ngoại mua 81,3 tỷ"
+],
+[
+"VIC",
+"Góp **3,99 điểm** cho VN-Index"
+],
+[
+"VHM",
+"Ngoại bán ròng **61,7 tỷ**"
+],
+[
+"HSG",
+"Tăng **6,70%**, khớp 70 tỷ"
+],
+[
+"ACV",
+"Kiện Bamboo đòi **2.936 tỷ**"
+],
+[
+"DMX",
+"GDKHQ cổ tức **2.000đ** ngày 11/12"
+]
+]
+}
+}

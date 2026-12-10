@@ -1,0 +1,52 @@
+{
+"ngay": "10/12/2026",
+"thu": "Thứ Năm",
+"vnindex": {
+"diem": "1.672,03",
+"thay_doi": "+0,05 (+0,00%)",
+"ghi_chu": "Ngoại bán ròng 31,6 tỷ"
+},
+"tam_diem": [
+"VIC góp **3,99 điểm** giữ chỉ số",
+"Công nghệ **+1,66%**, dầu khí +1,49%",
+"Khớp lệnh HOSE **7.005 tỷ**"
+],
+"tin": [
+{
+"ma": "FPT",
+"noi_dung": "Khớp **473 tỷ**, ngoại mua 81,3 tỷ"
+},
+{
+"ma": "VIC",
+"noi_dung": "Tăng 1,02%, góp **3,99 điểm**"
+},
+{
+"ma": "VCB",
+"noi_dung": "Giảm 1,42%, lấy đi **1,20 điểm**"
+},
+{
+"ma": "VHM",
+"noi_dung": "Ngoại bán ròng **61,7 tỷ**"
+},
+{
+"ma": "HSG",
+"noi_dung": "Tăng **6,70%**, khớp 70 tỷ"
+},
+{
+"ma": "VPI",
+"noi_dung": "Giảm **3,71%**, khớp 159 tỷ"
+},
+{
+"ma": "ACV",
+"noi_dung": "Kiện Bamboo đòi **2.936 tỷ**"
+},
+{
+"ma": "NTP",
+"noi_dung": "Cổ tức tiền mặt **50%**"
+},
+{
+"ma": "DMX",
+"noi_dung": "GDKHQ cổ tức **2.000đ** 11/12"
+}
+]
+}

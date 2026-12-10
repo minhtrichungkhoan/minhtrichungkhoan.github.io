@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 10/12/2026
+Ảnh: 2026-12-10.png
+Tiêu đề: VN-Index đi ngang ở 1.672,03, thanh khoản giảm 34%; khối ngoại bán ròng 31,6 tỷ
+- VN-Index tăng 0,05 điểm lên 1.672,03 sau khi xuống 1.661,79 đầu phiên chiều; VIC góp 3,99 điểm, VCB, BID, MCH lấy đi 2,40 điểm
+- Khớp lệnh HOSE 7.005 tỷ, thấp hơn phiên trước 34%; HOSE 147 mã tăng, 161 mã giảm; công nghệ +1,66%, dầu khí +1,49%, dịch vụ tài chính −1,24%
+- Khối ngoại bán ròng 31,6 tỷ toàn thị trường (HOSE 60,0 tỷ), bán nhiều VHM (61,7 tỷ), VPL (48,6 tỷ); mua ròng FPT (81,3 tỷ), HPG (53,6 tỷ)
+---
 Ngày: 09/12/2026
 Ảnh: 2026-12-09.png
 Tiêu đề: VN-Index tăng 29,02 điểm lên 1.671,98; khối ngoại mua ròng 436,5 tỷ
