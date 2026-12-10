@@ -11,6 +11,100 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 
+Ngày: 10/12/2026
+Tiêu đề: Quốc tế · Fed tăng lãi suất lên 4–4,25%
+Nội dung: Fed tăng lãi suất điều hành thêm 0,25 điểm phần trăm lên vùng 4–4,25%; dự báo trung vị cho thấy có thể tăng thêm 0,5 điểm phần trăm trong năm 2027.
+- S&P 500 +0,01% lên 7.258, Nasdaq +0,16% lên 24.063, Dow Jones −4 điểm còn 50.735
+- Lợi suất trái phiếu Mỹ 10 năm về mức thấp nhất hơn một tuần
+---
+Ngày: 10/12/2026
+Tiêu đề: Thị trường · VN-Index tăng 29,02 điểm lên 1.671,98
+Nội dung: Phiên 09/12, VN-Index tăng 29,02 điểm (+1,77%) lên 1.671,98; HNX-Index +1,75%, UPCoM-Index −0,10%.
+- Khớp lệnh HOSE 10.647 tỷ đồng, bằng 112% trung bình 20 phiên
+- Độ rộng HOSE: 214 mã tăng, 113 mã giảm
+- VIC đóng góp 10,35 điểm, VHM 5,06 điểm
+Mã: VIC, VHM, VCB
+---
+Ngày: 10/12/2026
+Tiêu đề: Khối ngoại · Mua ròng 436,5 tỷ đồng phiên 09/12
+Nội dung: Khối ngoại mua ròng 436,5 tỷ đồng toàn thị trường, trong đó HOSE 405,4 tỷ đồng.
+- Mua ròng VIC 166,9 tỷ, FPT 101,1 tỷ, VHM 43,2 tỷ
+- Bán ròng HDB 58,9 tỷ, CTG 40,0 tỷ, BSR 34,8 tỷ
+Mã: VIC, FPT, VHM, HDB
+---
+Ngày: 10/12/2026
+Tiêu đề: Chứng khoán · BSI, CTS, ORS tăng trần, VIX +6,14%
+Nội dung: Dịch vụ tài chính tăng 3,33%, mạnh nhất phiên 09/12; BSI, KLB, ORS, CTS, HDG tăng trần.
+- VIX +6,14% (khớp 532 tỷ), VHM +5,77%, GEX +5,00%
+- SHS +5,93% trên HNX, PCB +9,73% trên UPCoM
+Mã: BSI, CTS, ORS, VIX, SHS
+---
+Ngày: 10/12/2026
+Tiêu đề: VIB · Thỏa thuận hơn 101 triệu cổ phiếu
+Nội dung: Phiên 09/12, VIB có hơn 101 triệu cổ phiếu giao dịch thỏa thuận, tổng giá trị khoảng 1.315 tỷ đồng.
+- KLB tăng trần 5 phiên liên tiếp
+Mã: VIB, KLB
+---
+Ngày: 10/12/2026
+Tiêu đề: ACV · Kiện Bamboo Airways đòi gần 2.936 tỷ đồng
+Nội dung: ACV đề nghị tòa buộc Bamboo Airways thanh toán công nợ và lãi chậm trả tạm tính hơn 2.936 tỷ đồng.
+Mã: ACV
+---
+Ngày: 10/12/2026
+Tiêu đề: NTP · Cổ tức tiền mặt 50%, chi khoảng 1.025 tỷ đồng
+Nội dung: Nhựa Tiền Phong tạm ứng cổ tức đợt 1/2026 tỷ lệ 50%, ngày đăng ký cuối 30/12, thanh toán 26/1/2027.
+- Tổng chi khoảng 1.025 tỷ đồng cho hơn 205 triệu cổ phiếu
+Mã: NTP
+---
+Ngày: 10/12/2026
+Tiêu đề: HHV · Chào bán tối đa 37,45 triệu cổ phiếu
+Nội dung: Đèo Cả dự kiến chào bán tối đa hơn 37,45 triệu cổ phiếu giá 10.000 đồng, giảm 20 triệu cổ phiếu so với kế hoạch trước.
+Mã: HHV
+---
+Ngày: 10/12/2026
+Tiêu đề: FPT · Làm đại lý ủy quyền Starlink
+Nội dung: FPT Telecom International trở thành đại lý ủy quyền của Starlink tại Việt Nam.
+Mã: FPT, FOX
+---
+Ngày: 10/12/2026
+Tiêu đề: TCI · Huy động 578 tỷ đồng, chủ yếu cho vay margin
+Nội dung: Chứng khoán Thành Công sắp huy động 578 tỷ đồng, phần lớn dùng cho hoạt động cho vay ký quỹ.
+Mã: TCI
+---
+Ngày: 10/12/2026
+Tiêu đề: QNS · Tổng Giám đốc đăng ký mua 1 triệu cổ phiếu
+Nội dung: Tổng Giám đốc QNS tiếp tục đăng ký mua thêm 1 triệu cổ phiếu, ước chi gần 50 tỷ đồng.
+Mã: QNS
+---
+Ngày: 10/12/2026
+Tiêu đề: BCM · Nắm 30% công ty phát triển KCN gần 1.000 ha
+Nội dung: Becamex IDC sở hữu 30% vốn tại công ty phát triển khu công nghiệp gần 1.000 ha ở Khánh Hòa.
+Mã: BCM
+---
+Ngày: 10/12/2026
+Tiêu đề: TTF · Hủy ĐHĐCĐ bất thường ngày 21/12
+Nội dung: Gỗ Trường Thành hủy đại hội bất thường dự kiến ngày 21/12 để nghiên cứu thêm giải pháp ổn định hoạt động.
+Mã: TTF
+---
+Ngày: 10/12/2026
+Tiêu đề: Doanh nghiệp · Chi phí lãi vay 9 tháng hơn 115.000 tỷ đồng
+Nội dung: Chi phí lãi vay của 833 doanh nghiệp phi tài chính niêm yết tăng 30% trong 9 tháng 2026, lên hơn 115.000 tỷ đồng.
+---
+Ngày: 10/12/2026
+Tiêu đề: Ngân hàng · Tiền gửi thanh toán cá nhân giảm 44.000 tỷ
+Nội dung: Cuối quý III/2026, tiền gửi thanh toán của cá nhân đạt hơn 1,176 triệu tỷ đồng, giảm khoảng 44.000 tỷ đồng so với cuối quý II.
+---
+Ngày: 10/12/2026
+Tiêu đề: Bất động sản · Gần 66% dự án tại TP.HCM giảm giá
+Nội dung: Khảo sát 907 dự án cho thấy khoảng 2/3 dự án ở TP.HCM và Bình Dương (cũ) hạ giá rao bán trong 9 tháng.
+- TP.HCM còn 85 dự án với khoảng 69.000 căn hộ chưa được cấp sổ hồng
+---
+Ngày: 10/12/2026
+Tiêu đề: Hàng hóa · Vàng vượt 3.850 USD/ounce sau quyết định Fed
+Nội dung: Vàng thế giới có lúc vượt 3.850 USD/ounce, tăng hơn 130 USD trong khoảng hai giờ sau quyết định của Fed.
+- Dầu Brent giảm 1,16% còn 89,7 USD/thùng, WTI giảm 0,34% còn 82 USD/thùng
+- Vàng miếng SJC 132,5–136,5 triệu đồng/lượng
+---
 Ngày: 09/12/2026
 Tiêu đề: Thị trường · VN-Index mất 14,84 điểm, thanh khoản tăng 34%
 Nội dung: Phiên 08/12, VN-Index giảm 14,84 điểm (−0,90%) xuống 1.642,96; HNX-Index giảm 1,38%, UPCoM-Index giảm 0,62%.
@@ -256,130 +350,4 @@ Mã: VRG
 Ngày: 07/12/2026
 Tiêu đề: Quốc tế · TSMC đầu tư thêm 100 tỷ USD tại Mỹ
 Nội dung: TSMC công bố khoản đầu tư bổ sung 100 tỷ USD tại Mỹ, nhân dịp khởi công nhà máy thứ 5 tại Phoenix, Arizona.
----
-Ngày: 06/12/2026
-Tiêu đề: VCB · Mizuho, SCIC, FWD mua cổ phiếu riêng lẻ
-Nội dung: Vietcombank dự kiến chào bán riêng lẻ hơn 357,67 triệu cổ phiếu trong tháng 12/2026, thu khoảng 17.800 tỷ đồng (khoảng 680 triệu USD).
-- Mizuho mua hơn 184,7 triệu cổ phiếu (khoảng 9.203 tỷ đồng), nâng sở hữu lên 16,5%
-- SCIC mua hơn 100,37 triệu cổ phiếu (khoảng 5.000 tỷ đồng); FWD Việt Nam gần 63,76 triệu cổ phiếu (khoảng 3.176 tỷ đồng)
-- Sở hữu nước ngoài dự kiến tăng từ 19,64% lên tối đa 24,54%
-Mã: VCB
----
-Ngày: 06/12/2026
-Tiêu đề: Nhận định · VN-Index thử thách vùng 1.690–1.700 tuần tới
-Nội dung: Pinetree dự báo VN-Index dao động trong vùng 1.600–1.700 điểm tuần 7–11/12, kháng cự 1.690–1.700 điểm.
-- SHS: đáy ngắn hạn quanh 1.630 điểm, kháng cự mạnh 1.700 điểm
-- VCSC: nếu vượt 1.660 điểm, chỉ số có thể hướng tới 1.680–1.700
----
-Ngày: 06/12/2026
-Tiêu đề: Định giá · P/E HoSE thấp nhất từ tháng 3/2020
-Nội dung: P/E sàn HoSE cuối tháng 11 khoảng 10,4 lần, thấp nhất từ tháng 3/2020 theo ước tính của Pinetree.
-- Lãi suất liên ngân hàng kỳ hạn 12 tháng 7,85% (NHNN công bố 2/12)
-- Giá trị khớp lệnh bình quân tuần qua khoảng 9.000 tỷ đồng/phiên, giảm 14%
----
-Ngày: 06/12/2026
-Tiêu đề: Ngân hàng · SGB tăng 31,49% trong tuần
-Nội dung: Saigonbank (SGB) tăng 31,49% trong tuần lên 17.063 đồng; KLB tăng 26,12% lên 15.450 đồng.
-- PCB +23,65%, PGB +16,27%, BAB +8,91%, NVB +8,28%
-- TCB tăng 6,20% lên 21.400 đồng
-Mã: SGB, KLB, PCB, PGB, TCB
----
-Ngày: 06/12/2026
-Tiêu đề: Khối ngoại · Tuần qua mua TCB, bán mạnh HDB
-Nội dung: Tuần 30/11–4/12, khối ngoại mua ròng TCB 345,6 tỷ, FPT 245,7 tỷ, VNM 197,4 tỷ, MBB 156,8 tỷ đồng.
-- Bán ròng HDB 1.176 tỷ, FUEVFVND gần 710 tỷ, VIC hơn 520 tỷ, VHM khoảng 358 tỷ đồng
-Mã: TCB, FPT, VNM, MBB, HDB
----
-Ngày: 06/12/2026
-Tiêu đề: Tự doanh · Tuần qua gom MBB, TCB, MWG
-Nội dung: Tuần 30/11–4/12, tự doanh công ty chứng khoán mua ròng MBB gần 250 tỷ, TCB hơn 245 tỷ, MWG hơn 233 tỷ, CTG gần 181 tỷ đồng.
-- Bán ròng HDB gần 253 tỷ, FPT 156,5 tỷ, GMD 116 tỷ, HPG hơn 100 tỷ đồng
-Mã: MBB, TCB, MWG, CTG
----
-Ngày: 06/12/2026
-Tiêu đề: Thị trường · TCB đóng góp nhiều nhất, VHM lấy đi 6,95 điểm
-Nội dung: Trong tuần 30/11–4/12, TCB đóng góp 2,74 điểm cho VN-Index, VIC 1,60 điểm, VCB 1,03 điểm.
-- VHM lấy đi 6,95 điểm, HVN 0,71 điểm, BSR 0,62 điểm
-Mã: TCB, VIC, VCB, VHM
----
-Ngày: 06/12/2026
-Tiêu đề: CTG · DSC khuyến nghị mua, mục tiêu 44.000 đồng
-Nội dung: Lũy kế 9 tháng 2026, VietinBank đạt lợi nhuận trước thuế 39.557 tỷ đồng (+33,9%).
-- DSC dự báo lợi nhuận trước thuế 2026 đạt 53.023 tỷ đồng (+22%)
-- Giá mục tiêu 44.000 đồng/cổ phiếu
-Mã: CTG
----
-Ngày: 06/12/2026
-Tiêu đề: Ngân hàng · MBS ưu tiên VCB, TCB, VPB
-Nội dung: MBS hạ dự báo tăng trưởng lợi nhuận sau thuế ngành ngân hàng năm 2027 còn 20,5% (trước đó 22%).
-- Định giá ngành thấp hơn khoảng 20% so với trung vị 3–5 năm
-Mã: VCB, TCB, VPB
----
-Ngày: 06/12/2026
-Tiêu đề: HHV · Lãi 9 tháng 602 tỷ đồng, đạt 79% kế hoạch
-Nội dung: Lợi nhuận sau thuế hợp nhất 9 tháng 2026 của HHV đạt 602 tỷ đồng (+26,3%), hoàn thành 79% kế hoạch năm.
-- TCBS khuyến nghị nắm giữ, P/E hiện tại khoảng 7,4 lần
-Mã: HHV
----
-Ngày: 06/12/2026
-Tiêu đề: Quốc tế · Mỹ mất 6.000 việc làm tháng 11
-Nội dung: Bảng lương phi nông nghiệp Mỹ tháng 11 giảm 6.000 việc làm, trái với dự báo tăng 90.000.
-- Fed họp ngày 9/12, CPI Mỹ dự báo tăng 3,7% so với cùng kỳ
----
-Ngày: 06/12/2026
-Tiêu đề: Lợi nhuận · Ngoài Vingroup, lãi niêm yết 2026 tăng 19,6%
-Nội dung: Pinetree ước lợi nhuận doanh nghiệp niêm yết ngoài nhóm Vingroup tăng 19,6% năm 2026 nhưng giảm 9% năm 2027.
----
-Ngày: 06/12/2026
-Tiêu đề: Thị trường · VN-Index tăng nhẹ 0,34% trong tuần
-Nội dung: Tuần 30/11–4/12, VN-Index tăng 5,65 điểm (+0,34%) lên 1.659,55 điểm; HNX-Index giảm 2,44 điểm (−1,07%).
-- KLB tăng 26,12%, chuỗi 9 phiên tăng liên tiếp
-- STK giảm 22,25% trong tuần
-Mã: KLB, STK
----
-Ngày: 06/12/2026
-Tiêu đề: Khối ngoại · Bán ròng hơn 3,1 nghìn tỷ đồng trong tuần
-Nội dung: Trong tuần 30/11–4/12, khối ngoại bán ròng hơn 3,1 nghìn tỷ đồng trên hai sàn, riêng HOSE gần 3,2 nghìn tỷ đồng.
-- Trên HNX, khối ngoại mua ròng hơn 24 tỷ đồng
----
-Ngày: 06/12/2026
-Tiêu đề: FOX · Chi khoảng 1.477,5 tỷ đồng cổ tức 20%
-Nội dung: FPT Telecom trả cổ tức tiền mặt năm 2025 tỷ lệ 20% (2.000 đồng/cổ phiếu), chốt danh sách 10/12, thanh toán 29/12/2026.
-- Kèm phát hành cổ phiếu thưởng tỷ lệ 100:15, hơn 110,8 triệu cổ phiếu
-Mã: FOX
----
-Ngày: 06/12/2026
-Tiêu đề: VHC · Tạm ứng cổ tức 30% bằng tiền
-Nội dung: Vĩnh Hoàn tạm ứng cổ tức 2026 tỷ lệ 30% (3.000 đồng/cổ phiếu), chốt danh sách 10/12, thanh toán dự kiến 22/12/2026.
-- Tổng chi khoảng 628 tỷ đồng
-Mã: VHC
----
-Ngày: 06/12/2026
-Tiêu đề: MSB · Chào bán 936 triệu cổ phiếu giá 10.000 đồng
-Nội dung: MSB phát hành quyền mua tỷ lệ 25%, 936 triệu cổ phiếu giá 10.000 đồng, dự kiến thu 9.360 tỷ đồng.
-- Giao dịch không hưởng quyền 8/12, chốt danh sách 9/12
-- Đăng ký mua từ 14/12/2026 đến 5/1/2027
-Mã: MSB
----
-Ngày: 06/12/2026
-Tiêu đề: BID · Trả cổ tức bằng cổ phiếu tỷ lệ 17,9636%
-Nội dung: BIDV phát hành cổ phiếu trả cổ tức tỷ lệ 17,9636%.
-- Giao dịch không hưởng quyền 8/12, chốt danh sách 9/12
-Mã: BID
----
-Ngày: 06/12/2026
-Tiêu đề: Phái sinh · Thanh khoản tuần tăng gần 25%
-Nội dung: Tuần 30/11–4/12, khối lượng và giá trị giao dịch phái sinh tăng 24,68% và 24,5% so với tuần trước.
-- Hợp đồng VN30F kỳ hạn gần đóng cửa 1.768,2 điểm ngày 4/12, basis 1,23 điểm
-- Khối ngoại mua ròng 3.389 hợp đồng trong tuần
----
-Ngày: 06/12/2026
-Tiêu đề: Vàng · SJC đứng ở 134–138 triệu đồng/lượng
-Nội dung: Sáng 6/12, vàng miếng SJC mua vào 134 triệu, bán ra 138 triệu đồng/lượng, không đổi so với cuối ngày 5/12.
-- Vàng thế giới 3.794,51 USD/ounce, phiên gần nhất tăng 1,28%
----
-Ngày: 06/12/2026
-Tiêu đề: Quốc tế · Tuần tới Broadcom, Adobe công bố kết quả
-Nội dung: Broadcom và Adobe công bố kết quả kinh doanh ngày 9/12 sau giờ đóng cửa; Broadcom từng dự báo doanh thu quý khoảng 34,8 tỷ USD.
-- Fed công bố quyết định lãi suất cùng ngày 9/12
 ---
