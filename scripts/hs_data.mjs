@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { vn } from 'vnstock-js';
+import { createClient, RateLimitError } from 'vnstock-js';
 import { TICKERS } from './update_data.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,8 +16,17 @@ const PX = path.join(ROOT, 'data', 'px'), OUT = path.join(ROOT, 'data', 'hs');
 fs.mkdirSync(OUT, { recursive: true });
 const ARGS = process.argv.slice(2), ALL = ARGS.includes('--all'), ONLY = ARGS.filter((a) => /^[A-Z0-9]{3}$/.test(a));
 const WORKERS = +(process.env.HS_WORKERS || 2), PAUSE = +(process.env.HS_PAUSE || 600), BUDGET = +(process.env.HS_MIN || 70) * 60e3, T0 = Date.now(), ROTATE = 7, FIN_DAYS = 30;
+// Mã nào chậm/lỗi thì bỏ qua, chạy mã kế tiếp (không chờ lâu): mỗi yêu cầu tối đa 12 giây,
+// thư viện không tự chờ-thử lại (trước đây gặp giới hạn truy cập nó ngủ 30–60 giây mỗi lần),
+// mỗi mã tối đa 45 giây. Các mã bị bỏ qua được thử lại một lượt ở cuối nếu còn thời gian.
+const REQ_MS = +(process.env.HS_REQ_MS || 12e3), MA_MS = +(process.env.HS_MA_MS || 45e3), NGHI_MS = 20e3;
+const vn = createClient({ timeout: REQ_MS, retries: 0 });
+setTimeout(() => { console.log('hết thời gian cho phép, dừng'); process.exit(0); }, BUDGET + 90e3).unref();
+let nghiDen = 0; // bị giới hạn truy cập thì cả nhóm nghỉ ngắn rồi chạy tiếp
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function retry(fn, n = 3) { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (i >= n - 1) throw e; await sleep(1200 * (i + 1)); } } }
+const isLimit = (e) => e instanceof RateLimitError || e?.code === 'RATE_LIMIT';
+async function retry(fn, n = 2) { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (isLimit(e)) { nghiDen = Date.now() + NGHI_MS; throw e; } if (i >= n - 1) throw e; await sleep(1000); } } }
+const hanGio = (p, ms, t) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(new Error(`${t} quá ${ms / 1000}s, bỏ qua`)), ms).unref())]);
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim();
 const r1 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x / 1e8) / 10); // đồng -> tỷ, 1 số lẻ
 
@@ -110,18 +119,33 @@ const keep = new Set([...universe].sort((a, b) => liq[b] - liq[a]).slice(0, TOP)
 if (!ONLY.length) codes = codes.filter((t) => keep.has(t));
 codes.sort((a, b) => (core.has(b) - core.has(a)) || (has(a) - has(b)) || (liq[b] - liq[a]));
 console.log(`hồ sơ: ${codes.length}/${universe.length} mã`);
-let ok = 0, bad = 0, i = 0;
-await Promise.all(Array.from({ length: WORKERS }, async () => {
-  while (i < codes.length) {
-    if (Date.now() - T0 > BUDGET) return;
-    const t = codes[i++], t1 = Date.now();
-    try {
-      const rec = await one(t);
-      if (rec.p || rec.y?.is) { fs.writeFileSync(path.join(OUT, t + '.json'), JSON.stringify(rec)); ok++; } else bad++;
-      if (rec.err && (ok + bad) <= 5) console.log(t, rec.err);
-    } catch (e) { bad++; if (bad < 10) console.log('lỗi', t, String(e.message || e).slice(0, 120)); }
-    if ((ok + bad) % 25 === 0 || ok + bad <= 5) console.log(`[${ok + bad}/${codes.length}] ${t} ${((Date.now() - t1) / 1000).toFixed(1)}s · ${Math.round((Date.now() - T0) / 60000)} phút`);
-    await sleep(PAUSE);
-  }
-}));
-console.log(`xong: ${ok} mã, lỗi ${bad}, ${Math.round((Date.now() - T0) / 1000)} giây`);
+let ok = 0, bad = 0, skip = 0;
+const boQua = [];
+async function chay(ds, luot) {
+  let i = 0;
+  await Promise.all(Array.from({ length: WORKERS }, async () => {
+    while (i < ds.length) {
+      if (Date.now() - T0 > BUDGET) return;
+      if (nghiDen > Date.now()) await sleep(nghiDen - Date.now());
+      const t = ds[i++], t1 = Date.now();
+      try {
+        const rec = await hanGio(one(t), MA_MS, t);
+        if (rec.p || rec.y?.is) { fs.writeFileSync(path.join(OUT, t + '.json'), JSON.stringify(rec)); ok++; } else bad++;
+        if (rec.err && (ok + bad) <= 5) console.log(t, rec.err);
+      } catch (e) {
+        if (luot === 1) { boQua.push(t); skip++; } else bad++;
+        console.log('bỏ qua', t, String(e.message || e).slice(0, 120));
+      }
+      const n = ok + bad + skip;
+      if (n % 25 === 0 || n <= 5 || Date.now() - t1 > 20e3) console.log(`[lượt ${luot}] ${t} ${((Date.now() - t1) / 1000).toFixed(1)}s · ${n}/${codes.length} · ${Math.round((Date.now() - T0) / 60000)} phút`);
+      await sleep(PAUSE);
+    }
+  }));
+}
+await chay(codes, 1);
+if (boQua.length && Date.now() - T0 < BUDGET) {
+  console.log(`thử lại ${boQua.length} mã bị bỏ qua: ${boQua.join(' ')}`);
+  skip = 0; await chay(boQua, 2);
+}
+console.log(`xong: ${ok} mã, lỗi ${bad}, bỏ qua ${skip}, ${Math.round((Date.now() - T0) / 1000)} giây`);
+process.exit(0); // không chờ các yêu cầu treo

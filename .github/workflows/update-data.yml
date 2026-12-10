@@ -56,7 +56,8 @@ jobs:
       - name: Lay ho so doanh nghiep
         if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'hs') || github.event.schedule == '20 13 * * 1-5' || github.event.schedule == '7 4 * * 0,6'
         continue-on-error: true
-        timeout-minutes: 250
+        # chạy xoay vòng hằng ngày tối đa 25 phút để không giữ hàng đợi cập nhật trang
+        timeout-minutes: ${{ inputs.mode == 'hs' && 250 || 25 }}
         env:
           HS_MIN: ${{ inputs.mode == 'hs' && '240' || '20' }}
         run: node scripts/hs_data.mjs ${{ inputs.mode == 'hs' && '--all' || '' }}
