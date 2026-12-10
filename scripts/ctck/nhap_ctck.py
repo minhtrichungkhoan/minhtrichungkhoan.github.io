@@ -48,16 +48,17 @@ def clean(t):
     return re.sub(r'\n{3,}', '\n\n', t).strip()
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('xlsx'); ap.add_argument('--ky', default=''); ap.add_argument('--ngay', default=datetime.date.today().isoformat())
+    ap = argparse.ArgumentParser(); ap.add_argument('xlsx', nargs='?', help='bỏ trống = chỉ tạo lại file theo mã từ tong-hop.json'); ap.add_argument('--ky', default=''); ap.add_argument('--ngay', default=datetime.date.today().isoformat())
     a = ap.parse_args()
-    wb = openpyxl.load_workbook(a.xlsx, data_only=True)
+    wb = openpyxl.load_workbook(a.xlsx, data_only=True) if a.xlsx else None
     os.makedirs(os.path.join(OUT, 'ma'), exist_ok=True)
     fp = os.path.join(OUT, 'tong-hop.json')
     TH = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else {'bc': [], 'nb': [], 'ky': []}
-    seen = {r['id'] for r in TH['bc']} | {r['id'] for r in TH['nb']}
+    # 'bo': id các dòng đã xoá theo yêu cầu (trùng/sai), nhập lại file cũ cũng không thêm lại
+    seen = {r['id'] for r in TH['bc']} | {r['id'] for r in TH['nb']} | set(TH.get('bo', []))
     hid = lambda *p: hashlib.md5('|'.join(map(str, p)).encode()).hexdigest()[:12]
     nbc = nnb = 0
-    for ws in wb.worksheets:
+    for ws in (wb.worksheets if wb else []):
         hdr = [str(c.value or '').strip().upper() for c in ws[1]] + [str(c.value or '').strip().upper() for c in ws[2]]
         if 'NGƯỜI ĐĂNG KÝ' in ' '.join(hdr):  # sheet giao dịch nội bộ
             for r in ws.iter_rows(min_row=4, values_only=True):
@@ -79,7 +80,8 @@ def main():
             if row['id'] in seen: continue
             seen.add(row['id']); TH['bc'].append(row); nbc += 1
     if a.ky and a.ky not in TH['ky']: TH['ky'].append(a.ky)
-    TH['cap_nhat'] = a.ngay
+    if a.xlsx or 'cap_nhat' not in TH: TH['cap_nhat'] = a.ngay
+    a.ngay = TH['cap_nhat']
     TH['bc'].sort(key=lambda r: r['ngay'] or '', reverse=True)
     json.dump(TH, open(fp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
