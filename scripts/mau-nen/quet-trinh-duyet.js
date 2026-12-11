@@ -2,11 +2,23 @@
 // CÁCH DÙNG: dán NGUYÊN VĂN nội dung scripts/mau-nen/nhan-dien.js, rồi nối tiếp nội dung file này,
 // thành MỘT script browser_repl. Kết quả in ra là một dòng JSON bắt đầu bằng "KET_QUA_MAU_NEN=".
 // Nguồn giá: VNDirect api-finfo (giá điều chỉnh adOpen/adHigh/adLow/adClose, khối lượng khớp lệnh nmVolume).
-// Danh sách mã: 45 mã theo dõi trên web (giữ khớp với TICKERS trong scripts/update_data.mjs).
+// Danh sách mã: rổ VN100 (người dùng yêu cầu 11/12/2026 "quét trong nhóm VN100").
+// Lấy rổ mới nhất từ bảng giá SSI iBoard mỗi lần chạy; nếu không đọc được thì dùng danh sách dự phòng
+// bên dưới (rổ VN100 đọc ngày 11/12/2026, cần cập nhật khi HOSE cơ cấu rổ).
 
-var MA_QUET = ['VCB', 'BID', 'CTG', 'TCB', 'MBB', 'ACB', 'VPB', 'HDB', 'STB', 'SHB', 'TPB', 'VIB', 'LPB', 'SSB', 'MSB', 'OCB', 'EIB', 'NAB',
-  'SSI', 'VND', 'HCM', 'VCI', 'FTS', 'SHS', 'MBS', 'VIX', 'FPT', 'HPG', 'MWG', 'VNM', 'VIC', 'VHM', 'VRE', 'MSN', 'GAS', 'PLX',
-  'SAB', 'VJC', 'GVR', 'BCM', 'BVH', 'DGC', 'REE', 'PNJ', 'FRT'];
+var VN100_DU_PHONG = ['ACB', 'ANV', 'BAF', 'BID', 'BMP', 'BSI', 'BSR', 'BVH', 'BWE', 'CII', 'CMG', 'CTD', 'CTG', 'CTR', 'CTS', 'DBC', 'DCM', 'DGW', 'DIG', 'DPM',
+  'DSE', 'DXG', 'EIB', 'EVF', 'FPT', 'FRT', 'FTS', 'GAS', 'GEE', 'GEX', 'GMD', 'GVR', 'HAG', 'HAH', 'HCM', 'HDB', 'HDG', 'HHV', 'HPG', 'HSG',
+  'HT1', 'KBC', 'KDC', 'KDH', 'KOS', 'LPB', 'MBB', 'MCH', 'MSB', 'MSN', 'MWG', 'NAB', 'NKG', 'NLG', 'NT2', 'NVL', 'OCB', 'PAN', 'PC1', 'PDR',
+  'PHR', 'PLX', 'PNJ', 'POW', 'PVD', 'PVT', 'REE', 'SAB', 'SBT', 'SHB', 'SIP', 'SJS', 'SSB', 'SSI', 'STB', 'TAL', 'TCB', 'TCH', 'TCX', 'TPB',
+  'VCB', 'VCG', 'VCI', 'VCK', 'VGC', 'VHC', 'VHM', 'VIB', 'VIC', 'VIX', 'VJC', 'VND', 'VNM', 'VPB', 'VPI', 'VPL', 'VPX', 'VRE', 'VSC', 'VTP'];
+var MA_QUET = VN100_DU_PHONG, NGUON_RO = 'dự phòng';
+try {
+  var tabRo = await browser.tabs.create('https://iboard-query.ssi.com.vn/stock/group/VN100');
+  var roMoi = JSON.parse(await tabRo.page.evaluate(function () { return document.body.innerText; })).data
+    .map(function (x) { return x.stockSymbol; }).filter(function (x) { return /^[A-Z0-9]{3}$/.test(x); }).sort();
+  if (roMoi.length >= 90) { MA_QUET = roMoi; NGUON_RO = 'SSI'; }
+  await tabRo.close();
+} catch (e) { }
 
 var tabNen = await browser.tabs.create('https://api-finfo.vndirect.com.vn/v4/stock_prices?q=code:FPT&size=1');
 var tuNgay = new Date(Date.now() - 420 * 864e5).toISOString().slice(0, 10);
@@ -37,7 +49,7 @@ for (var s of MA_QUET) {
   }
 }
 var chuY = tatCa.filter(function (x) { return x.chuY && x.ngay === ngayPhien; }).sort(function (a, b) { return b.klLan - a.klLan; }).slice(0, 5);
-console.log('KET_QUA_MAU_NEN=' + JSON.stringify({ ngay: ngayPhien, so_ma: MA_QUET.length - thieu.length, thieu: thieu,
+console.log('KET_QUA_MAU_NEN=' + JSON.stringify({ ngay: ngayPhien, ro: 'VN100 (' + NGUON_RO + ')', so_ma: MA_QUET.length - thieu.length, thieu: thieu,
   so_mau: tatCa.filter(function (x) { return x.ngay === ngayPhien; }).length, chu_y: chuY,
   khac: tatCa.filter(function (x) { return !x.chuY && x.ngay === ngayPhien; }).map(function (x) { return x.ma + ' ' + x.mau; }) }));
 await tabNen.close();
