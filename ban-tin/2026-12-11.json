@@ -1,0 +1,271 @@
+{
+"ngay": "11/12/2026",
+"thu": "Thứ Sáu",
+"tieu_de": "VN-Index **giảm 11,93 điểm**, khối ngoại bán ròng 735 tỷ",
+"phu_de": "Lên 1.673,21 buổi sáng rồi suy yếu dần; VCB, GAS, BSR ghì; dầu khí −3,16%; HDB bị bán ròng 521 tỷ, chủ yếu qua thỏa thuận",
+"diem_nhan": [
+"VN-Index giảm --11,93 điểm (−0,71%)-- về **1.660,10**; cao nhất 1.673,21 lúc 10h20, thấp nhất 1.655,86 cuối phiên chiều; VCB, GAS, BSR, VPL lấy đi --3,81 điểm--",
+"HOSE ++115 mã tăng++, --198 mã giảm--; chỉ 1/19 ngành tăng là truyền thông ++2,47%++, dầu khí --−3,16%--. Khớp lệnh HOSE **7.953 tỷ**, cao hơn phiên trước ++14%++",
+"Khối ngoại bán ròng --734,7 tỷ-- trên HOSE, mạnh nhất HDB (--−520,8 tỷ--, chủ yếu thỏa thuận), PNJ (--−80,0 tỷ--); mua ròng FPT (**+108,9 tỷ**)"
+],
+"chi_so": [
+[
+"VN-Index",
+"1.660,10",
+"-11,93 (-0,71%)",
+"7.953 tỷ"
+],
+[
+"HNX-Index",
+"226,83",
+"-0,81 (-0,36%)",
+"508 tỷ"
+],
+[
+"UPCoM-Index",
+"119,24",
+"+0,06 (+0,05%)",
+"195 tỷ"
+]
+],
+"chi_so_cot4": "GT KHỚP LỆNH",
+"chi_so_ghi_chu": "KL khớp HOSE **392,6 triệu cp**, bằng 87% TB20; phiên trước khớp 7.005 tỷ. P/E VN-Index **10,54 lần** (10/12)",
+"do_rong": {
+"san": "HOSE",
+"tang": 115,
+"dung": 68,
+"giam": 198,
+"ghi_chu": "HNX 55 tăng · 63 đứng · 74 giảm; UPCoM 134 tăng · 100 đứng · 120 giảm"
+},
+"dong_tien": [
+"**Sáng:** khớp lệnh HOSE 3.340 tỷ, cao hơn sáng phiên trước 14%; chỉ số tạm dừng 1.666,79",
+"**Chiều:** thêm 4.613 tỷ (ATC 817 tỷ), chỉ số xuống 1.655,86 rồi đóng cửa 1.660,10",
+"**Cả ngày:** KL khớp HOSE bằng 87% trung bình 20 phiên"
+],
+"khoi_ngoai": {
+"tom_tat": "HOSE: mua **1.254,0 tỷ**, bán **1.988,7 tỷ**, bán ròng --734,7 tỷ--. Toàn thị trường bán ròng --743,5 tỷ-- (HNX −9,4 tỷ, UPCoM +0,6 tỷ). HDB có 503,5 tỷ thỏa thuận trong phiên. 14/20 phiên gần nhất bán ròng, tổng −14.213 tỷ.",
+"mua": [
+[
+"FPT",
+"+108,9 tỷ"
+],
+[
+"SHB",
+"+28,9 tỷ"
+],
+[
+"TCB",
+"+27,2 tỷ"
+],
+[
+"CII",
+"+21,0 tỷ"
+],
+[
+"VNM",
+"+18,4 tỷ"
+]
+],
+"ban": [
+[
+"HDB",
+"-520,8 tỷ"
+],
+[
+"PNJ",
+"-80,0 tỷ"
+],
+[
+"STB",
+"-46,3 tỷ"
+],
+[
+"VPL",
+"-40,0 tỷ"
+],
+[
+"PVT",
+"-36,0 tỷ"
+]
+]
+},
+"nganh": {
+"manh": [
+[
+"Truyền thông",
+"+2,47%"
+],
+[
+"Bất động sản",
+"-0,09%"
+],
+[
+"Hàng & DV công nghiệp",
+"-0,19%"
+]
+],
+"yeu": [
+[
+"Dầu khí",
+"-3,16%"
+],
+[
+"Tài nguyên",
+"-1,68%"
+],
+[
+"Viễn thông",
+"-1,60%"
+]
+]
+},
+"co_phieu": [
+[
+"KÉO",
+"++LPS +0,23++ · ++HDB +0,19++ · ++VPI +0,17++ · ++EIB +0,15++ điểm · CMG ++6,97%++, PNJ ++6,70%++, LPS ++5,21%++, PET ++4,58%++"
+],
+[
+"GHÌ",
+"--VCB −1,14-- · --GAS −1,05-- · --BSR −0,83-- · --VPL −0,79-- điểm · PVD --−5,01%--, PVT --−4,89%--, BSR --−3,56%--, DGW --−3,50%--"
+]
+],
+"su_kien": [
+[
+"HDB",
+"Ngoại bán ròng **520,8 tỷ**, có 503,5 tỷ thỏa thuận trong phiên"
+],
+[
+"PNJ",
+"Tăng trần 6,70%, khớp **190 tỷ**, ngoại bán ròng 80,0 tỷ"
+],
+[
+"LỊCH",
+"17/12 đáo hạn **VN30F1M**; 18/12 MSR chốt tạm ứng cổ tức 2.750đ; 23/12 phiên cuối 299 mã HNX, lên HoSE từ 28/12; 30/12 NTP chốt cổ tức 50%"
+],
+[
+"VĨ MÔ",
+"Phiên 10/12 S&P 500 giảm 2,91%, Nasdaq giảm 3,03% sau CPI Mỹ tháng 11 ở mức 3,7%"
+]
+],
+"carousel": {
+"tieu_de": "Khối ngoại bán ròng 735 tỷ, vì sao **một mã** chiếm hơn 70%?",
+"mo_ta": "**HDB** bị bán ròng **520,8 tỷ**, chủ yếu qua thỏa thuận 503,5 tỷ",
+"gt_ghi_chu": "Khớp lệnh HOSE, cao hơn phiên trước 14%",
+"kn_rong": "-734,7 tỷ",
+"kn_ghi_chu": "Mua 1.254,0 · Bán 1.988,7 tỷ",
+"keo": [
+[
+"LPS",
+"+0,23"
+],
+[
+"HDB",
+"+0,19"
+],
+[
+"VPI",
+"+0,17"
+],
+[
+"EIB",
+"+0,15"
+]
+],
+"de": [
+[
+"VCB",
+"-1,14"
+],
+[
+"GAS",
+"-1,05"
+],
+[
+"BSR",
+"-0,83"
+],
+[
+"VPL",
+"-0,79"
+]
+],
+"tang": [
+[
+"CMG",
+"+6,97%"
+],
+[
+"PNJ",
+"+6,70%"
+],
+[
+"LPS",
+"+5,21%"
+],
+[
+"PET",
+"+4,58%"
+],
+[
+"VPI",
+"+3,52%"
+],
+[
+"PC1",
+"+2,86%"
+]
+],
+"giam": [
+[
+"PVD",
+"-5,01%"
+],
+[
+"PVT",
+"-4,89%"
+],
+[
+"BSR",
+"-3,56%"
+],
+[
+"DGW",
+"-3,50%"
+],
+[
+"GAS",
+"-2,94%"
+],
+[
+"TCH",
+"-2,93%"
+]
+],
+"su_kien": [
+[
+"HDB",
+"Ngoại bán ròng **520,8 tỷ**"
+],
+[
+"FPT",
+"Ngoại mua ròng **108,9 tỷ**"
+],
+[
+"PNJ",
+"Tăng trần, khớp **190 tỷ**"
+],
+[
+"VIC",
+"Khớp **446 tỷ**, cao nhất sàn"
+],
+[
+"GAS",
+"Giảm 2,94%, lấy đi **1,05 điểm**"
+],
+[
+"HNX",
+"299 mã lên HoSE từ **28/12**"
+]
+]
+}
+}

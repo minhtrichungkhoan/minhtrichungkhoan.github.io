@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 11/12/2026
+Ảnh: 2026-12-11.png
+Tiêu đề: VN-Index giảm 11,93 điểm về 1.660,10; khối ngoại bán ròng 743,5 tỷ
+- VN-Index giảm 11,93 điểm (−0,71%) về 1.660,10 sau khi lên 1.673,21 buổi sáng; VCB, GAS, BSR, VPL lấy đi 3,81 điểm
+- Khớp lệnh HOSE 7.953 tỷ, cao hơn phiên trước 14%; HOSE 115 mã tăng, 198 mã giảm; chỉ truyền thông tăng (+2,47%), dầu khí −3,16%
+- Khối ngoại bán ròng 743,5 tỷ toàn thị trường (HOSE 734,7 tỷ), tập trung HDB (520,8 tỷ, chủ yếu thỏa thuận), PNJ (80,0 tỷ); mua ròng FPT (108,9 tỷ)
+---
 Ngày: 10/12/2026
 Ảnh: 2026-12-10.png
 Tiêu đề: VN-Index đi ngang ở 1.672,03, thanh khoản giảm 34%; khối ngoại bán ròng 31,6 tỷ

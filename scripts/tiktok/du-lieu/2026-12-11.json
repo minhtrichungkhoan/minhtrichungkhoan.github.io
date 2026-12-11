@@ -1,0 +1,52 @@
+{
+"ngay": "11/12/2026",
+"thu": "Thứ Sáu",
+"vnindex": {
+"diem": "1.660,10",
+"thay_doi": "-11,93 (-0,71%)",
+"ghi_chu": "Ngoại bán ròng 743,5 tỷ"
+},
+"tam_diem": [
+"Ngoại bán ròng **735 tỷ** trên HOSE",
+"Dầu khí **−3,16%**, chỉ truyền thông tăng",
+"Khớp lệnh HOSE **7.953 tỷ**"
+],
+"tin": [
+{
+"ma": "HDB",
+"noi_dung": "Ngoại bán ròng **520,8 tỷ**, chủ yếu thỏa thuận"
+},
+{
+"ma": "FPT",
+"noi_dung": "Ngoại mua ròng **108,9 tỷ**"
+},
+{
+"ma": "PNJ",
+"noi_dung": "Tăng trần, khớp **190 tỷ**"
+},
+{
+"ma": "VCB",
+"noi_dung": "Lấy đi **1,14 điểm**"
+},
+{
+"ma": "GAS",
+"noi_dung": "Giảm 2,94%, lấy đi **1,05 điểm**"
+},
+{
+"ma": "PVD",
+"noi_dung": "Giảm **5,01%**, khớp 84 tỷ"
+},
+{
+"ma": "VIC",
+"noi_dung": "Khớp **446 tỷ**, cao nhất sàn"
+},
+{
+"ma": "VPI",
+"noi_dung": "Tăng **3,52%**, khớp 253 tỷ"
+},
+{
+"ma": "TED",
+"noi_dung": "Liên danh gói tư vấn **10.243 tỷ**"
+}
+]
+}
