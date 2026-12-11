@@ -613,7 +613,7 @@ async function main() {
       const D = dates.length - 1, sec = {}; let frFromMin = null;
       // dùng chung 20 ngành của bản đồ ngành; tổng toàn thị trường tính trên mọi mã
       const SECOF = new Map(SECTOR_MAP.flatMap(([n, cs]) => cs.map((c) => [c, n])));
-      const ALL = Array(dates.length).fill(0);
+      const ALL = Array(dates.length).fill(0), MEM = {}; // MEM: dữ liệu từng mã để trang tính lại số trong phiên (dong-tien-live.js)
       for (const fn of fs.readdirSync(pxDir)) {
         const d = readJ(path.join(pxDir, fn), null);
         if (!d || !d.s || !d.bars || d.s.length !== 3) continue;
@@ -640,6 +640,7 @@ async function main() {
         const yS = dates[D].slice(0, 4) + '-01-01';
         const prevY = [...d.bars].reverse().find((b) => b[0] < yS);
         if (prevY && prevY[4]) { S.rY += (cl[D] / prevY[4] - 1) * w; S.wY += w; }
+        MEM[d.s] = [Math.round(avg / 1e5) / 1e4, prevY?.[4] ?? null]; // [GTGD TB 20 phiên (tỷ), giá cuối năm trước]
         S.top.push({ s: d.s, v: val[D], c: ret(1) != null ? ret(1) * 100 : null });
       }
       const B = 1e9, tot = ALL[D] || 1, totAvg = ALL.slice(0, D).reduce((x, y) => x + y, 0) / D;
@@ -652,7 +653,7 @@ async function main() {
           top: S.top.sort((a, b) => b.v - a.v).slice(0, 5).map((x) => ({ s: x.s, v: Math.round(x.v / B * 10) / 10, c: x.c != null ? Math.round(x.c * 100) / 100 : null })),
         };
       }).sort((a, b) => b.v - a.v);
-      fs.writeFileSync(path.join(root, 'sectors.json'), JSON.stringify({ updated, date: dates[D], dates, total: tot / B, avg: totAvg / B, sys: 20, hasForeign: !!knSym, mkt: (() => {
+      fs.writeFileSync(path.join(root, 'sectors.json'), JSON.stringify({ updated, date: dates[D], dates, total: tot / B, avg: totAvg / B, sys: 20, hasForeign: !!knSym, tots: ALL.map((v) => Math.round(v / B)), mem: MEM, mkt: (() => {
         const fj = readJ(path.join(root, 'foreign.json'), null); if (!fj?.rows?.length) return null;
         const r = fj.rows, sum = (k) => r.slice(-k).reduce((a, x) => a + x[1], 0) / B;
         return { date: r.at(-1)[0], from: fj.from, f1: r.at(-1)[1] / B, f5: sum(5), f20: sum(20), fY: sum(r.length), spark: r.slice(-20).map((x) => Math.round(x[1] / B)) };
