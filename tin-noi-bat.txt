@@ -11,6 +11,12 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 Ngày: 11/12/2026
+Tiêu đề: Quốc tế · S&P 500 giảm 2,91% khi lạm phát Mỹ ở mức 3,7%
+Nội dung: Phiên 10/12, S&P 500 giảm 2,91% xuống 7.047 điểm, Nasdaq giảm 3,03%, Dow Jones giảm 3,13% sau khi CPI tháng 11 của Mỹ ở mức 3,7%.
+- Lợi suất trái phiếu Mỹ 10 năm về 4,92%; vàng giảm 2,25% xuống khoảng 3.716 USD/ounce.
+Mã: Quốc tế
+---
+Ngày: 11/12/2026
 Tiêu đề: Thị trường · VN-Index đi ngang ở 1.672,03 điểm, thanh khoản giảm 34%
 Nội dung: Phiên 10/12 VN-Index nhích 0,05 điểm lên 1.672,03 điểm; giá trị khớp lệnh HOSE còn 7.005 tỷ đồng, giảm 34% so với phiên trước, khối lượng khớp chỉ bằng 75% trung bình 20 phiên.
 - Độ rộng HOSE 147 mã tăng, 161 mã giảm.
