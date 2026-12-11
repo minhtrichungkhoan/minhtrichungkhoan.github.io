@@ -951,7 +951,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 <div class="mm" id="mmPanel" hidden>
   <a href="/"><b>Thị trường hôm nay</b><small>Điểm lại phiên, bản tin, tin nổi bật, toàn cảnh</small></a>
   <a href="/tra-cuu/"><b>Tra cứu &amp; Bộ lọc</b><small>Đồ thị, định giá, hồ sơ doanh nghiệp, bộ lọc, tín hiệu</small></a>
-  <a href="/dong-tien/"><b>Dòng tiền</b><small>Bản đồ ngành, khối ngoại, chỉ số ngành</small></a>
+  <a href="/dong-tien/"><b>Dòng tiền</b><small>Bản đồ ngành, dòng tiền ngành, khối ngoại</small></a>
   <a href="/ung-dung/livestream/"><b>Bản tin thị trường</b><small>Tin theo ngành, lịch sự kiện, xuất nhập khẩu</small></a>
   <a href="/kien-thuc/"><b>Kiến thức</b><small>Video YouTube, TikTok Minh Trí Chứng Khoán</small></a>
   <a href="/ngan-hang/"><b>Dữ liệu ngành</b><small>Ngân hàng, chứng khoán Q3/2026</small></a>
@@ -1028,7 +1028,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
     <form class="hub-s" action="/tra-cuu/" method="get" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input name="ma" maxlength="3" placeholder="Nhập mã cổ phiếu, VD: FPT" aria-label="Mã cổ phiếu" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button type="submit">Tra cứu</button></form>
     <div class="hub-g">
       <a class="hub-c c1" href="/tra-cuu/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Tra cứu cổ phiếu</b><small>Đồ thị giá, SuperTrend, định giá, KQKD, hồ sơ doanh nghiệp, bộ lọc cổ phiếu</small></a>
-      <a class="hub-c c2" href="/dong-tien/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Dòng tiền ngành</b><small>Bản đồ 20 ngành, chỉ số ngành, tiền đang chảy vào đâu</small></a>
+      <a class="hub-c c2" href="/dong-tien/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Dòng tiền ngành</b><small>Bản đồ 20 ngành, khối ngoại, tiền đang chảy vào đâu</small></a>
       <a class="hub-c c3" href="/ngan-hang/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18M12 3l9 5H3z"/></svg></span><b>Dữ liệu ngành Ngân hàng</b><small>27 ngân hàng: so sánh, xếp hạng, tra từng mã</small></a>
       <a class="hub-c c4" href="/chung-khoan/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b>Dữ liệu ngành Chứng khoán</b><small>16 công ty chứng khoán: margin, tự doanh, môi giới</small></a>
       <a class="hub-c c5" href="/cam-nang-nen-nhat/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="5" width="5" height="7" rx="1"/></svg></span><b>Cẩm nang nến Nhật</b><small>51 mẫu nến, kiểm chứng trên sàn Việt Nam</small></a>
@@ -1122,11 +1122,6 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       </div>
       <div class="sm-cols"><div><h4 class="sm-ttl up" id="smUpT"></h4><div id="smUp"></div></div><div><h4 class="sm-ttl dn" id="smDnT"></h4><div id="smDn"></div></div></div>
       <div class="lc-card card"><div class="lc-h"><h3>So sánh diễn biến các ngành</h3></div><p class="lc-note" id="smCmpN"></p><div class="lc-ks" id="smCmpK"></div><div class="lc-c" id="smCmp"></div></div>
-    </div>
-    <div class="ix-box rv" id="ixBox" hidden>
-      <div class="ix-main" id="ixMain"></div>
-      <div class="ix-sec card"><div class="ix-h"><h3>Chỉ số ngành HOSE</h3><div class="ix-seg" id="ixSeg"><button type="button" data-p="1" class="on">1 phiên</button><button type="button" data-p="5">5 phiên</button><button type="button" data-p="20">20 phiên</button><button type="button" data-p="Y">Từ đầu năm</button></div></div><p class="ix-per" id="ixPer">% thay đổi 1 phiên</p><div id="ixSec"></div><button type="button" class="sf-more ix-more" id="ixMore" hidden></button></div>
-      <div class="lc-card card"><div class="lc-h"><h3>So sánh diễn biến chỉ số</h3><div class="ix-seg" id="ixCmpSeg"><button type="button" data-n="20" class="on">20 phiên</button><button type="button" data-n="60">60 phiên</button><button type="button" data-n="Y">Từ đầu năm</button><button type="button" data-n="0">Tất cả</button></div></div><p class="lc-note" id="ixCmpN"></p><div class="lc-ks" id="ixCmpK"></div><div class="lc-c" id="ixCmp"></div></div>
     </div>
     <div class="sf-top">
       <div class="sf-chips" id="sfChips"></div>
@@ -1575,38 +1570,6 @@ const pctF=(v,ax)=>{const r=+v.toFixed(ax?0:2);return (r>0?'+':r<0?'−':'')+Mat
 const LK=(box,items,sel,onch)=>{box.innerHTML=items.map(x=>{const k=sel.indexOf(x.k);return `<button type="button" class="lc-k" data-k="${x.k}" aria-pressed="${k>=0}"><i style="background:${k>=0?(x.c||PAL[k%PAL.length]):'#4A5A85'}"></i>${x.n}</button>`}).join('');
  box.onclick=e=>{const b=e.target.closest('.lc-k');if(!b)return;const k=b.dataset.k,i=sel.indexOf(k);if(i>=0)sel.splice(i,1);else{sel.push(k);if(sel.length>6)sel.shift()}onch()}};
 
-/* chỉ số các sàn + chỉ số ngành HOSE (data/indices.json) */
-{let IX=null,ixPer=1,ixAll=false;const IXTOP=6;
- const MAIN=[['VNIndex','VN-Index'],['VN30','VN30'],['HNXIndex','HNX-Index'],['HNX30','HNX30'],['HNXUpcomIndex','UPCoM-Index']];
- const SEC=[['VNFIN','Tài chính','Ngân hàng, chứng khoán, bảo hiểm'],['VNREAL','Bất động sản',''],['VNMAT','Nguyên vật liệu','Thép, hoá chất, khai khoáng'],['VNIT','Công nghệ thông tin',''],['VNCOND','Tiêu dùng không thiết yếu','Bán lẻ, ô tô, du lịch'],['VNCONS','Tiêu dùng thiết yếu','Thực phẩm, đồ uống'],['VNIND','Công nghiệp','Xây dựng, logistics, KCN'],['VNENE','Năng lượng','Dầu khí'],['VNHEAL','Y tế','Dược phẩm'],['VNUTI','Tiện ích','Điện, nước, khí'],['VNDIAMOND','VN Diamond','Mã hết room ngoại'],['VNDIVIDEND','VN Dividend','Cổ tức cao']];
- const nf=(v,d=2)=>v==null?'–':v.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
- const chg=(k)=>{const ds=IX.dates.filter(d=>IX.hist[d][k]!=null);if(!ds.length)return{v:null,c:null,s:[]};const L=ds.at(-1),v=IX.hist[L][k];let base=null;
-   if(ixPer==='Y'){const y=L.slice(0,4);const pd=ds.filter(d=>d<y+'-01-01').at(-1);base=pd?IX.hist[pd][k]:null}
-   else{const i=ds.length-1-ixPer;base=i>=0?IX.hist[ds[i]][k]:null}
-   return{v,c:base?(v/base-1)*100:null,s:ds.slice(-30).map(d=>IX.hist[d][k])}};
- const pc=c=>c==null?'<em class="fl">–</em>':`<em class="${c>0?'up':c<0?'dn':'fl'}">${c>0?'▲':c<0?'▼':''} ${nf(Math.abs(c))}%</em>`;
- const draw=()=>{if(!IX)return;
-   document.getElementById('ixMain').innerHTML=MAIN.map(([k,n])=>{const r=chg(k);if(r.v==null)return'';return`<div class="ix-t"><small>${n}</small><b>${nf(r.v)}</b>${pc(r.c)}${spark(r.s,(r.c??0)>=0)}</div>`}).join('');
-   const rows=SEC.map(([k,n,sub])=>({k,n,sub,...chg(k)})).filter(r=>r.v!=null).sort((a,b)=>(b.c??-1e9)-(a.c??-1e9));
-   const mx=Math.max(1,...rows.map(r=>Math.abs(r.c||0)));
-   const mb=document.getElementById('ixMore');mb.hidden=rows.length<=IXTOP;mb.innerHTML=ixAll?'Rút gọn <span>▴</span>':`Xem thêm ${rows.length-IXTOP} chỉ số <span>▾</span>`;
-   document.getElementById('ixSec').innerHTML=(ixAll?rows:rows.slice(0,IXTOP)).map(r=>{const w=Math.abs(r.c||0)/mx*50;const col=(r.c||0)>=0?'#34D399':'#F87171';
-     return`<div class="ix-r"><span>${r.n}${r.sub?`<small>${r.sub}</small>`:''}</span><div class="v">${nf(r.v)}</div><div class="ix-bar"><i style="${(r.c||0)>=0?'left:50%':'right:50%'};width:${w}%;background:${col}"></i></div><div class="p ${(r.c||0)>0?'up':(r.c||0)<0?'dn':'fl'}">${r.c==null?'–':(r.c>0?'+':'')+nf(r.c)+'%'}</div></div>`}).join('');
-   const L=IX.dates.at(-1);document.getElementById('ixPer').textContent=`% thay đổi ${ixPer==='Y'?'từ đầu năm':ixPer+' phiên'} · ${L.split('-').reverse().join('/')}`;if(rows.length&&rows.every(r=>r.c==null))document.getElementById('ixPer').textContent+=' · đang tích luỹ dữ liệu, % sẽ có từ các phiên tới';
-   document.getElementById('ixBox').hidden=false;cmp()};
- let cN=20;const cSel=['VNIndex','VN30','HNXIndex','HNXUpcomIndex'];const VNIc='#F1F5F9';
- const cmp=()=>{const ALL=[...MAIN.map(([k,n])=>({k,n})),...SEC.map(([k,n])=>({k,n}))].filter(x=>IX.dates.some(d=>IX.hist[d][x.k]!=null));
-   const col=k=>k==='VNIndex'?VNIc:PAL[cSel.filter(x=>x!=='VNIndex').indexOf(k)%PAL.length];
-   LK(document.getElementById('ixCmpK'),ALL.map(x=>({...x,c:cSel.includes(x.k)?col(x.k):null})),cSel,cmp);
-   let ds=IX.dates;const L=ds.at(-1);if(cN==='Y'){const y=L.slice(0,4)+'-01-01';const pd=ds.filter(d=>d<y).at(-1);ds=ds.filter(d=>d>=(pd||y))}else if(cN)ds=ds.slice(-(cN+1));
-   const ser=cSel.map(k=>{const v=ds.map(d=>IX.hist[d][k]??null);const b=v.find(x=>x!=null);const it=ALL.find(x=>x.k===k);return it?{n:it.n,c:col(k),dash:k==='VNIndex',w:k==='VNIndex'?2.4:2,v:v.map(x=>x==null||!b?null:(x/b-1)*100)}:null}).filter(Boolean);
-   document.getElementById('ixCmpN').textContent=`% thay đổi so với ngày đầu kỳ (${ds[0].split('-').reverse().join('/')} → ${L.split('-').reverse().join('/')}). Bấm tên chỉ số để thêm hoặc bỏ khỏi biểu đồ (tối đa 6).`+(ds.length<(+cN||0)?` Dữ liệu chỉ số được lưu từ ${IX.dates[0].split('-').reverse().join('/')}, nên kỳ này đang ngắn hơn.`:'');
-   LC(document.getElementById('ixCmp'),{labels:ds,series:ser,fmt:pctF,zero:true,aria:'Biểu đồ so sánh % thay đổi các chỉ số'})};
- document.getElementById('ixCmpSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;cN=b.dataset.n==='Y'?'Y':+b.dataset.n;document.querySelectorAll('#ixCmpSeg button').forEach(x=>x.classList.toggle('on',x===b));cmp()};
- fetch('data/indices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.hist)return;IX={hist:j.hist,dates:Object.keys(j.hist).sort()};if(!IX.dates.length)return;draw()}).catch(()=>{});
- document.getElementById('ixMore').onclick=()=>{ixAll=!ixAll;draw();if(!ixAll)document.getElementById('ixBox').scrollIntoView({behavior:'smooth'})};
- document.getElementById('sfPer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ixPer=b.dataset.p==='Y'?'Y':+b.dataset.p;document.querySelectorAll('#ixSeg button').forEach(x=>x.classList.toggle('on',x.dataset.p===b.dataset.p));draw()});
- document.getElementById('ixSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ixPer=b.dataset.p==='Y'?'Y':+b.dataset.p;document.querySelectorAll('#ixSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()});}
 
 /* ===== danh mục theo dõi (lưu trên máy người xem) ===== */
 const wlGet=()=>{try{return JSON.parse(localStorage.getItem('wl')||'[]')}catch(e){return[]}};
@@ -1854,7 +1817,7 @@ fetch('ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then
  if(f)f.addEventListener('submit',e=>{e.preventDefault();find(inp.value);inp.blur()});}
 
 /* ===== tab con: gom các khối trong mục Dòng tiền và Thị trường (mục Giới thiệu hiện liền một trang, không tách tab) ===== */
-{const TABS={'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['chi-so','Chỉ số','#ixBox'],['dong-tien-nganh','Dòng tiền ngành',null],['khoi-ngoai','Khối ngoại','#knBox']],
+{const TABS={'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['dong-tien-nganh','Dòng tiền ngành',null],['khoi-ngoai','Khối ngoại','#knBox']],
   'thi-truong':[['tra-cuu','Tra cứu mã',null],['bo-loc','Bộ lọc cổ phiếu','#screener'],['tin-hieu','Tín hiệu cuối phiên','#sig']]};
  const KEEP=el=>el.classList.contains('label')||el.classList.contains('sec-h')||el.classList.contains('sec-p')||el.classList.contains('disc-b')||el.classList.contains('dt-q')||el.id==='dtRes'||el.id==='dtLive';
  const save=(k,v)=>{try{localStorage.setItem('tab-'+k,v)}catch(e){}},load=k=>{try{return localStorage.getItem('tab-'+k)}catch(e){return null}};

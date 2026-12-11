@@ -16,8 +16,8 @@ const PAGES = {
     desc: 'Nhập mã cổ phiếu để xem đồ thị giá, SuperTrend, P/E P/B so với lịch sử, kết quả kinh doanh, dòng tiền, cổ đông lớn, sự kiện và bộ lọc cổ phiếu.',
   },
   'dong-tien': {
-    title: 'Dòng tiền ngành: bản đồ 20 ngành, chỉ số ngành | Lê Minh Trí',
-    desc: 'Giá trị giao dịch và biến động giá theo nhóm ngành, chỉ số ngành HOSE, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.',
+    title: 'Dòng tiền ngành: bản đồ 20 ngành, khối ngoại | Lê Minh Trí',
+    desc: 'Giá trị giao dịch và biến động giá theo nhóm ngành, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.',
   },
   'gioi-thieu': {
     title: 'Giới thiệu Lê Minh Trí – Tư vấn đầu tư chứng khoán FPTS',
