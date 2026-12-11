@@ -10,6 +10,92 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 11/12/2026
+Tiêu đề: Thị trường · VN-Index đi ngang ở 1.672,03 điểm, thanh khoản giảm 34%
+Nội dung: Phiên 10/12 VN-Index nhích 0,05 điểm lên 1.672,03 điểm; giá trị khớp lệnh HOSE còn 7.005 tỷ đồng, giảm 34% so với phiên trước, khối lượng khớp chỉ bằng 75% trung bình 20 phiên.
+- Độ rộng HOSE 147 mã tăng, 161 mã giảm.
+- VIC đóng góp gần 4 điểm, VCB lấy đi 1,2 điểm.
+Mã: VIC, VCB
+---
+Ngày: 11/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 60 tỷ đồng trên HOSE, gom FPT và HPG
+Nội dung: Khối ngoại trở lại bán ròng 60 tỷ đồng trên HOSE; mua ròng FPT 81,3 tỷ, HPG 53,6 tỷ, SHB 44,7 tỷ; bán ròng VHM 61,7 tỷ, VPL 48,6 tỷ, BSR 39,7 tỷ.
+- 20 phiên gần nhất có 14 phiên bán ròng, tổng khoảng 14.354 tỷ đồng.
+Mã: FPT, HPG, SHB, VHM, VPL, BSR
+---
+Ngày: 11/12/2026
+Tiêu đề: Nhóm ngành · Công nghệ, dầu khí dẫn dắt; dịch vụ tài chính giảm
+Nội dung: Công nghệ tăng 1,66%, dầu khí tăng 1,49%, viễn thông tăng 1,40%; truyền thông giảm 1,96%, dịch vụ tài chính giảm 1,24%, y tế giảm 1,10%.
+- FPT khớp 473 tỷ đồng, cao nhất sàn.
+Mã: FPT, BSR, VIX
+---
+Ngày: 11/12/2026
+Tiêu đề: Cổ phiếu · 15 mã tăng trần trên HoSE, nhiều mã bật từ đáy
+Nội dung: HSL tăng trần sau chuỗi 14 phiên giảm sàn; CMG tăng trần lần thứ tư trong 10 phiên; ELC tăng trần với thanh khoản cao nhất 9 tháng.
+Mã: HSL, CMG, ELC
+---
+Ngày: 11/12/2026
+Tiêu đề: HSG · Tăng trần sau kế hoạch mua lại tối đa 100 triệu cổ phiếu
+Nội dung: Hoa Sen lấy ý kiến cổ đông về việc mua lại tối đa 100 triệu cổ phiếu, quy mô ước tính có thể lên tới khoảng 1.035 tỷ đồng; cổ phiếu tăng 6,70%.
+- Nhóm thép đồng loạt tăng, NKG và GDA tăng hơn 3%.
+Mã: HSG, NKG, GDA
+---
+Ngày: 11/12/2026
+Tiêu đề: Chuyển sàn · 299 cổ phiếu HNX sang HoSE từ 28/12
+Nội dung: Phiên cuối tại HNX dự kiến 23/12, tạm ngừng giao dịch 24–25/12 và giao dịch chính thức trên HoSE từ 28/12, theo Thông tư 139/2025/TT-BTC.
+- Áp dụng biên độ ±7% ngay phiên đầu, giá tham chiếu là giá đóng cửa phiên cuối tại HNX.
+- Các mã được đưa vào VN-Index ngay từ phiên đầu; cổ phiếu UPCoM vẫn giao dịch tại HNX.
+Mã: HNX, HoSE
+---
+Ngày: 11/12/2026
+Tiêu đề: Khối ngoại · Bán ròng kỷ lục 137.300 tỷ đồng từ đầu năm
+Nội dung: Tính đến 9/12, khối ngoại bán ròng 137.300 tỷ đồng (khoảng 5,2 tỷ USD) từ đầu năm, mức cao kỷ lục; sở hữu nước ngoài còn khoảng 11% vốn hóa.
+- P/E VN-Index khoảng 10,5 lần, thấp hơn Indonesia, Thái Lan, Malaysia (11–14 lần).
+Mã: VN-Index
+---
+Ngày: 11/12/2026
+Tiêu đề: Ngân hàng Nhà nước · Bơm ròng 3.171 tỷ đồng qua thị trường mở
+Nội dung: Phiên 10/12 có 12.240 tỷ đồng trúng thầu, lãi suất 4,5%/năm, 9.069 tỷ đồng đáo hạn; lưu hành kênh cầm cố còn 179.574 tỷ đồng.
+- Lãi suất liên ngân hàng qua đêm giữ ở 4%.
+Mã: Ngân hàng
+---
+Ngày: 11/12/2026
+Tiêu đề: Tỷ giá · Tỷ giá trung tâm giảm 2 đồng còn 25.692 VND/USD
+Nội dung: Vietcombank niêm yết 25.740–26.150 VND/USD, giảm 50 đồng mỗi chiều; giá USD tự do khoảng 26.200–26.250 đồng.
+Mã: Tỷ giá
+---
+Ngày: 11/12/2026
+Tiêu đề: TED · Liên danh gói tư vấn 10.243 tỷ đồng đường sắt tốc độ cao
+Nội dung: Liên danh 8 thành viên do SYSTRA dẫn đầu, có TEDI, thực hiện gói TV-02 (giá đề xuất trúng thầu hơn 10.243 tỷ đồng) cho dự án đường sắt tốc độ cao Bắc – Nam; thành viên Hàn Quốc Yooshin nhận phần việc hơn 1.145,5 tỷ đồng.
+Mã: TED
+---
+Ngày: 11/12/2026
+Tiêu đề: TVN, FPT · Ký ghi nhớ đưa AI vào nhà máy thép
+Nội dung: VNSTEEL và FPT ký biên bản ghi nhớ hợp tác về khoa học công nghệ, nhân lực, chuyển đổi số và ứng dụng AI; hai bên lập nhóm công tác chung để chọn bài toán thí điểm.
+Mã: TVN, FPT
+---
+Ngày: 11/12/2026
+Tiêu đề: CTD · Doanh thu tại Kazakhstan khoảng 11 triệu USD
+Nội dung: Coteccons lũy kế doanh thu tại Kazakhstan khoảng 11 triệu USD đến tháng 10/2026, dự kiến đạt khoảng 16 triệu USD cuối năm; đang dự thầu dự án tại Astana và Almaty.
+Mã: CTD
+---
+Ngày: 11/12/2026
+Tiêu đề: Xăng dầu · Xăng tăng nhẹ, dầu diesel giảm 982 đồng/lít
+Nội dung: Từ 15h ngày 10/12, E5RON92 tăng 84 đồng/lít, E10RON95-III tăng 151 đồng/lít, diesel 0,05S giảm 982 đồng/lít, mazut tăng 776 đồng/kg.
+Mã: PLX, OIL
+---
+Ngày: 11/12/2026
+Tiêu đề: Hàng hóa · Brent 90,18 USD/thùng, vàng SJC tăng 500.000 đồng
+Nội dung: Dầu Brent tăng 0,48 USD lên 90,18 USD/thùng, WTI giảm 0,10 USD còn 81,91 USD/thùng; vàng thế giới khoảng 3.789 USD/ounce, SJC 132,5–136,5 triệu đồng/lượng.
+- Tồn kho dầu thô Mỹ tuần tới 4/12 tăng 2,4 triệu thùng.
+Mã: BSR, PVS, PNJ
+---
+Ngày: 11/12/2026
+Tiêu đề: DMX · Hôm nay giao dịch không hưởng quyền cổ tức 2.000 đồng
+Nội dung: Ngày 11/12 DMX giao dịch không hưởng quyền nhận cổ tức tiền mặt 2.000 đồng/cổ phiếu.
+- Lịch tới: 17/12 đáo hạn VN30F1M, 18/12 MSR chốt tạm ứng cổ tức 2.750 đồng.
+Mã: DMX, MSR
+---
 
 Ngày: 10/12/2026
 Tiêu đề: Quốc tế · Fed tăng lãi suất lên 4–4,25%
@@ -296,58 +382,4 @@ Ngày: 08/12/2026
 Tiêu đề: Hàng hóa · Dầu Brent về 89,9 USD/thùng
 Nội dung: Dầu Brent giảm 1,7 USD xuống 89,9 USD/thùng, WTI giảm 1,88% còn 81,6 USD/thùng.
 - Vàng miếng SJC giảm 1 triệu đồng, còn 133–137 triệu đồng/lượng
----
-Ngày: 07/12/2026
-Tiêu đề: Tiền tệ · NHNN hoán đổi 2 tỷ USD, bơm 48.896 tỷ đồng
-Nội dung: Ngân hàng Nhà nước hoán đổi thành công 2 tỷ USD, cung ứng thêm 48.896 tỷ đồng cho hệ thống ngân hàng ngày 4/12, kỳ hạn 6 tháng.
----
-Ngày: 07/12/2026
-Tiêu đề: MWG · Lùi ngày chốt quyền tạm ứng cổ tức hơn 2.500 tỷ đồng
-Nội dung: Thế Giới Di Động (Điện Máy Xanh) lùi ngày chốt quyền tạm ứng cổ tức, tổng giá trị hơn 2.500 tỷ đồng.
-Mã: MWG
----
-Ngày: 07/12/2026
-Tiêu đề: Vàng · Thế giới vượt 3.800 USD/ounce
-Nội dung: Sáng 7/12, vàng giao ngay lên 3.819,56 USD/ounce, tăng 0,6%; tuần trước vàng tăng 3,6%.
-- Vàng miếng SJC niêm yết 133,2–138 triệu đồng/lượng
----
-Ngày: 07/12/2026
-Tiêu đề: BSR · Mua dầu Hải Thạch Condensate hơn 107 triệu USD
-Nội dung: BSR phê duyệt mua khoảng 1–1,2 triệu thùng dầu Hải Thạch Condensate từ PVOIL trong năm 2027, giá trị hợp đồng tạm tính hơn 107 triệu USD.
-Mã: BSR, OIL
----
-Ngày: 07/12/2026
-Tiêu đề: MSB · Huy động 2.000 tỷ đồng trái phiếu
-Nội dung: MSB sắp huy động 2.000 tỷ đồng từ đợt phát hành trái phiếu đợt 1/2026.
-Mã: MSB
----
-Ngày: 07/12/2026
-Tiêu đề: VCR · Kế hoạch tăng vốn lên gần 1.800 tỷ đồng
-Nội dung: VietCredit dự kiến tăng vốn lên gần 1.800 tỷ đồng qua phát hành cổ phiếu thưởng và ESOP.
-- Một Phó Tổng Giám đốc muốn nâng sở hữu lên 2,36% trước khi phát hành 83 triệu cổ phiếu thưởng
-Mã: VCR
----
-Ngày: 07/12/2026
-Tiêu đề: AFX · Chốt quyền cổ tức 30%, chuẩn bị huy động 350 tỷ đồng
-Nội dung: AFX chốt quyền nhận cổ tức tỷ lệ 30% và chuẩn bị huy động 350 tỷ đồng.
-Mã: AFX
----
-Ngày: 07/12/2026
-Tiêu đề: LLM · Phát hành hơn 25 triệu cổ phiếu trả cổ tức
-Nội dung: LLM sắp phát hành hơn 25 triệu cổ phiếu trả cổ tức, nâng vốn lên hơn 1.000 tỷ đồng.
-Mã: LLM
----
-Ngày: 07/12/2026
-Tiêu đề: VTZ · Cổ phiếu thưởng tỷ lệ 10%
-Nội dung: VTZ sắp phát hành cổ phiếu thưởng tỷ lệ 10%, nâng vốn lên gần 840 tỷ đồng.
-Mã: VTZ
----
-Ngày: 07/12/2026
-Tiêu đề: VRG · Thua lỗ vẫn phát hành cổ phiếu thưởng
-Nội dung: Dù kinh doanh thua lỗ, VRG lên kế hoạch phát hành cổ phiếu thưởng để tăng vốn lên 320 tỷ đồng.
-Mã: VRG
----
-Ngày: 07/12/2026
-Tiêu đề: Quốc tế · TSMC đầu tư thêm 100 tỷ USD tại Mỹ
-Nội dung: TSMC công bố khoản đầu tư bổ sung 100 tỷ USD tại Mỹ, nhân dịp khởi công nhà máy thứ 5 tại Phoenix, Arizona.
 ---
