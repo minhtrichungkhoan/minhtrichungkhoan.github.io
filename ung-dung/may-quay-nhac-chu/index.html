@@ -216,6 +216,9 @@ let lines=null,spanLine=[],maxOff=0,pH=0,lnPx=0,spd=35,lastFs=null;
 let vel=0,fling=0,glide=null,drag=null;
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'');
 let recMs=0,segStart=0,paused=false,wake=null,audioCtx=null,analyser=null,abuf=null;
+/* iPhone/iPad: nhận giọng nói của Safari chiếm micro, video quay ra mất tiếng */
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let voiceBack=false,audioLost=false;
 
 /* ---------- lưu cài đặt ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('mq-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mq-'+k,JSON.stringify(v))}catch(e){}}};
@@ -431,7 +434,7 @@ const togglePlay=()=>setPlay(!playing);
 $('bPlay').onclick=togglePlay;
 $('bTop').onclick=()=>{offset=0;vel=0;fling=0;glide=null;cur=0;markDone();setPlay(false)};
 function setMode(m){if(m===S.mode)return;setPlay(false);if(m==='voice'&&!SR){$('vNote').textContent='Trình duyệt này chưa hỗ trợ nhận giọng nói. Dùng Chrome (máy tính, Android) hoặc Safari (iPhone) bản mới.';return}S.mode=m;syncButtons();updPlay();markDone();
- $('vNote').textContent=m==='voice'?'Chữ đi theo câu bạn đọc. Trình duyệt dùng dịch vụ nhận giọng nói của Google (Chrome) hoặc Apple (Safari), cần có mạng.':''}
+ $('vNote').textContent=m==='voice'?'Chữ đi theo câu bạn đọc. Trình duyệt dùng dịch vụ nhận giọng nói của Google (Chrome) hoặc Apple (Safari), cần có mạng.'+(isIOS?' Lưu ý iPhone: khi bấm Quay, chữ tự chuyển sang chạy đều để video giữ được tiếng.':''):''}
 $('mAuto').onclick=()=>setMode('auto');$('mVoice').onclick=()=>setMode('voice');
 function markDone(){const v=S.mode==='voice';
  if(v&&S.hl&&cur>prevCur&&cur-prevCur<=12){for(let i=prevCur,k=0;i<cur;i++,k++){const sp=spans[i];if(!sp)continue;sp.classList.remove('pop');void sp.offsetWidth;sp.style.animationDelay=(k*70)+'ms';sp.classList.add('pop')}}
@@ -481,6 +484,13 @@ async function startRec(){
  if(!stream||rec)return;
  if(!window.MediaRecorder||!view.captureStream){showMsg('Trình duyệt này chưa hỗ trợ quay. Hãy dùng Chrome hoặc Safari bản mới.');return}
  if(S.cd){const c=$('count');c.classList.add('show');for(const n of[3,2,1]){c.textContent=n;await sleep(1000)}c.classList.remove('show')}
+ /* iPhone: tắt nghe giọng trước khi quay, mở lại micro để video có tiếng */
+ voiceBack=false;
+ if(isIOS&&S.mode==='voice'){setMode('auto');voiceBack=true;await sleep(400);await startCam();if(!stream)return}
+ let at=stream.getAudioTracks()[0];
+ if(!at||at.readyState!=='live'||at.muted){await startCam();at=stream&&stream.getAudioTracks()[0]}
+ if(!at||at.readyState!=='live'){showMsg('Micro chưa thu được tiếng nên chưa quay. Kiểm tra quyền micro, tắt các ứng dụng đang dùng micro rồi bấm "Mở lại camera".');if(voiceBack){setMode('voice');voiceBack=false}return}
+ audioLost=false;at.onmute=at.onended=()=>{if(rec)audioLost=true};
  const out=view.captureStream(S.fps);stream.getAudioTracks().forEach(t=>out.addTrack(t));
  const type=pickType();
  try{rec=new MediaRecorder(out,{mimeType:type||undefined,videoBitsPerSecond:bitrate(),audioBitsPerSecond:192000})}
@@ -509,7 +519,9 @@ function finish(){
  const name='video-'+(S.v?'doc':'ngang')+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.'+ext;
  $('vOut').src=dlUrl;$('aDl').href=dlUrl;$('aDl').download=name;
  $('fmt').textContent=name+' · '+fmtT(recMs)+' · '+(blob.size/1048576).toFixed(1)+' MB. '+(ext==='mp4'?'Định dạng MP4, đăng thẳng lên TikTok/YouTube được.':'Máy này xuất .webm: nếu TikTok không nhận, mở bằng CapCut rồi xuất lại MP4.');
+ if(audioLost)$('fmt').textContent='⚠️ Micro bị ngắt trong lúc quay, video có thể mất tiếng ở một đoạn. Nghe lại trước khi gửi. '+$('fmt').textContent;
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(voiceBack){voiceBack=false;setMode('voice')}
 }
 $('bRec').onclick=()=>rec?stopRec():startRec();
 $('bPause').onclick=togglePause;
