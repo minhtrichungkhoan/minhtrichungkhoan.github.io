@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 14/12/2026
+Ảnh: 2026-12-14.png
+Tiêu đề: VN-Index nhích 1,92 điểm lên 1.662,02; VHM tăng 5,28% đỡ chỉ số
+- VN-Index tăng 1,92 điểm (+0,12%) lên 1.662,02 sau khi lên 1.679,17 buổi sáng; VHM góp 4,90 điểm, VIC lấy đi 3,99 điểm
+- Khớp lệnh HOSE 7.800 tỷ, thấp hơn phiên trước 1,9%; HOSE 155 mã tăng, 161 mã giảm; du lịch & giải trí +1,67%, dầu khí −2,13%
+- Khối ngoại bán ròng 455,7 tỷ toàn thị trường (HOSE 399,2 tỷ), tập trung HDB (696,3 tỷ, chủ yếu thỏa thuận); mua ròng VHM (161,5 tỷ), FPT (61,7 tỷ)
+---
 Ngày: 11/12/2026
 Ảnh: 2026-12-11.png
 Tiêu đề: VN-Index giảm 11,93 điểm về 1.660,10; khối ngoại bán ròng 743,5 tỷ

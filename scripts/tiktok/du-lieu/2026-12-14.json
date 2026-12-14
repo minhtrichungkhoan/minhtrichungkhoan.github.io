@@ -1,0 +1,52 @@
+{
+ "ngay": "14/12/2026",
+ "thu": "Thứ Hai",
+ "vnindex": {
+  "diem": "1.662,02",
+  "thay_doi": "+1,92 (+0,12%)",
+  "ghi_chu": "Ngoại bán ròng 455,7 tỷ"
+ },
+ "tam_diem": [
+  "VHM tăng **5,28%**, góp 4,90 điểm",
+  "VIC lấy đi **3,99 điểm**",
+  "Ngoại bán ròng **399 tỷ** trên HOSE"
+ ],
+ "tin": [
+  {
+   "ma": "VHM",
+   "noi_dung": "Khớp **803 tỷ**, ngoại mua ròng 161,5 tỷ"
+  },
+  {
+   "ma": "HDB",
+   "noi_dung": "Ngoại bán ròng **696,3 tỷ**, chủ yếu thỏa thuận"
+  },
+  {
+   "ma": "VIC",
+   "noi_dung": "Giảm 1,01%, lấy đi **3,99 điểm**"
+  },
+  {
+   "ma": "PNJ",
+   "noi_dung": "Tăng trần, khớp **160 tỷ**"
+  },
+  {
+   "ma": "VJC",
+   "noi_dung": "Tăng **4,51%**, ngoại mua ròng 47,1 tỷ"
+  },
+  {
+   "ma": "FPT",
+   "noi_dung": "Ngoại mua ròng **61,7 tỷ**"
+  },
+  {
+   "ma": "BSR",
+   "noi_dung": "Giảm **3,46%**, khớp 233 tỷ"
+  },
+  {
+   "ma": "MBB",
+   "noi_dung": "Cổ đông nhà nước mua thêm **105 triệu cp**"
+  },
+  {
+   "ma": "KLB",
+   "noi_dung": "Tăng **6,84%**, khớp 51 tỷ"
+  }
+ ]
+}
