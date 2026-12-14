@@ -97,6 +97,18 @@ h1{font-size:22px;margin:0 0 4px;line-height:1.2}
 .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px auto 0;max-width:720px}
 @media(max-width:600px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .keys{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
+/* toàn màn hình: khung quay phủ cả màn hình điện thoại, chữ nhắc phủ toàn bộ khung */
+body.fs{overflow:hidden}
+body.fs .stage{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;aspect-ratio:auto;border-radius:0;z-index:50;margin:0}
+body.fs .stage canvas{object-fit:cover}
+body.fs .prompt{height:100%!important;background:rgba(10,14,28,.5);padding-bottom:90px}
+body.fs .bar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;margin:0;max-width:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+body.fs .bar button{background:rgba(10,14,28,.72);border-color:rgba(255,255,255,.25);color:#fff;padding:0 6px;font-size:14px}
+body.fs .bar button.rec{background:var(--rec)}
+body.fs #bCam,body.fs #bFlip,body.fs #bGrid,body.fs #bMir{display:none}
+body.fs .fxbtn,body.fs .meter,body.fs .info{bottom:calc(76px + env(safe-area-inset-bottom))}
+body.fs .bar button{line-height:1.2;font-size:13px}
+body.fs .badge{top:calc(10px + env(safe-area-inset-top))}
 kbd{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </style>
 <div class="wrap">
@@ -130,6 +142,7 @@ kbd{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:
       <button id="bTop">⤒ Về đầu</button>
       <button id="bGrid">Lưới căn khung</button>
       <button id="bMir" class="on">Lật gương</button>
+      <button id="bFs" type="button">⛶ Toàn màn hình</button>
     </div>
     <p class="keys">Phím tắt / remote: <kbd>Space</kbd> <kbd>→</kbd> <kbd>PgDn</kbd> chạy-dừng chữ · <kbd>R</kbd> <kbd>←</kbd> <kbd>PgUp</kbd> quay-dừng quay · <kbd>P</kbd> <kbd>B</kbd> tạm dừng-tiếp tục · <kbd>↑</kbd><kbd>↓</kbd> tốc độ chữ · <kbd>Shift</kbd>+<kbd>↑</kbd><kbd>↓</kbd> lùi-tiến 1 dòng. Chữ chạy lố: kéo chữ trên khung lên/xuống (hoặc lăn chuột, bấm ▲▼) để chọn lại đoạn đang đọc.</p>
   </main>
@@ -183,7 +196,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
       <label for="rSp">Tốc độ chữ <b id="vSp"></b></label><input type="range" id="rSp" min="5" max="120" value="35">
       <label for="rFs">Cỡ chữ <b id="vFs"></b></label><input type="range" id="rFs" min="18" max="64" value="32">
       <label for="rLn">Vị trí vạch xanh <b id="vLn"></b></label><input type="range" id="rLn" min="5" max="90" value="34">
-      <label for="rPh">Chiều cao vùng chữ <b id="vPh"></b></label><input type="range" id="rPh" min="20" max="80" value="42">
+      <label for="rPh">Chiều cao vùng chữ <b id="vPh"></b></label><input type="range" id="rPh" min="20" max="100" value="42">
       <div class="row" style="margin-top:10px"><button id="bAuto" class="on">Tự chạy khi quay</button><button id="bShow" class="on">Hiện chữ</button><button id="bHl" class="on">Hiệu ứng chữ đang đọc</button></div>
       <p class="note">Đọc ngay vạch xanh để mắt luôn gần camera. Hiệu ứng chữ đang đọc: chữ trên vạch xanh sáng màu và phóng to; khi chạy theo giọng nói, từ vừa đọc loé vàng rồi mờ dần. Có thể kéo nút ⇕ trên khung hình để dời vạch. Nếu chữ chạy lố hoặc chậm, kéo thẳng phần chữ lên/xuống (hoặc bấm ▲▼) để đưa đoạn cần đọc về vạch xanh; ở chế độ giọng nói, máy sẽ nghe tiếp từ đoạn bạn vừa chọn. Chạm nhẹ vào chữ để chạy/dừng. Chữ chỉ hiện trên màn hình, video xuất ra không có chữ. Kịch bản và cài đặt được lưu trên máy này.</p>
     </section>
@@ -520,6 +533,18 @@ function finish(){
 }
 $('bRec').onclick=()=>rec?stopRec():startRec();
 $('bPause').onclick=togglePause;
+/* chế độ toàn màn hình */
+function setFs(on){
+ document.body.classList.toggle('fs',on);$('bFs').textContent=on?'✕ Thoát':'⛶ Toàn màn hình';
+ const de=document.documentElement;
+ try{if(on&&de.requestFullscreen&&!document.fullscreenElement)de.requestFullscreen().catch(()=>{});
+  else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ dirty();keepAwake();
+ if(!on)$('stage').scrollIntoView({block:'start'});
+}
+$('bFs').onclick=()=>setFs(!document.body.classList.contains('fs'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))setFs(false)});
+window.addEventListener('resize',()=>dirty());
 
 /* ---------- kéo chữ bằng tay (chuột, cảm ứng, lăn chuột, nút ▲▼) ---------- */
 const lineH=()=>(+$('rFs').value)*1.35;
@@ -563,6 +588,8 @@ document.addEventListener('keydown',e=>{
  else if(k==='r'||k==='R'||k==='ArrowLeft'||k==='PageUp'||k==='AudioVolumeUp'||k==='VolumeUp'){e.preventDefault();rec?stopRec():startRec()}
  else if(k==='p'||k==='P'||k==='b'||k==='B'||k==='.'){e.preventDefault();togglePause()}
  else if(e.shiftKey&&(k==='ArrowUp'||k==='ArrowDown')){e.preventDefault();nudge(k==='ArrowUp'?-1:1)}
+ else if(k==='f'||k==='F'){e.preventDefault();setFs(!document.body.classList.contains('fs'))}
+ else if(k==='Escape'&&document.body.classList.contains('fs'))setFs(false)
  else if(k==='ArrowUp'){e.preventDefault();$('rSp').value=+$('rSp').value+5;syncUI()}
  else if(k==='ArrowDown'){e.preventDefault();$('rSp').value=+$('rSp').value-5;syncUI()}
 });
