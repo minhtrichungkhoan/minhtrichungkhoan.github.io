@@ -10,6 +10,98 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 14/12/2026
+Tiêu đề: Thương mại · Mỹ dự kiến ký thỏa thuận thương mại với Việt Nam tại G20
+Nội dung: Các quan chức Mỹ cho biết Tổng thống Donald Trump sẽ ký thỏa thuận thương mại với Việt Nam tại G20 diễn ra 14–15/12; Việt Nam trước đó xác nhận đã hoàn tất đàm phán Hiệp định Thương mại đối ứng với Mỹ.
+- Chi tiết thỏa thuận chưa được công bố.
+Mã: Xuất khẩu
+---
+Ngày: 14/12/2026
+Tiêu đề: Thị trường · VN-Index giảm 11,93 điểm về 1.660,10
+Nội dung: Phiên 11/12 VN-Index giảm 0,71%; giá trị khớp lệnh HOSE 7.953 tỷ đồng, tăng 14%; độ rộng nghiêng về bên bán với 115 mã tăng, 198 mã giảm.
+- 18/19 ngành giảm, dầu khí giảm 3,16%: PVD −5,01%, PVT −4,89%, BSR −3,56%, GAS −2,94%.
+- Chiều ngược lại CMG +6,97%, PNJ +6,70%.
+Mã: PVD, PVT, BSR, GAS, PNJ, CMG
+---
+Ngày: 14/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 734,7 tỷ đồng trên HOSE phiên 11/12
+Nội dung: Bán ròng mạnh nhất HDB 520,8 tỷ đồng (chủ yếu qua thỏa thuận 503,5 tỷ), PNJ 80 tỷ, STB 46,3 tỷ; mua ròng FPT 108,9 tỷ, SHB 28,9 tỷ, TCB 27,2 tỷ.
+Mã: HDB, PNJ, STB, FPT, SHB, TCB
+---
+Ngày: 14/12/2026
+Tiêu đề: Khối ngoại · Cả tuần 7–11/12 bán ròng 2.214 tỷ đồng
+Nội dung: Toàn thị trường bán ròng khoảng 2.214,2 tỷ đồng, giảm 30,5% so với tuần trước; riêng HOSE bán ròng 2.327,3 tỷ đồng.
+- MCH bị bán ròng khoảng 1.935 tỷ đồng; FPT được mua ròng cả 5 phiên, khoảng 584,9 tỷ đồng.
+Mã: MCH, FPT
+---
+Ngày: 14/12/2026
+Tiêu đề: Quốc tế · Nasdaq hồi 1,09%, dầu giảm hơn 6% phiên 11/12
+Nội dung: S&P 500 tăng 0,27% lên 7.066 điểm, Nasdaq tăng 1,09%, Dow Jones giảm 0,31%; lợi suất trái phiếu Mỹ 10 năm 4,93%.
+- Brent giảm 6,29% còn 84,51 USD/thùng, WTI giảm 6,14% còn 76,88 USD/thùng.
+- Theo FedWatch, khoảng 71% khả năng Fed tăng thêm 0,25 điểm phần trăm vào tháng 1/2027.
+Mã: BSR, PVS, PVD
+---
+Ngày: 14/12/2026
+Tiêu đề: Hàng hóa · Vàng SJC 132–136 triệu đồng/lượng, giảm 2 triệu trong tuần
+Nội dung: Vàng thế giới khoảng 3.745 USD/ounce, cả tuần giảm khoảng 1,7–2%; vàng miếng SJC giảm 2 triệu đồng/lượng mỗi chiều so với tuần trước.
+Mã: PNJ
+---
+Ngày: 14/12/2026
+Tiêu đề: Tỷ giá · Tỷ giá trung tâm 25.689 VND/USD, DXY trên 105 điểm
+Nội dung: Vietcombank niêm yết 25.840–26.250 VND/USD; chỉ số DXY ở 105,49 điểm, tăng 0,57% trong tuần, có lúc gần mức cao nhất 21 tháng.
+Mã: Tỷ giá
+---
+Ngày: 14/12/2026
+Tiêu đề: MBB · Viettel, Vietcombank, SCIC chi gần 1.600 tỷ mua thêm cổ phiếu
+Nội dung: Ba cổ đông nhà nước mua thêm 105 triệu cổ phiếu MBB, vốn điều lệ MB lên hơn 102.686 tỷ đồng.
+Mã: MBB, VCB
+---
+Ngày: 14/12/2026
+Tiêu đề: SHB, HDB · Ngân hàng tiếp tục tăng vốn
+Nội dung: SHB nâng vốn điều lệ lên 53.228 tỷ đồng; HDBank có kế hoạch tăng thêm gần 10.000 tỷ đồng vốn điều lệ.
+Mã: SHB, HDB
+---
+Ngày: 14/12/2026
+Tiêu đề: TRA · Thanh tra phát hiện dùng phụ gia thực phẩm sản xuất thuốc
+Nội dung: Traphaco bị thanh tra phát hiện dùng phụ gia thực phẩm để sản xuất 1.347 lô của 21 loại thuốc.
+Mã: TRA
+---
+Ngày: 14/12/2026
+Tiêu đề: VCR · Muốn tăng vốn dự án Cát Bà lên hơn 72.190 tỷ đồng
+Nội dung: Vinacapital Corp đề xuất nâng vốn dự án tại Cát Bà từ gần 11.000 tỷ đồng lên hơn 72.190 tỷ đồng.
+Mã: VCR
+---
+Ngày: 14/12/2026
+Tiêu đề: Sovico · Rút đề xuất dùng khu đất Saigon Sports City thanh toán BT metro số 4
+Nội dung: Sovico rút đề xuất dùng khu đất Saigon Sports City, giá trị tạm tính 58.574 tỷ đồng, để thanh toán hợp đồng BT tuyến metro số 4.
+Mã: BĐS
+---
+Ngày: 14/12/2026
+Tiêu đề: VIC · Vin Mining DRC được cấp quyền thăm dò hơn 9.400 ha ở Congo
+Nội dung: Công ty con của Vingroup là Vin Mining DRC được cấp quyền thăm dò khoáng sản trên diện tích hơn 9.400 ha tại Congo.
+Mã: VIC
+---
+Ngày: 14/12/2026
+Tiêu đề: DGC · Lùi vận hành dự án Nghi Sơn sang quý II/2027
+Nội dung: Hóa chất Đức Giang lùi tiến độ vận hành dự án Nghi Sơn từ quý IV/2026 sang quý II/2027.
+Mã: DGC
+---
+Ngày: 14/12/2026
+Tiêu đề: ETF · VNM ETF loại DIG, FTS và HSG trong kỳ review quý IV
+Nội dung: Quỹ VanEck Vietnam ETF loại 3 cổ phiếu DIG, FTS và HSG khỏi danh mục trong kỳ cơ cấu quý IV.
+Mã: DIG, FTS, HSG
+---
+Ngày: 14/12/2026
+Tiêu đề: Cổ tức · SAB tạm ứng 30%, NLG 2,5% tiền mặt
+Nội dung: SAB chốt danh sách 29/12 tạm ứng cổ tức 2026 bằng tiền 30% (3.000 đồng/cp), thanh toán 2/2/2027; NLG chốt 18/12 tạm ứng 2,5% (250 đồng/cp), thanh toán dự kiến 30/12.
+- HSC tạm ứng cổ tức hơn 549 tỷ đồng; Minh Phú chi hơn 200 tỷ đồng trả cổ tức.
+Mã: SAB, NLG, HCM, MPC
+---
+Ngày: 14/12/2026
+Tiêu đề: BCM · Sắp phát hành 144,9 triệu cổ phiếu trả cổ tức 2025
+Nội dung: Becamex IDC sắp phát hành 144,9 triệu cổ phiếu để trả cổ tức năm 2025.
+Mã: BCM
+---
 Ngày: 11/12/2026
 Tiêu đề: Quốc tế · S&P 500 giảm 2,91% khi lạm phát Mỹ ở mức 3,7%
 Nội dung: Phiên 10/12, S&P 500 giảm 2,91% xuống 7.047 điểm, Nasdaq giảm 3,03%, Dow Jones giảm 3,13% sau khi CPI tháng 11 của Mỹ ở mức 3,7%.
@@ -101,291 +193,4 @@ Tiêu đề: DMX · Hôm nay giao dịch không hưởng quyền cổ tức 2.00
 Nội dung: Ngày 11/12 DMX giao dịch không hưởng quyền nhận cổ tức tiền mặt 2.000 đồng/cổ phiếu.
 - Lịch tới: 17/12 đáo hạn VN30F1M, 18/12 MSR chốt tạm ứng cổ tức 2.750 đồng.
 Mã: DMX, MSR
----
-
-Ngày: 10/12/2026
-Tiêu đề: Quốc tế · Fed tăng lãi suất lên 4–4,25%
-Nội dung: Fed tăng lãi suất điều hành thêm 0,25 điểm phần trăm lên vùng 4–4,25%; dự báo trung vị cho thấy có thể tăng thêm 0,5 điểm phần trăm trong năm 2027.
-- S&P 500 +0,01% lên 7.258, Nasdaq +0,16% lên 24.063, Dow Jones −4 điểm còn 50.735
-- Lợi suất trái phiếu Mỹ 10 năm về mức thấp nhất hơn một tuần
----
-Ngày: 10/12/2026
-Tiêu đề: Thị trường · VN-Index tăng 29,02 điểm lên 1.671,98
-Nội dung: Phiên 09/12, VN-Index tăng 29,02 điểm (+1,77%) lên 1.671,98; HNX-Index +1,75%, UPCoM-Index −0,10%.
-- Khớp lệnh HOSE 10.647 tỷ đồng, bằng 112% trung bình 20 phiên
-- Độ rộng HOSE: 214 mã tăng, 113 mã giảm
-- VIC đóng góp 10,35 điểm, VHM 5,06 điểm
-Mã: VIC, VHM, VCB
----
-Ngày: 10/12/2026
-Tiêu đề: Khối ngoại · Mua ròng 436,5 tỷ đồng phiên 09/12
-Nội dung: Khối ngoại mua ròng 436,5 tỷ đồng toàn thị trường, trong đó HOSE 405,4 tỷ đồng.
-- Mua ròng VIC 166,9 tỷ, FPT 101,1 tỷ, VHM 43,2 tỷ
-- Bán ròng HDB 58,9 tỷ, CTG 40,0 tỷ, BSR 34,8 tỷ
-Mã: VIC, FPT, VHM, HDB
----
-Ngày: 10/12/2026
-Tiêu đề: Chứng khoán · BSI, CTS, ORS tăng trần, VIX +6,14%
-Nội dung: Dịch vụ tài chính tăng 3,33%, mạnh nhất phiên 09/12; BSI, KLB, ORS, CTS, HDG tăng trần.
-- VIX +6,14% (khớp 532 tỷ), VHM +5,77%, GEX +5,00%
-- SHS +5,93% trên HNX, PCB +9,73% trên UPCoM
-Mã: BSI, CTS, ORS, VIX, SHS
----
-Ngày: 10/12/2026
-Tiêu đề: VIB · Thỏa thuận hơn 101 triệu cổ phiếu
-Nội dung: Phiên 09/12, VIB có hơn 101 triệu cổ phiếu giao dịch thỏa thuận, tổng giá trị khoảng 1.315 tỷ đồng.
-- KLB tăng trần 5 phiên liên tiếp
-Mã: VIB, KLB
----
-Ngày: 10/12/2026
-Tiêu đề: ACV · Kiện Bamboo Airways đòi gần 2.936 tỷ đồng
-Nội dung: ACV đề nghị tòa buộc Bamboo Airways thanh toán công nợ và lãi chậm trả tạm tính hơn 2.936 tỷ đồng.
-Mã: ACV
----
-Ngày: 10/12/2026
-Tiêu đề: NTP · Cổ tức tiền mặt 50%, chi khoảng 1.025 tỷ đồng
-Nội dung: Nhựa Tiền Phong tạm ứng cổ tức đợt 1/2026 tỷ lệ 50%, ngày đăng ký cuối 30/12, thanh toán 26/1/2027.
-- Tổng chi khoảng 1.025 tỷ đồng cho hơn 205 triệu cổ phiếu
-Mã: NTP
----
-Ngày: 10/12/2026
-Tiêu đề: HHV · Chào bán tối đa 37,45 triệu cổ phiếu
-Nội dung: Đèo Cả dự kiến chào bán tối đa hơn 37,45 triệu cổ phiếu giá 10.000 đồng, giảm 20 triệu cổ phiếu so với kế hoạch trước.
-Mã: HHV
----
-Ngày: 10/12/2026
-Tiêu đề: FPT · Làm đại lý ủy quyền Starlink
-Nội dung: FPT Telecom International trở thành đại lý ủy quyền của Starlink tại Việt Nam.
-Mã: FPT, FOX
----
-Ngày: 10/12/2026
-Tiêu đề: TCI · Huy động 578 tỷ đồng, chủ yếu cho vay margin
-Nội dung: Chứng khoán Thành Công sắp huy động 578 tỷ đồng, phần lớn dùng cho hoạt động cho vay ký quỹ.
-Mã: TCI
----
-Ngày: 10/12/2026
-Tiêu đề: QNS · Tổng Giám đốc đăng ký mua 1 triệu cổ phiếu
-Nội dung: Tổng Giám đốc QNS tiếp tục đăng ký mua thêm 1 triệu cổ phiếu, ước chi gần 50 tỷ đồng.
-Mã: QNS
----
-Ngày: 10/12/2026
-Tiêu đề: BCM · Nắm 30% công ty phát triển KCN gần 1.000 ha
-Nội dung: Becamex IDC sở hữu 30% vốn tại công ty phát triển khu công nghiệp gần 1.000 ha ở Khánh Hòa.
-Mã: BCM
----
-Ngày: 10/12/2026
-Tiêu đề: TTF · Hủy ĐHĐCĐ bất thường ngày 21/12
-Nội dung: Gỗ Trường Thành hủy đại hội bất thường dự kiến ngày 21/12 để nghiên cứu thêm giải pháp ổn định hoạt động.
-Mã: TTF
----
-Ngày: 10/12/2026
-Tiêu đề: Doanh nghiệp · Chi phí lãi vay 9 tháng hơn 115.000 tỷ đồng
-Nội dung: Chi phí lãi vay của 833 doanh nghiệp phi tài chính niêm yết tăng 30% trong 9 tháng 2026, lên hơn 115.000 tỷ đồng.
----
-Ngày: 10/12/2026
-Tiêu đề: Ngân hàng · Tiền gửi thanh toán cá nhân giảm 44.000 tỷ
-Nội dung: Cuối quý III/2026, tiền gửi thanh toán của cá nhân đạt hơn 1,176 triệu tỷ đồng, giảm khoảng 44.000 tỷ đồng so với cuối quý II.
----
-Ngày: 10/12/2026
-Tiêu đề: Bất động sản · Gần 66% dự án tại TP.HCM giảm giá
-Nội dung: Khảo sát 907 dự án cho thấy khoảng 2/3 dự án ở TP.HCM và Bình Dương (cũ) hạ giá rao bán trong 9 tháng.
-- TP.HCM còn 85 dự án với khoảng 69.000 căn hộ chưa được cấp sổ hồng
----
-Ngày: 10/12/2026
-Tiêu đề: Hàng hóa · Vàng vượt 3.850 USD/ounce sau quyết định Fed
-Nội dung: Vàng thế giới có lúc vượt 3.850 USD/ounce, tăng hơn 130 USD trong khoảng hai giờ sau quyết định của Fed.
-- Dầu Brent giảm 1,16% còn 89,7 USD/thùng, WTI giảm 0,34% còn 82 USD/thùng
-- Vàng miếng SJC 132,5–136,5 triệu đồng/lượng
----
-Ngày: 09/12/2026
-Tiêu đề: Thị trường · VN-Index mất 14,84 điểm, thanh khoản tăng 34%
-Nội dung: Phiên 08/12, VN-Index giảm 14,84 điểm (−0,90%) xuống 1.642,96; HNX-Index giảm 1,38%, UPCoM-Index giảm 0,62%.
-- Khớp lệnh HOSE 10.720 tỷ đồng, tăng 34%; thỏa thuận 10.083 tỷ đồng
-- Độ rộng HOSE: 82 mã tăng, 239 mã giảm
-- VCB lấy đi 3,37 điểm, MCH 2,65 điểm
-Mã: VCB, MCH, VHM
----
-Ngày: 09/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 1.974,2 tỷ đồng, tập trung MCH
-Nội dung: Phiên 08/12, khối ngoại bán ròng 1.974,2 tỷ đồng toàn thị trường, riêng MCH 1.881,4 tỷ đồng, chủ yếu qua thỏa thuận.
-- Mua ròng FPT 223,3 tỷ, E1VFVN30 193,9 tỷ, DMX 83,6 tỷ
-- Bán ròng VIC 78,0 tỷ, STB 73,3 tỷ, VCB 60,3 tỷ
-Mã: MCH, FPT, DMX, VIC
----
-Ngày: 09/12/2026
-Tiêu đề: Cổ phiếu · MCH giảm sàn, PNJ −6,33%, NKG −6,19%
-Nội dung: Phiên 08/12, MCH giảm sàn; VVS −6,91%, PNJ −6,33%, NKG −6,19%, KDH −5,13%, VCB −3,93%.
-- Chiều tăng: KLB, DAH tăng trần; TVS +6,36%, MSB +4,08%
-- FPT +1,27%, khớp 1.076 tỷ đồng
-Mã: MCH, PNJ, NKG, KDH, VCB, KLB, MSB, FPT
----
-Ngày: 09/12/2026
-Tiêu đề: Nhóm ngành · Thực phẩm & đồ uống giảm 2,38%
-Nội dung: Phiên 08/12 có 7 ngành tăng, 12 ngành giảm; thực phẩm & đồ uống −2,38%, viễn thông −2,01%, tài nguyên −2,00%.
-- Công nghệ +0,89%, tiện ích +0,45%
----
-Ngày: 09/12/2026
-Tiêu đề: KBC · Quỹ PIF bán 5 triệu cổ phiếu
-Nội dung: Quỹ PIF bán 5 triệu cổ phiếu KBC, giảm sở hữu từ 50 triệu xuống 45 triệu cổ phiếu, không còn là cổ đông lớn.
-- Kinh Bắc phát sinh giao dịch mới với Tập đoàn Trump
-Mã: KBC
----
-Ngày: 09/12/2026
-Tiêu đề: DMX · Cân nhắc IPO EraBlue tại Indonesia
-Nội dung: Điện Máy Xanh cho biết EraBlue đã đủ điều kiện và đang cân nhắc IPO, niêm yết tại Indonesia; chỉ còn chọn thời điểm.
-Mã: DMX
----
-Ngày: 09/12/2026
-Tiêu đề: PNJ · Chính sách thu đổi mới, bổ nhiệm Phó Tổng Giám đốc
-Nội dung: PNJ ra chính sách mới từ tháng 12/2026 cho khách mua trước 01/12, thừa nhận nghĩa vụ thu đổi vượt xa nguồn lực hiện có.
-- Bổ nhiệm một kỹ sư công nghệ hạt nhân làm Phó Tổng Giám đốc
-Mã: PNJ
----
-Ngày: 09/12/2026
-Tiêu đề: MSR · Chi hơn 3.000 tỷ đồng tạm ứng cổ tức 27,5%
-Nội dung: Masan High-Tech Materials tạm ứng cổ tức tỷ lệ 27,5% (2.750 đồng/cổ phiếu), chốt danh sách 18/12, thanh toán 25/12/2026.
-Mã: MSR
----
-Ngày: 09/12/2026
-Tiêu đề: ACV · Long Thành có thể lùi khai thác đến 31/10/2027
-Nội dung: TCBS cho rằng sân bay Long Thành có thể khai thác thương mại từ 31/10/2027, chậm khoảng 10 tháng so với mốc ACV công bố.
-Mã: ACV
----
-Ngày: 09/12/2026
-Tiêu đề: PDR · Thoái toàn bộ vốn tại Đồng Nai Riverside
-Nội dung: Phát Đạt chuyển nhượng 29,75 triệu cổ phần (35% vốn) tại Đồng Nai Riverside, không còn là công ty liên kết từ 07/12/2026.
-Mã: PDR
----
-Ngày: 09/12/2026
-Tiêu đề: CII · Hướng tới nắm 20,1% vốn PC1
-Nội dung: CII hướng tới sở hữu 20,1% vốn PC1; tại ĐHĐCĐ bất thường, cổ đông nắm hơn 27 triệu quyền biểu quyết phản đối phương án tăng vốn bằng trái phiếu chuyển đổi.
-Mã: CII, PC1
----
-Ngày: 09/12/2026
-Tiêu đề: VKC · Bị kê biên đất trụ sở và nhà xưởng
-Nội dung: Công ty do ông Đỗ Thành Nhân làm Chủ tịch bị cưỡng chế kê biên quyền sử dụng đất trụ sở tại phường Đông Hòa cùng loạt nhà xưởng.
-Mã: VKC
----
-Ngày: 09/12/2026
-Tiêu đề: Ngân sách · Thu 11 tháng vượt dự toán 5,7%
-Nội dung: Thu ngân sách 11 tháng 2026 đạt 2,673 triệu tỷ đồng, vượt 5,7% dự toán năm; chi mới đạt 74%.
----
-Ngày: 09/12/2026
-Tiêu đề: VNR · Chi gần 211 tỷ đồng tạm ứng cổ tức
-Nội dung: Vinare sắp chi gần 211 tỷ đồng tạm ứng cổ tức; SCIC và Swiss Re nhận gần 138 tỷ đồng.
-Mã: VNR
----
-Ngày: 09/12/2026
-Tiêu đề: ORS · Đầu tư gần 300 tỷ đồng vào Nafoods
-Nội dung: Chứng khoán Tiên Phong đầu tư gần 300 tỷ đồng vào Nafoods.
-Mã: ORS, NAF
----
-Ngày: 09/12/2026
-Tiêu đề: Quốc tế · Phố Wall hồi phục, Fed sắp công bố lãi suất
-Nội dung: Phiên 8/12, Dow Jones tăng 318 điểm lên 50.738, S&P 500 +0,48%, Nasdaq +0,84%; thị trường đánh giá xác suất Fed tăng 0,25 điểm % khoảng 95%.
-- Cổ phiếu Tesla giảm hơn 10% đầu tuần sau khi thương vụ sáp nhập đổ vỡ
----
-Ngày: 09/12/2026
-Tiêu đề: Hàng hóa · Dầu tăng, vàng giảm
-Nội dung: Dầu Brent tăng 1,47 USD lên 90,9 USD/thùng, WTI tăng 1,07 USD lên 82,3 USD/thùng; vàng giao ngay giảm 0,3% còn 3.765 USD/ounce.
-- Vàng miếng SJC 132,5–136,5 triệu đồng/lượng
----
-Ngày: 08/12/2026
-Tiêu đề: Thị trường · VN-Index giảm nhẹ về 1.657,80 phiên 07/12
-Nội dung: VN-Index giảm 1,75 điểm (−0,11%) xuống 1.657,80; HNX-Index tăng 0,37%, UPCoM-Index giảm 0,20%.
-- Khớp lệnh HOSE 8.016 tỷ đồng, giảm 12%
-- VIC, MCH đỡ chỉ số; VHM lấy đi 3,56 điểm
-- TLG, KLB, TVS tăng trần
-Mã: VIC, MCH, VHM, TLG, KLB
----
-Ngày: 08/12/2026
-Tiêu đề: Khối ngoại · Mua ròng 96,9 tỷ đồng phiên 07/12
-Nội dung: Khối ngoại mua ròng 96,9 tỷ đồng toàn thị trường, trong đó HOSE 50,7 tỷ đồng.
-- Mua ròng HPG 76,5 tỷ, FPT 70,3 tỷ, CTG 45,2 tỷ
-- Bán ròng FUEVFVND 64,3 tỷ, FRT 43,6 tỷ, ACB 39,4 tỷ
-Mã: HPG, FPT, CTG, FRT
----
-Ngày: 08/12/2026
-Tiêu đề: Nhóm ngành · Bảo hiểm, thực phẩm dẫn đầu
-Nội dung: Phiên 07/12 có 8 ngành tăng, 11 ngành giảm; bảo hiểm +1,74%, thực phẩm & đồ uống +1,64%, công nghệ +1,51%.
-- Viễn thông −1,42%, dầu khí −1,03%
----
-Ngày: 08/12/2026
-Tiêu đề: TLG · Đối tác Nhật chào mua 18,19% vốn giá 75.327 đồng
-Nội dung: Synergy Investing Asia (công ty con của Kokuyo) đăng ký mua 17,5 triệu cổ phiếu Thiên Long, tương đương 18,19% vốn, giá 75.327 đồng/cổ phiếu.
-- Mức giá cao hơn thị trường khoảng 40%; TLG tăng trần phiên 07/12
-Mã: TLG
----
-Ngày: 08/12/2026
-Tiêu đề: DGC · Khởi tố Tổng Giám đốc TKV trong vụ án Đức Giang
-Nội dung: Cơ quan điều tra Bộ Công an khởi tố, bắt tạm giam ông Trịnh Văn Tuệ, Tổng Giám đốc TKV, về tội nhận hối lộ liên quan vụ án Hóa chất Đức Giang.
-- Vụ án có 28 bị can, đã thu hồi 364 tỷ đồng
-Mã: DGC
----
-Ngày: 08/12/2026
-Tiêu đề: Thép · Mexico chốt thuế chống bán phá giá tôn mạ
-Nội dung: Mexico áp thuế chống bán phá giá tôn mạ với HPG, NKG, HSG, mức cố định 97,2–224,1 USD/tấn tùy nhà sản xuất.
-Mã: HPG, NKG, HSG
----
-Ngày: 08/12/2026
-Tiêu đề: DMX · Doanh thu 11 tháng 123.785 tỷ đồng
-Nội dung: Doanh thu hợp nhất 11 tháng của Điện Máy Xanh đạt 123.785 tỷ đồng, tăng 27%, bằng 101% kế hoạch năm.
-Mã: DMX
----
-Ngày: 08/12/2026
-Tiêu đề: CII · Hướng tới 3 dự án giao thông gần 29 nghìn tỷ đồng
-Nội dung: Tại ĐHĐCĐ bất thường, CII đặt mục tiêu 3 dự án giao thông tổng vốn gần 29 nghìn tỷ đồng và dự kiến đấu giá đất làm dự án TOD khoảng 35 nghìn tỷ đồng.
-- CII Trading mua hơn 969.000 cổ phiếu PC1 ngày 04/12, nâng sở hữu lên 8,86%
-Mã: CII, PC1
----
-Ngày: 08/12/2026
-Tiêu đề: BID · Chốt quyền trả cổ tức cổ phiếu ngày 9/12
-Nội dung: BIDV dự kiến phát hành tối đa 1.397.250.028 cổ phiếu trả cổ tức, khoảng 13.973 tỷ đồng theo mệnh giá; ngày đăng ký cuối 9/12.
-Mã: BID
----
-Ngày: 08/12/2026
-Tiêu đề: LPS · Chào bán 1.800 tỷ đồng trái phiếu
-Nội dung: Chứng khoán LPS chào bán 18 triệu trái phiếu mệnh giá 100.000 đồng, tổng 1.800 tỷ đồng, kỳ hạn 2 năm.
-- Nhận đăng ký từ 07/12/2026 đến 11/01/2027
-Mã: LPS
----
-Ngày: 08/12/2026
-Tiêu đề: LCG · Góp 45% vốn dự án cao tốc TP.HCM – Mộc Bài
-Nội dung: HĐQT Lizen thông qua việc góp 45% vốn vào dự án đường cao tốc TP.HCM – Mộc Bài.
-Mã: LCG
----
-Ngày: 08/12/2026
-Tiêu đề: HPG · Thành viên HĐQT không bán được cổ phiếu
-Nội dung: Ông Đặng Ngọc Khánh không bán được cổ phiếu nào trong 100.000 cổ phiếu HPG đăng ký bán từ 04/11 đến 03/12.
-Mã: HPG
----
-Ngày: 08/12/2026
-Tiêu đề: NVL · Victoria Village bàn giao hơn 1.000 căn
-Nội dung: Novaland đã bàn giao hơn 1.000 căn tại Victoria Village; The Grand Manhattan giao nhà từ quý I/2027, The Park Avenue tháng 6/2028.
-Mã: NVL
----
-Ngày: 08/12/2026
-Tiêu đề: CLM · Cổ tức tiền mặt 254,0932%
-Nội dung: CLM giao dịch không hưởng quyền ngày 17/12, chốt danh sách 18/12, cổ tức tiền mặt 254,0932% kèm cổ phiếu thưởng tỷ lệ 100.000:169.684.
-Mã: CLM
----
-Ngày: 08/12/2026
-Tiêu đề: THG · Tạm ứng cổ tức tiền mặt 7%
-Nội dung: THG giao dịch không hưởng quyền ngày 21/12, tạm ứng cổ tức đợt 1/2026 tỷ lệ 7%, thanh toán từ 14/1/2027.
-Mã: THG
----
-Ngày: 08/12/2026
-Tiêu đề: Tài khoản · Gần 281,5 nghìn tài khoản mở mới tháng 11
-Nội dung: Tháng 11/2026 có gần 281,5 nghìn tài khoản chứng khoán mở mới, cao nhất 8 tháng dù thanh khoản giảm.
----
-Ngày: 08/12/2026
-Tiêu đề: Quốc tế · Nasdaq giảm 1,49% trước cuộc họp Fed
-Nội dung: Phiên 7/12, Nasdaq giảm 1,49% xuống 23.826 điểm, S&P 500 giảm 1,02% còn 7.223, Dow Jones giảm 340 điểm còn 50.421.
-- Fed công bố lãi suất ngày 9/12, CPI Mỹ ngày 10/12
-- Lợi suất trái phiếu Mỹ 10 năm khoảng 5,02%
----
-Ngày: 08/12/2026
-Tiêu đề: Hàng hóa · Dầu Brent về 89,9 USD/thùng
-Nội dung: Dầu Brent giảm 1,7 USD xuống 89,9 USD/thùng, WTI giảm 1,88% còn 81,6 USD/thùng.
-- Vàng miếng SJC giảm 1 triệu đồng, còn 133–137 triệu đồng/lượng
 ---
