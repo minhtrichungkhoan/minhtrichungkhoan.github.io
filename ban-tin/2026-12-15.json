@@ -1,0 +1,285 @@
+{
+ "ngay": "15/12/2026",
+ "thu": "Thứ Ba",
+ "tieu_de": "VN-Index **giảm nhẹ 2,84 điểm**, khối ngoại mua ròng 123 tỷ",
+ "phu_de": "VIC lấy đi 6,39 điểm; BID, VPB, CTG, HPG đỡ chỉ số; FPT khớp 552 tỷ, được mua ròng 135,6 tỷ; PNJ tăng trần phiên thứ ba liên tiếp",
+ "diem_nhan": [
+  "VN-Index giảm --2,84 điểm (−0,17%)-- về **1.659,18**; cao nhất 1.665,98, thấp nhất 1.652,12; VIC lấy đi --6,39 điểm--, BID, VPB, CTG, HPG góp ++2,36 điểm++",
+  "HOSE ++169 mã tăng++, --143 mã giảm--; 12/19 ngành tăng, công nghệ ++2,23%++, hóa chất --−1,30%--. Khớp lệnh HOSE **7.550 tỷ**, thấp hơn phiên trước --3,2%--",
+  "Khối ngoại mua ròng ++122,9 tỷ++ trên HOSE, mạnh nhất FPT (**+135,6 tỷ**), HPG (**+73,5 tỷ**); bán ròng MSB (--−118,4 tỷ--, chủ yếu thỏa thuận)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.659,18",
+   "-2,84 (-0,17%)",
+   "7.550 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "226,35",
+   "-1,97 (-0,86%)",
+   "450 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,93",
+   "+0,45 (+0,38%)",
+   "196 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **360,8 triệu cp**, bằng 82% TB20; phiên trước khớp 7.800 tỷ. P/E VN-Index **10,48 lần** (14/12)",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 169,
+  "dung": 63,
+  "giam": 143,
+  "ghi_chu": "HNX 74 tăng · 47 đứng · 48 giảm; UPCoM 115 tăng · 78 đứng · 84 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 2.940 tỷ, thấp hơn sáng phiên trước 13%; chỉ số tạm dừng 1.653,83",
+  "**Chiều:** thêm 4.610 tỷ (ATC 667 tỷ), chỉ số lên 1.665,06 lúc 14h25, ATC đưa về 1.659,18",
+  "**Cả ngày:** KL khớp HOSE bằng 82% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.669,9 tỷ**, bán **1.547,0 tỷ**, mua ròng ++122,9 tỷ++. Toàn thị trường mua ròng ++128,1 tỷ++ (HNX +12,6 tỷ, UPCoM −7,4 tỷ). MSB có 977,3 tỷ thỏa thuận trong phiên. 15/20 phiên gần nhất bán ròng, tổng −14.830 tỷ.",
+  "mua": [
+   [
+    "FPT",
+    "+135,6 tỷ"
+   ],
+   [
+    "HPG",
+    "+73,5 tỷ"
+   ],
+   [
+    "CTG",
+    "+57,7 tỷ"
+   ],
+   [
+    "SSI",
+    "+56,7 tỷ"
+   ],
+   [
+    "MBB",
+    "+44,1 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "MSB",
+    "-118,4 tỷ"
+   ],
+   [
+    "VHM",
+    "-35,5 tỷ"
+   ],
+   [
+    "VIC",
+    "-34,7 tỷ"
+   ],
+   [
+    "TPB",
+    "-34,7 tỷ"
+   ],
+   [
+    "STB",
+    "-34,0 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Công nghệ",
+    "+2,23%"
+   ],
+   [
+    "Đồ dùng cá nhân",
+    "+1,53%"
+   ],
+   [
+    "Truyền thông",
+    "+1,46%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Hóa chất",
+    "-1,30%"
+   ],
+   [
+    "Bất động sản",
+    "-0,98%"
+   ],
+   [
+    "Y tế",
+    "-0,59%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++BID +0,94++ · ++VPB +0,51++ · ++CTG +0,48++ · ++HPG +0,43++ điểm · PAN ++6,92%++, KLB ++6,90%++, CMG ++6,83%++, PNJ ++6,67%++"
+  ],
+  [
+   "GHÌ",
+   "--VIC −6,39-- · --VCB −0,52-- · --GVR −0,49-- · --MCH −0,48-- điểm · DIG --−2,43%--, NLG --−2,31%--, GVR --−2,09%--, HDG --−1,81%--"
+  ]
+ ],
+ "su_kien": [
+  [
+   "FPT",
+   "Tăng 2,10%, khớp **552 tỷ** cao nhất sàn, ngoại mua ròng 135,6 tỷ"
+  ],
+  [
+   "MSB",
+   "Ngoại bán ròng **118,4 tỷ**, có 977,3 tỷ thỏa thuận trong phiên"
+  ],
+  [
+   "LỊCH",
+   "16/12 DVC GDKHQ cổ tức 1.000đ; 17/12 VNM GDKHQ cổ tức 1.500đ, đáo hạn **VN30F1M**; 23/12 phiên cuối 299 mã HNX, lên HoSE từ 28/12"
+  ],
+  [
+   "VĨ MÔ",
+   "Việt Nam – Mỹ ký Tuyên bố chung kết thúc đàm phán Hiệp định Thương mại đối ứng (14/12); Phố Wall giảm hơn 1% phiên 14/12"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "VHC",
+   "++Bullish Engulfing++ tại vùng đáy 60 phiên, đường MA50 · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "HSG",
+   "--Three Black Crows-- tại đường MA50 · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "PDR",
+   "++Hammer (búa)++ tại vùng đáy 60 phiên · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "VIC lấy đi 6,39 điểm, vì sao VN-Index **chỉ giảm 2,84**?",
+  "mo_ta": "**BID, VPB, CTG, HPG** góp **2,36 điểm**, khối ngoại mua ròng 122,9 tỷ",
+  "gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 3,2%",
+  "kn_rong": "+122,9 tỷ",
+  "kn_ghi_chu": "Mua 1.669,9 · Bán 1.547,0 tỷ",
+  "keo": [
+   [
+    "BID",
+    "+0,94"
+   ],
+   [
+    "VPB",
+    "+0,51"
+   ],
+   [
+    "CTG",
+    "+0,48"
+   ],
+   [
+    "HPG",
+    "+0,43"
+   ]
+  ],
+  "de": [
+   [
+    "VIC",
+    "-6,39"
+   ],
+   [
+    "VCB",
+    "-0,52"
+   ],
+   [
+    "GVR",
+    "-0,49"
+   ],
+   [
+    "MCH",
+    "-0,48"
+   ]
+  ],
+  "tang": [
+   [
+    "PAN",
+    "+6,92%"
+   ],
+   [
+    "KLB",
+    "+6,90%"
+   ],
+   [
+    "CMG",
+    "+6,83%"
+   ],
+   [
+    "ANV",
+    "+6,71%"
+   ],
+   [
+    "PNJ",
+    "+6,67%"
+   ],
+   [
+    "ELC",
+    "+4,09%"
+   ]
+  ],
+  "giam": [
+   [
+    "DIG",
+    "-2,43%"
+   ],
+   [
+    "NLG",
+    "-2,31%"
+   ],
+   [
+    "GVR",
+    "-2,09%"
+   ],
+   [
+    "HDG",
+    "-1,81%"
+   ],
+   [
+    "SSB",
+    "-1,69%"
+   ],
+   [
+    "VIC",
+    "-1,63%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "FPT",
+    "Khớp **552 tỷ**, ngoại mua ròng 135,6 tỷ"
+   ],
+   [
+    "VIC",
+    "Giảm 1,63%, lấy đi **6,39 điểm**"
+   ],
+   [
+    "PNJ",
+    "Tăng trần **phiên thứ ba** liên tiếp"
+   ],
+   [
+    "BID",
+    "Tăng 2,06%, góp **0,94 điểm**"
+   ],
+   [
+    "MSB",
+    "Ngoại bán ròng **118,4 tỷ**"
+   ],
+   [
+    "VJC",
+    "Mỹ – Việt Nam kết thúc **đàm phán thương mại**"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "ngay": "15/12/2026",
+ "thu": "Thứ Ba",
+ "vnindex": {
+  "diem": "1.659,18",
+  "thay_doi": "-2,84 (-0,17%)",
+  "ghi_chu": "Ngoại mua ròng 128,1 tỷ"
+ },
+ "tam_diem": [
+  "VIC lấy đi **6,39 điểm**",
+  "Ngoại mua ròng **123 tỷ** trên HOSE",
+  "Công nghệ **+2,23%** dẫn đầu"
+ ],
+ "tin": [
+  {
+   "ma": "FPT",
+   "noi_dung": "Khớp **552 tỷ**, ngoại mua ròng 135,6 tỷ"
+  },
+  {
+   "ma": "VIC",
+   "noi_dung": "Giảm 1,63%, lấy đi **6,39 điểm**"
+  },
+  {
+   "ma": "PNJ",
+   "noi_dung": "Tăng trần **phiên thứ ba** liên tiếp"
+  },
+  {
+   "ma": "BID",
+   "noi_dung": "Tăng 2,06%, góp **0,94 điểm**"
+  },
+  {
+   "ma": "HPG",
+   "noi_dung": "Ngoại mua ròng **73,5 tỷ**"
+  },
+  {
+   "ma": "MSB",
+   "noi_dung": "Ngoại bán ròng **118,4 tỷ**, chủ yếu thỏa thuận"
+  },
+  {
+   "ma": "PAN",
+   "noi_dung": "Tăng trần **6,92%**, khớp 48 tỷ"
+  },
+  {
+   "ma": "GVR",
+   "noi_dung": "Giảm **2,09%**, lấy đi 0,49 điểm"
+  },
+  {
+   "ma": "VJC",
+   "noi_dung": "Mỹ – Việt Nam **kết thúc đàm phán** thương mại"
+  }
+ ]
+}
