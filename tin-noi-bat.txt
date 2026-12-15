@@ -10,6 +10,83 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 15/12/2026
+Tiêu đề: Thương mại · Việt Nam – Mỹ kết thúc đàm phán Hiệp định Thương mại đối ứng
+Nội dung: Chiều 14/12 tại G20 ở Miami, Tổng Bí thư, Chủ tịch nước Tô Lâm và Tổng thống Donald Trump ký Tuyên bố chung kết thúc đàm phán Hiệp định Thương mại đối ứng, công bằng và cân bằng; hai bên sẽ ký Hiệp định ở bước sau.
+- Doanh nghiệp Việt Nam có hợp đồng thương mại với đối tác Mỹ gần 140 tỷ USD, trong đó gần 100 tỷ USD mua và thuê máy bay Boeing.
+Mã: Xuất khẩu, VJC
+---
+Ngày: 15/12/2026
+Tiêu đề: Thị trường · VN-Index nhích 1,92 điểm lên 1.662,02 nhờ VHM
+Nội dung: Phiên 14/12 VHM tăng 5,28%, đóng góp 4,90 điểm, trong khi VIC lấy đi 3,99 điểm; giá trị khớp lệnh HOSE 7.800 tỷ đồng, giảm 1,9%.
+- Độ rộng HOSE 155 mã tăng, 161 mã giảm.
+Mã: VHM, VIC
+---
+Ngày: 15/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 399,2 tỷ đồng trên HOSE, gom VHM
+Nội dung: Bán ròng mạnh nhất HDB 696,3 tỷ đồng (thỏa thuận 783,1 tỷ); mua ròng VHM 161,5 tỷ, FPT 61,7 tỷ, HPG 47,4 tỷ, VJC 47,1 tỷ.
+- 20 phiên gần nhất có 15 phiên bán ròng, tổng khoảng 14.932 tỷ đồng.
+Mã: HDB, VHM, FPT, HPG, VJC
+---
+Ngày: 15/12/2026
+Tiêu đề: Cổ phiếu · KLB, PNJ tăng mạnh; dầu khí giảm 2,13%
+Nội dung: Du lịch & giải trí tăng 1,67% dẫn đầu; KLB +6,84%, PNJ +6,69%, VJC +4,51%. Chiều giảm có NKG −3,74%, BSR −3,46%, HSG −2,54%.
+Mã: KLB, PNJ, VJC, NKG, BSR, HSG
+---
+Ngày: 15/12/2026
+Tiêu đề: Quốc tế · Phố Wall giảm hơn 1%, vàng mất 1,6%
+Nội dung: Phiên 14/12 S&P 500 giảm 1,10% còn 6.988 điểm, Nasdaq giảm 1,18%, Dow Jones giảm 1,01%; lợi suất trái phiếu Mỹ 10 năm giảm 5 điểm cơ bản về 4,88%.
+- Ông Trump và ông Tập Cận Bình dự kiến gặp nhau tại Florida ngày 15/12.
+Mã: Quốc tế
+---
+Ngày: 15/12/2026
+Tiêu đề: Hàng hóa · Brent đi ngang 84,78 USD, vàng SJC giảm 500.000 đồng
+Nội dung: Brent nhích 0,01 USD lên 84,78 USD/thùng, WTI tăng 0,4% lên 77,52 USD/thùng; vàng thế giới sáng 15/12 khoảng 3.666 USD/ounce, giảm 68 USD.
+- Vàng miếng SJC 131,5–135,5 triệu đồng/lượng, giảm 500.000 đồng mỗi chiều.
+Mã: PNJ, BSR, PVS
+---
+Ngày: 15/12/2026
+Tiêu đề: Ngân hàng Nhà nước · Tuần 7–11/12 rút ròng 25.137 tỷ đồng
+Nội dung: NHNN rút ròng 25.137 tỷ đồng trong tuần, lãi suất liên ngân hàng kỳ hạn dài tăng cao; kỳ hạn 1 tháng lên khoảng 7% đầu tháng 12.
+- Tháng 11 NHNN bơm ròng 104.000 tỷ đồng qua thị trường mở, cao nhất từ đầu năm.
+Mã: Ngân hàng
+---
+Ngày: 15/12/2026
+Tiêu đề: Tín dụng · Dư nợ TP.HCM đạt 5,99 triệu tỷ đồng
+Nội dung: Đến cuối tháng 11/2026, tín dụng TP.HCM tăng 15,2% so với cuối năm 2025 và 19,1% so với cùng kỳ.
+Mã: Ngân hàng
+---
+Ngày: 15/12/2026
+Tiêu đề: Hàng không · Sun PhuQuoc Airways ký mua tối đa 20 Boeing 777X
+Nội dung: Thỏa thuận mua tối đa 20 tàu bay Boeing 777X, trị giá 19,5 tỷ USD.
+Mã: Hàng không
+---
+Ngày: 15/12/2026
+Tiêu đề: VJC · Khai trương đường bay Nha Trang – Singapore
+Nội dung: Vietjet mở đường bay thẳng Nha Trang – Singapore; cổ phiếu VJC tăng 4,51% phiên 14/12 và được khối ngoại mua ròng 47,1 tỷ đồng.
+Mã: VJC
+---
+Ngày: 15/12/2026
+Tiêu đề: DCL · Giảm sàn 19 phiên liên tiếp
+Nội dung: Cổ phiếu Dược Cửu Long giảm sàn 19 phiên liên tiếp tính đến phiên sáng 14/12.
+Mã: DCL
+---
+Ngày: 15/12/2026
+Tiêu đề: TRA · Chi gần 100 tỷ đồng trả cổ tức
+Nội dung: Traphaco chi gần 100 tỷ đồng trả cổ tức sau khi bị Thanh tra Chính phủ chỉ ra nhiều vi phạm; lợi nhuận quý III/2026 giảm nhẹ so với cùng kỳ.
+Mã: TRA
+---
+Ngày: 15/12/2026
+Tiêu đề: HoSE · Ban hành tiêu chí phân loại Prime Board và Standard Board
+Nội dung: HoSE ban hành tiêu chí xếp cổ phiếu vào bảng Chính (Prime Board) và bảng Tiêu chuẩn (Standard Board), áp dụng khi 299 mã HNX chuyển sang từ 28/12.
+Mã: HoSE
+---
+Ngày: 15/12/2026
+Tiêu đề: Lịch tuần · DVC, VNM giao dịch không hưởng quyền cổ tức
+Nội dung: 16/12 DVC giao dịch không hưởng quyền cổ tức 1.000 đồng/cp; 17/12 VNM giao dịch không hưởng quyền cổ tức 1.500 đồng/cp và đáo hạn hợp đồng VN30F1M.
+- 18/12 NLG chốt tạm ứng cổ tức 2,5%; 29/12 SAB chốt tạm ứng 30%.
+Mã: DVC, VNM, NLG, SAB
+---
 Ngày: 14/12/2026
 Tiêu đề: Thương mại · Mỹ dự kiến ký thỏa thuận thương mại với Việt Nam tại G20
 Nội dung: Các quan chức Mỹ cho biết Tổng thống Donald Trump sẽ ký thỏa thuận thương mại với Việt Nam tại G20 diễn ra 14–15/12; Việt Nam trước đó xác nhận đã hoàn tất đàm phán Hiệp định Thương mại đối ứng với Mỹ.
@@ -101,96 +178,4 @@ Ngày: 14/12/2026
 Tiêu đề: BCM · Sắp phát hành 144,9 triệu cổ phiếu trả cổ tức 2025
 Nội dung: Becamex IDC sắp phát hành 144,9 triệu cổ phiếu để trả cổ tức năm 2025.
 Mã: BCM
----
-Ngày: 11/12/2026
-Tiêu đề: Quốc tế · S&P 500 giảm 2,91% khi lạm phát Mỹ ở mức 3,7%
-Nội dung: Phiên 10/12, S&P 500 giảm 2,91% xuống 7.047 điểm, Nasdaq giảm 3,03%, Dow Jones giảm 3,13% sau khi CPI tháng 11 của Mỹ ở mức 3,7%.
-- Lợi suất trái phiếu Mỹ 10 năm về 4,92%; vàng giảm 2,25% xuống khoảng 3.716 USD/ounce.
-Mã: Quốc tế
----
-Ngày: 11/12/2026
-Tiêu đề: Thị trường · VN-Index đi ngang ở 1.672,03 điểm, thanh khoản giảm 34%
-Nội dung: Phiên 10/12 VN-Index nhích 0,05 điểm lên 1.672,03 điểm; giá trị khớp lệnh HOSE còn 7.005 tỷ đồng, giảm 34% so với phiên trước, khối lượng khớp chỉ bằng 75% trung bình 20 phiên.
-- Độ rộng HOSE 147 mã tăng, 161 mã giảm.
-- VIC đóng góp gần 4 điểm, VCB lấy đi 1,2 điểm.
-Mã: VIC, VCB
----
-Ngày: 11/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 60 tỷ đồng trên HOSE, gom FPT và HPG
-Nội dung: Khối ngoại trở lại bán ròng 60 tỷ đồng trên HOSE; mua ròng FPT 81,3 tỷ, HPG 53,6 tỷ, SHB 44,7 tỷ; bán ròng VHM 61,7 tỷ, VPL 48,6 tỷ, BSR 39,7 tỷ.
-- 20 phiên gần nhất có 14 phiên bán ròng, tổng khoảng 14.354 tỷ đồng.
-Mã: FPT, HPG, SHB, VHM, VPL, BSR
----
-Ngày: 11/12/2026
-Tiêu đề: Nhóm ngành · Công nghệ, dầu khí dẫn dắt; dịch vụ tài chính giảm
-Nội dung: Công nghệ tăng 1,66%, dầu khí tăng 1,49%, viễn thông tăng 1,40%; truyền thông giảm 1,96%, dịch vụ tài chính giảm 1,24%, y tế giảm 1,10%.
-- FPT khớp 473 tỷ đồng, cao nhất sàn.
-Mã: FPT, BSR, VIX
----
-Ngày: 11/12/2026
-Tiêu đề: Cổ phiếu · 15 mã tăng trần trên HoSE, nhiều mã bật từ đáy
-Nội dung: HSL tăng trần sau chuỗi 14 phiên giảm sàn; CMG tăng trần lần thứ tư trong 10 phiên; ELC tăng trần với thanh khoản cao nhất 9 tháng.
-Mã: HSL, CMG, ELC
----
-Ngày: 11/12/2026
-Tiêu đề: HSG · Tăng trần sau kế hoạch mua lại tối đa 100 triệu cổ phiếu
-Nội dung: Hoa Sen lấy ý kiến cổ đông về việc mua lại tối đa 100 triệu cổ phiếu, quy mô ước tính có thể lên tới khoảng 1.035 tỷ đồng; cổ phiếu tăng 6,70%.
-- Nhóm thép đồng loạt tăng, NKG và GDA tăng hơn 3%.
-Mã: HSG, NKG, GDA
----
-Ngày: 11/12/2026
-Tiêu đề: Chuyển sàn · 299 cổ phiếu HNX sang HoSE từ 28/12
-Nội dung: Phiên cuối tại HNX dự kiến 23/12, tạm ngừng giao dịch 24–25/12 và giao dịch chính thức trên HoSE từ 28/12, theo Thông tư 139/2025/TT-BTC.
-- Áp dụng biên độ ±7% ngay phiên đầu, giá tham chiếu là giá đóng cửa phiên cuối tại HNX.
-- Các mã được đưa vào VN-Index ngay từ phiên đầu; cổ phiếu UPCoM vẫn giao dịch tại HNX.
-Mã: HNX, HoSE
----
-Ngày: 11/12/2026
-Tiêu đề: Khối ngoại · Bán ròng kỷ lục 137.300 tỷ đồng từ đầu năm
-Nội dung: Tính đến 9/12, khối ngoại bán ròng 137.300 tỷ đồng (khoảng 5,2 tỷ USD) từ đầu năm, mức cao kỷ lục; sở hữu nước ngoài còn khoảng 11% vốn hóa.
-- P/E VN-Index khoảng 10,5 lần, thấp hơn Indonesia, Thái Lan, Malaysia (11–14 lần).
-Mã: VN-Index
----
-Ngày: 11/12/2026
-Tiêu đề: Ngân hàng Nhà nước · Bơm ròng 3.171 tỷ đồng qua thị trường mở
-Nội dung: Phiên 10/12 có 12.240 tỷ đồng trúng thầu, lãi suất 4,5%/năm, 9.069 tỷ đồng đáo hạn; lưu hành kênh cầm cố còn 179.574 tỷ đồng.
-- Lãi suất liên ngân hàng qua đêm giữ ở 4%.
-Mã: Ngân hàng
----
-Ngày: 11/12/2026
-Tiêu đề: Tỷ giá · Tỷ giá trung tâm giảm 2 đồng còn 25.692 VND/USD
-Nội dung: Vietcombank niêm yết 25.740–26.150 VND/USD, giảm 50 đồng mỗi chiều; giá USD tự do khoảng 26.200–26.250 đồng.
-Mã: Tỷ giá
----
-Ngày: 11/12/2026
-Tiêu đề: TED · Liên danh gói tư vấn 10.243 tỷ đồng đường sắt tốc độ cao
-Nội dung: Liên danh 8 thành viên do SYSTRA dẫn đầu, có TEDI, thực hiện gói TV-02 (giá đề xuất trúng thầu hơn 10.243 tỷ đồng) cho dự án đường sắt tốc độ cao Bắc – Nam; thành viên Hàn Quốc Yooshin nhận phần việc hơn 1.145,5 tỷ đồng.
-Mã: TED
----
-Ngày: 11/12/2026
-Tiêu đề: TVN, FPT · Ký ghi nhớ đưa AI vào nhà máy thép
-Nội dung: VNSTEEL và FPT ký biên bản ghi nhớ hợp tác về khoa học công nghệ, nhân lực, chuyển đổi số và ứng dụng AI; hai bên lập nhóm công tác chung để chọn bài toán thí điểm.
-Mã: TVN, FPT
----
-Ngày: 11/12/2026
-Tiêu đề: CTD · Doanh thu tại Kazakhstan khoảng 11 triệu USD
-Nội dung: Coteccons lũy kế doanh thu tại Kazakhstan khoảng 11 triệu USD đến tháng 10/2026, dự kiến đạt khoảng 16 triệu USD cuối năm; đang dự thầu dự án tại Astana và Almaty.
-Mã: CTD
----
-Ngày: 11/12/2026
-Tiêu đề: Xăng dầu · Xăng tăng nhẹ, dầu diesel giảm 982 đồng/lít
-Nội dung: Từ 15h ngày 10/12, E5RON92 tăng 84 đồng/lít, E10RON95-III tăng 151 đồng/lít, diesel 0,05S giảm 982 đồng/lít, mazut tăng 776 đồng/kg.
-Mã: PLX, OIL
----
-Ngày: 11/12/2026
-Tiêu đề: Hàng hóa · Brent 90,18 USD/thùng, vàng SJC tăng 500.000 đồng
-Nội dung: Dầu Brent tăng 0,48 USD lên 90,18 USD/thùng, WTI giảm 0,10 USD còn 81,91 USD/thùng; vàng thế giới khoảng 3.789 USD/ounce, SJC 132,5–136,5 triệu đồng/lượng.
-- Tồn kho dầu thô Mỹ tuần tới 4/12 tăng 2,4 triệu thùng.
-Mã: BSR, PVS, PNJ
----
-Ngày: 11/12/2026
-Tiêu đề: DMX · Hôm nay giao dịch không hưởng quyền cổ tức 2.000 đồng
-Nội dung: Ngày 11/12 DMX giao dịch không hưởng quyền nhận cổ tức tiền mặt 2.000 đồng/cổ phiếu.
-- Lịch tới: 17/12 đáo hạn VN30F1M, 18/12 MSR chốt tạm ứng cổ tức 2.750 đồng.
-Mã: DMX, MSR
 ---
