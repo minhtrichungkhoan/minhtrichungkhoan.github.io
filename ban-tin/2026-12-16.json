@@ -1,0 +1,281 @@
+{
+ "ngay": "16/12/2026",
+ "thu": "Thứ Tư",
+ "tieu_de": "VN-Index **giảm nhẹ 1,58 điểm**, khối ngoại bán ròng 589 tỷ",
+ "phu_de": "VIC góp 4 điểm nhưng VHM, VPL, VJC ghì chỉ số; khớp lệnh HOSE tăng 7,2% lên 8.093 tỷ; PNJ tăng trần phiên thứ tư liên tiếp; HNX-Index +1,98%",
+ "diem_nhan": [
+  "VN-Index giảm --1,58 điểm (−0,10%)-- về **1.657,60**; cao nhất 1.666,92, thấp nhất 1.647,82; VIC góp ++4,00 điểm++, VHM, VPL, VJC, TCB lấy đi --4,45 điểm--",
+  "HOSE ++202 mã tăng++, --122 mã giảm--; 9/19 ngành tăng, truyền thông ++0,94%++, du lịch & giải trí --−3,15%--. Khớp lệnh HOSE **8.093 tỷ**, cao hơn phiên trước ++7,2%++",
+  "Khối ngoại bán ròng --588,7 tỷ-- trên HOSE, mạnh nhất VCB (**−74,1 tỷ**), FPT (**−62,3 tỷ**); mua ròng CTG (++30,3 tỷ++), SSI (++27,5 tỷ++)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.657,60",
+   "-1,58 (-0,10%)",
+   "8.093 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "230,83",
+   "+4,48 (+1,98%)",
+   "514 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "120,30",
+   "+0,37 (+0,31%)",
+   "328 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **403,4 triệu cp**, bằng 92% TB20; phiên trước khớp 7.550 tỷ. P/E VN-Index **10,47 lần** (15/12)",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 202,
+  "dung": 53,
+  "giam": 122,
+  "ghi_chu": "HNX 72 tăng · 51 đứng · 61 giảm; UPCoM 136 tăng · 75 đứng · 85 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 4.140 tỷ, cao hơn sáng phiên trước 41%; chỉ số tạm dừng 1.659,58",
+  "**Chiều:** thêm 3.953 tỷ (ATC 622 tỷ), chỉ số lên 1.666,04 lúc 13h45, lùi về 1.655,89 lúc 14h30, ATC đóng 1.657,60",
+  "**Cả ngày:** KL khớp HOSE bằng 92% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.099,7 tỷ**, bán **1.688,4 tỷ**, bán ròng --588,7 tỷ--. Toàn thị trường bán ròng --568,9 tỷ-- (HNX +13,3 tỷ, UPCoM +6,5 tỷ). 15/20 phiên gần nhất bán ròng, tổng −15.061 tỷ.",
+  "mua": [
+   [
+    "CTG",
+    "+30,3 tỷ"
+   ],
+   [
+    "SSI",
+    "+27,5 tỷ"
+   ],
+   [
+    "GMD",
+    "+24,1 tỷ"
+   ],
+   [
+    "VIX",
+    "+23,4 tỷ"
+   ],
+   [
+    "GEE",
+    "+12,1 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VCB",
+    "-74,1 tỷ"
+   ],
+   [
+    "FPT",
+    "-62,3 tỷ"
+   ],
+   [
+    "ACB",
+    "-47,1 tỷ"
+   ],
+   [
+    "MSN",
+    "-43,4 tỷ"
+   ],
+   [
+    "VHM",
+    "-40,7 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Truyền thông",
+    "+0,94%"
+   ],
+   [
+    "Hóa chất",
+    "+0,74%"
+   ],
+   [
+    "Xây dựng & VL",
+    "+0,45%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Du lịch & GT",
+    "-3,15%"
+   ],
+   [
+    "Công nghệ",
+    "-1,37%"
+   ],
+   [
+    "Bảo hiểm",
+    "-0,88%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +4,00++ · ++GEE +0,54++ · ++LPB +0,31++ · ++POW +0,19++ điểm · PNJ ++6,99%++, TNC ++6,96%++, GEE ++6,90%++, CSV ++6,81%++"
+  ],
+  [
+   "GHÌ",
+   "--VHM −1,69-- · --VPL −1,40-- · --VJC −0,82-- · --TCB −0,54-- điểm · VPL --−3,80%--, VJC --−3,71%--, CMG --−2,27%--, FPT --−1,95%--"
+  ]
+ ],
+ "su_kien": [
+  [
+   "VIX",
+   "Tăng 1,68%, khớp **456 tỷ** cao nhất sàn, ngoại mua ròng 23,4 tỷ"
+  ],
+  [
+   "PNJ",
+   "Tăng trần **phiên thứ tư** liên tiếp, khớp 230 tỷ"
+  ],
+  [
+   "LỊCH",
+   "17/12 GDKHQ cổ tức VNM 1.500đ, NLG 250đ, MPC 500đ, MSR 2.750đ; đáo hạn **VN30F1M**; 23/12 CMG GDKHQ cổ tức cổ phiếu 10%, phiên cuối 299 mã HNX; 29/12 SAB chốt tạm ứng 30%"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "VietinBank muốn bán toàn bộ 8,93% vốn SGP; HVN ký các thỏa thuận hơn 7 tỷ USD với đối tác Mỹ; hơn 231 triệu cp F88 chuẩn bị lên HoSE"
+  ],
+  [
+   "VĨ MÔ",
+   "Phố Wall phiên 15/12: Dow −1,6%, S&P 500 −1,3%; dầu Brent về thấp nhất 4 tháng"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "FTS",
+   "++Inverted Hammer (búa ngược)++ tại vùng đáy 60 phiên · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "VIC góp 4 điểm, vì sao VN-Index **vẫn giảm**?",
+  "mo_ta": "**VHM, VPL, VJC, TCB** lấy đi **4,45 điểm**, khối ngoại bán ròng 588,7 tỷ",
+  "gt_ghi_chu": "Khớp lệnh HOSE, cao hơn phiên trước 7,2%",
+  "kn_rong": "-588,7 tỷ",
+  "kn_ghi_chu": "Mua 1.099,7 · Bán 1.688,4 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+4,00"
+   ],
+   [
+    "GEE",
+    "+0,54"
+   ],
+   [
+    "LPB",
+    "+0,31"
+   ],
+   [
+    "POW",
+    "+0,19"
+   ]
+  ],
+  "de": [
+   [
+    "VHM",
+    "-1,69"
+   ],
+   [
+    "VPL",
+    "-1,40"
+   ],
+   [
+    "VJC",
+    "-0,82"
+   ],
+   [
+    "TCB",
+    "-0,54"
+   ]
+  ],
+  "tang": [
+   [
+    "PNJ",
+    "+6,99%"
+   ],
+   [
+    "TNC",
+    "+6,96%"
+   ],
+   [
+    "GEE",
+    "+6,90%"
+   ],
+   [
+    "CSV",
+    "+6,81%"
+   ],
+   [
+    "PET",
+    "+5,71%"
+   ],
+   [
+    "BSI",
+    "+3,64%"
+   ]
+  ],
+  "giam": [
+   [
+    "VPL",
+    "-3,80%"
+   ],
+   [
+    "VJC",
+    "-3,71%"
+   ],
+   [
+    "CMG",
+    "-2,27%"
+   ],
+   [
+    "FPT",
+    "-1,95%"
+   ],
+   [
+    "VRE",
+    "-1,91%"
+   ],
+   [
+    "BVH",
+    "-1,83%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "VIC",
+    "Tăng 1,04%, góp **4,00 điểm**"
+   ],
+   [
+    "PNJ",
+    "Tăng trần **phiên thứ tư** liên tiếp"
+   ],
+   [
+    "VIX",
+    "Khớp **456 tỷ** cao nhất sàn"
+   ],
+   [
+    "VCB",
+    "Ngoại bán ròng **74,1 tỷ**"
+   ],
+   [
+    "SGP",
+    "VietinBank muốn bán **8,93% vốn**"
+   ],
+   [
+    "HVN",
+    "Ký thỏa thuận **hơn 7 tỷ USD** với đối tác Mỹ"
+   ]
+  ]
+ }
+}

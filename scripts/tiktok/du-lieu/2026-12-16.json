@@ -1,0 +1,52 @@
+{
+ "ngay": "16/12/2026",
+ "thu": "Thứ Tư",
+ "vnindex": {
+  "diem": "1.657,60",
+  "thay_doi": "-1,58 (-0,10%)",
+  "ghi_chu": "Ngoại bán ròng 568,9 tỷ"
+ },
+ "tam_diem": [
+  "VIC góp **4,00 điểm**",
+  "Ngoại bán ròng **589 tỷ** trên HOSE",
+  "Khớp lệnh HOSE **+7,2%**"
+ ],
+ "tin": [
+  {
+   "ma": "VIC",
+   "noi_dung": "Tăng 1,04%, góp **4,00 điểm**"
+  },
+  {
+   "ma": "PNJ",
+   "noi_dung": "Tăng trần **phiên thứ tư** liên tiếp"
+  },
+  {
+   "ma": "VIX",
+   "noi_dung": "Khớp **456 tỷ** cao nhất sàn"
+  },
+  {
+   "ma": "VCB",
+   "noi_dung": "Ngoại bán ròng **74,1 tỷ**"
+  },
+  {
+   "ma": "FPT",
+   "noi_dung": "Giảm 1,95%, ngoại bán ròng **62,3 tỷ**"
+  },
+  {
+   "ma": "VJC",
+   "noi_dung": "Giảm **3,71%**, lấy đi 0,82 điểm"
+  },
+  {
+   "ma": "GEE",
+   "noi_dung": "Tăng **6,90%**, góp 0,54 điểm"
+  },
+  {
+   "ma": "SGP",
+   "noi_dung": "VietinBank muốn bán **8,93% vốn**"
+  },
+  {
+   "ma": "HVN",
+   "noi_dung": "Ký thỏa thuận **hơn 7 tỷ USD** với đối tác Mỹ"
+  }
+ ]
+}
