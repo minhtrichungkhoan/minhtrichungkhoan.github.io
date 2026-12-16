@@ -10,6 +10,96 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 16/12/2026
+Tiêu đề: Thị trường · VN-Index giảm 2,84 điểm về 1.659,18, VIC ghì chỉ số
+Nội dung: Phiên 15/12 VIC lấy đi 6,39 điểm, trong khi BID, VPB, CTG, HPG góp 2,36 điểm; giá trị khớp lệnh HOSE 7.550 tỷ đồng, giảm 3,2%.
+- Độ rộng nghiêng về bên mua: 169 mã tăng, 143 mã giảm; công nghệ +2,23%, hóa chất −1,30%.
+Mã: VIC, BID, VPB, CTG, HPG
+---
+Ngày: 16/12/2026
+Tiêu đề: Khối ngoại · Trở lại mua ròng 122,9 tỷ đồng trên HOSE
+Nội dung: Mua ròng FPT 135,6 tỷ, HPG 73,5 tỷ, CTG 57,7 tỷ, SSI 56,7 tỷ, MBB 44,1 tỷ; bán ròng MSB 118,4 tỷ, VHM 35,5 tỷ, VIC 34,7 tỷ.
+- Toàn thị trường mua ròng 128,1 tỷ đồng.
+Mã: FPT, HPG, CTG, SSI, MBB, MSB
+---
+Ngày: 16/12/2026
+Tiêu đề: Ngân hàng · Hơn 6.351 tỷ đồng cổ phiếu ngân hàng sang tay qua thỏa thuận
+Nội dung: Phiên 15/12 nhóm ngân hàng có khoảng 274 triệu cổ phiếu giao dịch thỏa thuận, trong đó LPB, STB và MSB chiếm hơn 4.785 tỷ đồng.
+Mã: LPB, STB, MSB
+---
+Ngày: 16/12/2026
+Tiêu đề: Cổ phiếu · PAN, KLB, CMG, ANV, PNJ tăng mạnh
+Nội dung: PAN +6,92%, KLB +6,90%, CMG +6,83%, ANV +6,71%, PNJ +6,67%; chiều giảm có DIG −2,43%, NLG −2,31%, GVR −2,09%.
+- Trên UPCoM, F88 tăng 9,67%.
+Mã: PAN, KLB, CMG, ANV, PNJ, F88
+---
+Ngày: 16/12/2026
+Tiêu đề: Quốc tế · Dow Jones mất 786 điểm, Dow và Nasdaq xoá mức tăng năm 2026
+Nội dung: Phiên 15/12 S&P 500 giảm 1,3% còn 6.893,46 điểm, Dow Jones giảm 1,6% còn 47.713,51 điểm, Nasdaq giảm 0,9%.
+- PPI tháng 11 của Mỹ giảm 0,1%, PPI lõi tăng 0,4%; lợi suất trái phiếu 10 năm khoảng 4,84%.
+Mã: Quốc tế
+---
+Ngày: 16/12/2026
+Tiêu đề: Hàng hóa · Dầu về thấp nhất 4 tháng, vàng hồi 35 USD
+Nội dung: Brent giảm 1,9% còn 83,17 USD/thùng, WTI giảm 1,9% còn 76,08 USD/thùng; vàng thế giới sáng 16/12 khoảng 3.701 USD/ounce, tăng 35 USD.
+- Vàng miếng SJC 131,5–135,5 triệu đồng/lượng.
+Mã: BSR, PVS, PNJ
+---
+Ngày: 16/12/2026
+Tiêu đề: HoSE · Danh sách dự kiến bảng Chính gồm 131/412 cổ phiếu
+Nội dung: Danh sách đề xuất Prime Board có 131 trong 412 cổ phiếu niêm yết, hiệu lực từ 28/12.
+Mã: HoSE
+---
+Ngày: 16/12/2026
+Tiêu đề: PNJ · Thoái vốn công ty cầm đồ An Tín
+Nội dung: PNJ đã chuyển nhượng toàn bộ 65% vốn tại CTCP Giải pháp Tài sản An Tín, công ty cầm đồ thành lập tháng 3/2026.
+Mã: PNJ
+---
+Ngày: 16/12/2026
+Tiêu đề: SGP · VietinBank muốn bán toàn bộ 8,93% vốn Cảng Sài Gòn
+Nội dung: VietinBank dự kiến bán khoảng 19,3 triệu cổ phiếu SGP, tương đương 8,93% vốn điều lệ, từ 21/12/2026 đến 19/01/2027.
+Mã: SGP, CTG
+---
+Ngày: 16/12/2026
+Tiêu đề: HVN · Ký các thỏa thuận hơn 7 tỷ USD với đối tác Mỹ
+Nội dung: Vietnam Airlines ký các thỏa thuận hợp tác trị giá hơn 7 tỷ USD với đối tác Mỹ ở 4 lĩnh vực.
+Mã: HVN
+---
+Ngày: 16/12/2026
+Tiêu đề: F88 · Hơn 231 triệu cổ phiếu chuẩn bị lên HoSE
+Nội dung: Hơn 231 triệu cổ phiếu F88 sắp chuyển sang niêm yết trên HoSE; công ty có mạng lưới khoảng 1.000 phòng giao dịch.
+Mã: F88
+---
+Ngày: 16/12/2026
+Tiêu đề: NKG · Nâng vốn Tôn Nam Kim Phú Mỹ lên tối đa 4.200 tỷ đồng
+Nội dung: Nam Kim dự kiến tăng vốn điều lệ công ty con Tôn Nam Kim Phú Mỹ từ 2.700 tỷ đồng lên tối đa 4.200 tỷ đồng.
+Mã: NKG
+---
+Ngày: 16/12/2026
+Tiêu đề: BCG · Cựu Chủ tịch Bamboo Capital cùng 15 người bị truy tố
+Nội dung: Ông Nguyễn Hồ Nam và 15 người bị truy tố liên quan 5 lô trái phiếu, chiếm đoạt 8.990 tỷ đồng của 1.249 nhà đầu tư.
+Mã: BCG
+---
+Ngày: 16/12/2026
+Tiêu đề: Bất động sản · Khoảng 3.700/5.400 dự án được tháo gỡ pháp lý
+Nội dung: Theo chuyên gia kinh tế trưởng BIDV Cấn Văn Lực, khoảng 3.700 trong 5.400 dự án bất động sản được rà soát đã được tháo gỡ vướng mắc pháp lý.
+Mã: BĐS
+---
+Ngày: 16/12/2026
+Tiêu đề: Đầu tư · Đà Nẵng trao chứng nhận 13 dự án hơn 136.000 tỷ đồng
+Nội dung: Đà Nẵng cấp chứng nhận đầu tư cho 13 dự án tổng vốn hơn 136.000 tỷ đồng; THACO đề xuất khu công nghiệp vốn khoảng 4,8 tỷ USD.
+Mã: Đầu tư công
+---
+Ngày: 16/12/2026
+Tiêu đề: SGT · Giải thể 4 công ty con và 1 công ty liên kết
+Nội dung: Saigontel giải thể 4 công ty con và 1 công ty liên kết.
+Mã: SGT
+---
+Ngày: 16/12/2026
+Tiêu đề: Cổ tức · DVC giao dịch không hưởng quyền hôm nay, HC3 tạm ứng 10%
+Nội dung: 16/12 DVC giao dịch không hưởng quyền cổ tức 1.000 đồng/cp; 17/12 đến lượt VNM với 1.500 đồng/cp. HC3 tạm ứng cổ tức tiền mặt 10%, giao dịch không hưởng quyền ngày 05/01/2027.
+Mã: DVC, VNM, HC3
+---
 Ngày: 15/12/2026
 Tiêu đề: Thương mại · Việt Nam – Mỹ kết thúc đàm phán Hiệp định Thương mại đối ứng
 Nội dung: Chiều 14/12 tại G20 ở Miami, Tổng Bí thư, Chủ tịch nước Tô Lâm và Tổng thống Donald Trump ký Tuyên bố chung kết thúc đàm phán Hiệp định Thương mại đối ứng, công bằng và cân bằng; hai bên sẽ ký Hiệp định ở bước sau.
