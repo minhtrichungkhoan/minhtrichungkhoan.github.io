@@ -1,0 +1,289 @@
+{
+ "ngay": "17/12/2026",
+ "thu": "Thứ Năm",
+ "tieu_de": "VN-Index **giảm 8,97 điểm**, khối ngoại bán ròng 747 tỷ",
+ "phu_de": "VHM, VPL, MCH, TCB lấy đi 5,55 điểm; khớp lệnh HOSE giảm 10,2% còn 7.269 tỷ; HNX-Index tăng 2,41% nhờ NVB; ngày đáo hạn VN30F1M",
+ "diem_nhan": [
+  "VN-Index giảm --8,97 điểm (−0,54%)-- về **1.648,63**; cao nhất 1.659,62, thấp nhất 1.640,92; VHM, VPL, MCH, TCB lấy đi --5,55 điểm--, VIC, HVN góp ++0,58 điểm++",
+  "HOSE ++137 mã tăng++, --167 mã giảm--; chỉ 2/19 ngành tăng, xây dựng & vật liệu ++0,60%++, du lịch & giải trí --−1,82%--. Khớp lệnh HOSE **7.269 tỷ**, thấp hơn phiên trước --10,2%--",
+  "Khối ngoại bán ròng --746,7 tỷ-- trên HOSE, mạnh nhất TCB (**−93,6 tỷ**), VIC (**−79,2 tỷ**), ACB (**−74,7 tỷ**); mua ròng FPT (++103,2 tỷ++)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.648,63",
+   "-8,97 (-0,54%)",
+   "7.269 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "236,39",
+   "+5,56 (+2,41%)",
+   "578 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "120,41",
+   "+0,11 (+0,09%)",
+   "224 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **367,1 triệu cp**, bằng 84% TB20; phiên trước khớp 8.093 tỷ. P/E VN-Index **10,45 lần** (16/12)",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 137,
+  "dung": 68,
+  "giam": 167,
+  "ghi_chu": "HNX 63 tăng · 45 đứng · 71 giảm; UPCoM 119 tăng · 84 đứng · 86 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 3.163 tỷ, thấp hơn sáng phiên trước 24%; chỉ số tạm dừng 1.650,10",
+  "**Chiều:** thêm 4.106 tỷ (ATC 825 tỷ), chỉ số lên 1.654,09 lúc 13h55, rơi về 1.641,27 lúc 14h35, ATC kéo lên 1.648,63",
+  "**Cả ngày:** KL khớp HOSE bằng 84% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.053,5 tỷ**, bán **1.800,2 tỷ**, bán ròng --746,7 tỷ--. Toàn thị trường bán ròng --719,7 tỷ-- (HNX +29,6 tỷ, UPCoM −2,6 tỷ). 15/20 phiên gần nhất bán ròng, tổng −14.693 tỷ.",
+  "mua": [
+   [
+    "FPT",
+    "+103,2 tỷ"
+   ],
+   [
+    "GMD",
+    "+24,2 tỷ"
+   ],
+   [
+    "NAF",
+    "+10,1 tỷ"
+   ],
+   [
+    "HVN",
+    "+8,7 tỷ"
+   ],
+   [
+    "TCX",
+    "+5,4 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "TCB",
+    "-93,6 tỷ"
+   ],
+   [
+    "VIC",
+    "-79,2 tỷ"
+   ],
+   [
+    "ACB",
+    "-74,7 tỷ"
+   ],
+   [
+    "VCB",
+    "-69,1 tỷ"
+   ],
+   [
+    "VHM",
+    "-58,8 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Xây dựng & VL",
+    "+0,60%"
+   ],
+   [
+    "Ôtô & phụ tùng",
+    "+0,42%"
+   ],
+   [
+    "Tiện ích",
+    "-0,13%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Du lịch & GT",
+    "-1,82%"
+   ],
+   [
+    "Thực phẩm & ĐU",
+    "-1,51%"
+   ],
+   [
+    "Truyền thông",
+    "-1,34%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +0,33++ · ++HVN +0,25++ · ++SSB +0,17++ · ++NAB +0,14++ điểm · HHS ++6,95%++, CSV ++6,83%++, BVB ++6,67%++, DGC ++4,75%++"
+  ],
+  [
+   "GHÌ",
+   "--VHM −2,23-- · --VPL −1,45-- · --MCH −1,09-- · --TCB −0,78-- điểm · CMG --−5,91%--, VPL --−4,05%--, MCH --−3,33%--, VHM --−2,28%--"
+  ]
+ ],
+ "su_kien": [
+  [
+   "FPT",
+   "Đứng giá, khớp **335 tỷ** cao nhất sàn, ngoại mua ròng 103,2 tỷ"
+  ],
+  [
+   "NVB",
+   "Tăng 8,82%, khớp 126 tỷ; NCB phát hành riêng lẻ tăng thêm **33.000 tỷ** vốn"
+  ],
+  [
+   "LỊCH",
+   "17/12 đáo hạn **VN30F1M**, GDKHQ cổ tức VNM 1.500đ, NLG 250đ, MPC 500đ, MSR 2.750đ; 23/12 CMG GDKHQ cổ tức cổ phiếu 10%, phiên cuối 299 mã HNX; 29/12 SAB chốt tạm ứng 30%"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "BIDV nâng vốn điều lệ lên hơn 91.754 tỷ; LSG chào bán 165 triệu cổ phiếu; lãnh đạo SSM đăng ký bán hơn 33% vốn"
+  ],
+  [
+   "VĨ MÔ",
+   "Phố Wall phiên 16/12: S&P 500 +1,17%, Nasdaq +1,48%; Brent tăng 3,6% lên 86,18 USD/thùng"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "GEE",
+   "--Shooting Star (sao băng)-- tại đường MA50 · KL **2,6 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "ANV",
+   "--Dark Cloud Cover-- tại vùng đỉnh 60 phiên, đường MA200 · KL **1,5 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "OCB",
+   "++Inverted Hammer (búa ngược)++ tại vùng đáy 60 phiên, đường MA50, đường MA200 · KL **1,3 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "Ai kéo VN-Index **mất gần 9 điểm**?",
+  "mo_ta": "**VHM, VPL, MCH, TCB** lấy đi **5,55 điểm**, khối ngoại bán ròng 746,7 tỷ",
+  "gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 10,2%",
+  "kn_rong": "-746,7 tỷ",
+  "kn_ghi_chu": "Mua 1.053,5 · Bán 1.800,2 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+0,33"
+   ],
+   [
+    "HVN",
+    "+0,25"
+   ],
+   [
+    "SSB",
+    "+0,17"
+   ],
+   [
+    "NAB",
+    "+0,14"
+   ]
+  ],
+  "de": [
+   [
+    "VHM",
+    "-2,23"
+   ],
+   [
+    "VPL",
+    "-1,45"
+   ],
+   [
+    "MCH",
+    "-1,09"
+   ],
+   [
+    "TCB",
+    "-0,78"
+   ]
+  ],
+  "tang": [
+   [
+    "HHS",
+    "+6,95%"
+   ],
+   [
+    "CSV",
+    "+6,83%"
+   ],
+   [
+    "BVB",
+    "+6,67%"
+   ],
+   [
+    "DGC",
+    "+4,75%"
+   ],
+   [
+    "VAB",
+    "+4,63%"
+   ],
+   [
+    "DXS",
+    "+4,16%"
+   ]
+  ],
+  "giam": [
+   [
+    "CMG",
+    "-5,91%"
+   ],
+   [
+    "VPL",
+    "-4,05%"
+   ],
+   [
+    "MCH",
+    "-3,33%"
+   ],
+   [
+    "VHM",
+    "-2,28%"
+   ],
+   [
+    "BVH",
+    "-1,87%"
+   ],
+   [
+    "TCB",
+    "-1,69%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "FPT",
+    "Ngoại mua ròng **103,2 tỷ**"
+   ],
+   [
+    "TCB",
+    "Ngoại bán ròng **93,6 tỷ**"
+   ],
+   [
+    "VHM",
+    "Giảm 2,28%, lấy đi **2,23 điểm**"
+   ],
+   [
+    "NVB",
+    "Tăng **8,82%**, khớp 126 tỷ"
+   ],
+   [
+    "PNJ",
+    "Tăng 1,72%, khớp **313 tỷ**"
+   ],
+   [
+    "BID",
+    "Vốn điều lệ lên **hơn 91.754 tỷ**"
+   ]
+  ]
+ }
+}

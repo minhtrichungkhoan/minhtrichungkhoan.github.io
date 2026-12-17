@@ -1,0 +1,52 @@
+{
+ "ngay": "17/12/2026",
+ "thu": "Thứ Năm",
+ "vnindex": {
+  "diem": "1.648,63",
+  "thay_doi": "-8,97 (-0,54%)",
+  "ghi_chu": "Ngoại bán ròng 719,7 tỷ"
+ },
+ "tam_diem": [
+  "VHM lấy đi **2,23 điểm**",
+  "Ngoại bán ròng **747 tỷ** trên HOSE",
+  "HNX-Index **+2,41%**"
+ ],
+ "tin": [
+  {
+   "ma": "FPT",
+   "noi_dung": "Khớp **335 tỷ**, ngoại mua ròng 103,2 tỷ"
+  },
+  {
+   "ma": "TCB",
+   "noi_dung": "Ngoại bán ròng **93,6 tỷ**"
+  },
+  {
+   "ma": "VIC",
+   "noi_dung": "Ngoại bán ròng **79,2 tỷ**"
+  },
+  {
+   "ma": "VHM",
+   "noi_dung": "Giảm 2,28%, lấy đi **2,23 điểm**"
+  },
+  {
+   "ma": "VPL",
+   "noi_dung": "Giảm **4,05%**, lấy đi 1,45 điểm"
+  },
+  {
+   "ma": "MCH",
+   "noi_dung": "Giảm **3,33%**, lấy đi 1,09 điểm"
+  },
+  {
+   "ma": "NVB",
+   "noi_dung": "Tăng **8,82%**, khớp 126 tỷ"
+  },
+  {
+   "ma": "PNJ",
+   "noi_dung": "Tăng 1,72%, khớp **313 tỷ**"
+  },
+  {
+   "ma": "BID",
+   "noi_dung": "Vốn điều lệ lên **hơn 91.754 tỷ**"
+  }
+ ]
+}

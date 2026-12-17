@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 17/12/2026
+Ảnh: 2026-12-17.png
+Tiêu đề: VN-Index giảm 8,97 điểm về 1.648,63; khối ngoại bán ròng 719,7 tỷ
+- VN-Index giảm 8,97 điểm (−0,54%) về 1.648,63; VHM, VPL, MCH, TCB lấy đi 5,55 điểm, VIC, HVN góp 0,58 điểm
+- Khớp lệnh HOSE 7.269 tỷ, thấp hơn phiên trước 10,2%; HOSE 137 mã tăng, 167 mã giảm; xây dựng & vật liệu +0,60%, du lịch & giải trí −1,82%
+- Khối ngoại bán ròng 719,7 tỷ toàn thị trường (HOSE 746,7 tỷ), mạnh nhất TCB (93,6 tỷ), VIC (79,2 tỷ), ACB (74,7 tỷ); mua ròng FPT (103,2 tỷ)
+---
 Ngày: 16/12/2026
 Ảnh: 2026-12-16.png
 Tiêu đề: VN-Index giảm 1,58 điểm về 1.657,60; khối ngoại bán ròng 568,9 tỷ
