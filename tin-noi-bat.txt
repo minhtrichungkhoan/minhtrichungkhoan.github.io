@@ -10,6 +10,86 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 17/12/2026
+Tiêu đề: Thị trường · VN-Index giảm 1,58 điểm về 1.657,60, độ rộng tích cực
+Nội dung: Phiên 16/12 VIC góp 4,00 điểm nhưng VHM, VPL, VJC, TCB lấy đi 4,45 điểm; giá trị khớp lệnh HOSE 8.093 tỷ đồng, tăng 7,2%.
+- HOSE có 202 mã tăng, 122 mã giảm; HNX-Index tăng 1,98%.
+Mã: VIC, VHM, VPL, VJC, TCB
+---
+Ngày: 17/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 588,7 tỷ đồng trên HOSE, quay lưng FPT
+Nội dung: Bán ròng VCB 74,1 tỷ, FPT 62,3 tỷ, ACB 47,1 tỷ, MSN 43,4 tỷ; mua ròng CTG 30,3 tỷ, SSI 27,5 tỷ, GMD 24,1 tỷ, VIX 23,4 tỷ.
+- 20 phiên gần nhất có 15 phiên bán ròng, tổng khoảng 15.061 tỷ đồng.
+Mã: VCB, FPT, ACB, MSN, CTG, SSI, GMD, VIX
+---
+Ngày: 17/12/2026
+Tiêu đề: PNJ · Tăng trần phiên thứ 4, khớp 230 tỷ đồng
+Nội dung: PNJ tiếp tục tăng trần phiên thứ 4 liên tiếp; du lịch & giải trí giảm 3,15% với VJC −3,71%, VPL −3,80%.
+- VIX khớp 456 tỷ đồng, cao nhất sàn.
+Mã: PNJ, VJC, VPL, VIX
+---
+Ngày: 17/12/2026
+Tiêu đề: Phái sinh · Hôm nay đáo hạn VN30F1M, VNM giao dịch không hưởng quyền
+Nội dung: Ngày 17/12 đáo hạn hợp đồng tương lai VN30F1M; VNM, NLG, MPC, MSR giao dịch không hưởng quyền cổ tức.
+- 23/12 CMG giao dịch không hưởng quyền cổ phiếu 10%, cũng là phiên cuối của 299 mã HNX trước khi lên HoSE.
+Mã: VN30F1M, VNM, NLG, MPC, MSR, CMG
+---
+Ngày: 17/12/2026
+Tiêu đề: Quốc tế · Phố Wall hồi phục, Nasdaq tăng 1,48%
+Nội dung: Phiên 16/12 S&P 500 tăng 1,17% lên 6.974 điểm, Nasdaq tăng 1,48%, Dow Jones tăng 0,43% nhờ nhóm chip; lợi suất trái phiếu Mỹ 10 năm lên khoảng 4,90%.
+Mã: Quốc tế, FPT
+---
+Ngày: 17/12/2026
+Tiêu đề: Hàng hóa · Dầu Brent bật tăng 3,6% lên 86,18 USD
+Nội dung: Brent tăng 3,01 USD lên 86,18 USD/thùng, WTI tăng 2,97% lên 78,34 USD/thùng; vàng thế giới sáng 17/12 khoảng 3.662 USD/ounce dưới sức ép USD mạnh.
+- Vàng miếng SJC đứng ở 131,5–135,5 triệu đồng/lượng.
+Mã: BSR, PVS, PVD, PNJ
+---
+Ngày: 17/12/2026
+Tiêu đề: Thương mại · Kết thúc đàm phán củng cố kịch bản thuế đối ứng 20%
+Nội dung: Việc Việt Nam và Mỹ kết thúc đàm phán Hiệp định Thương mại đối ứng (ART) được đánh giá củng cố kịch bản Mỹ áp thuế đối ứng 20% với hàng hóa Việt Nam.
+Mã: Xuất khẩu
+---
+Ngày: 17/12/2026
+Tiêu đề: NVB · Phát hành riêng lẻ tăng 33.000 tỷ đồng vốn điều lệ
+Nội dung: NCB công bố danh sách nhà đầu tư chuyên nghiệp cho đợt phát hành riêng lẻ nhằm tăng thêm 33.000 tỷ đồng vốn điều lệ; cổ phiếu NVB tăng 9,68% phiên 16/12.
+Mã: NVB
+---
+Ngày: 17/12/2026
+Tiêu đề: BID · Vốn điều lệ lên hơn 91.754 tỷ đồng
+Nội dung: BIDV hoàn tất phát hành cổ phiếu trả cổ tức, nâng vốn điều lệ lên hơn 91.754 tỷ đồng.
+Mã: BID
+---
+Ngày: 17/12/2026
+Tiêu đề: LSG · Chào bán 165 triệu cổ phiếu giá 10.000 đồng
+Nội dung: LSG chào bán 165 triệu cổ phiếu cho dự án Dragon Riverside City, HDS cam kết mua hết phần không bán được; Dragon Capital (DCV) dự chi 300 tỷ đồng mua cổ phiếu trong đợt IPO của HDS.
+Mã: LSG, HDS
+---
+Ngày: 17/12/2026
+Tiêu đề: SSM · Lãnh đạo muốn bán ra hơn 33% vốn
+Nội dung: Lãnh đạo SSM đăng ký bán ra lượng cổ phiếu tương đương hơn 33% vốn công ty.
+Mã: SSM
+---
+Ngày: 17/12/2026
+Tiêu đề: VGT · Vinatex sắp chi 250 tỷ đồng trả cổ tức
+Nội dung: Tập đoàn Dệt May Việt Nam sắp chi 250 tỷ đồng trả cổ tức.
+Mã: VGT
+---
+Ngày: 17/12/2026
+Tiêu đề: M&A · Quy mô thương vụ bình quân tăng 79% lên 63,5 triệu USD
+Nội dung: Trong 10 tháng đầu năm 2026, số thương vụ M&A giảm nhưng quy mô bình quân mỗi thương vụ tăng 79%, lên 63,5 triệu USD.
+Mã: M&A
+---
+Ngày: 17/12/2026
+Tiêu đề: Nhà ở xã hội · TP.HCM đề xuất trần thu nhập 27 triệu đồng/tháng
+Nội dung: TP.HCM đề xuất mức thu nhập tối đa 27 triệu đồng/tháng với người độc thân mua nhà ở xã hội.
+Mã: BĐS
+---
+Ngày: 17/12/2026
+Tiêu đề: Hạ tầng · Kết nối sân bay Gia Bình cần hơn 497 nghìn tỷ đồng
+Nội dung: Các dự án giao thông kết nối sân bay Gia Bình có tổng nhu cầu vốn chưa xác định nguồn hơn 497 nghìn tỷ đồng.
+Mã: Đầu tư công
+---
 Ngày: 16/12/2026
 Tiêu đề: Thị trường · VN-Index giảm 2,84 điểm về 1.659,18, VIC ghì chỉ số
 Nội dung: Phiên 15/12 VIC lấy đi 6,39 điểm, trong khi BID, VPB, CTG, HPG góp 2,36 điểm; giá trị khớp lệnh HOSE 7.550 tỷ đồng, giảm 3,2%.
