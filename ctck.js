@@ -1,6 +1,6 @@
 /* Khuyến nghị các CTCK cho trang Tra cứu cổ phiếu.
    Đọc /ctck/index.json và /ctck/ma/<MÃ>.json (tạo bằng scripts/ctck/tu_ban_lam_viec.py từ gói dữ liệu của Bàn làm việc đầu tư),
-   /ctck/gia.json (giá đóng cửa SSI, scripts/ctck/gia_ssi.py).
+   /ctck/gia.json (giá đóng cửa DNSE, scripts/live_dnse.mjs).
    Tự cập nhật khi người xem đổi mã (theo dõi #askCode). */
 (function () {
   'use strict';
@@ -13,11 +13,11 @@
   var pc = function (x) { return x == null || !isFinite(x) ? '–' : (x > 0 ? '+' : '') + nf(x * 100, 1) + '%'; };
   var cl = function (x) { return x == null ? '' : x > 0 ? 'up' : x < 0 ? 'dn' : ''; };
   var dmy = function (s) { return s && s.length >= 10 ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : (s || ''); };
-  // giá đóng cửa gần nhất: ưu tiên /ctck/gia.json (SSI, cập nhật mỗi chiều thứ 2–6); thiếu thì lấy ô giá của bảng tra cứu (#qinfo)
+  // giá đóng cửa gần nhất: ưu tiên /ctck/gia.json (DNSE, cập nhật mỗi lượt chạy GitHub); thiếu thì lấy ô giá của bảng tra cứu (#qinfo)
   var GIA = null, PSRC = '';
   var price = function () {
     PSRC = '';
-    if (GIA && GIA.gia && GIA.gia[CODE]) { PSRC = 'Giá đóng cửa ' + dmy(GIA.ngay) + ' (SSI)'; return GIA.gia[CODE]; }
+    if (GIA && GIA.gia && GIA.gia[CODE]) { PSRC = 'Giá đóng cửa ' + dmy(GIA.ngay) + ' (' + (GIA.nguon || 'SSI') + ')'; return GIA.gia[CODE]; }
     var q = D.getElementById('qinfo'), s = q && q.querySelector('.sym'), p = q && q.querySelector('.px'); if (!s || !p || s.textContent.trim().indexOf(CODE) !== 0) return null; var t = p.firstChild && p.firstChild.nodeType === 3 ? p.firstChild.nodeValue : ''; var v = parseFloat(t.replace(/\./g, '').replace(',', '.')); if (isFinite(v) && v > 0) { PSRC = 'Giá hiện tại'; return v; } return null; };
 
   var css = D.createElement('style');
@@ -92,7 +92,7 @@
       body +
       '<p class="ck-f">Giá mục tiêu trung bình lấy báo cáo mới nhất của mỗi CTCK; tỷ lệ cạnh giá là khoảng cách so với giá đóng cửa gần nhất. Đây là quan điểm của các CTCK, chỉ để tham khảo, không phải khuyến nghị mua/bán của Minh Trí.' +
       (d.nb.length ? ' Giao dịch nội bộ: chỉ ghi giao dịch từ 500.000 cổ phiếu.' : '') +
-      '<br>Nguồn: tổng hợp báo cáo phân tích của ' + esc((IDX.ctck || []).join(', ')) + (ky ? ' (' + esc(ky) + ')' : '') + ', cập nhật ' + dmy(IDX.cap_nhat) + (GIA && GIA.ngay ? '; giá đóng cửa: SSI, ngày ' + dmy(GIA.ngay) : '') + '.</p>';
+      '<br>Nguồn: tổng hợp báo cáo phân tích của ' + esc((IDX.ctck || []).join(', ')) + (ky ? ' (' + esc(ky) + ')' : '') + ', cập nhật ' + dmy(IDX.cap_nhat) + (GIA && GIA.ngay ? '; giá đóng cửa: ' + (GIA.nguon || 'SSI') + ', ngày ' + dmy(GIA.ngay) : '') + '.</p>';
     box.hidden = false;
   }
 

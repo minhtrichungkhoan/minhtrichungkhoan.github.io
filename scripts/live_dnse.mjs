@@ -13,7 +13,11 @@ const IDX = [['VNINDEX', 'index'], ['VN30', 'index'], ['HNX', 'index'], ['UPCOM'
 
 let extra = [];
 try { extra = fs.readdirSync(path.join(ROOT, 'data/px')).map((f) => f.replace(/\.json$/, '')).filter((s) => /^[A-Z0-9]{3}$/.test(s)); } catch {}
-const STOCKS = [...new Set([...TICKERS, ...VN30, ...extra])].sort();
+// các mã có báo cáo CTCK (mục Khuyến nghị CTCK) — lấy luôn giá đóng cửa ghi ra ctck/gia.json
+let CTCK = [];
+try { CTCK = JSON.parse(fs.readFileSync(path.join(ROOT, 'ctck/index.json'), 'utf8')).ma || []; } catch {}
+CTCK = (Array.isArray(CTCK) ? CTCK : Object.keys(CTCK)).filter((s) => /^[A-Z0-9]{3}$/.test(s));
+const STOCKS = [...new Set([...TICKERS, ...VN30, ...extra, ...CTCK])].sort();
 
 const now = () => Math.floor(Date.now() / 1000);
 const vnDate = (s) => new Date((s + 7 * 3600) * 1000).toISOString().slice(0, 10);
@@ -76,3 +80,26 @@ if (Object.keys(out.err).length) console.log('lỗi:', JSON.stringify(out.err).s
 if (!nIdx && !nSt) { console.log('Không lấy được gì, giữ live.json cũ'); process.exit(0); }
 fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'data/live.json'), JSON.stringify(out));
+
+// Giá đóng cửa cho mục Khuyến nghị CTCK: trước 15h00 giờ VN chỉ dùng phiên đã đóng (bỏ nến đang chạy hôm nay)
+if (CTCK.length) {
+  const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
+  const homNay = vnNow.toISOString().slice(0, 10);
+  const daDong = vnNow.getUTCHours() >= 15;
+  const best = {};
+  for (const s of CTCK) {
+    const bars = (out.st[s] || []).filter((b) => daDong || b[0] < homNay);
+    if (bars.length && bars.at(-1)[4] > 0) best[s] = bars.at(-1);
+  }
+  const ngays = Object.values(best).map((b) => b[0]).sort();
+  if (ngays.length) {
+    const ngay = ngays.at(-1);
+    const gia = {};
+    for (const [s, b] of Object.entries(best).sort()) if (b[0] === ngay) gia[s] = b[4];
+    const thieu = CTCK.filter((s) => !gia[s]);
+    console.log(`ctck/gia.json: ngày ${ngay}, ${Object.keys(gia).length}/${CTCK.length} mã, thiếu: ${thieu.join(' ')}`);
+    if (Object.keys(gia).length >= CTCK.length * 0.8) {
+      fs.writeFileSync(path.join(ROOT, 'ctck/gia.json'), JSON.stringify({ ngay, nguon: 'DNSE', gia }));
+    } else console.log('ctck/gia.json: thiếu quá nhiều mã, giữ file cũ');
+  }
+}
