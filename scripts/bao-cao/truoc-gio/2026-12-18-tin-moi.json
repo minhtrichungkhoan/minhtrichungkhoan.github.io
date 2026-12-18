@@ -1,0 +1,142 @@
+{
+ "ngay_hien_thi": "Thứ Sáu, 18/12/2026",
+ "ban_thu": false,
+ "pulse": {
+  "chi_so": 0.5,
+  "do_rong": 0.9,
+  "thanh_khoan": 1,
+  "khoi_ngoai": 0.5,
+  "my": 2
+ },
+ "pulse_tieu_de": "Phố Wall bùng nổ, khối ngoại vẫn bán ròng mạnh",
+ "kich_ban": {
+  "phien": "PHIÊN 18/12",
+  "co_so": {
+   "so": "1.640–1.660",
+   "y": "Giằng co trong biên độ phiên trước",
+   "mo": ""
+  },
+  "tich_cuc": {
+   "so": "Đóng trên 1.660",
+   "y": "Hướng tới 1.667–1.680",
+   "mo": ""
+  },
+  "tieu_cuc": {
+   "so": "Đóng dưới 1.640",
+   "y": "Lùi về 1.630",
+   "mo": ""
+  }
+ },
+ "su_kien": [
+  "<b>18/12</b> · NLG, MSR chốt quyền cổ tức.",
+  "<b>21–29/12</b> · CTG bắt đầu bán SGP (21/12); CMG GDKHQ 10%, phiên cuối 299 mã HNX (23/12); SAB chốt 30% (29/12)."
+ ],
+ "diem_nhan": [
+  {
+   "tag": "KHỐI NGOẠI",
+   "txt": "Bán ròng <b>746,7 tỷ</b> HOSE; TCB <b>93,6 tỷ</b>, VIC <b>79,2 tỷ</b>; mua FPT <b>103,2 tỷ</b>."
+  },
+  {
+   "tag": "NGÀNH",
+   "txt": "Chỉ <b>2/19</b> ngành tăng; du lịch & giải trí <b>−1,82%</b>, thực phẩm <b>−1,51%</b>."
+  },
+  {
+   "tag": "HNX",
+   "txt": "HNX-Index ngược chiều <b>+2,41%</b> lên <b>236,39</b>; NVB <b>+8,82%</b>."
+  },
+  {
+   "tag": "HDS",
+   "txt": "IPO gần <b>121,8 triệu cp</b> giá <b>38.900đ</b>, thu ròng hơn <b>4.700 tỷ</b>."
+  },
+  {
+   "tag": "FPT",
+   "txt": "11 tháng đạt <b>94,4%</b> kế hoạch lợi nhuận; doanh thu AI <b>+61,7%</b>."
+  },
+  {
+   "tag": "TÍN DỤNG",
+   "txt": "Cho vay kinh doanh BĐS <b>+20,2%</b>, cho vay mua nhà chỉ <b>+1,5%</b>."
+  },
+  {
+   "tag": "NHÀ Ở",
+   "txt": "Hộ gia đình cần <b>32,7 năm</b> thu nhập để mua căn hộ bình quân."
+  },
+  {
+   "tag": "NHNN",
+   "txt": "Đề xuất nâng trần cho vay tiêu dùng công ty tài chính lên <b>400 triệu</b>."
+  },
+  {
+   "tag": "XĂNG DẦU",
+   "txt": "Giá trong nước đồng loạt giảm, có loại giảm hơn <b>1.600đ/lít</b>."
+  },
+  {
+   "tag": "LONG THÀNH",
+   "txt": "Quy hoạch khu đô thị gần <b>2.250 ha</b>, khoảng <b>280.000</b> dân."
+  },
+  {
+   "tag": "NÔNG NGHIỆP",
+   "txt": "Mục tiêu xuất khẩu <b>78–80 tỷ USD</b> năm 2027."
+  },
+  {
+   "tag": "GEX",
+   "txt": "Tự doanh mua ròng hơn <b>305 tỷ</b>; bán mạnh MWG, FRT."
+  },
+  {
+   "tag": "VTZ",
+   "txt": "Bốn lãnh đạo nâng sở hữu lên gần <b>62%</b>."
+  },
+  {
+   "tag": "DMX",
+   "txt": "CDH Investments rót vốn vào chuỗi <b>EraBlue</b> tại Indonesia."
+  },
+  {
+   "tag": "CTCK",
+   "txt": "<b>8 công ty</b> chứng khoán đóng chi nhánh, phòng giao dịch quý IV."
+  }
+ ],
+ "the_gioi": [
+  {
+   "t": "Chứng khoán Mỹ 17/12",
+   "so": "S&P 500 +3,19%",
+   "mau": "up",
+   "mo": "Nasdaq <span class=\"up\">+4,14%</span> · Dow <span class=\"up\">+2,21%</span>"
+  },
+  {
+   "t": "Ngân hàng trung ương",
+   "so": "ECB tăng lãi suất",
+   "mau": "n",
+   "mo": "BOE giữ nguyên · Fed 4–4,25%"
+  },
+  {
+   "t": "Lợi suất TPCP Mỹ 10 năm",
+   "so": "≈ 4,97%",
+   "mau": "up",
+   "mo": "Tăng từ mức 4,89%"
+  }
+ ],
+ "hang_hoa": [
+  {
+   "t": "Dầu Brent",
+   "so": "87,51 USD",
+   "mau": "up",
+   "mo": "<span class=\"up\">+1,54%</span> phiên 17/12"
+  },
+  {
+   "t": "Dầu WTI",
+   "so": "≈ 80,64 USD",
+   "mau": "up",
+   "mo": "<span class=\"up\">+2,94%</span> phiên 17/12"
+  },
+  {
+   "t": "Vàng thế giới",
+   "so": "≈ 3.690 USD",
+   "mau": "n",
+   "mo": "Đi ngang sáng 18/12"
+  },
+  {
+   "t": "Vàng SJC (tr.đ/lượng)",
+   "so": "131,5–135,5",
+   "mau": "n",
+   "mo": "Đứng giá so với hôm qua"
+  }
+ ]
+}
