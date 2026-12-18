@@ -1,0 +1,52 @@
+{
+ "ngay": "18/12/2026",
+ "thu": "Thứ Sáu",
+ "vnindex": {
+  "diem": "1.643,33",
+  "thay_doi": "-5,30 (-0,32%)",
+  "ghi_chu": "Ngoại mua ròng 141,8 tỷ"
+ },
+ "tam_diem": [
+  "BSR góp **1,18 điểm**, dầu khí +3,86%",
+  "Ngoại mua ròng **108 tỷ** trên HOSE",
+  "Khớp lệnh HOSE **+29,6%**"
+ ],
+ "tin": [
+  {
+   "ma": "BSR",
+   "noi_dung": "Tăng 5,52%, khớp **442 tỷ**"
+  },
+  {
+   "ma": "ACB",
+   "noi_dung": "Ngoại mua ròng **92,8 tỷ**"
+  },
+  {
+   "ma": "VHM",
+   "noi_dung": "Ngoại mua ròng **84,0 tỷ**"
+  },
+  {
+   "ma": "VIC",
+   "noi_dung": "Ngoại bán ròng **141,6 tỷ**"
+  },
+  {
+   "ma": "MCH",
+   "noi_dung": "Lấy đi **0,70 điểm**"
+  },
+  {
+   "ma": "PVT",
+   "noi_dung": "Tăng **6,85%**, khớp 178 tỷ"
+  },
+  {
+   "ma": "PNJ",
+   "noi_dung": "Giảm **3,38%**, khớp 153 tỷ"
+  },
+  {
+   "ma": "HDS",
+   "noi_dung": "IPO gần **121,8 triệu** cp giá 38.900đ"
+  },
+  {
+   "ma": "FPT",
+   "noi_dung": "11 tháng đạt **94,4%** KH lợi nhuận"
+  }
+ ]
+}

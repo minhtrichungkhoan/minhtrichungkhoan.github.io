@@ -1,0 +1,285 @@
+{
+ "ngay": "18/12/2026",
+ "thu": "Thứ Sáu",
+ "tieu_de": "VN-Index **giảm 5,30 điểm**, khối ngoại mua ròng 108 tỷ",
+ "phu_de": "VIC, MCH, MBB, VHM lấy đi 3,11 điểm; BSR +5,52% đưa dầu khí tăng 3,86%; khớp lệnh HOSE tăng 29,6% lên 9.424 tỷ",
+ "diem_nhan": [
+  "VN-Index giảm --5,30 điểm (−0,32%)-- về **1.643,33**; cao nhất 1.658,32, thấp nhất 1.642,98; VIC, MCH, MBB, VHM lấy đi --3,11 điểm--, BSR, BID, ACB, DMX góp ++2,65 điểm++",
+  "HOSE ++127 mã tăng++, --199 mã giảm--; 6/19 ngành tăng, dầu khí ++3,86%++, du lịch & giải trí --−1,41%--. Khớp lệnh HOSE **9.424 tỷ**, cao hơn phiên trước ++29,6%++",
+  "Khối ngoại mua ròng ++107,9 tỷ++ trên HOSE, mạnh nhất ACB (**+92,8 tỷ**), VHM (**+84,0 tỷ**), HPG (**+76,2 tỷ**); bán ròng VIC (--141,6 tỷ--)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.643,33",
+   "-5,30 (-0,32%)",
+   "9.424 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "239,75",
+   "+3,36 (+1,42%)",
+   "692 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "121,10",
+   "+0,69 (+0,57%)",
+   "248 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **486,4 triệu cp**, bằng 114% TB20; phiên trước khớp 7.269 tỷ. P/E VN-Index **10,39 lần** (17/12)",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 127,
+  "dung": 46,
+  "giam": 199,
+  "ghi_chu": "HNX 54 tăng · 60 đứng · 71 giảm; UPCoM 133 tăng · 112 đứng · 114 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 3.301 tỷ, cao hơn sáng phiên trước 4,4%; chỉ số tạm dừng 1.655,51",
+  "**Chiều:** thêm 6.123 tỷ (ATC 1.920 tỷ), chỉ số giữ quanh 1.656 đến 13h30 rồi trượt về 1.643,99 lúc 14h20, đóng cửa 1.643,33",
+  "**Cả ngày:** KL khớp HOSE bằng 114% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **2.344,1 tỷ**, bán **2.236,1 tỷ**, mua ròng ++107,9 tỷ++. Toàn thị trường mua ròng ++141,8 tỷ++ (HNX +24,7 tỷ, UPCoM +9,1 tỷ). 14/20 phiên gần nhất bán ròng, tổng −13.589 tỷ.",
+  "mua": [
+   [
+    "ACB",
+    "+92,8 tỷ"
+   ],
+   [
+    "VHM",
+    "+84,0 tỷ"
+   ],
+   [
+    "HPG",
+    "+76,2 tỷ"
+   ],
+   [
+    "BID",
+    "+75,1 tỷ"
+   ],
+   [
+    "FPT",
+    "+66,4 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VIC",
+    "-141,6 tỷ"
+   ],
+   [
+    "MBB",
+    "-82,9 tỷ"
+   ],
+   [
+    "TCB",
+    "-72,1 tỷ"
+   ],
+   [
+    "SHB",
+    "-51,2 tỷ"
+   ],
+   [
+    "DIG",
+    "-30,5 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Dầu khí",
+    "+3,86%"
+   ],
+   [
+    "Xây dựng & VL",
+    "+0,38%"
+   ],
+   [
+    "Hóa chất",
+    "+0,31%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Du lịch & GT",
+    "-1,41%"
+   ],
+   [
+    "Truyền thông",
+    "-1,31%"
+   ],
+   [
+    "Viễn thông",
+    "-1,08%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++BSR +1,18++ · ++BID +0,85++ · ++ACB +0,36++ · ++DMX +0,26++ điểm · PVP ++6,94%++, DCL ++6,92%++, PVT ++6,85%++, PVD ++3,83%++"
+  ],
+  [
+   "GHÌ",
+   "--VIC −1,27-- · --MCH −0,70-- · --MBB −0,63-- · --VHM −0,51-- điểm · ELC --−4,55%--, VPI --−4,46%--, DXG --−4,38%--, PNJ --−3,38%--"
+  ]
+ ],
+ "su_kien": [
+  [
+   "BSR",
+   "Tăng 5,52%, khớp **442 tỷ** cao nhất sàn, góp 1,18 điểm"
+  ],
+  [
+   "ACB",
+   "Ngoại mua ròng **92,8 tỷ**, tăng 1,54%, góp 0,36 điểm"
+  ],
+  [
+   "LỊCH",
+   "18/12 GDKHQ cổ tức TRA 680đ + 500đ; 21/12 THG 700đ, IDV 1.000đ, TCI phát hành 2:1; 23/12 CMG cổ tức cổ phiếu 10%, phiên cuối 299 mã HNX; 29/12 SAB chốt tạm ứng 30%"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "HDS IPO gần 121,8 triệu cổ phiếu giá 38.900đ; FPT 11 tháng đạt 94,4% kế hoạch lợi nhuận; CDH Investments rót vốn vào EraBlue của DMX"
+  ],
+  [
+   "VĨ MÔ",
+   "Phố Wall phiên 17/12: Dow +2,21%, S&P 500 +3,19%, Nasdaq +4,14%; vàng thế giới −1,22%"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "ACB",
+   "++Bullish Engulfing (nhấn chìm tăng)++ tại vùng đáy 60 phiên · KL **1,2 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "HAH",
+   "--Bearish Engulfing (nhấn chìm giảm)-- tại đường MA50 · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "BSR tăng **5,52%**, sao VN-Index **vẫn giảm**?",
+  "mo_ta": "BSR góp **1,18 điểm** nhưng **VIC, MCH, MBB, VHM** lấy đi **3,11 điểm**; VN-Index −5,30 về 1.643,33",
+  "gt_ghi_chu": "Khớp lệnh HOSE, cao hơn phiên trước 29,6%",
+  "kn_rong": "+107,9 tỷ",
+  "kn_ghi_chu": "Mua 2.344,1 · Bán 2.236,1 tỷ",
+  "keo": [
+   [
+    "BSR",
+    "+1,18"
+   ],
+   [
+    "BID",
+    "+0,85"
+   ],
+   [
+    "ACB",
+    "+0,36"
+   ],
+   [
+    "DMX",
+    "+0,26"
+   ]
+  ],
+  "de": [
+   [
+    "VIC",
+    "-1,27"
+   ],
+   [
+    "MCH",
+    "-0,70"
+   ],
+   [
+    "MBB",
+    "-0,63"
+   ],
+   [
+    "VHM",
+    "-0,51"
+   ]
+  ],
+  "tang": [
+   [
+    "PVP",
+    "+6,94%"
+   ],
+   [
+    "DCL",
+    "+6,92%"
+   ],
+   [
+    "PVT",
+    "+6,85%"
+   ],
+   [
+    "BSR",
+    "+5,52%"
+   ],
+   [
+    "KOS",
+    "+5,13%"
+   ],
+   [
+    "NAF",
+    "+4,47%"
+   ]
+  ],
+  "giam": [
+   [
+    "ELC",
+    "-4,55%"
+   ],
+   [
+    "VPI",
+    "-4,46%"
+   ],
+   [
+    "DXG",
+    "-4,38%"
+   ],
+   [
+    "VVS",
+    "-4,06%"
+   ],
+   [
+    "ORS",
+    "-3,61%"
+   ],
+   [
+    "PNJ",
+    "-3,38%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "BSR",
+    "Khớp **442 tỷ**, cao nhất sàn"
+   ],
+   [
+    "ACB",
+    "Ngoại mua ròng **92,8 tỷ**"
+   ],
+   [
+    "VIC",
+    "Ngoại bán ròng **141,6 tỷ**"
+   ],
+   [
+    "PVT",
+    "Tăng **6,85%**, khớp 178 tỷ"
+   ],
+   [
+    "HDS",
+    "IPO gần **121,8 triệu** cổ phiếu"
+   ],
+   [
+    "FPT",
+    "11 tháng đạt **94,4%** KH lợi nhuận"
+   ]
+  ]
+ }
+}

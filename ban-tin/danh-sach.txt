@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 18/12/2026
+Ảnh: 2026-12-18.png
+Tiêu đề: VN-Index giảm 5,30 điểm về 1.643,33; khối ngoại mua ròng 141,8 tỷ
+- VN-Index giảm 5,30 điểm (−0,32%) về 1.643,33; VIC, MCH, MBB, VHM lấy đi 3,11 điểm, BSR, BID, ACB, DMX góp 2,65 điểm
+- Khớp lệnh HOSE 9.424 tỷ, cao hơn phiên trước 29,6%; HOSE 127 mã tăng, 199 mã giảm; dầu khí +3,86%, du lịch & giải trí −1,41%
+- Khối ngoại mua ròng 141,8 tỷ toàn thị trường (HOSE 107,9 tỷ), mạnh nhất ACB (92,8 tỷ), VHM (84,0 tỷ), HPG (76,2 tỷ); bán ròng VIC (141,6 tỷ)
+---
 Ngày: 17/12/2026
 Ảnh: 2026-12-17.png
 Tiêu đề: VN-Index giảm 8,97 điểm về 1.648,63; khối ngoại bán ròng 719,7 tỷ
