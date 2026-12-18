@@ -1,5 +1,6 @@
 /* Khuyến nghị các CTCK cho trang Tra cứu cổ phiếu.
-   Đọc /ctck/index.json và /ctck/ma/<MÃ>.json (tạo bằng scripts/ctck/nhap_ctck.py từ file Excel tổng hợp).
+   Đọc /ctck/index.json và /ctck/ma/<MÃ>.json (tạo bằng scripts/ctck/tu_ban_lam_viec.py từ gói dữ liệu của Bàn làm việc đầu tư),
+   /ctck/gia.json (giá đóng cửa SSI, scripts/ctck/gia_ssi.py).
    Tự cập nhật khi người xem đổi mã (theo dõi #askCode). */
 (function () {
   'use strict';
@@ -12,8 +13,12 @@
   var pc = function (x) { return x == null || !isFinite(x) ? '–' : (x > 0 ? '+' : '') + nf(x * 100, 1) + '%'; };
   var cl = function (x) { return x == null ? '' : x > 0 ? 'up' : x < 0 ? 'dn' : ''; };
   var dmy = function (s) { return s && s.length >= 10 ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : (s || ''); };
-  // giá đóng cửa gần nhất lấy từ ô giá của bảng tra cứu (#qinfo)
-  var price = function () { var q = D.getElementById('qinfo'), s = q && q.querySelector('.sym'), p = q && q.querySelector('.px'); if (!s || !p || s.textContent.trim().indexOf(CODE) !== 0) return null; var t = p.firstChild && p.firstChild.nodeType === 3 ? p.firstChild.nodeValue : ''; var v = parseFloat(t.replace(/\./g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : null; };
+  // giá đóng cửa gần nhất: ưu tiên /ctck/gia.json (SSI, cập nhật mỗi chiều thứ 2–6); thiếu thì lấy ô giá của bảng tra cứu (#qinfo)
+  var GIA = null, PSRC = '';
+  var price = function () {
+    PSRC = '';
+    if (GIA && GIA.gia && GIA.gia[CODE]) { PSRC = 'Giá đóng cửa ' + dmy(GIA.ngay) + ' (SSI)'; return GIA.gia[CODE]; }
+    var q = D.getElementById('qinfo'), s = q && q.querySelector('.sym'), p = q && q.querySelector('.px'); if (!s || !p || s.textContent.trim().indexOf(CODE) !== 0) return null; var t = p.firstChild && p.firstChild.nodeType === 3 ? p.firstChild.nodeValue : ''; var v = parseFloat(t.replace(/\./g, '').replace(',', '.')); if (isFinite(v) && v > 0) { PSRC = 'Giá hiện tại'; return v; } return null; };
 
   var css = D.createElement('style');
   css.textContent = [
@@ -51,7 +56,7 @@
     return '<div class="ck-sum">' +
       '<div><small>Giá mục tiêu trung bình (' + L.length + ' CTCK)</small><b>' + nf(avg) + gap(avg) + '</b></div>' +
       (L.length > 1 ? '<div><small>Cao nhất – thấp nhất</small><b>' + nf(mx) + ' – ' + nf(mn) + '</b></div>' : '') +
-      (p ? '<div><small>Giá hiện tại</small><b>' + nf(p) + '</b></div>' : '') +
+      (p ? '<div><small>' + esc(PSRC) + '</small><b>' + nf(p) + '</b></div>' : '') +
       '</div>';
   }
 
@@ -85,9 +90,9 @@
       (TAB === 'bc' ? summary(d.bc) : '') +
       (tabs.length > 1 ? '<div class="ck-tabs">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === TAB ? 'on' : '') + '">' + esc(t[1]) + ' (' + t[2] + ')</button>'; }).join('') + '</div>' : '') +
       body +
-      '<p class="ck-f">Giá mục tiêu trung bình lấy báo cáo mới nhất của mỗi CTCK; tỷ lệ cạnh giá là khoảng cách so với giá hiện tại. Đây là quan điểm của các CTCK, chỉ để tham khảo, không phải khuyến nghị mua/bán của Minh Trí.' +
+      '<p class="ck-f">Giá mục tiêu trung bình lấy báo cáo mới nhất của mỗi CTCK; tỷ lệ cạnh giá là khoảng cách so với giá đóng cửa gần nhất. Đây là quan điểm của các CTCK, chỉ để tham khảo, không phải khuyến nghị mua/bán của Minh Trí.' +
       (d.nb.length ? ' Giao dịch nội bộ: chỉ ghi giao dịch từ 500.000 cổ phiếu.' : '') +
-      '<br>Nguồn: tổng hợp báo cáo phân tích của ' + esc((IDX.ctck || []).join(', ')) + (ky ? ' (' + esc(ky) + ')' : '') + '. Cập nhật ' + dmy(IDX.cap_nhat) + '.</p>';
+      '<br>Nguồn: tổng hợp báo cáo phân tích của ' + esc((IDX.ctck || []).join(', ')) + (ky ? ' (' + esc(ky) + ')' : '') + ', cập nhật ' + dmy(IDX.cap_nhat) + (GIA && GIA.ngay ? '; giá đóng cửa: SSI, ngày ' + dmy(GIA.ngay) : '') + '.</p>';
     box.hidden = false;
   }
 
@@ -99,7 +104,7 @@
   function load(code) {
     if (!code || code === CODE) return;
     CODE = code; DATA = null; OPEN = {}; TAB = 'bc'; box.hidden = true;
-    (IDX ? Promise.resolve(IDX) : fetch('/ctck/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return (IDX = j); }))
+    (IDX ? Promise.resolve(IDX) : Promise.all([fetch('/ctck/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }), fetch('/ctck/gia.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (a) { GIA = a[1]; return (IDX = a[0]); }))
       .then(function (j) {
         if (!j || !j.ma || !j.ma[code]) return null;
         return fetch('/ctck/ma/' + code + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; });

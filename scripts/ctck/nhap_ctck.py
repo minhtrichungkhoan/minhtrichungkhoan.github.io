@@ -1,4 +1,5 @@
-"""Nhập file Excel "Tóm tắt khuyến nghị báo cáo các CTCK" vào web (mục Khuyến nghị CTCK ở trang Tra cứu).
+"""(KHÔNG DÙNG NỮA từ 18/12/2026 – dùng scripts/ctck/tu_ban_lam_viec.py, nguồn là gói dữ liệu Bàn làm việc đầu tư.)
+Nhập file Excel "Tóm tắt khuyến nghị báo cáo các CTCK" vào web (mục Khuyến nghị CTCK ở trang Tra cứu).
 
 Chạy:  python3 scripts/ctck/nhap_ctck.py <file.xlsx> [--ky "Tháng 11/2026"] [--ngay 2026-12-10]
 - Sheet đầu (DS BLĐ đăng ký mua/bán) -> giao dịch nội bộ.
