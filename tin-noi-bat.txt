@@ -10,6 +10,86 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 18/12/2026
+Tiêu đề: Thị trường · VN-Index giảm 8,97 điểm về 1.648,63, chỉ 2/19 ngành tăng
+Nội dung: Phiên 17/12 VHM, VPL, MCH, TCB lấy đi 5,55 điểm; giá trị khớp lệnh HOSE 7.269 tỷ đồng, giảm 10,2%, khối lượng bằng 84% trung bình 20 phiên.
+- HNX-Index ngược chiều tăng 2,41% lên 236,39 điểm, NVB +8,82%.
+Mã: VHM, VPL, MCH, TCB, NVB
+---
+Ngày: 18/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 746,7 tỷ đồng trên HOSE
+Nội dung: Bán ròng TCB 93,6 tỷ, VIC 79,2 tỷ, ACB 74,7 tỷ, VCB 69,1 tỷ, VHM 58,8 tỷ; mua ròng FPT 103,2 tỷ, GMD 24,2 tỷ.
+- 20 phiên gần nhất có 15 phiên bán ròng, tổng khoảng 14.693 tỷ đồng.
+Mã: TCB, VIC, ACB, VCB, VHM, FPT, GMD
+---
+Ngày: 18/12/2026
+Tiêu đề: Quốc tế · Phố Wall bùng nổ, Nasdaq tăng 4,14%
+Nội dung: Phiên 17/12 S&P 500 tăng 3,19% lên 7.196,60 điểm, Nasdaq tăng 4,14%, Dow Jones tăng 2,21% (hơn 1.000 điểm); chỉ số bán dẫn Philadelphia tăng 8,65%.
+- ECB tăng lãi suất; BOE giữ nguyên nhưng để ngỏ khả năng tăng đầu 2027.
+Mã: Quốc tế, FPT
+---
+Ngày: 18/12/2026
+Tiêu đề: Hàng hóa · Brent lên 87,51 USD, xăng dầu trong nước giảm
+Nội dung: Brent tăng 1,54% lên 87,51 USD/thùng, WTI tăng 2,94%; giá xăng dầu trong nước đồng loạt giảm, có loại giảm hơn 1.600 đồng/lít.
+- Vàng thế giới sáng 18/12 khoảng 3.690 USD/ounce; SJC đứng ở 131,5–135,5 triệu đồng/lượng.
+Mã: BSR, PLX, PNJ
+---
+Ngày: 18/12/2026
+Tiêu đề: HDS · IPO gần 121,8 triệu cổ phiếu giá 38.900 đồng
+Nội dung: HDS hoàn tất IPO gần 121,8 triệu cổ phiếu giá 38.900 đồng/cp, thu ròng hơn 4.700 tỷ đồng, có 20.069 cổ đông.
+Mã: HDS
+---
+Ngày: 18/12/2026
+Tiêu đề: FPT · 11 tháng đạt 94,4% kế hoạch lợi nhuận
+Nội dung: Sau 11 tháng, FPT hoàn thành 94,4% kế hoạch lợi nhuận năm; doanh thu dịch vụ AI tăng 61,7%. Khối ngoại mua ròng FPT 103,2 tỷ đồng phiên 17/12.
+Mã: FPT
+---
+Ngày: 18/12/2026
+Tiêu đề: Tín dụng · Cho vay kinh doanh BĐS tăng 20,2%, cho vay nhà ở chỉ 1,5%
+Nội dung: Trong 9 tháng 2026, tín dụng kinh doanh bất động sản tăng 20,2% trong khi cho vay mua nhà ở chỉ tăng 1,5%; một hộ gia đình cần 32,7 năm thu nhập để mua căn hộ bình quân.
+Mã: BĐS, Ngân hàng
+---
+Ngày: 18/12/2026
+Tiêu đề: NHNN · Đề xuất nâng trần cho vay tiêu dùng của công ty tài chính lên 400 triệu đồng
+Nội dung: Ngân hàng Nhà nước đề xuất nâng hạn mức cho vay tiêu dùng tại công ty tài chính lên 400 triệu đồng.
+Mã: Tài chính tiêu dùng
+---
+Ngày: 18/12/2026
+Tiêu đề: Long Thành · Công bố quy hoạch khu đô thị gần 2.250 ha
+Nội dung: Quy hoạch khu đô thị hỗn hợp Long Thành rộng gần 2.250 ha, quy mô khoảng 280.000 dân, được công bố ngày 15/12.
+Mã: ACV, BĐS
+---
+Ngày: 18/12/2026
+Tiêu đề: Nông nghiệp · Mục tiêu xuất khẩu 78–80 tỷ USD năm 2027
+Nội dung: Thủ tướng giao ngành nông nghiệp tăng trưởng từ 4% và xuất khẩu 78–80 tỷ USD trong năm 2027.
+Mã: Nông nghiệp
+---
+Ngày: 18/12/2026
+Tiêu đề: VTZ · Bốn lãnh đạo nâng sở hữu lên gần 62%
+Nội dung: Bốn lãnh đạo VTZ hoàn tất mua cổ phiếu, nâng tổng tỷ lệ sở hữu lên gần 62%.
+Mã: VTZ
+---
+Ngày: 18/12/2026
+Tiêu đề: Tự doanh · Mua ròng GEX hơn 305 tỷ đồng
+Nội dung: Phiên 17/12 tự doanh công ty chứng khoán mua ròng GEX hơn 305 tỷ đồng, trong khi bán mạnh MWG và FRT.
+Mã: GEX, MWG, FRT
+---
+Ngày: 18/12/2026
+Tiêu đề: DMX · CDH Investments rót vốn vào EraBlue
+Nội dung: Quỹ CDH Investments đầu tư vào EraBlue, chuỗi bán lẻ điện máy của Điện Máy Xanh tại Indonesia.
+Mã: DMX, MWG
+---
+Ngày: 18/12/2026
+Tiêu đề: Chứng khoán · 8 công ty đóng chi nhánh, phòng giao dịch trong quý IV
+Nội dung: Đến 16/12 có 8 công ty chứng khoán thông báo đóng chi nhánh hoặc phòng giao dịch trong quý IV/2026.
+Mã: Chứng khoán
+---
+Ngày: 18/12/2026
+Tiêu đề: Cổ phiếu · HHS, CSV, BVB tăng trần; CMG giảm 5,91%
+Nội dung: HHS, CSV, BVB tăng trần và DGC tăng 4,75%; chiều giảm có CMG −5,91%, VPL −4,05%, MCH −3,33%.
+- 23/12 CMG giao dịch không hưởng quyền nhận cổ phiếu 10%.
+Mã: HHS, CSV, BVB, DGC, CMG
+---
 Ngày: 17/12/2026
 Tiêu đề: Thị trường · VN-Index giảm 1,58 điểm về 1.657,60, độ rộng tích cực
 Nội dung: Phiên 16/12 VIC góp 4,00 điểm nhưng VHM, VPL, VJC, TCB lấy đi 4,45 điểm; giá trị khớp lệnh HOSE 8.093 tỷ đồng, tăng 7,2%.
@@ -256,96 +336,4 @@ Tiêu đề: Lịch tuần · DVC, VNM giao dịch không hưởng quyền cổ 
 Nội dung: 16/12 DVC giao dịch không hưởng quyền cổ tức 1.000 đồng/cp; 17/12 VNM giao dịch không hưởng quyền cổ tức 1.500 đồng/cp và đáo hạn hợp đồng VN30F1M.
 - 18/12 NLG chốt tạm ứng cổ tức 2,5%; 29/12 SAB chốt tạm ứng 30%.
 Mã: DVC, VNM, NLG, SAB
----
-Ngày: 14/12/2026
-Tiêu đề: Thương mại · Mỹ dự kiến ký thỏa thuận thương mại với Việt Nam tại G20
-Nội dung: Các quan chức Mỹ cho biết Tổng thống Donald Trump sẽ ký thỏa thuận thương mại với Việt Nam tại G20 diễn ra 14–15/12; Việt Nam trước đó xác nhận đã hoàn tất đàm phán Hiệp định Thương mại đối ứng với Mỹ.
-- Chi tiết thỏa thuận chưa được công bố.
-Mã: Xuất khẩu
----
-Ngày: 14/12/2026
-Tiêu đề: Thị trường · VN-Index giảm 11,93 điểm về 1.660,10
-Nội dung: Phiên 11/12 VN-Index giảm 0,71%; giá trị khớp lệnh HOSE 7.953 tỷ đồng, tăng 14%; độ rộng nghiêng về bên bán với 115 mã tăng, 198 mã giảm.
-- 18/19 ngành giảm, dầu khí giảm 3,16%: PVD −5,01%, PVT −4,89%, BSR −3,56%, GAS −2,94%.
-- Chiều ngược lại CMG +6,97%, PNJ +6,70%.
-Mã: PVD, PVT, BSR, GAS, PNJ, CMG
----
-Ngày: 14/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 734,7 tỷ đồng trên HOSE phiên 11/12
-Nội dung: Bán ròng mạnh nhất HDB 520,8 tỷ đồng (chủ yếu qua thỏa thuận 503,5 tỷ), PNJ 80 tỷ, STB 46,3 tỷ; mua ròng FPT 108,9 tỷ, SHB 28,9 tỷ, TCB 27,2 tỷ.
-Mã: HDB, PNJ, STB, FPT, SHB, TCB
----
-Ngày: 14/12/2026
-Tiêu đề: Khối ngoại · Cả tuần 7–11/12 bán ròng 2.214 tỷ đồng
-Nội dung: Toàn thị trường bán ròng khoảng 2.214,2 tỷ đồng, giảm 30,5% so với tuần trước; riêng HOSE bán ròng 2.327,3 tỷ đồng.
-- MCH bị bán ròng khoảng 1.935 tỷ đồng; FPT được mua ròng cả 5 phiên, khoảng 584,9 tỷ đồng.
-Mã: MCH, FPT
----
-Ngày: 14/12/2026
-Tiêu đề: Quốc tế · Nasdaq hồi 1,09%, dầu giảm hơn 6% phiên 11/12
-Nội dung: S&P 500 tăng 0,27% lên 7.066 điểm, Nasdaq tăng 1,09%, Dow Jones giảm 0,31%; lợi suất trái phiếu Mỹ 10 năm 4,93%.
-- Brent giảm 6,29% còn 84,51 USD/thùng, WTI giảm 6,14% còn 76,88 USD/thùng.
-- Theo FedWatch, khoảng 71% khả năng Fed tăng thêm 0,25 điểm phần trăm vào tháng 1/2027.
-Mã: BSR, PVS, PVD
----
-Ngày: 14/12/2026
-Tiêu đề: Hàng hóa · Vàng SJC 132–136 triệu đồng/lượng, giảm 2 triệu trong tuần
-Nội dung: Vàng thế giới khoảng 3.745 USD/ounce, cả tuần giảm khoảng 1,7–2%; vàng miếng SJC giảm 2 triệu đồng/lượng mỗi chiều so với tuần trước.
-Mã: PNJ
----
-Ngày: 14/12/2026
-Tiêu đề: Tỷ giá · Tỷ giá trung tâm 25.689 VND/USD, DXY trên 105 điểm
-Nội dung: Vietcombank niêm yết 25.840–26.250 VND/USD; chỉ số DXY ở 105,49 điểm, tăng 0,57% trong tuần, có lúc gần mức cao nhất 21 tháng.
-Mã: Tỷ giá
----
-Ngày: 14/12/2026
-Tiêu đề: MBB · Viettel, Vietcombank, SCIC chi gần 1.600 tỷ mua thêm cổ phiếu
-Nội dung: Ba cổ đông nhà nước mua thêm 105 triệu cổ phiếu MBB, vốn điều lệ MB lên hơn 102.686 tỷ đồng.
-Mã: MBB, VCB
----
-Ngày: 14/12/2026
-Tiêu đề: SHB, HDB · Ngân hàng tiếp tục tăng vốn
-Nội dung: SHB nâng vốn điều lệ lên 53.228 tỷ đồng; HDBank có kế hoạch tăng thêm gần 10.000 tỷ đồng vốn điều lệ.
-Mã: SHB, HDB
----
-Ngày: 14/12/2026
-Tiêu đề: TRA · Thanh tra phát hiện dùng phụ gia thực phẩm sản xuất thuốc
-Nội dung: Traphaco bị thanh tra phát hiện dùng phụ gia thực phẩm để sản xuất 1.347 lô của 21 loại thuốc.
-Mã: TRA
----
-Ngày: 14/12/2026
-Tiêu đề: VCR · Muốn tăng vốn dự án Cát Bà lên hơn 72.190 tỷ đồng
-Nội dung: VCR đề xuất nâng vốn dự án tại Cát Bà từ gần 11.000 tỷ đồng lên hơn 72.190 tỷ đồng.
-Mã: VCR
----
-Ngày: 14/12/2026
-Tiêu đề: Sovico · Rút đề xuất dùng khu đất Saigon Sports City thanh toán BT metro số 4
-Nội dung: Sovico rút đề xuất dùng khu đất Saigon Sports City, giá trị tạm tính 58.574 tỷ đồng, để thanh toán hợp đồng BT tuyến metro số 4.
-Mã: BĐS
----
-Ngày: 14/12/2026
-Tiêu đề: VIC · Vin Mining DRC được cấp quyền thăm dò hơn 9.400 ha ở Congo
-Nội dung: Công ty con của Vingroup là Vin Mining DRC được cấp quyền thăm dò khoáng sản trên diện tích hơn 9.400 ha tại Congo.
-Mã: VIC
----
-Ngày: 14/12/2026
-Tiêu đề: DGC · Lùi vận hành dự án Nghi Sơn sang quý II/2027
-Nội dung: Hóa chất Đức Giang lùi tiến độ vận hành dự án Nghi Sơn từ quý IV/2026 sang quý II/2027.
-Mã: DGC
----
-Ngày: 14/12/2026
-Tiêu đề: ETF · VNM ETF loại DIG, FTS và HSG trong kỳ review quý IV
-Nội dung: Quỹ VanEck Vietnam ETF loại 3 cổ phiếu DIG, FTS và HSG khỏi danh mục trong kỳ cơ cấu quý IV.
-Mã: DIG, FTS, HSG
----
-Ngày: 14/12/2026
-Tiêu đề: Cổ tức · SAB tạm ứng 30%, NLG 2,5% tiền mặt
-Nội dung: SAB chốt danh sách 29/12 tạm ứng cổ tức 2026 bằng tiền 30% (3.000 đồng/cp), thanh toán 2/2/2027; NLG chốt 18/12 tạm ứng 2,5% (250 đồng/cp), thanh toán dự kiến 30/12.
-- HSC tạm ứng cổ tức hơn 549 tỷ đồng; Minh Phú chi hơn 200 tỷ đồng trả cổ tức.
-Mã: SAB, NLG, HCM, MPC
----
-Ngày: 14/12/2026
-Tiêu đề: BCM · Sắp phát hành 144,9 triệu cổ phiếu trả cổ tức 2025
-Nội dung: Becamex IDC sắp phát hành 144,9 triệu cổ phiếu để trả cổ tức năm 2025.
-Mã: BCM
 ---
