@@ -1,6 +1,6 @@
 {
  "_huong_dan": "Điền đường dẫn kênh và danh sách phát YouTube vào các ô url. Danh sách phát có dạng https://www.youtube.com/playlist?list=... thì trang sẽ tự nhúng video mới nhất.",
- "youtube": "",
+ "youtube": "https://www.youtube.com/@MinhTriChungKhoan",
  "tiktok": "https://www.tiktok.com/@minhtrifpts",
  "danh_sach_phat": [
   {"ten": "Cà Phê Chứng Khoán", "lich": "Livestream 7h30–9h00 các ngày trong tuần", "mo_ta": "Điểm tin thế giới và trong nước đầu ngày, giải đáp nhanh xu hướng cổ phiếu.", "url": ""},

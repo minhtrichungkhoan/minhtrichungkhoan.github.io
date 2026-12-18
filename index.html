@@ -477,7 +477,7 @@ section.band{padding:clamp(48px,6vw,88px) 0}
 .contact{background:radial-gradient(ellipse 60% 100% at 50% 0%,#202A45,var(--bg) 70%);text-align:center;border-top:1px solid var(--line)}
 .phone{display:block;font-size:clamp(36px,7vw,72px);font-weight:900;letter-spacing:.01em;margin:16px 0 28px;color:var(--gold2);white-space:nowrap}
 .contact .btns{justify-content:center}
-.btn-zalo{background:#0068ff;color:#fff}.btn-tt{background:#fff;color:#111}.btn-tt:hover{background:#FBBF24}.btn-zalo:hover{background:#2b80ff}
+.btn-zalo{background:#0068ff;color:#fff}.btn-tt{background:#fff;color:#111}.btn-tt:hover{background:#FBBF24}.btn-yt{background:#FF0033;color:#fff}.btn-yt:hover{background:#ff3355}.btn-zalo:hover{background:#2b80ff}
 footer{border-top:1px solid var(--line);color:#6B7896;font-size:13px;padding:28px 0;text-align:center}
 footer p+p{margin-top:6px}
 .fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--gold);display:none;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:40}
@@ -869,7 +869,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 /* gọn trên điện thoại */
 @media(max-width:560px){
   #lien-he .phone{font-size:34px;margin:6px 0 14px}
-  #lien-he .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lien-he .btns .btn-tt{grid-column:1/-1}
+  #lien-he .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .ct-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:18px}
   .ct-steps .step{padding:12px 10px!important}.ct-steps .step p{display:none}.ct-steps .step h3{font-size:13.5px;margin:4px 0 0}.ct-steps .step b{font-size:14px}
   footer .wrap>p:nth-child(2){display:none}footer p{font-size:12px;line-height:1.55;margin:4px 0}footer{padding:22px 0 90px!important}
@@ -918,6 +918,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
 </defs></svg>
 
@@ -1048,7 +1049,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><b>Đọc báo cáo tài chính</b><span>Phân tích số liệu ngân hàng, chứng khoán theo quý</span></div></div>
         <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><b>Kiến thức đầu tư</b><span>Quản trị rủi ro, xây dựng danh mục cho người mới</span></div></div>
       </div>
-      <div class="btns rv" style="margin-top:24px"><a data-goatcounter-click="tiktok" class="btn btn-tt" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener"><svg><use href="#i-note"/></svg>Theo dõi @minhtrifpts</a></div>
+      <div class="btns rv" style="margin-top:24px"><a data-goatcounter-click="tiktok" class="btn btn-tt" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener"><svg><use href="#i-note"/></svg>Theo dõi @minhtrifpts</a><a class="btn btn-yt" data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Kênh YouTube</a></div>
     </div>
     <div class="fbv-wrap rv">
       <div class="fbv-phone"><div class="fbv-scr" id="fbvBox" data-ph="Đang tải video…">
@@ -1071,6 +1072,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
         <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><div><b>FPTS · Từ 2016</b><span>Công ty Cổ phần Chứng khoán FPT</span></div></div>
         <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div><div><b>CCHN Quản lý quỹ số 002059/QLQ</b><span>Cùng chứng chỉ hành nghề Môi giới chứng khoán, do UBCKNN cấp</span></div></div>
         <a data-goatcounter-click="tiktok" class="fact" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-note"/></svg></div><div><b>TikTok @minhtrifpts</b><span data-i="f4s">Theo dõi video chia sẻ về thị trường chứng khoán</span></div></a>
+        <a class="fact" data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-yt"/></svg></div><div><b>YouTube Minh Trí Chứng Khoán</b><span>Livestream điểm tin, phân tích doanh nghiệp và kiến thức đầu tư</span></div></a>
       </div>
       </div>
     </div>
@@ -1251,6 +1253,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       <a data-goatcounter-click="goi-dien" class="btn btn-gold" href="tel:0833703936"><svg><use href="#i-phone"/></svg><span data-i="call">Gọi ngay</span></a>
       <a data-goatcounter-click="zalo" class="btn btn-zalo" href="https://zalo.me/0833703936" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span data-i="zalo">Nhắn Zalo</span></a>
       <a data-goatcounter-click="tiktok" class="btn btn-tt" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener"><svg><use href="#i-note"/></svg>TikTok @minhtrifpts</a>
+      <a class="btn btn-yt" data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Kênh YouTube</a>
     </div>
     <div class="rv steps ct-steps">
       <div class="step"><b>01</b><h3>Liên hệ</h3><p>Gọi hoặc nhắn Zalo để trao đổi mục tiêu và khẩu vị rủi ro.</p></div>
@@ -1263,7 +1266,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
 <footer>
   <div class="wrap">
     <p>© 2026 Lê Minh Trí · Tư vấn đầu tư chứng khoán, Công ty Cổ phần Chứng khoán FPT (FPTS) · CCHN Quản lý quỹ 002059/QLQ</p>
-    <p>0833.70.3936 · <a data-goatcounter-click="tiktok" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener" style="color:var(--gold)">TikTok @minhtrifpts</a></p>
+    <p>0833.70.3936 · <a data-goatcounter-click="tiktok" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener" style="color:var(--gold)">TikTok @minhtrifpts</a> · <a data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener" style="color:var(--gold)">YouTube Minh Trí Chứng Khoán</a></p>
     <p class="f-src">Chỉ số HOSE, HNX qua FPTS · Tự động cập nhật mỗi ngày</p>
     <p data-i="disc">Thông tin trên trang mang tính giới thiệu và thể hiện quan điểm cá nhân, không phải khuyến nghị mua bán chứng khoán. Số liệu được tổng hợp từ nguồn công khai, có thể có sai sót hoặc độ trễ. Đầu tư chứng khoán luôn có rủi ro.</p>
   </div>
