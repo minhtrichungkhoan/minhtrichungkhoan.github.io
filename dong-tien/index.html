@@ -9,12 +9,12 @@ window.PG='dong-tien';document.documentElement.dataset.page=window.PG;
 (function(){if(window.PG!=='home')return;var q=new URLSearchParams(location.search),h=location.hash,M={'#thi-truong':'/tra-cuu/','#dong-tien':'/dong-tien/','#bao-cao-nganh':'/dong-tien/','#hoat-dong':'/gioi-thieu/','#goc-nhin':'/gioi-thieu/'};
 if(q.get('ma'))location.replace('/tra-cuu/'+location.search+(h||''));else if(M[h])location.replace(M[h]+h)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dòng tiền ngành: bản đồ 20 ngành, chỉ số ngành | Lê Minh Trí</title>
-<meta name="description" content="Giá trị giao dịch và biến động giá theo nhóm ngành, chỉ số ngành HOSE, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.">
+<title>Dòng tiền ngành: bản đồ 20 ngành, khối ngoại | Lê Minh Trí</title>
+<meta name="description" content="Giá trị giao dịch và biến động giá theo nhóm ngành, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lê Minh Trí – Tư vấn chứng khoán">
-<meta property="og:title" content="Dòng tiền ngành: bản đồ 20 ngành, chỉ số ngành | Lê Minh Trí">
-<meta property="og:description" content="Giá trị giao dịch và biến động giá theo nhóm ngành, chỉ số ngành HOSE, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.">
+<meta property="og:title" content="Dòng tiền ngành: bản đồ 20 ngành, khối ngoại | Lê Minh Trí">
+<meta property="og:description" content="Giá trị giao dịch và biến động giá theo nhóm ngành, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.">
 <meta property="og:url" content="https://minhtrichungkhoan.github.io/dong-tien/">
 <meta property="og:image" content="https://minhtrichungkhoan.github.io/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -545,11 +545,7 @@ section.band[data-n]>.wrap>*{position:relative;z-index:1}
 .search select,.search .btn{min-height:56px}
 
 /* dải liên hệ vàng */
-.contact{background:linear-gradient(120deg,#A78BFA 0%,#FDE68A 45%,#22D3EE 70%,#A78BFA 100%)!important;color:#0B1220}
-.contact .label{color:#1E3A5F}.contact .sec-h{color:#0B1220}
-.contact .phone{color:#0B1220;-webkit-text-stroke:0}
-.contact .btn-gold{background:#0B1220;color:var(--gold2)}.contact .btn-gold:hover{background:#000}
-.contact .btn-tt{background:#fff}
+.contact .btn-gold:hover{filter:brightness(1.08)}
 
 /* hiệu ứng hiện dần khi cuộn */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -804,6 +800,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 .subpane[hidden]{display:none!important}
 @media(max-width:560px){.subtabs{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.subtabs button{padding:9px 8px;font-size:13.5px;white-space:normal;line-height:1.2}}
 /* tra cứu mã trong mục ngành + biểu đồ so sánh */
+.dt-live{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-6px 0 16px}.dt-live i{width:8px;height:8px;border-radius:50%;background:#6F7C99;display:inline-block;flex:none}.dt-live.on i{background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:dtP 1.6s infinite}@keyframes dtP{70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}.dt-live b{color:var(--ink);font-weight:600}
 .dt-q{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 18px}
 .dt-q form{display:flex;gap:8px;flex:1 1 320px;max-width:560px}
 .dt-q input{flex:1;min-width:0;background:var(--card);border:1px solid rgba(34,211,238,.35);color:var(--ink);border-radius:12px;padding:0 14px;min-height:48px;font:inherit;font-size:15px;font-weight:600;text-transform:uppercase}
@@ -898,7 +895,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 .mm a b{font-size:16px;font-weight:700;color:var(--ink)}.mm a small{font-size:12.5px;color:var(--muted)}
 .mm a:active,.mm a:hover{background:rgba(34,211,238,.08)}.mm a.cur{background:linear-gradient(120deg,rgba(34,211,238,.16),rgba(167,139,250,.16))}.mm a.cur b{color:#22D3EE}
 @media(max-width:640px){.mm-btn{display:flex}#dd{display:none}}@media(min-width:641px){.mm{display:none!important}}
-.tc-wrap{padding:8px 0 24px}.tc-wrap .tn-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}.tc-all{margin-left:auto;color:var(--gold2);font-weight:600;font-size:14px;text-decoration:none}
+.tc-wrap{padding:8px 0 24px}.tc-wrap .tn-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}.tc-all{margin-left:auto;color:var(--gold2);font-weight:600;font-size:14px;text-decoration:none}@media(max-width:560px){.tc-wrap .tn-h{flex-wrap:wrap;row-gap:4px}.tc-all{font-size:13px}}.nd[hidden]{display:none!important}.bt-codes{margin:4px 0 12px;padding-top:0;border-top:0}
 .tc-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1100px){.tc-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.tc-g{grid-template-columns:minmax(0,1fr)}}
 .tc-c{border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}.tc-h b{font-size:16px}
 .tc-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.tc-c li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:14px}
@@ -952,7 +949,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 <div class="mm" id="mmPanel" hidden>
   <a href="/"><b>Thị trường hôm nay</b><small>Điểm lại phiên, bản tin, tin nổi bật, toàn cảnh</small></a>
   <a href="/tra-cuu/"><b>Tra cứu &amp; Bộ lọc</b><small>Đồ thị, định giá, hồ sơ doanh nghiệp, bộ lọc, tín hiệu</small></a>
-  <a href="/dong-tien/"><b>Dòng tiền</b><small>Bản đồ ngành, khối ngoại, chỉ số ngành</small></a>
+  <a href="/dong-tien/"><b>Dòng tiền</b><small>Bản đồ ngành, dòng tiền ngành, khối ngoại</small></a>
   <a href="/ung-dung/livestream/"><b>Bản tin thị trường</b><small>Tin theo ngành, lịch sự kiện, xuất nhập khẩu</small></a>
   <a href="/kien-thuc/"><b>Kiến thức</b><small>Video YouTube, TikTok Minh Trí Chứng Khoán</small></a>
   <a href="/ngan-hang/"><b>Dữ liệu ngành</b><small>Ngân hàng, chứng khoán Q3/2026</small></a>
@@ -1029,7 +1026,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
     <form class="hub-s" action="/tra-cuu/" method="get" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input name="ma" maxlength="3" placeholder="Nhập mã cổ phiếu, VD: FPT" aria-label="Mã cổ phiếu" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button type="submit">Tra cứu</button></form>
     <div class="hub-g">
       <a class="hub-c c1" href="/tra-cuu/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Tra cứu cổ phiếu</b><small>Đồ thị giá, SuperTrend, định giá, KQKD, hồ sơ doanh nghiệp, bộ lọc cổ phiếu</small></a>
-      <a class="hub-c c2" href="/dong-tien/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Dòng tiền ngành</b><small>Bản đồ 20 ngành, chỉ số ngành, tiền đang chảy vào đâu</small></a>
+      <a class="hub-c c2" href="/dong-tien/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Dòng tiền ngành</b><small>Bản đồ 20 ngành, khối ngoại, tiền đang chảy vào đâu</small></a>
       <a class="hub-c c3" href="/ngan-hang/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18M12 3l9 5H3z"/></svg></span><b>Dữ liệu ngành Ngân hàng</b><small>27 ngân hàng: so sánh, xếp hạng, tra từng mã</small></a>
       <a class="hub-c c4" href="/chung-khoan/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b>Dữ liệu ngành Chứng khoán</b><small>16 công ty chứng khoán: margin, tự doanh, môi giới</small></a>
       <a class="hub-c c5" href="/cam-nang-nen-nhat/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="5" width="5" height="7" rx="1"/></svg></span><b>Cẩm nang nến Nhật</b><small>51 mẫu nến, kiểm chứng trên sàn Việt Nam</small></a>
@@ -1108,11 +1105,12 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
   <div class="wrap">
     <div class="label">03<i>/</i><span>Dòng tiền ngành</span></div>
     <h2 class="sec-h rv">Dòng tiền đang chảy vào đâu?</h2>
-    <p class="sec-p rv" id="sfSub">Giá trị giao dịch và biến động giá theo từng nhóm ngành, cùng giao dịch khối ngoại toàn thị trường, cập nhật sau mỗi phiên.</p>
+    <p class="sec-p rv" id="sfSub">Giá trị giao dịch và biến động giá theo từng nhóm ngành, cùng giao dịch khối ngoại toàn thị trường, tự cập nhật liên tục trong phiên.</p>
     <div class="dt-q">
       <form id="dtForm" autocomplete="off" role="search"><input id="dtCode" maxlength="10" placeholder="Nhập mã cổ phiếu, VD: HPG" aria-label="Mã cổ phiếu cần tìm trong ngành"><button class="btn btn-gold" type="submit">Tìm mã</button></form>
       <small>Xem mã thuộc ngành nào và mạnh hay yếu hơn ngành, VN-Index.</small>
     </div>
+    <p class="dt-live" id="dtLive" hidden></p>
     <div class="dt-res card" id="dtRes" hidden></div>
     <div class="smap" id="smap" hidden>
       <div class="sm-card card">
@@ -1123,11 +1121,6 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       </div>
       <div class="sm-cols"><div><h4 class="sm-ttl up" id="smUpT"></h4><div id="smUp"></div></div><div><h4 class="sm-ttl dn" id="smDnT"></h4><div id="smDn"></div></div></div>
       <div class="lc-card card"><div class="lc-h"><h3>So sánh diễn biến các ngành</h3></div><p class="lc-note" id="smCmpN"></p><div class="lc-ks" id="smCmpK"></div><div class="lc-c" id="smCmp"></div></div>
-    </div>
-    <div class="ix-box rv" id="ixBox" hidden>
-      <div class="ix-main" id="ixMain"></div>
-      <div class="ix-sec card"><div class="ix-h"><h3>Chỉ số ngành HOSE</h3><div class="ix-seg" id="ixSeg"><button type="button" data-p="1" class="on">1 phiên</button><button type="button" data-p="5">5 phiên</button><button type="button" data-p="20">20 phiên</button><button type="button" data-p="Y">Từ đầu năm</button></div></div><p class="ix-per" id="ixPer">% thay đổi 1 phiên</p><div id="ixSec"></div><button type="button" class="sf-more ix-more" id="ixMore" hidden></button></div>
-      <div class="lc-card card"><div class="lc-h"><h3>So sánh diễn biến chỉ số</h3><div class="ix-seg" id="ixCmpSeg"><button type="button" data-n="20" class="on">20 phiên</button><button type="button" data-n="60">60 phiên</button><button type="button" data-n="Y">Từ đầu năm</button><button type="button" data-n="0">Tất cả</button></div></div><p class="lc-note" id="ixCmpN"></p><div class="lc-ks" id="ixCmpK"></div><div class="lc-c" id="ixCmp"></div></div>
     </div>
     <div class="sf-top">
       <div class="sf-chips" id="sfChips"></div>
@@ -1147,7 +1140,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       <div class="kn-sec" id="knSecBox" hidden><h4 id="knSecT">Khối ngoại theo ngành</h4><div id="knSec"></div></div>
       <div class="cta-z"><p>Muốn nhận cập nhật dòng tiền khối ngoại và tự doanh sau mỗi phiên?</p><a data-goatcounter-click="zalo-khoi-ngoai" href="https://zalo.me/0833703936" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span>Nhận cập nhật qua Zalo</span></a></div>
     </div>
-    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất.</p>
+    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất. Nguồn: bảng giá VPS (trong phiên, khối ngoại trong phiên là số tạm tính), dữ liệu cuối phiên tổng hợp qua thư viện vnstock.</p>
   </div>
 </section>
 
@@ -1531,6 +1524,9 @@ const logo=c=>`<span class="lg">${c.slice(0,3)}<img src="${LOGO_SRC[0](c)}" data
 
 /* menu Góc nhìn: tới Nhận định hôm nay; nếu khung nhận định đang ẩn (chưa có nội dung) thì tới mục Góc nhìn thị trường */
 document.getElementById('navGocNhin').addEventListener('click',e=>{if(window.PG==='home'&&document.getElementById('nhan-dinh').hidden){e.preventDefault();location.href='/gioi-thieu/#goc-nhin'}});
+/* khi nhận định chỉ là tóm tắt tự động từ bản tin cuối phiên: ẩn khung đó, đưa mã chú ý vào khung Bản tin thị trường để khỏi lặp */
+window.ndMerge=function(){const nd=document.querySelector('#nhan-dinh .nd'),bt=document.getElementById('banTin');if(!window.ndAuto||!bt||bt.hidden||!nd)return;
+  const host=bt.querySelector('.bt-a');if(host&&!bt.querySelector('.nd-f')){const f=nd.querySelector('.nd-f');if(f&&document.getElementById('ndCodes').innerHTML){f.classList.add('bt-codes');host.parentNode.insertBefore(f,host)}}nd.hidden=true};
 /* nhận định hôm nay: đọc file nhan-dinh.txt */
 Promise.all([fetch('/nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')]).then(([t,bt])=>{
   let title='',date='',codes=[],li=[],auto=false;const esc=x=>x.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -1549,7 +1545,7 @@ Promise.all([fetch('/nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():''
   document.getElementById('ndList').innerHTML=li.map(x=>`<li>${esc(x)}</li>`).join('');
   document.getElementById('ndCodes').innerHTML=codes.length?'<small>Mã chú ý:</small>'+codes.map(c=>`<a href="/tra-cuu/?ma=${c}" data-s="${c}">${logo(c)}${c}</a>`).join(''):'';
   document.getElementById('ndCodes').onclick=e=>{const a=e.target.closest('a[data-s]');if(!a)return;e.preventDefault();chart(a.dataset.s);document.getElementById('thi-truong').scrollIntoView({behavior:'smooth'})};
-  document.getElementById('nhan-dinh').hidden=false;}).catch(()=>{});
+  document.getElementById('nhan-dinh').hidden=false;window.ndAuto=auto;window.ndMerge();}).catch(()=>{});
 
 /* ===== biểu đồ đường dùng chung (so sánh nhiều chuỗi) ===== */
 const PAL=['#22D3EE','#6FB3FF','#34D399','#F87171','#C58CFF','#F59E0B'];
@@ -1577,38 +1573,6 @@ const pctF=(v,ax)=>{const r=+v.toFixed(ax?0:2);return (r>0?'+':r<0?'−':'')+Mat
 const LK=(box,items,sel,onch)=>{box.innerHTML=items.map(x=>{const k=sel.indexOf(x.k);return `<button type="button" class="lc-k" data-k="${x.k}" aria-pressed="${k>=0}"><i style="background:${k>=0?(x.c||PAL[k%PAL.length]):'#4A5A85'}"></i>${x.n}</button>`}).join('');
  box.onclick=e=>{const b=e.target.closest('.lc-k');if(!b)return;const k=b.dataset.k,i=sel.indexOf(k);if(i>=0)sel.splice(i,1);else{sel.push(k);if(sel.length>6)sel.shift()}onch()}};
 
-/* chỉ số các sàn + chỉ số ngành HOSE (/data/indices.json) */
-{let IX=null,ixPer=1,ixAll=false;const IXTOP=6;
- const MAIN=[['VNIndex','VN-Index'],['VN30','VN30'],['HNXIndex','HNX-Index'],['HNX30','HNX30'],['HNXUpcomIndex','UPCoM-Index']];
- const SEC=[['VNFIN','Tài chính','Ngân hàng, chứng khoán, bảo hiểm'],['VNREAL','Bất động sản',''],['VNMAT','Nguyên vật liệu','Thép, hoá chất, khai khoáng'],['VNIT','Công nghệ thông tin',''],['VNCOND','Tiêu dùng không thiết yếu','Bán lẻ, ô tô, du lịch'],['VNCONS','Tiêu dùng thiết yếu','Thực phẩm, đồ uống'],['VNIND','Công nghiệp','Xây dựng, logistics, KCN'],['VNENE','Năng lượng','Dầu khí'],['VNHEAL','Y tế','Dược phẩm'],['VNUTI','Tiện ích','Điện, nước, khí'],['VNDIAMOND','VN Diamond','Mã hết room ngoại'],['VNDIVIDEND','VN Dividend','Cổ tức cao']];
- const nf=(v,d=2)=>v==null?'–':v.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
- const chg=(k)=>{const ds=IX.dates.filter(d=>IX.hist[d][k]!=null);if(!ds.length)return{v:null,c:null,s:[]};const L=ds.at(-1),v=IX.hist[L][k];let base=null;
-   if(ixPer==='Y'){const y=L.slice(0,4);const pd=ds.filter(d=>d<y+'-01-01').at(-1);base=pd?IX.hist[pd][k]:null}
-   else{const i=ds.length-1-ixPer;base=i>=0?IX.hist[ds[i]][k]:null}
-   return{v,c:base?(v/base-1)*100:null,s:ds.slice(-30).map(d=>IX.hist[d][k])}};
- const pc=c=>c==null?'<em class="fl">–</em>':`<em class="${c>0?'up':c<0?'dn':'fl'}">${c>0?'▲':c<0?'▼':''} ${nf(Math.abs(c))}%</em>`;
- const draw=()=>{if(!IX)return;
-   document.getElementById('ixMain').innerHTML=MAIN.map(([k,n])=>{const r=chg(k);if(r.v==null)return'';return`<div class="ix-t"><small>${n}</small><b>${nf(r.v)}</b>${pc(r.c)}${spark(r.s,(r.c??0)>=0)}</div>`}).join('');
-   const rows=SEC.map(([k,n,sub])=>({k,n,sub,...chg(k)})).filter(r=>r.v!=null).sort((a,b)=>(b.c??-1e9)-(a.c??-1e9));
-   const mx=Math.max(1,...rows.map(r=>Math.abs(r.c||0)));
-   const mb=document.getElementById('ixMore');mb.hidden=rows.length<=IXTOP;mb.innerHTML=ixAll?'Rút gọn <span>▴</span>':`Xem thêm ${rows.length-IXTOP} chỉ số <span>▾</span>`;
-   document.getElementById('ixSec').innerHTML=(ixAll?rows:rows.slice(0,IXTOP)).map(r=>{const w=Math.abs(r.c||0)/mx*50;const col=(r.c||0)>=0?'#34D399':'#F87171';
-     return`<div class="ix-r"><span>${r.n}${r.sub?`<small>${r.sub}</small>`:''}</span><div class="v">${nf(r.v)}</div><div class="ix-bar"><i style="${(r.c||0)>=0?'left:50%':'right:50%'};width:${w}%;background:${col}"></i></div><div class="p ${(r.c||0)>0?'up':(r.c||0)<0?'dn':'fl'}">${r.c==null?'–':(r.c>0?'+':'')+nf(r.c)+'%'}</div></div>`}).join('');
-   const L=IX.dates.at(-1);document.getElementById('ixPer').textContent=`% thay đổi ${ixPer==='Y'?'từ đầu năm':ixPer+' phiên'} · ${L.split('-').reverse().join('/')}`;if(rows.length&&rows.every(r=>r.c==null))document.getElementById('ixPer').textContent+=' · đang tích luỹ dữ liệu, % sẽ có từ các phiên tới';
-   document.getElementById('ixBox').hidden=false;cmp()};
- let cN=20;const cSel=['VNIndex','VN30','HNXIndex','HNXUpcomIndex'];const VNIc='#F1F5F9';
- const cmp=()=>{const ALL=[...MAIN.map(([k,n])=>({k,n})),...SEC.map(([k,n])=>({k,n}))].filter(x=>IX.dates.some(d=>IX.hist[d][x.k]!=null));
-   const col=k=>k==='VNIndex'?VNIc:PAL[cSel.filter(x=>x!=='VNIndex').indexOf(k)%PAL.length];
-   LK(document.getElementById('ixCmpK'),ALL.map(x=>({...x,c:cSel.includes(x.k)?col(x.k):null})),cSel,cmp);
-   let ds=IX.dates;const L=ds.at(-1);if(cN==='Y'){const y=L.slice(0,4)+'-01-01';const pd=ds.filter(d=>d<y).at(-1);ds=ds.filter(d=>d>=(pd||y))}else if(cN)ds=ds.slice(-(cN+1));
-   const ser=cSel.map(k=>{const v=ds.map(d=>IX.hist[d][k]??null);const b=v.find(x=>x!=null);const it=ALL.find(x=>x.k===k);return it?{n:it.n,c:col(k),dash:k==='VNIndex',w:k==='VNIndex'?2.4:2,v:v.map(x=>x==null||!b?null:(x/b-1)*100)}:null}).filter(Boolean);
-   document.getElementById('ixCmpN').textContent=`% thay đổi so với ngày đầu kỳ (${ds[0].split('-').reverse().join('/')} → ${L.split('-').reverse().join('/')}). Bấm tên chỉ số để thêm hoặc bỏ khỏi biểu đồ (tối đa 6).`+(ds.length<(+cN||0)?` Dữ liệu chỉ số được lưu từ ${IX.dates[0].split('-').reverse().join('/')}, nên kỳ này đang ngắn hơn.`:'');
-   LC(document.getElementById('ixCmp'),{labels:ds,series:ser,fmt:pctF,zero:true,aria:'Biểu đồ so sánh % thay đổi các chỉ số'})};
- document.getElementById('ixCmpSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;cN=b.dataset.n==='Y'?'Y':+b.dataset.n;document.querySelectorAll('#ixCmpSeg button').forEach(x=>x.classList.toggle('on',x===b));cmp()};
- fetch('/data/indices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.hist)return;IX={hist:j.hist,dates:Object.keys(j.hist).sort()};if(!IX.dates.length)return;draw()}).catch(()=>{});
- document.getElementById('ixMore').onclick=()=>{ixAll=!ixAll;draw();if(!ixAll)document.getElementById('ixBox').scrollIntoView({behavior:'smooth'})};
- document.getElementById('sfPer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ixPer=b.dataset.p==='Y'?'Y':+b.dataset.p;document.querySelectorAll('#ixSeg button').forEach(x=>x.classList.toggle('on',x.dataset.p===b.dataset.p));draw()});
- document.getElementById('ixSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ixPer=b.dataset.p==='Y'?'Y':+b.dataset.p;document.querySelectorAll('#ixSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()});}
 
 /* ===== danh mục theo dõi (lưu trên máy người xem) ===== */
 const wlGet=()=>{try{return JSON.parse(localStorage.getItem('wl')||'[]')}catch(e){return[]}};
@@ -1726,7 +1690,7 @@ fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
   document.getElementById('tnList').innerHTML=items.map(it=>`<article class="tn${it.age===0?' new':''}" tabindex="0" role="button" aria-expanded="false"><div class="tn-m">${it.age===0?'<b>MỚI</b>':''}<span>${esc(it.d)}</span><em class="tn-x">Xem chi tiết ▾</em></div>${it.t?`<h3>${esc(it.t).replace(/([+\-−]\s?\d+(?:[.,]\d+)?%)/g,m=>`<span class="${/^[-−]/.test(m)?'dn':'up'}">${m}</span>`)}</h3>`:''}<div class="tn-b">${it.body.length?`<p>${it.body.map(esc).join('<br>')}</p>`:''}${it.li.length?`<ul>${it.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
     ${it.zalo?`<a class="tn-z" data-goatcounter-click="zalo-tin-noi-bat" href="https://zalo.me/0833703936" target="_blank" rel="noopener">${esc(it.zalo)} ↗</a>`:''}${(it.codes&&it.codes.length)||it.src?`<div class="tn-f">${(it.codes||[]).map(c=>`<a class="c" href="/tra-cuu/?ma=${c}" data-s="${c}">${logo(c)}${c}</a>`).join('')}${it.src?`<p class="src">Nguồn: ${srcH(it.src)}</p>`:''}</div>`:''}</article>`).join('');
   document.getElementById('tnCnt').textContent=`${items.length} tin trong 4 ngày gần nhất`;
-  {const N=4,L=document.getElementById('tnList'),mb=document.getElementById('tnMore'),cards=[...L.children];let all=false;
+  {const N=matchMedia('(max-width:700px)').matches?4:6,L=document.getElementById('tnList'),mb=document.getElementById('tnMore'),cards=[...L.children];let all=false;
    const show=()=>{cards.forEach((c,i)=>c.classList.toggle('more-h',!all&&i>=N));mb.hidden=cards.length<=N;mb.innerHTML=all?'Ẩn bớt ▴':`Xem thêm ${cards.length-N} tin ▾`};
    mb.onclick=()=>{all=!all;show();if(!all)document.getElementById('tin-noi-bat').scrollIntoView({behavior:'smooth'})};show();
    const tg=document.getElementById('tnTg'),bd=document.getElementById('tnBody');
@@ -1774,7 +1738,7 @@ fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').the
     <div class="bt-a"><button type="button" class="btn-v">Xem bản tin đầy đủ</button>${L.length>1?`<details class="bt-old"><summary>Các phiên trước (${L.length-1}) ▾</summary><div>${L.slice(1,21).map((x,i)=>`<button type="button" data-i="${i+1}">${esc(x.d)}</button>`).join('')}</div></details>`:''}</div></div>`;
   box.querySelector('.bt-th').onclick=()=>open(it);box.querySelector('.btn-v').onclick=()=>open(it);
   box.querySelectorAll('.bt-old button').forEach(b=>b.onclick=()=>open(L[+b.dataset.i]));
-  box.hidden=false;document.getElementById('nhan-dinh').hidden=false}).catch(()=>{});
+  box.hidden=false;document.getElementById('nhan-dinh').hidden=false;window.ndMerge&&window.ndMerge()}).catch(()=>{});
 
 /* ===== bản đồ 20 ngành (/data/sector-map.json) ===== */
 {let SM=null,W=5;const Wcur=()=>W;const $=id=>document.getElementById(id);
@@ -1815,7 +1779,7 @@ fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').the
    ser.push({n:'VN-Index',c:'#F1F5F9',dash:true,w:2.4,v:SM.vni.slice(i0).map(v=>(v/SM.vni[i0]-1)*100)});
    $('smCmpN').textContent=`% tăng/giảm bình quân theo vốn hoá, ${w===W?LBL[W]:'5 phiên'} (đường nét đứt: VN-Index). Bấm tên ngành bên dưới để thêm hoặc bỏ (tối đa 6).`;
    LC($('smCmp'),{labels:SM.days.slice(i0),series:ser,fmt:pctF,zero:true,aria:'Biểu đồ so sánh diễn biến các ngành'})};
- window.smApi={get:()=>SM,ser:(name,w)=>{if(!SM)return null;const cc=calc(w);const s=cc.secs.find(x=>x.n===name);return s||null},
+ window.smApi={set:nj=>{SM=nj;draw();$('smap').hidden=false},get:()=>SM,ser:(name,w)=>{if(!SM)return null;const cc=calc(w);const s=cc.secs.find(x=>x.n===name);return s||null},
    open:(name,code)=>{if(!CUR)return;const s=CUR.secs.find(x=>x.n===name);if(!s)return;if(window.showTab&&window.showTab['dong-tien'])window.showTab['dong-tien']('ban-do');$('smDet').dataset.n=s.n;detail(s);
      setTimeout(()=>{const b=$('smDet').querySelector(`.st2[data-s="${code}"]`);(b||$('smDet')).scrollIntoView({behavior:'smooth',block:'center'});if(b)b.classList.add('hl')},60)}};
  $('smSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;W=+b.dataset.w;$('smSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
@@ -1856,9 +1820,9 @@ fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').the
  if(f)f.addEventListener('submit',e=>{e.preventDefault();find(inp.value);inp.blur()});}
 
 /* ===== tab con: gom các khối trong mục Dòng tiền và Thị trường (mục Giới thiệu hiện liền một trang, không tách tab) ===== */
-{const TABS={'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['chi-so','Chỉ số','#ixBox'],['dong-tien-nganh','Dòng tiền ngành',null],['khoi-ngoai','Khối ngoại','#knBox']],
+{const TABS={'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['dong-tien-nganh','Dòng tiền ngành',null],['khoi-ngoai','Khối ngoại','#knBox']],
   'thi-truong':[['tra-cuu','Tra cứu mã',null],['bo-loc','Bộ lọc cổ phiếu','#screener'],['tin-hieu','Tín hiệu cuối phiên','#sig']]};
- const KEEP=el=>el.classList.contains('label')||el.classList.contains('sec-h')||el.classList.contains('sec-p')||el.classList.contains('disc-b')||el.classList.contains('dt-q')||el.id==='dtRes';
+ const KEEP=el=>el.classList.contains('label')||el.classList.contains('sec-h')||el.classList.contains('sec-p')||el.classList.contains('disc-b')||el.classList.contains('dt-q')||el.id==='dtRes'||el.id==='dtLive';
  const save=(k,v)=>{try{localStorage.setItem('tab-'+k,v)}catch(e){}},load=k=>{try{return localStorage.getItem('tab-'+k)}catch(e){return null}};
  for(const [sid,defs] of Object.entries(TABS)){const sec=document.getElementById(sid);if(!sec)continue;const wrap=sec.querySelector('.wrap');if(!wrap)continue;
    for(const d of defs){if(!d[2])continue;const t=wrap.querySelector(d[2]);if(t&&t.parentElement!==wrap){let top=t;while(top.parentElement!==wrap)top=top.parentElement;wrap.insertBefore(t,top.nextSibling)}}
@@ -1957,14 +1921,15 @@ if('IntersectionObserver' in window){
    document.getElementById('sfMore').onclick=()=>{showAll=!showAll;draw();if(!showAll)document.getElementById('dong-tien').scrollIntoView({behavior:'smooth'})};
    document.getElementById('sfPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p==='Y'?'Y':+b.dataset.p;chips();document.querySelectorAll('#sfPer button').forEach(x=>x.classList.toggle('on',x===b));draw()};
    let mSel=j.sectors.slice(0,3).map(x=>x.name),mode='v';
-   const tot=j.dates.map((_,i)=>j.sectors.reduce((a,x)=>a+((x.spark||[])[i]||0),0));
-   const cmpV=()=>{LK(document.getElementById('sfCmpK'),j.sectors.map(x=>({k:x.name,n:x.name})),mSel,cmpV);
+   const cmpV=()=>{const tot=j.dates.map((_,i)=>j.sectors.reduce((a,x)=>a+((x.spark||[])[i]||0),0));LK(document.getElementById('sfCmpK'),j.sectors.map(x=>({k:x.name,n:x.name})),mSel,cmpV);
      const ser=mSel.map((n,k)=>{const x=j.sectors.find(z=>z.name===n);return x?{n,c:PAL[k%PAL.length],v:(x.spark||[]).map((v,i)=>mode==='v'?v:(tot[i]?v/tot[i]*100:null))}:null}).filter(Boolean);
      document.getElementById('sfCmpN').textContent=(mode==='v'?'Giá trị giao dịch mỗi phiên (tỷ đồng)':'Tỷ trọng giá trị giao dịch của ngành trong toàn thị trường mỗi phiên (%)')+`, ${j.dates.length} phiên gần nhất. Bấm tên ngành để thêm hoặc bỏ (tối đa 6).`;
      LC(document.getElementById('sfCmp'),{labels:j.dates,series:ser,zero:true,aria:'Biểu đồ so sánh giá trị giao dịch theo ngành',fmt:(v,ax)=>mode==='v'?(Math.abs(v)>=1000?(v/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+(ax?'N':' nghìn tỷ'):Math.round(v).toLocaleString('vi-VN')+(ax?'':' tỷ')):v.toLocaleString('vi-VN',{maximumFractionDigits:ax?0:1})+'%'})};
    document.getElementById('sfCmpBox').hidden=false;cmpV();
    document.getElementById('sfCmpSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#sfCmpSeg button').forEach(x=>x.classList.toggle('on',x===b));cmpV()};
    window.sfData=j;
+   window.sfApi={get:()=>j,set:nj=>{if(!nj||!nj.sectors||!nj.sectors.length)return;j=nj;SF=nj;window.sfData=nj;chips();draw();cmpV()}};
+   document.dispatchEvent(new Event('sf-ready'));
    document.getElementById('sfBody').onclick=e=>{const t=e.target.closest('.sf-x button');if(t){chart(t.dataset.s);document.getElementById('thi-truong').scrollIntoView({behavior:'smooth'});return}const r=e.target.closest('.sf-r');if(r)r.classList.toggle('open')};
  }).catch(()=>{});}
 
@@ -1980,7 +1945,7 @@ if('IntersectionObserver' in window){
    const miss=P.miss||[];
    $k('knPer').innerHTML=(n===1?`Phiên <b>${dmy(P.to)}</b>`:`<b>${n} phiên</b> từ ${dmy(P.from)} đến ${dmy(P.to)}`)
      +(miss.length?` · <em>thiếu số liệu ${miss.length} phiên (${miss.map(dm).join(', ')}), không tính vào tổng</em>`:'')+(P.tay&&P.tay.length?` · <em>${P.tay.length} phiên điền tay từ bản tin (${P.tay.map(dm).join(', ')}): chỉ có số ròng, không có giá trị mua/bán và chi tiết từng mã</em>`:'')
-     +(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'')+(K.cumTxt||'');
+     +(P.live?` · <em>tạm tính trong phiên từ bảng giá VPS, số chính thức cập nhật sau 15h05</em>`:'')+(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'')+(K.cumTxt||'');
    const ex=['HOSE','HNX','UPCoM'];
    const tn=P.tay&&P.tay.length?' (trừ phiên điền tay)':'';$k('knChips').innerHTML=cell('Giá trị mua'+tn,nf(P.buy),'')+cell('Giá trị bán'+tn,nf(P.sell),'')
      +cell('Mua/bán ròng',(P.net>0?'+':'')+nf(P.net),P.net>=0?'up':'dn')
@@ -2013,6 +1978,8 @@ if('IntersectionObserver' in window){
    const box=$k('knBox');box.hidden=false;const sec=$k('dong-tien');if(sec)sec.hidden=false;
    const cumTxt=` · Lũy kế từ ${dmy(j.from)}: ${j.cum>=0?'mua':'bán'} ròng <b class="${j.cum>=0?'up':'dn'}">${nf(Math.abs(j.cum))} tỷ</b>`;K.cumTxt=cumTxt;
    draw();
+   window.knApi={get:()=>K,set:nk=>{if(!nk||!nk.per||!nk.days)return;nk.cumTxt=K.cumTxt;K=nk;draw()}};
+   document.dispatchEvent(new Event('kn-ready'));
    $k('knRng').onclick=e=>{const b=e.target.closest('button');if(!b)return;rng=+b.dataset.r;document.querySelectorAll('#knRng button').forEach(x=>x.classList.toggle('on',x===b));draw()};
    $k('knSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.n;document.querySelectorAll('#knSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()};
    $k('knBars').addEventListener('mouseover',tip);$k('knBars').addEventListener('click',tip);
@@ -2036,6 +2003,7 @@ if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+w
 <script src="/hs.js?v=2" defer></script>
 <script src="/ctck.js?v=1" defer></script>
 <script src="/live.js?v=5" defer></script>
+<script src="/dong-tien-live.js?v=1" defer></script>
 <script src="/assets/toan-canh.js?v=2" defer></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
