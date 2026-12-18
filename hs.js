@@ -29,32 +29,32 @@
     '.hs-c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}',
     '.hs-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}.hs-h h3{font-size:20px;font-weight:800;margin:0}.hs-h small{color:var(--muted);font-size:12.5px}',
     '.hs-q{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}',
-    '.hs-q span{font-size:13px;line-height:1.4;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}',
+    '.hs-q span{font-size:13px;line-height:1.4;padding:7px 12px;border-radius:12px;background:rgba(15,23,42,0.04);border:1px solid var(--line)}',
     '.hs-q span.g{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}.hs-q span.b{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}.hs-q span.n{border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.07)}',
     '.hs-t{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}',
     '.hs-t button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}',
     '.hs-t button:hover{border-color:#22D3EE}.hs-t button[aria-pressed="true"]{background:linear-gradient(120deg,#22D3EE,#A78BFA);border-color:transparent;color:#0B1220}',
     '.hs-g2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}',
-    '.hs-sub{font-size:13px;font-weight:700;color:#22D3EE;text-transform:uppercase;letter-spacing:.6px;margin:4px 0 8px}',
+    '.hs-sub{font-size:13px;font-weight:700;color:#0E7490;text-transform:uppercase;letter-spacing:.6px;margin:4px 0 8px}',
     '.hs-txt{font-size:14.5px;line-height:1.7;color:var(--ink);white-space:pre-line}',
     '.hs-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}',
-    '.hs-kv div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.hs-kv small{display:block;color:var(--muted);font-size:12px}.hs-kv b{font-size:16px;font-weight:800;color:var(--gold2)}',
+    '.hs-kv div{background:rgba(15,23,42,0.035);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.hs-kv small{display:block;color:var(--muted);font-size:12px}.hs-kv b{font-size:16px;font-weight:800;color:var(--gold2)}',
     '.hs-tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}',
     'table.hs-tb{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}',
-    '.hs-tb th,.hs-tb td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.06)}',
-    '.hs-tb th{color:var(--muted);font-weight:600;font-size:12.5px;background:rgba(255,255,255,.03)}',
+    '.hs-tb th,.hs-tb td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(15,23,42,0.048)}',
+    '.hs-tb th{color:var(--muted);font-weight:600;font-size:12.5px;background:rgba(15,23,42,0.03)}',
     '.hs-tb td:first-child,.hs-tb th:first-child{text-align:left;position:sticky;left:0;background:var(--card);white-space:normal;min-width:150px}',
-    '.hs-tb th:first-child{background:#2A3656}.hs-tb tr.hsb td{font-weight:700;color:var(--ink)}.hs-tb tr.sm td{font-size:12.5px;color:var(--muted)}',
+    '.hs-tb th:first-child{background:#E2E8F0}.hs-tb tr.hsb td{font-weight:700;color:var(--ink)}.hs-tb tr.sm td{font-size:12.5px;color:var(--muted)}',
     '.hs-tb td.wrap{white-space:normal;text-align:left;min-width:220px}',
     '.hs-ch{margin:6px 0 14px}.hs-ch svg{display:block;width:100%;height:auto}',
     '.hs-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:4px 0 10px}.hs-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}',
     '.hs-ev{display:flex;flex-direction:column;gap:2px}',
-    '.hs-ev div{display:grid;grid-template-columns:92px 150px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px;align-items:baseline}',
-    '.hs-ev em{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(167,139,250,.16);color:#C4B5FD;justify-self:start}',
-    '.hs-ev em.cd{background:rgba(52,211,153,.15);color:#6EE7B7}.hs-ev em.nb{background:rgba(251,191,36,.14);color:#FDE68A}',
-    '.hs-ev .soon{color:#FBBF24;font-weight:700}','.hs-ev.nw div{grid-template-columns:92px minmax(0,1fr)!important}.hs-ev.nw div span{grid-column:auto!important}',
+    '.hs-ev div{display:grid;grid-template-columns:92px 150px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid rgba(15,23,42,0.048);font-size:13.5px;align-items:baseline}',
+    '.hs-ev em{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(167,139,250,.16);color:#7C3AED;justify-self:start}',
+    '.hs-ev em.cd{background:rgba(52,211,153,.15);color:#059669}.hs-ev em.nb{background:rgba(251,191,36,.14);color:#B45309}',
+    '.hs-ev .soon{color:#B45309;font-weight:700}','.hs-ev.nw div{grid-template-columns:92px minmax(0,1fr)!important}.hs-ev.nw div span{grid-column:auto!important}',
     '.hs-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}',
-    '.hs-more{font:inherit;font-size:13px;border:0;background:none;color:#22D3EE;cursor:pointer;padding:4px 0}',
+    '.hs-more{font:inherit;font-size:13px;border:0;background:none;color:#0E7490;cursor:pointer;padding:4px 0}',
     '.old{color:var(--muted);font-size:11.5px}',
     '@media(max-width:860px){.hs-g2{grid-template-columns:1fr}.hs-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-c{padding:16px 14px}.hs-ev div{grid-template-columns:84px minmax(0,1fr)}.hs-ev div em{grid-column:2}.hs-ev div span{grid-column:1/-1}}'
   ].join('\n');
@@ -71,7 +71,7 @@
     if (mx === mn) mx = mn + 1;
     var y = function (v) { return pt + (mx - v) / (mx - mn) * (Hh - pt - pb); };
     var gw = (W - pl - pr) / n, out = '';
-    out += '<line x1="0" x2="' + W + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="rgba(255,255,255,.18)"/>';
+    out += '<line x1="0" x2="' + W + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="rgba(15,23,42,.18)"/>';
     for (var k = 0; k < n; k++) {
       var gx = pl + k * gw;
       if (opt.stack) {
@@ -171,15 +171,15 @@
     if (!y.length) return '<p class="hs-note">Chưa có báo cáo tài chính năm.</p>';
     var yoy = function (a) { return a ? a.map(function (x, i) { return i ? gr(x, a[i - 1]) : null; }) : null; };
     if (k === 'nh') {
-      ser = [{ n: 'Tổng thu nhập hoạt động', c: '#22D3EE', v: I.toi || [] }, { n: 'LNST cổ đông mẹ', c: '#FBBF24', v: d.npat || [] }];
+      ser = [{ n: 'Tổng thu nhập hoạt động', c: '#0E7490', v: I.toi || [] }, { n: 'LNST cổ đông mẹ', c: '#B45309', v: d.npat || [] }];
       rows = [{ n: 'Thu nhập lãi thuần', v: I.nii }, { n: 'Tổng thu nhập hoạt động (TOI)', v: I.toi, c: 'hsb' }, { n: '  tăng trưởng', v: yoy(I.toi), f: sg, cls: cl, c: 'sm' }, { n: 'Chi phí hoạt động', v: I.opex },
         { n: 'CIR (chi phí / thu nhập)', v: (I.toi || []).map(function (t, i) { return div(-at(I.opex, i), t); }), f: pc, c: 'sm' }, { n: 'Chi phí dự phòng', v: I.prov }, { n: 'Lợi nhuận trước thuế', v: I.pbt, c: 'hsb' }, { n: 'LNST cổ đông mẹ', v: d.npat, c: 'hsb' }, { n: '  tăng trưởng', v: yoy(d.npat), f: sg, cls: cl, c: 'sm' }, { n: 'EPS (đồng)', v: I.eps, f: function (x) { return x == null ? '–' : nf(x, 0); } }];
     } else if (k === 'ck') {
-      ser = [{ n: 'Doanh thu hoạt động', c: '#22D3EE', v: I.rev || [] }, { n: 'LNST cổ đông mẹ', c: '#FBBF24', v: d.npat || [] }];
+      ser = [{ n: 'Doanh thu hoạt động', c: '#0E7490', v: I.rev || [] }, { n: 'LNST cổ đông mẹ', c: '#B45309', v: d.npat || [] }];
       rows = [{ n: 'Doanh thu hoạt động', v: I.rev, c: 'hsb' }, { n: '  tăng trưởng', v: yoy(I.rev), f: sg, cls: cl, c: 'sm' }, { n: 'Chi phí hoạt động', v: I.opc }, { n: 'Lợi nhuận trước thuế', v: I.pbt, c: 'hsb' },
         { n: 'Biên LNTT', v: (I.rev || []).map(function (r, i) { return div(at(I.pbt, i), r); }), f: pc, c: 'sm' }, { n: 'LNST cổ đông mẹ', v: d.npat, c: 'hsb' }, { n: '  tăng trưởng', v: yoy(d.npat), f: sg, cls: cl, c: 'sm' }, { n: 'EPS (đồng)', v: I.eps, f: function (x) { return x == null ? '–' : nf(x, 0); } }];
     } else {
-      ser = [{ n: 'Doanh thu thuần', c: '#22D3EE', v: I.rev || [] }, { n: 'Lợi nhuận gộp', c: '#A78BFA', v: I.gp || [] }, { n: 'LNST cổ đông mẹ', c: '#FBBF24', v: d.npat || [] }];
+      ser = [{ n: 'Doanh thu thuần', c: '#0E7490', v: I.rev || [] }, { n: 'Lợi nhuận gộp', c: '#A78BFA', v: I.gp || [] }, { n: 'LNST cổ đông mẹ', c: '#B45309', v: d.npat || [] }];
       rows = [{ n: 'Doanh thu thuần', v: I.rev, c: 'hsb' }, { n: '  tăng trưởng', v: yoy(I.rev), f: sg, cls: cl, c: 'sm' }, { n: 'Lợi nhuận gộp', v: I.gp },
         { n: 'Biên lợi nhuận gộp', v: (I.rev || []).map(function (r, i) { return div(at(I.gp, i), r); }), f: pc, c: 'sm' }, { n: 'Chi phí bán hàng + QLDN', v: (I.rev || []).map(function (_, i) { return add(at(I.sell, i), at(I.admin, i)); }) },
         { n: 'Chi phí lãi vay', v: I.int }, { n: 'Lợi nhuận trước thuế', v: I.pbt, c: 'hsb' }, { n: 'LNST cổ đông mẹ', v: d.npat, c: 'hsb' }, { n: '  tăng trưởng', v: yoy(d.npat), f: sg, cls: cl, c: 'sm' },
@@ -196,18 +196,18 @@
     var I = d.I, y = d.yrs, k = d.k, L = y.length - 1, ser, tot, note;
     if (!y.length) return '<p class="hs-note">Chưa có báo cáo tài chính năm.</p>';
     if (k === 'nh') {
-      ser = [{ n: 'Lãi thuần từ cho vay (thu nhập lãi)', c: '#22D3EE', v: I.nii || [] }, { n: 'Dịch vụ', c: '#A78BFA', v: I.fee || [] }, { n: 'Ngoại hối & vàng', c: '#FBBF24', v: I.fx || [] },
-        { n: 'Chứng khoán kinh doanh & đầu tư', c: '#34D399', v: y.map(function (_, i) { return add(at(I.tsec, i), at(I.isec, i)); }) }, { n: 'Hoạt động khác', c: '#F472B6', v: I.oth || [] }, { n: 'Cổ tức nhận được', c: '#60A5FA', v: I.dinc || [] }];
+      ser = [{ n: 'Lãi thuần từ cho vay (thu nhập lãi)', c: '#0E7490', v: I.nii || [] }, { n: 'Dịch vụ', c: '#A78BFA', v: I.fee || [] }, { n: 'Ngoại hối & vàng', c: '#B45309', v: I.fx || [] },
+        { n: 'Chứng khoán kinh doanh & đầu tư', c: '#059669', v: y.map(function (_, i) { return add(at(I.tsec, i), at(I.isec, i)); }) }, { n: 'Hoạt động khác', c: '#F472B6', v: I.oth || [] }, { n: 'Cổ tức nhận được', c: '#2563EB', v: I.dinc || [] }];
       tot = I.toi; note = 'Tổng thu nhập hoạt động (TOI) của ngân hàng theo nguồn, lấy từ báo cáo kết quả kinh doanh.';
     } else if (k === 'ck') {
-      ser = [{ n: 'Tự doanh (FVTPL)', c: '#22D3EE', v: I.fvtpl || [] }, { n: 'Cho vay margin & ứng trước', c: '#FBBF24', v: I.lend || [] }, { n: 'Môi giới', c: '#A78BFA', v: I.brok || [] },
-        { n: 'Đầu tư nắm giữ đến đáo hạn (HTM)', c: '#34D399', v: I.htm || [] }, { n: 'Tài sản sẵn sàng để bán (AFS)', c: '#60A5FA', v: I.afs || [] },
+      ser = [{ n: 'Tự doanh (FVTPL)', c: '#0E7490', v: I.fvtpl || [] }, { n: 'Cho vay margin & ứng trước', c: '#B45309', v: I.lend || [] }, { n: 'Môi giới', c: '#A78BFA', v: I.brok || [] },
+        { n: 'Đầu tư nắm giữ đến đáo hạn (HTM)', c: '#059669', v: I.htm || [] }, { n: 'Tài sản sẵn sàng để bán (AFS)', c: '#2563EB', v: I.afs || [] },
         { n: 'Bảo lãnh, tư vấn, lưu ký', c: '#F472B6', v: y.map(function (_, i) { return add(at(I.uw, i), at(I.adv, i), at(I.adv2, i), at(I.cust, i)); }) }, { n: 'Khác', c: '#94A3B8', v: I.oth || [] }];
       tot = I.rev; note = 'Doanh thu hoạt động theo nghiệp vụ, lấy từ báo cáo kết quả kinh doanh (chưa trừ chi phí từng nghiệp vụ).';
     } else {
-      ser = [{ n: 'LN từ bán hàng (LN gộp − chi phí bán hàng, QLDN)', c: '#22D3EE', v: y.map(function (_, i) { return add(at(I.gp, i), at(I.sell, i), at(I.admin, i)); }) },
+      ser = [{ n: 'LN từ bán hàng (LN gộp − chi phí bán hàng, QLDN)', c: '#0E7490', v: y.map(function (_, i) { return add(at(I.gp, i), at(I.sell, i), at(I.admin, i)); }) },
         { n: 'Hoạt động tài chính ròng (thu − chi)', c: '#A78BFA', v: y.map(function (_, i) { return add(at(I.finrev, i), at(I.fincost, i)); }) },
-        { n: 'Công ty liên doanh, liên kết', c: '#FBBF24', v: I.assoc || [] }, { n: 'Thu nhập khác ròng', c: '#F472B6', v: I.oth || [] }];
+        { n: 'Công ty liên doanh, liên kết', c: '#B45309', v: I.assoc || [] }, { n: 'Thu nhập khác ròng', c: '#F472B6', v: I.oth || [] }];
       tot = I.pbt; note = 'Lợi nhuận trước thuế tách theo nguồn: hoạt động bán hàng chính, tài chính (lãi tiền gửi, tỷ giá, chi phí lãi vay…), công ty liên kết và thu nhập khác. Nếu phần "bán hàng" chiếm thấp, lợi nhuận phụ thuộc nhiều vào khoản không thường xuyên.';
     }
     ser = ser.filter(function (s) { return s.v.some(function (x) { return x; }); });
@@ -226,13 +226,13 @@
       var rows = [{ n: 'Tổng tài sản', v: B.ta, c: 'hsb' }, { n: 'Vốn chủ sở hữu', v: d.eq, c: 'hsb' }, { n: 'Đòn bẩy (Tổng TS / VCSH)', v: (B.ta || []).map(function (t, i) { return div(t, at(d.eq, i)); }), f: function (x) { return x == null ? '–' : nf(x, 1) + ' lần'; }, c: 'sm' }];
       if (k === 'nh') rows.splice(1, 0, { n: 'Cho vay khách hàng', v: B.loan }, { n: 'Tiền gửi khách hàng', v: B.dep }, { n: 'Cho vay / tiền gửi', v: (B.loan || []).map(function (l, i) { return div(l, at(B.dep, i)); }), f: pc, c: 'sm' });
       if (k === 'ck') rows.splice(1, 0, { n: 'Dư nợ cho vay (margin, ứng trước)', v: B.loan_ck }, { n: 'Tài sản FVTPL', v: B.fvtpl_a });
-      var ser = [{ n: 'Tổng tài sản', c: '#22D3EE', v: B.ta || [] }, { n: 'Vốn chủ sở hữu', c: '#FBBF24', v: d.eq || [] }];
+      var ser = [{ n: 'Tổng tài sản', c: '#0E7490', v: B.ta || [] }, { n: 'Vốn chủ sở hữu', c: '#B45309', v: d.eq || [] }];
       return legend(ser) + bars(y, ser, { h: 200 }) + table(['Tỷ đồng'].concat(y), rows.filter(function (r) { return r.v && r.v.some(function (x) { return x != null; }); }));
     }
     var fcf = (C.cfo || []).map(function (x, i) { return add(x, at(C.capex, i)); });
     var debt = y.map(function (_, i) { return add(at(B.std, i), at(B.ltd, i)); });
     var netd = y.map(function (_, i) { var dd = debt[i], c = add(at(B.cash, i), at(B.sti, i)); return dd == null && c == null ? null : (dd || 0) - (c || 0); });
-    var ser2 = [{ n: 'Dòng tiền kinh doanh (CFO)', c: '#22D3EE', v: C.cfo || [] }, { n: 'Lợi nhuận sau thuế', c: '#FBBF24', v: I.npat || [] }, { n: 'Dòng tiền tự do (CFO − đầu tư TSCĐ)', c: '#A78BFA', v: fcf }];
+    var ser2 = [{ n: 'Dòng tiền kinh doanh (CFO)', c: '#0E7490', v: C.cfo || [] }, { n: 'Lợi nhuận sau thuế', c: '#B45309', v: I.npat || [] }, { n: 'Dòng tiền tự do (CFO − đầu tư TSCĐ)', c: '#A78BFA', v: fcf }];
     var rows2 = [{ n: 'Dòng tiền kinh doanh (CFO)', v: C.cfo, c: 'hsb' }, { n: 'Lợi nhuận sau thuế', v: I.npat }, { n: 'CFO / LNST', v: (C.cfo || []).map(function (x, i) { var p = at(I.npat, i); return p > 0 ? div(x, p) : null; }), f: pc, c: 'sm' },
       { n: 'Chi đầu tư TSCĐ (capex)', v: C.capex }, { n: 'Dòng tiền tự do', v: fcf, c: 'hsb', cls: cl }, { n: 'Cổ tức đã trả', v: C.div },
       { n: 'Tiền & đầu tư ngắn hạn', v: y.map(function (_, i) { return add(at(B.cash, i), at(B.sti, i)); }) }, { n: 'Nợ vay ngắn + dài hạn', v: debt, c: 'hsb' }, { n: 'Nợ vay ròng (âm là tiền nhiều hơn nợ)', v: netd, cls: function (x) { return x == null ? '' : x > 0 ? 'dn' : 'up'; } },
@@ -255,7 +255,7 @@
   function tabKN() {
     var f = H.f;
     if (!f || !f.ser || !f.ser.length) return '<p class="hs-note">Chưa có dữ liệu giao dịch khối ngoại.</p>';
-    var s = [{ n: 'Mua/bán ròng (tỷ đồng)', c: '#34D399', v: f.ser.map(function (x) { return x[1]; }) }];
+    var s = [{ n: 'Mua/bán ròng (tỷ đồng)', c: '#059669', v: f.ser.map(function (x) { return x[1]; }) }];
     var kv = '<div class="hs-kv">' + [['5 phiên', f.d5], ['20 phiên', f.d20], ['60 phiên', f.d60]].map(function (x) { return '<div><small>Ròng ' + x[0] + '</small><b class="' + cl(x[1]) + '" style="color:inherit">' + (x[1] > 0 ? '+' : '') + nf(x[1], 1) + ' tỷ</b></div>'; }).join('') + '</div>';
     return kv + bars(f.ser.map(function (x) { return x[0].slice(8, 10) + '/' + x[0].slice(5, 7); }), s, { h: 190, fmt: function (x) { return nf(x, 1) + ' tỷ'; } }) +
       '<p class="hs-note">Giá trị mua trừ bán của nhà đầu tư nước ngoài, 20 phiên gần nhất (đến ' + dmy(f.last) + '). Dữ liệu ghi nhận từ năm 2026' + (f.n < 60 ? ', nên số 60 phiên chỉ tính trên ' + f.n + ' phiên có dữ liệu' : '') + '.</p>';
