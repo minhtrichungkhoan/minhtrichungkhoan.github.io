@@ -1,11 +1,62 @@
 {
- "_huong_dan": "Điền đường dẫn kênh và danh sách phát YouTube vào các ô url. Danh sách phát có dạng https://www.youtube.com/playlist?list=... thì trang sẽ tự nhúng video mới nhất.",
+ "_huong_dan": "Điền đường dẫn kênh và danh sách phát YouTube vào các ô url (dạng https://www.youtube.com/playlist?list=...). video_moi_nhat là danh sách tất cả video tải lên của kênh, tự hiện video mới nhất.",
  "youtube": "https://www.youtube.com/@MinhTriChungKhoan",
  "tiktok": "https://www.tiktok.com/@minhtrifpts",
  "danh_sach_phat": [
-  {"ten": "Cà Phê Chứng Khoán", "lich": "Livestream 7h30–9h00 các ngày trong tuần", "mo_ta": "Điểm tin thế giới và trong nước đầu ngày, giải đáp nhanh xu hướng cổ phiếu.", "url": ""},
-  {"ten": "Đọc Vị Doanh Nghiệp", "lich": "Livestream 8h30–10h00 cuối tuần", "mo_ta": "Phân tích sâu một doanh nghiệp hoặc một ngành.", "url": ""},
-  {"ten": "PTKT Thực Chiến", "lich": "Video", "mo_ta": "Áp mẫu hình nến, chỉ báo kỹ thuật vào cổ phiếu đang giao dịch.", "url": ""},
-  {"ten": "Chứng Khoán Không Khó", "lich": "Video", "mo_ta": "Kiến thức đầu tư nền tảng, dễ hiểu cho người mới.", "url": ""}
- ]
+  {
+   "ten": "Bản tin chứng khoán",
+   "lich": "Thị trường",
+   "mo_ta": "Điểm tin và diễn biến thị trường chứng khoán.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_o8UyXqe62fcp8_rdu4u865"
+  },
+  {
+   "ten": "Cổ phiếu",
+   "lich": "Doanh nghiệp",
+   "mo_ta": "Phân tích từng mã cổ phiếu.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_qQQJ3wCej31fEwE_o3T2EN"
+  },
+  {
+   "ten": "Cập nhật KQKD",
+   "lich": "Doanh nghiệp",
+   "mo_ta": "Kết quả kinh doanh của doanh nghiệp niêm yết.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_oQuvxuSoM9vhO4Lv_nLUwn"
+  },
+  {
+   "ten": "Chiến lược đầu tư",
+   "lich": "Chiến lược",
+   "mo_ta": "Góc nhìn và chiến lược đầu tư theo từng giai đoạn.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_pdyjtnl9aAT4FrD1W1YNHJ"
+  },
+  {
+   "ten": "Kiến thức nến Nhật",
+   "lich": "Phân tích kỹ thuật",
+   "mo_ta": "Nhận biết và ý nghĩa các mẫu nến Nhật.",
+   "url": "https://www.youtube.com/playlist?list=PLU7-5oEI9Q6M"
+  },
+  {
+   "ten": "Chứng khoán cho người mới",
+   "lich": "Kiến thức",
+   "mo_ta": "Kiến thức nền tảng cho người mới bắt đầu.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_rs_dECBC93dIVkObw4-rcb"
+  },
+  {
+   "ten": "Hướng dẫn cơ bản",
+   "lich": "Kiến thức",
+   "mo_ta": "Hướng dẫn các thao tác và khái niệm cơ bản.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_rAcPOr3r6wdjABMIb5C2Tw"
+  },
+  {
+   "ten": "Quỹ đầu tư, phái sinh, chứng quyền",
+   "lich": "Kiến thức",
+   "mo_ta": "Các sản phẩm đầu tư ngoài cổ phiếu.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_q7BRxkjT5eLaIwJFRlq_N0"
+  },
+  {
+   "ten": "Short video",
+   "lich": "Video ngắn",
+   "mo_ta": "Video ngắn, xem nhanh.",
+   "url": "https://www.youtube.com/playlist?list=PLDO-XcnNCJ_r6zhSXeMereUk2Nt2JF-QI"
+  }
+ ],
+ "video_moi_nhat": "https://www.youtube.com/playlist?list=UUdxOgs3746fUOLgfVgyCZPw"
 }

@@ -908,6 +908,10 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 .gi::after{background:linear-gradient(180deg,transparent 50%,rgba(15,23,42,.82))}.gi figcaption b{color:#fff}.gi figcaption span{color:#E2E8F0}
 .lb,.btlb{background:rgba(15,23,42,.92)}.lb p,.btlb p{color:#E2E8F0}.lb button{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.12)}.btlb-x a,.btlb-x button{background:#fff;color:#0F172A}
 @media(max-width:900px){.portrait{margin-bottom:14px}}
+.yt-home{padding:8px 0 48px}.yt-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:center}
+.yt-f{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 40px -24px rgba(15,23,42,.4)}.yt-f iframe{width:100%;height:100%;border:0;display:block}
+.yt-s b{font-size:20px;display:block;margin-bottom:6px}.yt-s p{color:var(--muted);margin-bottom:16px}
+@media(max-width:760px){.yt-g{grid-template-columns:1fr}.yt-home .tn-h{flex-wrap:wrap}}
 /* giao diện sáng 18/12/2026 */
 .steps.ct-steps{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.steps.ct-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .portrait{align-self:center;height:auto}
@@ -1245,6 +1249,17 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
         <a class="rp-item card" href="/chung-khoan/"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><div><b data-i="rpI2">Chứng khoán</b><span data-i="rpI2s">Số liệu ngành chứng khoán Q3/2026</span></div></a>
         <div class="rp-item card soon"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><div><b data-i="rpI3">Q4/2026</b><span data-i="rpI3s">Sẽ cập nhật khi doanh nghiệp công bố BCTC</span></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="yt-home" id="video" data-pg="home">
+  <div class="wrap">
+    <div class="tn-h"><h2><i></i>Video mới nhất trên YouTube</h2><a class="tc-all" data-goatcounter-click="video-xem-tat-ca" href="/kien-thuc/">Xem tất cả danh sách phát →</a></div>
+    <div class="yt-g">
+      <div class="yt-f"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUdxOgs3746fUOLgfVgyCZPw" title="Video mới nhất Minh Trí Chứng Khoán" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="yt-s"><b>Minh Trí Chứng Khoán</b><p>Bản tin chứng khoán, phân tích cổ phiếu, cập nhật kết quả kinh doanh và kiến thức đầu tư cho người mới.</p>
+        <a class="btn btn-yt" data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Đăng ký kênh YouTube</a></div>
     </div>
   </div>
 </section>

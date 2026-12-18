@@ -24,8 +24,8 @@ h2{font-size:clamp(21px,2.4vw,27px);margin:40px 0 14px}
 .lead{color:var(--mute);margin:0 0 22px;max-width:64ch}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
-.btn svg{width:20px;height:20px}.yt{background:#FF0033;color:#fff}.tt{background:#E8EEF7;color:#fff;border:1px solid #CBD5E1}.off{opacity:.55;pointer-events:none}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}}
+.btn svg{width:20px;height:20px}.yt{background:#FF0033;color:#fff}.tt{background:#0F172A;color:#fff;border:1px solid #0F172A}.off{opacity:.55;pointer-events:none}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:1000px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}}
 .pl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .pl .k{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--yel);text-transform:uppercase}
 .pl b{font-size:20px}.pl p{margin:0;color:var(--mute)}.pl .go{margin-top:auto;font-weight:700;text-decoration:none}.pl .soon{margin-top:auto;color:var(--mute);font-size:14px}
@@ -37,14 +37,17 @@ h2{font-size:clamp(21px,2.4vw,27px);margin:40px 0 14px}
 .cta{margin-top:36px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border:1px dashed rgba(34,211,238,.4);border-radius:16px;background:rgba(34,211,238,.05)}
 .cta p{flex:1;min-width:240px;margin:0;color:var(--mute)}.cta a{background:#0068FF;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
 .note{color:var(--mute);font-size:13px;margin-top:28px}
+.moi{max-width:780px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}.moi iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
 <header class="top"><a class="br" href="/">Lê Minh <b>Trí</b></a><a href="/">Thị trường</a><a href="/tra-cuu/">Tra cứu &amp; Bộ lọc</a><a href="/dong-tien/">Dòng tiền</a><a href="/ung-dung/livestream/">Bản tin</a></header>
 <main class="band">
   <h1>Kiến thức đầu tư cùng Minh Trí Chứng Khoán</h1>
-  <p class="lead">Livestream điểm tin mỗi sáng, phân tích doanh nghiệp cuối tuần, video phân tích kỹ thuật và kiến thức nền tảng. Xem trên YouTube và TikTok.</p>
+  <p class="lead">Bản tin chứng khoán, phân tích cổ phiếu, cập nhật kết quả kinh doanh, chiến lược đầu tư và kiến thức nền tảng. Xem trên YouTube và TikTok.</p>
   <div class="btns" id="btns"></div>
+
+  <div id="moi"></div>
 
   <h2>Danh sách phát YouTube</h2>
   <div class="g" id="pl"></div>
@@ -73,6 +76,8 @@ h2{font-size:clamp(21px,2.4vw,27px);margin:40px 0 14px}
       '<a class="btn tt" data-goatcounter-click="kien-thuc-tiktok" href="'+esc(k.tiktok)+'" target="_blank" rel="noopener">'+TT+'TikTok @minhtrifpts</a>';
     document.getElementById('pl').innerHTML=(k.danh_sach_phat||[]).map(function(p){var m=String(p.url||'').match(/[?&]list=([\w-]+)/);
       return '<div class="pl"><span class="k">'+esc(p.lich)+'</span><b>'+esc(p.ten)+'</b><p>'+esc(p.mo_ta)+'</p>'+(m?'<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list='+m[1]+'" title="'+esc(p.ten)+'" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>':'')+(p.url?'<a class="go" data-goatcounter-click="kien-thuc-ds-'+esc(p.ten)+'" href="'+esc(p.url)+'" target="_blank" rel="noopener">Xem danh sách phát →</a>':'<span class="soon">Đường dẫn danh sách phát đang được cập nhật</span>')+'</div>'}).join('');
+    var mm=String(k.video_moi_nhat||'').match(/[?&]list=([\w-]+)/);
+    if(mm)document.getElementById('moi').innerHTML='<h2>Video mới nhất trên YouTube</h2><div class="moi"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list='+mm[1]+'" title="Video mới nhất Minh Trí Chứng Khoán" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
     var u=String(k.tiktok||'').match(/@([\w.]+)/);
     if(u){document.getElementById('tk').innerHTML='<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@'+u[1]+'" data-unique-id="'+u[1]+'" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@'+u[1]+'">@'+u[1]+'</a></section></blockquote>';
       var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();var s=document.createElement('script');s.async=true;s.src='https://www.tiktok.com/embed.js';document.body.appendChild(s)}},{rootMargin:'300px'});io.observe(document.getElementById('tk'))}
