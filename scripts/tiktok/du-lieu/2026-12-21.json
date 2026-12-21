@@ -1,0 +1,52 @@
+{
+ "ngay": "21/12/2026",
+ "thu": "Thứ Hai",
+ "vnindex": {
+  "diem": "1.618,66",
+  "thay_doi": "-24,67 (-1,50%)",
+  "ghi_chu": "Ngoại bán ròng 761,3 tỷ"
+ },
+ "tam_diem": [
+  "VHM, VCB, VPB, TCB lấy đi **9,18 điểm**",
+  "Ngoại bán ròng **765 tỷ** trên HOSE",
+  "HOSE **270 mã giảm**, 63 mã tăng"
+ ],
+ "tin": [
+  {
+   "ma": "VJC",
+   "noi_dung": "Ngoại bán ròng **524,8 tỷ**"
+  },
+  {
+   "ma": "PNJ",
+   "noi_dung": "Giảm sàn, khớp **124 tỷ**"
+  },
+  {
+   "ma": "FPT",
+   "noi_dung": "Ngoại mua ròng **113,6 tỷ**"
+  },
+  {
+   "ma": "VNM",
+   "noi_dung": "Ngoại mua ròng **100,1 tỷ**"
+  },
+  {
+   "ma": "VHM",
+   "noi_dung": "Lấy đi **3,38 điểm**"
+  },
+  {
+   "ma": "HSG",
+   "noi_dung": "Hỏi ý kiến mua lại **100 triệu** cp"
+  },
+  {
+   "ma": "VSC",
+   "noi_dung": "Phát hành gần **206 triệu** cp"
+  },
+  {
+   "ma": "SHB",
+   "noi_dung": "Cổ tức tiền **6%**, GDKHQ 29/12"
+  },
+  {
+   "ma": "PDR",
+   "noi_dung": "Chi **3.000 tỷ** mua dự án Hồ Tràm"
+  }
+ ]
+}

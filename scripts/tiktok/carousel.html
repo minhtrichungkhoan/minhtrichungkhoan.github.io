@@ -78,7 +78,7 @@ if(P==1){
  <div><div class="hd up">KÉO LÊN</div><div class="tl">${(C.keo||[]).map(x=>`<div><b>${e(x[0])}</b><span class="up">${e(x[1])}</span></div>`).join('')}</div></div>
  <div><div class="hd dn">ĐÈ XUỐNG</div><div class="tl">${(C.de||[]).map(x=>`<div><b>${e(x[0])}</b><span class="dn">${e(x[1])}</span></div>`).join('')}</div></div></div></div>`;
  if(n)h+=`<div class="sec">NHÓM NGÀNH</div><div class="card"><div class="two">
- <div><div class="hd up">MẠNH NHẤT</div><div class="tl">${n.manh.map(x=>`<div><b style="font-size:26px">${e(x[0])}</b><span class="up">${e(x[1])}</span></div>`).join('')}</div></div>
+ <div><div class="hd up">MẠNH NHẤT</div><div class="tl">${n.manh.map(x=>`<div><b style="font-size:26px">${e(x[0])}</b><span class="${/^[-−]/.test(x[1])?"dn":"up"}">${e(x[1])}</span></div>`).join('')}</div></div>
  <div><div class="hd dn">YẾU NHẤT</div><div class="tl">${n.yeu.map(x=>`<div><b style="font-size:26px">${e(x[0])}</b><span class="dn">${e(x[1])}</span></div>`).join('')}</div></div></div></div>`;
  h+=`<div class="sw"><span>Cổ phiếu nổi bật · Sự kiện doanh nghiệp</span><b>Vuốt xem →</b></div>`;
 }else{

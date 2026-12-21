@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 21/12/2026
+Ảnh: 2026-12-21.png
+Tiêu đề: VN-Index giảm 24,67 điểm về 1.618,66; khối ngoại bán ròng 761,3 tỷ
+- VN-Index giảm 24,67 điểm (−1,50%) về 1.618,66, thấp nhất từ 24/3/2026; VHM, VCB, VPB, TCB lấy đi 9,18 điểm, VIC, VJC, VNM, KLB góp 2,54 điểm
+- Khớp lệnh HOSE 9.568 tỷ, cao hơn phiên trước 1,5%; HOSE 63 mã tăng, 270 mã giảm; cả 19 nhóm ngành giảm, dầu khí −3,10%
+- Khối ngoại bán ròng 761,3 tỷ toàn thị trường (HOSE 765,1 tỷ), mạnh nhất VJC (524,8 tỷ), HDB (102,3 tỷ), TCB (100,3 tỷ); mua ròng FPT (113,6 tỷ)
+---
 Ngày: 18/12/2026
 Ảnh: 2026-12-18.png
 Tiêu đề: VN-Index giảm 5,30 điểm về 1.643,33; khối ngoại mua ròng 141,8 tỷ

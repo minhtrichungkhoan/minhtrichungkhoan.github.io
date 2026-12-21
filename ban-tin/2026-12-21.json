@@ -1,0 +1,293 @@
+{
+ "ngay": "21/12/2026",
+ "thu": "Thứ Hai",
+ "tieu_de": "VN-Index **giảm 24,67 điểm**, khối ngoại bán ròng 765 tỷ",
+ "phu_de": "VHM, VCB, VPB, TCB lấy đi 9,18 điểm; cả 19 nhóm ngành cùng giảm; khớp lệnh HOSE tăng 1,5% lên 9.568 tỷ",
+ "diem_nhan": [
+  "VN-Index giảm --24,67 điểm (−1,50%)-- về **1.618,66**, phiên giảm thứ 5 liên tiếp, mức đóng cửa thấp nhất từ 24/3/2026; cao nhất 1.647,97, thấp nhất 1.606,57",
+  "VHM, VCB, VPB, TCB lấy đi --9,18 điểm--; VIC, VJC, VNM, KLB góp ++2,54 điểm++. HOSE ++63 mã tăng++, --270 mã giảm-- (12 mã sàn); 0/19 ngành tăng, dầu khí --−3,10%--",
+  "Khối ngoại bán ròng --765,1 tỷ-- trên HOSE, riêng VJC --524,8 tỷ--, HDB --102,3 tỷ--, TCB --100,3 tỷ--; mua ròng FPT (**+113,6 tỷ**), VNM (**+100,1 tỷ**)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.618,66",
+   "-24,67 (-1,50%)",
+   "9.568 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "238,68",
+   "-1,07 (-0,45%)",
+   "725 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,66",
+   "-1,44 (-1,19%)",
+   "255 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **508,4 triệu cp**, bằng 118% TB20; phiên trước khớp 9.424 tỷ. Thỏa thuận HOSE **5.154 tỷ**. P/E VN-Index **10,35 lần** (18/12)",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 63,
+  "dung": 40,
+  "giam": 270,
+  "ghi_chu": "HNX 38 tăng · 36 đứng · 100 giảm; UPCoM 75 tăng · 85 đứng · 119 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 3.758 tỷ, cao hơn sáng phiên trước 13,8%; chỉ số tạm dừng 1.629,92",
+  "**Chiều:** thêm 5.810 tỷ (ATC 1.012 tỷ), chỉ số trượt về 1.610,22 lúc 14h20 rồi thu hẹp đà giảm, đóng cửa 1.618,66",
+  "**Cả ngày:** KL khớp HOSE bằng 118% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.585,9 tỷ**, bán **2.351,0 tỷ**, bán ròng --765,1 tỷ--. Toàn thị trường bán ròng --761,3 tỷ-- (HNX −3,7 tỷ, UPCoM +7,5 tỷ). 14/20 phiên gần nhất bán ròng, tổng −13.514 tỷ.",
+  "mua": [
+   [
+    "FPT",
+    "+113,6 tỷ"
+   ],
+   [
+    "VNM",
+    "+100,1 tỷ"
+   ],
+   [
+    "SSI",
+    "+48,4 tỷ"
+   ],
+   [
+    "GEX",
+    "+35,2 tỷ"
+   ],
+   [
+    "VHM",
+    "+34,6 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VJC",
+    "-524,8 tỷ"
+   ],
+   [
+    "HDB",
+    "-102,3 tỷ"
+   ],
+   [
+    "TCB",
+    "-100,3 tỷ"
+   ],
+   [
+    "VCB",
+    "-81,6 tỷ"
+   ],
+   [
+    "BID",
+    "-60,8 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Y tế",
+    "-0,04%"
+   ],
+   [
+    "Truyền thông",
+    "-0,25%"
+   ],
+   [
+    "Thực phẩm & ĐU",
+    "-0,31%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Dầu khí",
+    "-3,10%"
+   ],
+   [
+    "Tài nguyên",
+    "-2,83%"
+   ],
+   [
+    "Ngân hàng",
+    "-2,55%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +0,80++ · ++VJC +0,76++ · ++VNM +0,73++ · ++KLB +0,25++ điểm · KLB ++6,99%++, DCL ++6,67%++, VJC ++3,62%++, VNM ++3,27%++"
+  ],
+  [
+   "GHÌ",
+   "--VHM −3,38-- · --VCB −2,41-- · --VPB −1,75-- · --TCB −1,64-- điểm · PNJ --−6,99%--, CMG --−6,64%--, VSC --−6,56%--, CII --−5,60%--"
+  ]
+ ],
+ "su_kien": [
+  [
+   "VJC",
+   "Tăng 3,62%, thỏa thuận **533 tỷ**; ngoại bán ròng 524,8 tỷ"
+  ],
+  [
+   "PNJ",
+   "Giảm sàn về 13.300đ, khớp **124 tỷ**; hôm nay chốt danh sách họp ĐHĐCĐ bất thường"
+  ],
+  [
+   "LỊCH",
+   "22/12 GDKHQ TMB, BMI 500đ; 23/12 CMG cổ tức cổ phiếu 10%, phiên cuối 299 mã HNX; 24/12 DHG 6.000đ, DHC; 28/12 SAB 3.000đ, HCM 400đ; 29/12 SHB 6% tiền mặt"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "HSG lấy ý kiến mua lại tối đa 100 triệu cổ phiếu; VSC phát hành gần 206 triệu cổ phiếu; PDR dự chi 3.000 tỷ mua dự án Hồ Tràm"
+  ],
+  [
+   "VĨ MÔ",
+   "Phố Wall phiên 18/12: S&P 500 +1,46%, Nasdaq +1,92%, Dow +1,23%; Brent 90,01 USD/thùng; đề xuất lùi khai thác sân bay Long Thành đến 10/2027"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "FTS",
+   "++Inverted Hammer (búa ngược) + Bullish Harami++ tại vùng đáy 60 phiên · KL **2,0 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "HCM",
+   "++Hammer (búa)++ tại vùng đáy 60 phiên · KL **1,5 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "PDR",
+   "++Hammer (búa)++ tại vùng đáy 60 phiên · KL **1,5 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "EIB",
+   "++Hammer (búa)++ tại vùng đáy 60 phiên · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "VJC bị ngoại bán **525 tỷ**, sao vẫn **tăng 3,62%**?",
+  "mo_ta": "VJC có **533 tỷ** giao dịch thỏa thuận. **VHM, VCB, VPB, TCB** lấy đi **9,18 điểm**; VN-Index −24,67 về 1.618,66",
+  "gt_ghi_chu": "Khớp lệnh HOSE, cao hơn phiên trước 1,5%",
+  "kn_rong": "-765,1 tỷ",
+  "kn_ghi_chu": "Mua 1.585,9 · Bán 2.351,0 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+0,80"
+   ],
+   [
+    "VJC",
+    "+0,76"
+   ],
+   [
+    "VNM",
+    "+0,73"
+   ],
+   [
+    "KLB",
+    "+0,25"
+   ]
+  ],
+  "de": [
+   [
+    "VHM",
+    "-3,38"
+   ],
+   [
+    "VCB",
+    "-2,41"
+   ],
+   [
+    "VPB",
+    "-1,75"
+   ],
+   [
+    "TCB",
+    "-1,64"
+   ]
+  ],
+  "tang": [
+   [
+    "KLB",
+    "+6,99%"
+   ],
+   [
+    "DCL",
+    "+6,67%"
+   ],
+   [
+    "VJC",
+    "+3,62%"
+   ],
+   [
+    "VNM",
+    "+3,27%"
+   ],
+   [
+    "VPI",
+    "+2,17%"
+   ],
+   [
+    "HSG",
+    "+2,02%"
+   ]
+  ],
+  "giam": [
+   [
+    "PNJ",
+    "-6,99%"
+   ],
+   [
+    "HHS",
+    "-6,83%"
+   ],
+   [
+    "CMG",
+    "-6,64%"
+   ],
+   [
+    "VSC",
+    "-6,56%"
+   ],
+   [
+    "HDC",
+    "-5,88%"
+   ],
+   [
+    "CII",
+    "-5,60%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "VJC",
+    "Thỏa thuận **533 tỷ**, tăng 3,62%"
+   ],
+   [
+    "PNJ",
+    "Giảm sàn, khớp **124 tỷ**"
+   ],
+   [
+    "FPT",
+    "Ngoại mua ròng **113,6 tỷ**"
+   ],
+   [
+    "VNM",
+    "Tăng **3,27%**, ngoại mua 100,1 tỷ"
+   ],
+   [
+    "HSG",
+    "Hỏi ý kiến mua lại **100 triệu** cp"
+   ],
+   [
+    "VSC",
+    "Phát hành gần **206 triệu** cp"
+   ]
+  ]
+ }
+}
