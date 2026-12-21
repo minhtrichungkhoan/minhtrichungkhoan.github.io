@@ -10,6 +10,107 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 21/12/2026
+Tiêu đề: Thị trường · VN-Index giảm 5,30 điểm về 1.643,33, giảm 4 phiên liên tiếp
+Nội dung: Phiên 18/12 VIC, MCH, MBB, VHM lấy đi 3,11 điểm, BSR góp 1,18 điểm; giá trị giao dịch HOSE 13.511 tỷ đồng, tăng 6,4%, riêng khớp lệnh khoảng 9.412 tỷ đồng.
+- HOSE có 127 mã tăng, 199 mã giảm; HNX-Index tăng 1,42% lên 239,75 điểm. Cả tuần VN-Index giảm 16,77 điểm (−1,01%).
+Mã: VIC, MCH, MBB, VHM, BSR
+---
+Ngày: 21/12/2026
+Tiêu đề: Khối ngoại · Trở lại mua ròng khoảng 105 tỷ đồng trên HOSE
+Nội dung: Phiên 18/12 mua ròng ACB 92,6 tỷ, VHM 84,2 tỷ, HPG 76,0 tỷ, BID 75,0 tỷ, FPT 66,5 tỷ; bán ròng VIC 141,8 tỷ, MBB 83,2 tỷ, TCB 72,1 tỷ, SHB 51,6 tỷ.
+- Cả tuần 14–18/12 khối ngoại vẫn bán ròng khoảng 1.476 tỷ đồng toàn thị trường.
+Mã: ACB, VHM, HPG, BID, FPT, VIC, MBB, TCB, SHB
+---
+Ngày: 21/12/2026
+Tiêu đề: Tự doanh · Mua ròng khoảng 946 tỷ đồng, gom mạnh STB và MCH
+Nội dung: Phiên 18/12 tự doanh công ty chứng khoán mua ròng STB 577 tỷ đồng, MCH 480 tỷ đồng, chủ yếu qua thỏa thuận; bán ròng mạnh nhất FRT 109 tỷ đồng.
+Mã: STB, MCH, FRT
+---
+Ngày: 21/12/2026
+Tiêu đề: Dầu khí · Nhóm năng lượng tăng 3,77%, đi ngược thị trường
+Nội dung: Phiên 18/12 PVP tăng 6,94%, PVT 6,85%, BSR 5,52%, PVD 3,83%, PVS 2,26%.
+- Chiều giảm có VPI −4,46%, DXG −4,38%, PNJ −3,38%.
+Mã: PVP, PVT, BSR, PVD, PVS, VPI, DXG, PNJ
+---
+Ngày: 21/12/2026
+Tiêu đề: Quốc tế · Phố Wall tăng phiên thứ ba, S&P 500 vượt 7.300 điểm
+Nội dung: Phiên 18/12 S&P 500 tăng 1,46% lên 7.301,33 điểm, Nasdaq tăng 1,92%, Dow Jones tăng 1,23%; cả tuần S&P 500 tăng 3,33%.
+- Lợi suất trái phiếu Mỹ 10 năm ở 4,98%. Ngân hàng Trung ương Nhật Bản tăng lãi suất lên 1,5%, cao nhất 31 năm.
+Mã: Quốc tế
+---
+Ngày: 21/12/2026
+Tiêu đề: Hàng hóa · Brent vượt 90 USD, vàng SJC đứng giá
+Nội dung: Brent chốt phiên 18/12 ở 90,01 USD/thùng (+0,4%), cả tuần tăng hơn 6% do căng thẳng Trung Đông; WTI giảm 0,32% còn 81,25 USD/thùng.
+- Vàng thế giới sáng 21/12 khoảng 3.671 USD/ounce; SJC 131,5–135,5 triệu đồng/lượng.
+Mã: BSR, PVS, PVD, PNJ
+---
+Ngày: 21/12/2026
+Tiêu đề: NHNN · Hút ròng 15.170 tỷ đồng, lãi suất qua đêm về 2,16%
+Nội dung: Tuần 14–18/12 là tuần hút ròng thứ ba liên tiếp trên thị trường mở, tổng khoảng 51.527 tỷ đồng. Lãi suất liên ngân hàng qua đêm giảm 2,95 điểm % còn 2,16%/năm (chốt 17/12), nhưng kỳ hạn 3 tháng tăng lên 8,17%.
+- Tỷ giá trung tâm 25.725 đồng/USD, tăng 36 đồng trong tuần.
+Mã: Ngân hàng
+---
+Ngày: 21/12/2026
+Tiêu đề: CTG · Dự kiến dành hơn 14.100 tỷ đồng trả cổ tức bằng cổ phiếu
+Nội dung: VietinBank dự kiến dùng khoảng 14.119 tỷ đồng lợi nhuận năm 2024 và 2025 để trả cổ tức bằng cổ phiếu, còn chờ cơ quan có thẩm quyền phê duyệt.
+Mã: CTG
+---
+Ngày: 21/12/2026
+Tiêu đề: SHB · Chốt quyền cổ tức tiền mặt 6%
+Nội dung: SHB trả cổ tức tiền mặt tỷ lệ 6%, giao dịch không hưởng quyền ngày 29/12.
+Mã: SHB
+---
+Ngày: 21/12/2026
+Tiêu đề: VSC · Phát hành thêm gần 206 triệu cổ phiếu
+Nội dung: Viconship chốt danh sách ngày 06/01/2027 để trả cổ tức cổ phiếu tỷ lệ 20:1 và chào bán gần 187,2 triệu cổ phiếu giá 10.000 đồng, tỷ lệ 2:1, dự thu khoảng 1.872 tỷ đồng.
+Mã: VSC
+---
+Ngày: 21/12/2026
+Tiêu đề: HSG · Lấy ý kiến cổ đông mua lại tối đa 100 triệu cổ phiếu
+Nội dung: Hoa Sen chốt danh sách ngày 22/12 để lấy ý kiến bằng văn bản về phương án mua lại tối đa 100 triệu cổ phiếu HSG.
+Mã: HSG
+---
+Ngày: 21/12/2026
+Tiêu đề: BCM · Phát hành gần 145 triệu cổ phiếu trả cổ tức
+Nội dung: Becamex Group chốt danh sách cổ đông ngày 31/12/2026 để phát hành gần 145 triệu cổ phiếu trả cổ tức.
+Mã: BCM
+---
+Ngày: 21/12/2026
+Tiêu đề: PDR · Dự chi 3.000 tỷ đồng thâu tóm dự án tại Hồ Tràm
+Nội dung: Phát Đạt dự kiến mua phần lớn vốn hai công ty với giá 1.200 tỷ và 1.800 tỷ đồng, qua đó kiểm soát 99,9% vốn CTCP Du lịch Biển Xanh, chủ đầu tư Edenia Resort Hồ Tràm.
+Mã: PDR
+---
+Ngày: 21/12/2026
+Tiêu đề: OIL · PVOIL công bố doanh thu năm 2026 đạt 300.000 tỷ đồng
+Nội dung: Doanh thu hợp nhất tăng gần 100% so với năm 2025; sản lượng xăng dầu đạt 7 triệu m³, tăng 16%.
+Mã: OIL
+---
+Ngày: 21/12/2026
+Tiêu đề: HUT · Tasco mua toàn bộ vốn Cốc Cốc
+Nội dung: Tasco mua trọn trình duyệt Cốc Cốc và doanh nghiệp đứng sau bản đồ số Goong.
+Mã: HUT
+---
+Ngày: 21/12/2026
+Tiêu đề: POM · Tòa án thụ lý đơn yêu cầu mở thủ tục phá sản
+Nội dung: Tòa án tại TP.HCM đã thụ lý đơn yêu cầu mở thủ tục phá sản đối với Thép Pomina do chủ nợ Thép Nam Sơn nộp.
+Mã: POM
+---
+Ngày: 21/12/2026
+Tiêu đề: Thép · EU nâng hạn ngạch thép Việt Nam thêm 11,55%
+Nội dung: Hạn ngạch thuế quan của EU dành cho thép Việt Nam tăng từ 276.006 tấn lên 307.889 tấn mỗi quý.
+Mã: Thép, HPG, HSG, NKG
+---
+Ngày: 21/12/2026
+Tiêu đề: Long Thành · Đề xuất lùi khai thác sân bay đến tháng 10/2027
+Nội dung: Thời điểm đưa sân bay Long Thành vào khai thác được đề xuất lùi đến tháng 10/2027.
+Mã: ACV
+---
+Ngày: 21/12/2026
+Tiêu đề: Cổ tức · 17 doanh nghiệp chốt quyền tuần 21–25/12, cao nhất hơn 241%
+Nội dung: Ngày giao dịch không hưởng quyền: TMB 22/12 (24.142 đồng/cp), DHG 24/12 (6.000 đồng/cp), DHC 24/12 (tiền mặt 10%, cổ phiếu thưởng 10%), VGT 25/12 (500 đồng/cp).
+Mã: TMB, DHG, DHC, VGT
+---
 Ngày: 18/12/2026
 Tiêu đề: Thị trường · VN-Index giảm 8,97 điểm về 1.648,63, chỉ 2/19 ngành tăng
 Nội dung: Phiên 17/12 VHM, VPL, MCH, TCB lấy đi 5,55 điểm; giá trị khớp lệnh HOSE 7.269 tỷ đồng, giảm 10,2%, khối lượng bằng 84% trung bình 20 phiên.
@@ -89,251 +190,4 @@ Tiêu đề: Cổ phiếu · HHS, CSV, BVB tăng trần; CMG giảm 5,91%
 Nội dung: HHS, CSV, BVB tăng trần và DGC tăng 4,75%; chiều giảm có CMG −5,91%, VPL −4,05%, MCH −3,33%.
 - 23/12 CMG giao dịch không hưởng quyền nhận cổ phiếu 10%.
 Mã: HHS, CSV, BVB, DGC, CMG
----
-Ngày: 17/12/2026
-Tiêu đề: Thị trường · VN-Index giảm 1,58 điểm về 1.657,60, độ rộng tích cực
-Nội dung: Phiên 16/12 VIC góp 4,00 điểm nhưng VHM, VPL, VJC, TCB lấy đi 4,45 điểm; giá trị khớp lệnh HOSE 8.093 tỷ đồng, tăng 7,2%.
-- HOSE có 202 mã tăng, 122 mã giảm; HNX-Index tăng 1,98%.
-Mã: VIC, VHM, VPL, VJC, TCB
----
-Ngày: 17/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 588,7 tỷ đồng trên HOSE, quay lưng FPT
-Nội dung: Bán ròng VCB 74,1 tỷ, FPT 62,3 tỷ, ACB 47,1 tỷ, MSN 43,4 tỷ; mua ròng CTG 30,3 tỷ, SSI 27,5 tỷ, GMD 24,1 tỷ, VIX 23,4 tỷ.
-- 20 phiên gần nhất có 15 phiên bán ròng, tổng khoảng 15.061 tỷ đồng.
-Mã: VCB, FPT, ACB, MSN, CTG, SSI, GMD, VIX
----
-Ngày: 17/12/2026
-Tiêu đề: PNJ · Tăng trần phiên thứ 4, khớp 230 tỷ đồng
-Nội dung: PNJ tiếp tục tăng trần phiên thứ 4 liên tiếp; du lịch & giải trí giảm 3,15% với VJC −3,71%, VPL −3,80%.
-- VIX khớp 456 tỷ đồng, cao nhất sàn.
-Mã: PNJ, VJC, VPL, VIX
----
-Ngày: 17/12/2026
-Tiêu đề: Phái sinh · Hôm nay đáo hạn VN30F1M, VNM giao dịch không hưởng quyền
-Nội dung: Ngày 17/12 đáo hạn hợp đồng tương lai VN30F1M; VNM, NLG, MPC, MSR giao dịch không hưởng quyền cổ tức.
-- 23/12 CMG giao dịch không hưởng quyền cổ phiếu 10%, cũng là phiên cuối của 299 mã HNX trước khi lên HoSE.
-Mã: VN30F1M, VNM, NLG, MPC, MSR, CMG
----
-Ngày: 17/12/2026
-Tiêu đề: Quốc tế · Phố Wall hồi phục, Nasdaq tăng 1,48%
-Nội dung: Phiên 16/12 S&P 500 tăng 1,17% lên 6.974 điểm, Nasdaq tăng 1,48%, Dow Jones tăng 0,43% nhờ nhóm chip; lợi suất trái phiếu Mỹ 10 năm lên khoảng 4,90%.
-Mã: Quốc tế, FPT
----
-Ngày: 17/12/2026
-Tiêu đề: Hàng hóa · Dầu Brent bật tăng 3,6% lên 86,18 USD
-Nội dung: Brent tăng 3,01 USD lên 86,18 USD/thùng, WTI tăng 2,97% lên 78,34 USD/thùng; vàng thế giới sáng 17/12 khoảng 3.662 USD/ounce dưới sức ép USD mạnh.
-- Vàng miếng SJC đứng ở 131,5–135,5 triệu đồng/lượng.
-Mã: BSR, PVS, PVD, PNJ
----
-Ngày: 17/12/2026
-Tiêu đề: Thương mại · Kết thúc đàm phán củng cố kịch bản thuế đối ứng 20%
-Nội dung: Việc Việt Nam và Mỹ kết thúc đàm phán Hiệp định Thương mại đối ứng (ART) được đánh giá củng cố kịch bản Mỹ áp thuế đối ứng 20% với hàng hóa Việt Nam.
-Mã: Xuất khẩu
----
-Ngày: 17/12/2026
-Tiêu đề: NVB · Phát hành riêng lẻ tăng 33.000 tỷ đồng vốn điều lệ
-Nội dung: NCB công bố danh sách nhà đầu tư chuyên nghiệp cho đợt phát hành riêng lẻ nhằm tăng thêm 33.000 tỷ đồng vốn điều lệ; cổ phiếu NVB tăng 9,68% phiên 16/12.
-Mã: NVB
----
-Ngày: 17/12/2026
-Tiêu đề: BID · Vốn điều lệ lên hơn 91.754 tỷ đồng
-Nội dung: BIDV hoàn tất phát hành cổ phiếu trả cổ tức, nâng vốn điều lệ lên hơn 91.754 tỷ đồng.
-Mã: BID
----
-Ngày: 17/12/2026
-Tiêu đề: LSG · Chào bán 165 triệu cổ phiếu giá 10.000 đồng
-Nội dung: LSG chào bán 165 triệu cổ phiếu cho dự án Dragon Riverside City, HDS cam kết mua hết phần không bán được; Dragon Capital (DCV) dự chi 300 tỷ đồng mua cổ phiếu trong đợt IPO của HDS.
-Mã: LSG, HDS
----
-Ngày: 17/12/2026
-Tiêu đề: SSM · Lãnh đạo muốn bán ra hơn 33% vốn
-Nội dung: Lãnh đạo SSM đăng ký bán ra lượng cổ phiếu tương đương hơn 33% vốn công ty.
-Mã: SSM
----
-Ngày: 17/12/2026
-Tiêu đề: VGT · Vinatex sắp chi 250 tỷ đồng trả cổ tức
-Nội dung: Tập đoàn Dệt May Việt Nam sắp chi 250 tỷ đồng trả cổ tức.
-Mã: VGT
----
-Ngày: 17/12/2026
-Tiêu đề: M&A · Quy mô thương vụ bình quân tăng 79% lên 63,5 triệu USD
-Nội dung: Trong 10 tháng đầu năm 2026, số thương vụ M&A giảm nhưng quy mô bình quân mỗi thương vụ tăng 79%, lên 63,5 triệu USD.
-Mã: M&A
----
-Ngày: 17/12/2026
-Tiêu đề: Nhà ở xã hội · TP.HCM đề xuất trần thu nhập 27 triệu đồng/tháng
-Nội dung: TP.HCM đề xuất mức thu nhập tối đa 27 triệu đồng/tháng với người độc thân mua nhà ở xã hội.
-Mã: BĐS
----
-Ngày: 17/12/2026
-Tiêu đề: Hạ tầng · Kết nối sân bay Gia Bình cần hơn 497 nghìn tỷ đồng
-Nội dung: Các dự án giao thông kết nối sân bay Gia Bình có tổng nhu cầu vốn chưa xác định nguồn hơn 497 nghìn tỷ đồng.
-Mã: Đầu tư công
----
-Ngày: 16/12/2026
-Tiêu đề: Thị trường · VN-Index giảm 2,84 điểm về 1.659,18, VIC ghì chỉ số
-Nội dung: Phiên 15/12 VIC lấy đi 6,39 điểm, trong khi BID, VPB, CTG, HPG góp 2,36 điểm; giá trị khớp lệnh HOSE 7.550 tỷ đồng, giảm 3,2%.
-- Độ rộng nghiêng về bên mua: 169 mã tăng, 143 mã giảm; công nghệ +2,23%, hóa chất −1,30%.
-Mã: VIC, BID, VPB, CTG, HPG
----
-Ngày: 16/12/2026
-Tiêu đề: Khối ngoại · Trở lại mua ròng 122,9 tỷ đồng trên HOSE
-Nội dung: Mua ròng FPT 135,6 tỷ, HPG 73,5 tỷ, CTG 57,7 tỷ, SSI 56,7 tỷ, MBB 44,1 tỷ; bán ròng MSB 118,4 tỷ, VHM 35,5 tỷ, VIC 34,7 tỷ.
-- Toàn thị trường mua ròng 128,1 tỷ đồng.
-Mã: FPT, HPG, CTG, SSI, MBB, MSB
----
-Ngày: 16/12/2026
-Tiêu đề: Ngân hàng · Hơn 6.351 tỷ đồng cổ phiếu ngân hàng sang tay qua thỏa thuận
-Nội dung: Phiên 15/12 nhóm ngân hàng có khoảng 274 triệu cổ phiếu giao dịch thỏa thuận, trong đó LPB, STB và MSB chiếm hơn 4.785 tỷ đồng.
-Mã: LPB, STB, MSB
----
-Ngày: 16/12/2026
-Tiêu đề: Cổ phiếu · PAN, KLB, CMG, ANV, PNJ tăng mạnh
-Nội dung: PAN +6,92%, KLB +6,90%, CMG +6,83%, ANV +6,71%, PNJ +6,67%; chiều giảm có DIG −2,43%, NLG −2,31%, GVR −2,09%.
-- Trên UPCoM, F88 tăng 9,67%.
-Mã: PAN, KLB, CMG, ANV, PNJ, F88
----
-Ngày: 16/12/2026
-Tiêu đề: Quốc tế · Dow Jones mất 786 điểm, Dow và Nasdaq xoá mức tăng năm 2026
-Nội dung: Phiên 15/12 S&P 500 giảm 1,3% còn 6.893,46 điểm, Dow Jones giảm 1,6% còn 47.713,51 điểm, Nasdaq giảm 0,9%.
-- PPI tháng 11 của Mỹ giảm 0,1%, PPI lõi tăng 0,4%; lợi suất trái phiếu 10 năm khoảng 4,84%.
-Mã: Quốc tế
----
-Ngày: 16/12/2026
-Tiêu đề: Hàng hóa · Dầu về thấp nhất 4 tháng, vàng hồi 35 USD
-Nội dung: Brent giảm 1,9% còn 83,17 USD/thùng, WTI giảm 1,9% còn 76,08 USD/thùng; vàng thế giới sáng 16/12 khoảng 3.701 USD/ounce, tăng 35 USD.
-- Vàng miếng SJC 131,5–135,5 triệu đồng/lượng.
-Mã: BSR, PVS, PNJ
----
-Ngày: 16/12/2026
-Tiêu đề: HoSE · Danh sách dự kiến bảng Chính gồm 131/412 cổ phiếu
-Nội dung: Danh sách đề xuất Prime Board có 131 trong 412 cổ phiếu niêm yết, hiệu lực từ 28/12.
-Mã: HoSE
----
-Ngày: 16/12/2026
-Tiêu đề: PNJ · Thoái vốn công ty cầm đồ An Tín
-Nội dung: PNJ đã chuyển nhượng toàn bộ 65% vốn tại CTCP Giải pháp Tài sản An Tín, công ty cầm đồ thành lập tháng 3/2026.
-Mã: PNJ
----
-Ngày: 16/12/2026
-Tiêu đề: SGP · VietinBank muốn bán toàn bộ 8,93% vốn Cảng Sài Gòn
-Nội dung: VietinBank dự kiến bán khoảng 19,3 triệu cổ phiếu SGP, tương đương 8,93% vốn điều lệ, từ 21/12/2026 đến 19/01/2027.
-Mã: SGP, CTG
----
-Ngày: 16/12/2026
-Tiêu đề: HVN · Ký các thỏa thuận hơn 7 tỷ USD với đối tác Mỹ
-Nội dung: Vietnam Airlines ký các thỏa thuận hợp tác trị giá hơn 7 tỷ USD với đối tác Mỹ ở 4 lĩnh vực.
-Mã: HVN
----
-Ngày: 16/12/2026
-Tiêu đề: F88 · Hơn 231 triệu cổ phiếu chuẩn bị lên HoSE
-Nội dung: Hơn 231 triệu cổ phiếu F88 sắp chuyển sang niêm yết trên HoSE; công ty có mạng lưới khoảng 1.000 phòng giao dịch.
-Mã: F88
----
-Ngày: 16/12/2026
-Tiêu đề: NKG · Nâng vốn Tôn Nam Kim Phú Mỹ lên tối đa 4.200 tỷ đồng
-Nội dung: Nam Kim dự kiến tăng vốn điều lệ công ty con Tôn Nam Kim Phú Mỹ từ 2.700 tỷ đồng lên tối đa 4.200 tỷ đồng.
-Mã: NKG
----
-Ngày: 16/12/2026
-Tiêu đề: BCG · Cựu Chủ tịch Bamboo Capital cùng 15 người bị truy tố
-Nội dung: Ông Nguyễn Hồ Nam và 15 người bị truy tố liên quan 5 lô trái phiếu, chiếm đoạt 8.990 tỷ đồng của 1.249 nhà đầu tư.
-Mã: BCG
----
-Ngày: 16/12/2026
-Tiêu đề: Bất động sản · Khoảng 3.700/5.400 dự án được tháo gỡ pháp lý
-Nội dung: Theo chuyên gia kinh tế trưởng BIDV Cấn Văn Lực, khoảng 3.700 trong 5.400 dự án bất động sản được rà soát đã được tháo gỡ vướng mắc pháp lý.
-Mã: BĐS
----
-Ngày: 16/12/2026
-Tiêu đề: Đầu tư · Đà Nẵng trao chứng nhận 13 dự án hơn 136.000 tỷ đồng
-Nội dung: Đà Nẵng cấp chứng nhận đầu tư cho 13 dự án tổng vốn hơn 136.000 tỷ đồng; THACO đề xuất khu công nghiệp vốn khoảng 4,8 tỷ USD.
-Mã: Đầu tư công
----
-Ngày: 16/12/2026
-Tiêu đề: SGT · Giải thể 4 công ty con và 1 công ty liên kết
-Nội dung: Saigontel giải thể 4 công ty con và 1 công ty liên kết.
-Mã: SGT
----
-Ngày: 16/12/2026
-Tiêu đề: Cổ tức · DVC giao dịch không hưởng quyền hôm nay, HC3 tạm ứng 10%
-Nội dung: 16/12 DVC giao dịch không hưởng quyền cổ tức 1.000 đồng/cp; 17/12 đến lượt VNM với 1.500 đồng/cp. HC3 tạm ứng cổ tức tiền mặt 10%, giao dịch không hưởng quyền ngày 05/01/2027.
-Mã: DVC, VNM, HC3
----
-Ngày: 15/12/2026
-Tiêu đề: Thương mại · Việt Nam – Mỹ kết thúc đàm phán Hiệp định Thương mại đối ứng
-Nội dung: Chiều 14/12 tại G20 ở Miami, Tổng Bí thư, Chủ tịch nước Tô Lâm và Tổng thống Donald Trump ký Tuyên bố chung kết thúc đàm phán Hiệp định Thương mại đối ứng, công bằng và cân bằng; hai bên sẽ ký Hiệp định ở bước sau.
-- Doanh nghiệp Việt Nam có hợp đồng thương mại với đối tác Mỹ gần 140 tỷ USD, trong đó gần 100 tỷ USD mua và thuê máy bay Boeing.
-Mã: Xuất khẩu, VJC
----
-Ngày: 15/12/2026
-Tiêu đề: Thị trường · VN-Index nhích 1,92 điểm lên 1.662,02 nhờ VHM
-Nội dung: Phiên 14/12 VHM tăng 5,28%, đóng góp 4,90 điểm, trong khi VIC lấy đi 3,99 điểm; giá trị khớp lệnh HOSE 7.800 tỷ đồng, giảm 1,9%.
-- Độ rộng HOSE 155 mã tăng, 161 mã giảm.
-Mã: VHM, VIC
----
-Ngày: 15/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 399,2 tỷ đồng trên HOSE, gom VHM
-Nội dung: Bán ròng mạnh nhất HDB 696,3 tỷ đồng (thỏa thuận 783,1 tỷ); mua ròng VHM 161,5 tỷ, FPT 61,7 tỷ, HPG 47,4 tỷ, VJC 47,1 tỷ.
-- 20 phiên gần nhất có 15 phiên bán ròng, tổng khoảng 14.932 tỷ đồng.
-Mã: HDB, VHM, FPT, HPG, VJC
----
-Ngày: 15/12/2026
-Tiêu đề: Cổ phiếu · KLB, PNJ tăng mạnh; dầu khí giảm 2,13%
-Nội dung: Du lịch & giải trí tăng 1,67% dẫn đầu; KLB +6,84%, PNJ +6,69%, VJC +4,51%. Chiều giảm có NKG −3,74%, BSR −3,46%, HSG −2,54%.
-Mã: KLB, PNJ, VJC, NKG, BSR, HSG
----
-Ngày: 15/12/2026
-Tiêu đề: Quốc tế · Phố Wall giảm hơn 1%, vàng mất 1,6%
-Nội dung: Phiên 14/12 S&P 500 giảm 1,10% còn 6.988 điểm, Nasdaq giảm 1,18%, Dow Jones giảm 1,01%; lợi suất trái phiếu Mỹ 10 năm giảm 5 điểm cơ bản về 4,88%.
-- Ông Trump và ông Tập Cận Bình dự kiến gặp nhau tại Florida ngày 15/12.
-Mã: Quốc tế
----
-Ngày: 15/12/2026
-Tiêu đề: Hàng hóa · Brent đi ngang 84,78 USD, vàng SJC giảm 500.000 đồng
-Nội dung: Brent nhích 0,01 USD lên 84,78 USD/thùng, WTI tăng 0,4% lên 77,52 USD/thùng; vàng thế giới sáng 15/12 khoảng 3.666 USD/ounce, giảm 68 USD.
-- Vàng miếng SJC 131,5–135,5 triệu đồng/lượng, giảm 500.000 đồng mỗi chiều.
-Mã: PNJ, BSR, PVS
----
-Ngày: 15/12/2026
-Tiêu đề: Ngân hàng Nhà nước · Tuần 7–11/12 rút ròng 25.137 tỷ đồng
-Nội dung: NHNN rút ròng 25.137 tỷ đồng trong tuần, lãi suất liên ngân hàng kỳ hạn dài tăng cao; kỳ hạn 1 tháng lên khoảng 7% đầu tháng 12.
-- Tháng 11 NHNN bơm ròng 104.000 tỷ đồng qua thị trường mở, cao nhất từ đầu năm.
-Mã: Ngân hàng
----
-Ngày: 15/12/2026
-Tiêu đề: Tín dụng · Dư nợ TP.HCM đạt 5,99 triệu tỷ đồng
-Nội dung: Đến cuối tháng 11/2026, tín dụng TP.HCM tăng 15,2% so với cuối năm 2025 và 19,1% so với cùng kỳ.
-Mã: Ngân hàng
----
-Ngày: 15/12/2026
-Tiêu đề: Hàng không · Sun PhuQuoc Airways ký mua tối đa 20 Boeing 777X
-Nội dung: Thỏa thuận mua tối đa 20 tàu bay Boeing 777X, trị giá 19,5 tỷ USD.
-Mã: Hàng không
----
-Ngày: 15/12/2026
-Tiêu đề: VJC · Khai trương đường bay Nha Trang – Singapore
-Nội dung: Vietjet khai trương đường bay Nha Trang – Singapore; cổ phiếu VJC tăng 4,51% phiên 14/12 và được khối ngoại mua ròng 47,1 tỷ đồng.
-Mã: VJC
----
-Ngày: 15/12/2026
-Tiêu đề: DCL · Giảm sàn 19 phiên liên tiếp
-Nội dung: Cổ phiếu Dược Cửu Long giảm sàn 19 phiên liên tiếp tính đến phiên sáng 14/12.
-Mã: DCL
----
-Ngày: 15/12/2026
-Tiêu đề: TRA · Chi gần 100 tỷ đồng trả cổ tức
-Nội dung: Traphaco chi gần 100 tỷ đồng trả cổ tức sau khi bị Thanh tra Chính phủ chỉ ra nhiều vi phạm; lợi nhuận quý III/2026 giảm nhẹ so với cùng kỳ.
-Mã: TRA
----
-Ngày: 15/12/2026
-Tiêu đề: HoSE · Ban hành tiêu chí phân loại Prime Board và Standard Board
-Nội dung: HoSE ban hành tiêu chí xếp cổ phiếu vào bảng Chính (Prime Board) và bảng Tiêu chuẩn (Standard Board).
-Mã: HoSE
----
-Ngày: 15/12/2026
-Tiêu đề: Lịch tuần · DVC, VNM giao dịch không hưởng quyền cổ tức
-Nội dung: 16/12 DVC giao dịch không hưởng quyền cổ tức 1.000 đồng/cp; 17/12 VNM giao dịch không hưởng quyền cổ tức 1.500 đồng/cp và đáo hạn hợp đồng VN30F1M.
-- 18/12 NLG chốt tạm ứng cổ tức 2,5%; 29/12 SAB chốt tạm ứng 30%.
-Mã: DVC, VNM, NLG, SAB
 ---
