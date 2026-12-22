@@ -15,7 +15,7 @@ permissions:
 jobs:
   goi:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -24,5 +24,16 @@ jobs:
           D=$(TZ=Asia/Ho_Chi_Minh date +%F); H=$(TZ=Asia/Ho_Chi_Minh date +%-H)
           if [ "$H" -lt 15 ]; then echo "Chưa hết phiên, bỏ qua"; exit 0; fi
           if ! gh api "repos/$REPO/contents/ban-tin/$D.json" --silent; then echo "Chưa có bản tin $D, bỏ qua"; exit 0; fi
-          gh workflow run update-data.yml -R "$REPO" --ref main -f mode=daily
-          echo "Đã gọi lượt chốt số liệu phiên $D"
+          # GitHub chỉ giữ một lượt chờ: lượt chờ có thể bị lượt mới hơn thay mất, khi đó gọi lại (tối đa 4 lần)
+          for LAN in 1 2 3 4; do
+            T=$(date -u +%FT%TZ)
+            gh workflow run update-data.yml -R "$REPO" --ref main -f mode=daily
+            echo "Lần $LAN: đã gọi lượt chốt số liệu phiên $D"
+            ST=""
+            for I in $(seq 1 24); do
+              sleep 15
+              ST=$(gh run list -R "$REPO" --workflow update-data.yml --event workflow_dispatch --limit 5 --json status,conclusion,createdAt -q "[.[]|select(.createdAt>=\"$T\")][0]|\"\(.status) \(.conclusion)\"" || true)
+              case "$ST" in in_progress*|"completed success"*) echo "Đang chạy: $ST"; exit 0;; "completed cancelled"*) echo "Bị thay mất, gọi lại"; break;; esac
+            done
+          done
+          echo "Chưa xác nhận được lượt chạy (trạng thái cuối: $ST)"; exit 1
