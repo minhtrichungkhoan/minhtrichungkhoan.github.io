@@ -108,7 +108,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
+      url: ${{ steps.d1.outputs.page_url || steps.d2.outputs.page_url }}
     steps:
       # luôn lấy bản web mới nhất trên main, không lấy bản lúc lượt này bắt đầu
       - uses: actions/checkout@v5
@@ -138,5 +138,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - id: d
+      # GitHub cần vài giây mới nhận ra gói vừa tải lên; lần đầu chưa thấy thì chờ rồi thử lại
+      - run: sleep 15
+      - id: d1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.d1.outcome == 'failure'
+        run: sleep 45
+      - id: d2
+        if: steps.d1.outcome == 'failure'
         uses: actions/deploy-pages@v4
