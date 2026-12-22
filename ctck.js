@@ -17,7 +17,7 @@
   var GIA = null, PSRC = '';
   var price = function () {
     PSRC = '';
-    if (GIA && GIA.gia && GIA.gia[CODE]) { PSRC = 'Giá đóng cửa ' + dmy(GIA.ngay) + ' (' + (GIA.nguon || 'SSI') + ')'; return GIA.gia[CODE]; }
+    if (GIA && GIA.gia && GIA.gia[CODE]) { PSRC = 'Giá đóng cửa ' + dmy(GIA.ngay); return GIA.gia[CODE]; }
     var q = D.getElementById('qinfo'), s = q && q.querySelector('.sym'), p = q && q.querySelector('.px'); if (!s || !p || s.textContent.trim().indexOf(CODE) !== 0) return null; var t = p.firstChild && p.firstChild.nodeType === 3 ? p.firstChild.nodeValue : ''; var v = parseFloat(t.replace(/\./g, '').replace(',', '.')); if (isFinite(v) && v > 0) { PSRC = 'Giá hiện tại'; return v; } return null; };
 
   var css = D.createElement('style');
@@ -95,7 +95,7 @@
       body +
       '<p class="ck-f">Giá mục tiêu trung bình lấy báo cáo mới nhất của mỗi CTCK; tỷ lệ cạnh giá là khoảng cách so với giá đóng cửa gần nhất. Đây là quan điểm của các CTCK, chỉ để tham khảo, không phải khuyến nghị mua/bán của Minh Trí.' +
       (d.nb.length ? ' Giao dịch nội bộ: chỉ ghi giao dịch từ 500.000 cổ phiếu.' : '') +
-      '<br>Nguồn: tổng hợp báo cáo phân tích của ' + esc((IDX.ctck || []).join(', ')) + (ky ? ' (' + esc(ky) + ')' : '') + ', cập nhật ' + dmy(IDX.cap_nhat) + (GIA && GIA.ngay ? '; giá đóng cửa: ' + (GIA.nguon || 'SSI') + ', ngày ' + dmy(GIA.ngay) : '') + '.</p>';
+      '<br>Nguồn: tổng hợp báo cáo phân tích của các công ty chứng khoán' + (ky ? ' (' + esc(ky) + ')' : '') + ', cập nhật ' + dmy(IDX.cap_nhat) + (GIA && GIA.ngay ? '; giá đóng cửa ngày ' + dmy(GIA.ngay) : '') + '.</p>';
     box.hidden = false;
   }
 

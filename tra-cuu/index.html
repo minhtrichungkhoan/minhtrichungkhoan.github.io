@@ -1149,7 +1149,7 @@ html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{padding:
       <div class="kn-sec" id="knSecBox" hidden><h4 id="knSecT">Khối ngoại theo ngành</h4><div id="knSec"></div></div>
       <div class="cta-z"><p>Muốn nhận cập nhật dòng tiền khối ngoại và tự doanh sau mỗi phiên?</p><a data-goatcounter-click="zalo-khoi-ngoai" href="https://zalo.me/0833703936" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span>Nhận cập nhật qua Zalo</span></a></div>
     </div>
-    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất. Nguồn: bảng giá VPS (trong phiên, khối ngoại trong phiên là số tạm tính), dữ liệu cuối phiên tổng hợp qua thư viện vnstock.</p>
+    <p class="sf-note">Giá trị giao dịch tính bằng giá đóng cửa × khối lượng khớp. "Từ đầu năm": % giá so với phiên cuối năm trước. % giá là bình quân gia quyền theo giá trị giao dịch. Bấm vào từng ngành để xem các mã giao dịch nhiều nhất. Trong phiên, số khối ngoại là số tạm tính.</p>
   </div>
 </section>
 
@@ -1274,7 +1274,7 @@ html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{padding:
   <div class="wrap">
     <p>© 2026 Lê Minh Trí · Tư vấn đầu tư chứng khoán, Công ty Cổ phần Chứng khoán FPT (FPTS) · CCHN Quản lý quỹ 002059/QLQ</p>
     <p>0833.70.3936 · <a data-goatcounter-click="tiktok" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener" style="color:var(--gold)">TikTok @minhtrifpts</a> · <a data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener" style="color:var(--gold)">YouTube Minh Trí Chứng Khoán</a></p>
-    <p class="f-src">Chỉ số HOSE, HNX qua FPTS · Tự động cập nhật mỗi ngày</p>
+    <p class="f-src">Số liệu tự động cập nhật mỗi ngày giao dịch</p>
     <p data-i="disc">Thông tin trên trang mang tính giới thiệu và thể hiện quan điểm cá nhân, không phải khuyến nghị mua bán chứng khoán. Số liệu được tổng hợp từ nguồn công khai, có thể có sai sót hoặc độ trễ. Đầu tư chứng khoán luôn có rủi ro.</p>
   </div>
 </footer>
@@ -1946,7 +1946,7 @@ if('IntersectionObserver' in window){
    const miss=P.miss||[];
    $k('knPer').innerHTML=(n===1?`Phiên <b>${dmy(P.to)}</b>`:`<b>${n} phiên</b> từ ${dmy(P.from)} đến ${dmy(P.to)}`)
      +(miss.length?` · <em>thiếu số liệu ${miss.length} phiên (${miss.map(dm).join(', ')}), không tính vào tổng</em>`:'')+(P.tay&&P.tay.length?` · <em>${P.tay.length} phiên điền tay từ bản tin (${P.tay.map(dm).join(', ')}): chỉ có số ròng, không có giá trị mua/bán và chi tiết từng mã</em>`:'')
-     +(P.live?` · <em>tạm tính trong phiên từ bảng giá VPS, số chính thức cập nhật sau 15h05</em>`:'')+(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'')+(K.cumTxt||'');
+     +(P.live?` · <em>tạm tính trong phiên, số chính thức cập nhật sau 15h05</em>`:'')+(K.last&&K.last>P.to?` · <em>chưa có số liệu phiên ${dmy(K.last)}</em>`:'')+(K.cumTxt||'');
    const ex=['HOSE','HNX','UPCoM'];
    const tn=P.tay&&P.tay.length?' (trừ phiên điền tay)':'';$k('knChips').innerHTML=cell('Giá trị mua'+tn,nf(P.buy),'')+cell('Giá trị bán'+tn,nf(P.sell),'')
      +cell('Mua/bán ròng',(P.net>0?'+':'')+nf(P.net),P.net>=0?'up':'dn')
@@ -2002,7 +2002,7 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 <script>/* trang con: luôn mở các mục của trang (không thu gọn) */
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
 <script src="/hs.js?v=3" defer></script>
-<script src="/ctck.js?v=2" defer></script>
+<script src="/ctck.js?v=3" defer></script>
 <script src="/live.js?v=5" defer></script>
 <script src="/dong-tien-live.js?v=2" defer></script>
 <script src="/assets/toan-canh.js?v=2" defer></script>

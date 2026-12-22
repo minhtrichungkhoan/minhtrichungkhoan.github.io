@@ -100,7 +100,7 @@ ${d.phu_de ? `<p class="lead">${hl(d.phu_de)}</p>` : ''}
 <p class="by">Bản tin cuối phiên <time datetime="${iso}">${e(d.thu)}, ${e(d.ngay)}</time> · <a href="/gioi-thieu/">Lê Minh Trí</a>, FPTS</p>
 ${B.join('\n')}
 ${coAnh ? `<details><summary>Xem bản tin dạng ảnh</summary><a href="/ban-tin/${iso}.png"><img class="im" src="/ban-tin/${iso}.png" alt="Bản tin cuối phiên ${e(d.ngay)}: ${e(td)}" loading="lazy"></a></details>` : ''}
-<p class="n">Nguồn số liệu: VNDirect, phiên ${e(d.ngay)}.</p>
+<p class="n">Số liệu phiên ${e(d.ngay)}.</p>
 </article>
 <div class="cta"><p>Cần trao đổi thêm về một mã hoặc danh mục đang giữ? Nhắn trực tiếp cho Minh Trí.</p><a data-goatcounter-click="zalo-ban-tin" href="https://zalo.me/0833703936" target="_blank" rel="noopener">Nhắn Zalo</a></div>
 <nav class="pn" aria-label="Bản tin khác">${truoc ? `<a href="/ban-tin/${truoc.iso}/">← Phiên ${e(truoc.d.ngay)}</a>` : '<span></span>'}${sau ? `<a href="/ban-tin/${sau.iso}/">Phiên ${e(sau.d.ngay)} →</a>` : '<a href="/ban-tin/">Tất cả bản tin</a>'}</nav>
