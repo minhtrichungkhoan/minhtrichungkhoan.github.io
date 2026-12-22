@@ -129,7 +129,7 @@ if (ok.length) {
     body: `<p class="bc"><a href="/">Trang chủ</a> › Bản tin cuối phiên</p>
 <h1>Bản tin chứng khoán cuối phiên</h1>
 <p class="lead">Diễn biến VN-Index, thanh khoản, khối ngoại, nhóm ngành và cổ phiếu nổi bật sau mỗi phiên giao dịch.</p>
-<p class="by">Cập nhật sau 15h05, thứ 2–6 · Mới nhất: phiên ${e(ok[0].d.ngay)}</p>
+<p class="by">Cập nhật gần nhất: phiên ${e(ok[0].d.ngay)}</p>
 ${[...thang].map(([k, A]) => `<h2>Tháng ${+k.slice(5)}/${k.slice(0, 4)}</h2>
 <ul class="ls">${A.map(({ iso, d }) => { const v = d.chi_so?.[0]; return `<li><a href="/ban-tin/${iso}/"><time datetime="${iso}">${e(d.thu)}<br>${e(d.ngay)}</time><span><b>${e(tron(d.tieu_de))}</b>${v ? `<small>${e(v[0])} ${e(v[1])} <span class="${mau(v[2])}">${e(tru(v[2]))}</span></small>` : ''}</span></a></li>`; }).join('\n')}</ul>`).join('\n')}
 <p class="n">Thông tin tham khảo, không phải khuyến nghị mua/bán chứng khoán.</p>` }));

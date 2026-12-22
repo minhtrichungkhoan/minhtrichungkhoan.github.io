@@ -118,7 +118,7 @@
     D.getElementById('ovSub').textContent = 'Kỳ số liệu: ' + per().label + ' · đơn vị ' + (BANK ? 'nghìn tỷ đồng' : 'tỷ đồng') + ' (trừ tỷ lệ)';
     kpis(); profile(); table();
     D.getElementById('ovN').textContent = per().basis + '. Bấm tên cột để sắp xếp, bấm một dòng để xem hồ sơ mã đó; chọn “Biểu đồ cột” để so sánh trực quan từng chỉ tiêu.' +
-      (J.lvNote ? ' Định giá theo giá ' + (LIVE_AT ? 'ngày ' + LIVE_AT : 'gần nhất') + ' (cập nhật 15 phút/lần trong giờ giao dịch); ' + J.lvNote + '.' : '');
+      (J.lvNote ? ' Định giá theo giá ' + (LIVE_AT ? 'ngày ' + LIVE_AT : 'gần nhất') + '; ' + J.lvNote + '.' : '');
   }
 
   /* ---------- số liệu toàn ngành ---------- */
