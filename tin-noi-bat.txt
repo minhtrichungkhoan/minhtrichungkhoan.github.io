@@ -10,6 +10,98 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 22/12/2026
+Tiêu đề: Thị trường · VN-Index mất 24,67 điểm về 1.618,66, giảm 5 phiên liên tiếp
+Nội dung: Phiên 21/12 VN-Index giảm 1,5%, HOSE có 63 mã tăng, 270 mã giảm (12 mã sàn); giá trị giao dịch HOSE 14.722 tỷ đồng, cao hơn 18% so với trung bình 20 phiên.
+- VHM (−3,38 điểm), VCB (−2,41), VPB (−1,75), TCB (−1,64) kéo giảm mạnh nhất; VIC, VJC, VNM đi ngược. HNX-Index giảm 0,45%, UPCoM giảm 1,19%.
+Mã: VHM, VCB, VPB, TCB, VIC, VJC, VNM
+---
+Ngày: 22/12/2026
+Tiêu đề: Khối ngoại · Bán ròng 821 tỷ đồng trên HOSE, xả mạnh VJC
+Nội dung: Phiên 21/12 khối ngoại bán ròng VJC 525 tỷ đồng, HDB 102 tỷ đồng; 8/10 mã bị bán ròng nhiều nhất là ngân hàng. Chiều mua ròng có FPT 114 tỷ đồng, VNM 100 tỷ đồng.
+- 20 phiên gần nhất khối ngoại bán ròng khoảng 13.600 tỷ đồng.
+Mã: VJC, HDB, FPT, VNM
+---
+Ngày: 22/12/2026
+Tiêu đề: Tự doanh · Mua ròng khớp lệnh 30 tỷ đồng, gom BWE 300 tỷ
+Nội dung: Phiên 21/12 tự doanh công ty chứng khoán mua ròng BWE 300 tỷ đồng, MCH 189 tỷ đồng; bán ròng GMD 191 tỷ đồng, EIB 146 tỷ đồng, VPX 97 tỷ đồng, MWG 58 tỷ đồng.
+Mã: BWE, MCH, GMD, EIB, VPX, MWG
+---
+Ngày: 22/12/2026
+Tiêu đề: Ngành · Năng lượng, ngân hàng, hóa chất dẫn đầu chiều giảm
+Nội dung: Phiên 21/12 nhóm tài nguyên và năng lượng giảm 2,88%, ngân hàng giảm 2,55%, hóa chất giảm 2,39%, viễn thông giảm 2,25%; chỉ nhóm truyền thông tăng nhẹ 0,11%.
+- Chỉ khoảng 16% cổ phiếu còn giao dịch trên đường MA200; P/E VN-Index quanh 10,3–10,5 lần, thấp hơn khoảng 25% so với trung bình 5 năm.
+Mã: Ngân hàng, Dầu khí, Hóa chất
+---
+Ngày: 22/12/2026
+Tiêu đề: HDX · Chứng khoán HD được duyệt niêm yết khoảng 1,22 tỷ cổ phiếu trên HOSE
+Nội dung: Giá tham chiếu ngày giao dịch đầu tiên là 38.900 đồng/cổ phiếu, bằng giá IPO; vốn điều lệ sau IPO tăng lên hơn 12.178 tỷ đồng. Ngày chào sàn chưa công bố.
+Mã: HDX
+---
+Ngày: 22/12/2026
+Tiêu đề: IDC · Tạm ứng cổ tức 20% bằng tiền, chi gần 835 tỷ đồng
+Nội dung: IDICO trả 2.000 đồng/cổ phiếu đợt 1/2026, ngày giao dịch không hưởng quyền 05/01/2027, thanh toán dự kiến 29/01/2027.
+- Phó tổng giám đốc Đặng Việt Dũng đã mua 4,4 triệu cổ phiếu IDC.
+Mã: IDC
+---
+Ngày: 22/12/2026
+Tiêu đề: VCB · Tổng giám đốc đăng ký mua 19.000 cổ phiếu
+Nội dung: Ông Lê Quang Vinh đăng ký mua khớp lệnh 19.000 cổ phiếu VCB, dự kiến 24–25/12. Em trai ông là Phó Chủ tịch SMC đăng ký mua 100.000 cổ phiếu SMC từ 24/12 đến 22/01/2027.
+Mã: VCB, SMC
+---
+Ngày: 22/12/2026
+Tiêu đề: NVB · Chủ tịch đăng ký mua 50 triệu cổ phiếu phát hành riêng lẻ
+Nội dung: Bà Bùi Thị Thanh Hương hiện nắm hơn 140,38 triệu cổ phiếu NVB, tương đương 4,79% vốn.
+Mã: NVB
+---
+Ngày: 22/12/2026
+Tiêu đề: MSB · Hai cá nhân nội bộ đăng ký bán hơn 2,3 triệu cổ phiếu
+Nội dung: Bà Lê Cẩm Thúy đăng ký bán hơn 1,25 triệu cổ phiếu, Phó tổng giám đốc Hoàng Việt Phương đăng ký bán hơn 1,09 triệu cổ phiếu, từ 23/12 đến 11/01/2027.
+Mã: MSB
+---
+Ngày: 22/12/2026
+Tiêu đề: DHC · Chủ tịch đăng ký bán 1,65 triệu cổ phiếu
+Nội dung: Ông Lương Văn Thành dự kiến bán từ 24/12 đến 22/01/2027, sau giao dịch còn 2,36 triệu cổ phiếu (2,23%).
+Mã: DHC
+---
+Ngày: 22/12/2026
+Tiêu đề: LCG · Thành viên HĐQT bán 8 triệu cổ phiếu
+Nội dung: Ông Nguyễn Văn Nghĩa bán trong hai phiên 16–17/12, tỷ lệ sở hữu giảm từ 5,05% xuống 1,18%.
+- TCI: công ty mẹ Sài Gòn 3 Capital đăng ký bán 5,8 triệu cổ phiếu trong tháng 12, sở hữu giảm từ 54,06% xuống 49,04%.
+Mã: LCG, TCI
+---
+Ngày: 22/12/2026
+Tiêu đề: HAG · Nâng sở hữu Cà phê Hoàng Anh Gia Lai lên 99,8%
+Nội dung: HAG nhận thêm 16,5 triệu cổ phiếu, dự kiến nắm 121,5 triệu cổ phiếu công ty con.
+Mã: HAG
+---
+Ngày: 22/12/2026
+Tiêu đề: HPX · Vợ thành viên HĐQT mua 2 triệu cổ phiếu
+Nội dung: Bà Nguyễn Thị Bích Ngọc mua từ 20/11 đến 18/12, nâng sở hữu từ 0% lên khoảng 0,66% vốn Hải Phát.
+Mã: HPX
+---
+Ngày: 22/12/2026
+Tiêu đề: DSH · Chào bán 35 triệu cổ phiếu giá 10.000 đồng
+Nội dung: Tỷ lệ thực hiện quyền 2:1,7857, ngày đăng ký cuối cùng 31/12/2026.
+- HTC chốt tạm ứng cổ tức đợt 3 năm 2026 tỷ lệ 3% (GDKHQ 30/12); ACL trả cổ tức 5% (GDKHQ 11/01/2027).
+Mã: DSH, HTC, ACL
+---
+Ngày: 22/12/2026
+Tiêu đề: Quốc tế · Phố Wall tăng phiên thứ tư, lợi suất Mỹ 10 năm vượt 5%
+Nội dung: Phiên 21/12 S&P 500 tăng 0,66% lên 7.349,16 điểm, Dow Jones tăng 0,45%, Nasdaq tăng 0,52%. Lợi suất trái phiếu Mỹ 10 năm lên 5,02%.
+- Thị trường đặt cược 83,8% khả năng Fed tăng lãi suất 0,25 điểm % tại cuộc họp cuối tháng 1/2027; DXY quanh 106,3 điểm.
+Mã: Quốc tế
+---
+Ngày: 22/12/2026
+Tiêu đề: Hàng hóa · Brent lên 90,61 USD, vàng thế giới giảm gần 1%
+Nội dung: Phiên 21/12 Brent tăng 0,66% lên 90,61 USD/thùng, WTI lên 81,64 USD/thùng. Vàng thế giới khoảng 3.620 USD/ounce (−0,99%); SJC sáng 22/12 đứng ở 131,5–135,5 triệu đồng/lượng.
+Mã: BSR, PVS, PNJ
+---
+Ngày: 22/12/2026
+Tiêu đề: Tỷ giá · Tỷ giá trung tâm giảm 5 đồng về 25.720 đồng/USD
+Nội dung: Sáng 21/12 NHNN niêm yết tỷ giá trung tâm 25.720 đồng/USD; giá USD tại ngân hàng thương mại điều chỉnh 5–20 đồng.
+Mã: Ngân hàng
+---
 Ngày: 21/12/2026
 Tiêu đề: Thị trường · VN-Index giảm 5,30 điểm về 1.643,33, giảm 4 phiên liên tiếp
 Nội dung: Phiên 18/12 VIC, MCH, MBB, VHM lấy đi 3,11 điểm, BSR góp 1,18 điểm; giá trị giao dịch HOSE 13.511 tỷ đồng, tăng 6,4%, riêng khớp lệnh khoảng 9.412 tỷ đồng.
@@ -110,84 +202,4 @@ Ngày: 21/12/2026
 Tiêu đề: Cổ tức · 17 doanh nghiệp chốt quyền tuần 21–25/12, cao nhất hơn 241%
 Nội dung: Ngày giao dịch không hưởng quyền: TMB 22/12 (24.142 đồng/cp), DHG 24/12 (6.000 đồng/cp), DHC 24/12 (tiền mặt 10%, cổ phiếu thưởng 10%), VGT 25/12 (500 đồng/cp).
 Mã: TMB, DHG, DHC, VGT
----
-Ngày: 18/12/2026
-Tiêu đề: Thị trường · VN-Index giảm 8,97 điểm về 1.648,63, chỉ 2/19 ngành tăng
-Nội dung: Phiên 17/12 VHM, VPL, MCH, TCB lấy đi 5,55 điểm; giá trị khớp lệnh HOSE 7.269 tỷ đồng, giảm 10,2%, khối lượng bằng 84% trung bình 20 phiên.
-- HNX-Index ngược chiều tăng 2,41% lên 236,39 điểm, NVB +8,82%.
-Mã: VHM, VPL, MCH, TCB, NVB
----
-Ngày: 18/12/2026
-Tiêu đề: Khối ngoại · Bán ròng 746,7 tỷ đồng trên HOSE
-Nội dung: Bán ròng TCB 93,6 tỷ, VIC 79,2 tỷ, ACB 74,7 tỷ, VCB 69,1 tỷ, VHM 58,8 tỷ; mua ròng FPT 103,2 tỷ, GMD 24,2 tỷ.
-- 20 phiên gần nhất có 15 phiên bán ròng, tổng khoảng 14.693 tỷ đồng.
-Mã: TCB, VIC, ACB, VCB, VHM, FPT, GMD
----
-Ngày: 18/12/2026
-Tiêu đề: Quốc tế · Phố Wall bùng nổ, Nasdaq tăng 4,14%
-Nội dung: Phiên 17/12 S&P 500 tăng 3,19% lên 7.196,60 điểm, Nasdaq tăng 4,14%, Dow Jones tăng 2,21% (hơn 1.000 điểm); chỉ số bán dẫn Philadelphia tăng 8,65%.
-- ECB tăng lãi suất; BOE giữ nguyên nhưng để ngỏ khả năng tăng đầu 2027.
-Mã: Quốc tế, FPT
----
-Ngày: 18/12/2026
-Tiêu đề: Hàng hóa · Brent lên 87,51 USD, xăng dầu trong nước giảm
-Nội dung: Brent tăng 1,54% lên 87,51 USD/thùng, WTI tăng 2,94%; giá xăng dầu trong nước đồng loạt giảm, có loại giảm hơn 1.600 đồng/lít.
-- Vàng thế giới sáng 18/12 khoảng 3.690 USD/ounce; SJC đứng ở 131,5–135,5 triệu đồng/lượng.
-Mã: BSR, PLX, PNJ
----
-Ngày: 18/12/2026
-Tiêu đề: HDS · IPO gần 121,8 triệu cổ phiếu giá 38.900 đồng
-Nội dung: HDS hoàn tất IPO gần 121,8 triệu cổ phiếu giá 38.900 đồng/cp, thu ròng hơn 4.700 tỷ đồng, có 20.069 cổ đông.
-Mã: HDS
----
-Ngày: 18/12/2026
-Tiêu đề: FPT · 11 tháng đạt 94,4% kế hoạch lợi nhuận
-Nội dung: Sau 11 tháng, FPT hoàn thành 94,4% kế hoạch lợi nhuận năm; doanh thu dịch vụ AI tăng 61,7%. Khối ngoại mua ròng FPT 103,2 tỷ đồng phiên 17/12.
-Mã: FPT
----
-Ngày: 18/12/2026
-Tiêu đề: Tín dụng · Cho vay kinh doanh BĐS tăng 20,2%, cho vay nhà ở chỉ 1,5%
-Nội dung: Trong 9 tháng 2026, tín dụng kinh doanh bất động sản tăng 20,2% trong khi cho vay mua nhà ở chỉ tăng 1,5%; một hộ gia đình cần 32,7 năm thu nhập để mua căn hộ bình quân.
-Mã: BĐS, Ngân hàng
----
-Ngày: 18/12/2026
-Tiêu đề: NHNN · Đề xuất nâng trần cho vay tiêu dùng của công ty tài chính lên 400 triệu đồng
-Nội dung: Ngân hàng Nhà nước đề xuất nâng hạn mức cho vay tiêu dùng tại công ty tài chính lên 400 triệu đồng.
-Mã: Tài chính tiêu dùng
----
-Ngày: 18/12/2026
-Tiêu đề: Long Thành · Công bố quy hoạch khu đô thị gần 2.250 ha
-Nội dung: Quy hoạch khu đô thị hỗn hợp Long Thành rộng gần 2.250 ha, quy mô khoảng 280.000 dân, được công bố ngày 15/12.
-Mã: ACV, BĐS
----
-Ngày: 18/12/2026
-Tiêu đề: Nông nghiệp · Mục tiêu xuất khẩu 78–80 tỷ USD năm 2027
-Nội dung: Thủ tướng giao ngành nông nghiệp tăng trưởng từ 4% và xuất khẩu 78–80 tỷ USD trong năm 2027.
-Mã: Nông nghiệp
----
-Ngày: 18/12/2026
-Tiêu đề: VTZ · Bốn lãnh đạo nâng sở hữu lên gần 62%
-Nội dung: Bốn lãnh đạo VTZ hoàn tất mua cổ phiếu, nâng tổng tỷ lệ sở hữu lên gần 62%.
-Mã: VTZ
----
-Ngày: 18/12/2026
-Tiêu đề: Tự doanh · Mua ròng GEX hơn 305 tỷ đồng
-Nội dung: Phiên 17/12 tự doanh công ty chứng khoán mua ròng GEX hơn 305 tỷ đồng, trong khi bán mạnh MWG và FRT.
-Mã: GEX, MWG, FRT
----
-Ngày: 18/12/2026
-Tiêu đề: DMX · CDH Investments rót vốn vào EraBlue
-Nội dung: Quỹ CDH Investments đầu tư vào EraBlue, chuỗi bán lẻ điện máy của Điện Máy Xanh tại Indonesia.
-Mã: DMX, MWG
----
-Ngày: 18/12/2026
-Tiêu đề: Chứng khoán · 8 công ty đóng chi nhánh, phòng giao dịch trong quý IV
-Nội dung: Đến 16/12 có 8 công ty chứng khoán thông báo đóng chi nhánh hoặc phòng giao dịch trong quý IV/2026.
-Mã: Chứng khoán
----
-Ngày: 18/12/2026
-Tiêu đề: Cổ phiếu · HHS, CSV, BVB tăng trần; CMG giảm 5,91%
-Nội dung: HHS, CSV, BVB tăng trần và DGC tăng 4,75%; chiều giảm có CMG −5,91%, VPL −4,05%, MCH −3,33%.
-- 23/12 CMG giao dịch không hưởng quyền nhận cổ phiếu 10%.
-Mã: HHS, CSV, BVB, DGC, CMG
 ---
