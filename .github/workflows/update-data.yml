@@ -26,14 +26,17 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
+# Hai việc tách riêng để sửa web lên ngay, không phải chờ lượt lấy số liệu (15–45 phút):
+#   so-lieu  : lấy số liệu rồi cất vào bộ nhớ tạm (cache). Các lượt lấy số xếp hàng với nhau.
+#   dang-web : lấy bản web mới nhất + số liệu mới nhất trong cache rồi đăng (2–3 phút).
 jobs:
-  build:
+  so-lieu:
+    if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5'
     runs-on: ubuntu-24.04
     timeout-minutes: 330
+    concurrency:
+      group: so-lieu
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
         with:
@@ -68,10 +71,6 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts vnstock-js
           node scripts/khoi_ngoai_run.mjs
-      - name: Lay gia trong phien (DNSE)
-        continue-on-error: true
-        timeout-minutes: 8
-        run: node scripts/live_dnse.mjs
       - name: Luu so lieu cho lan sau
         if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5'
         uses: actions/cache/save@v4
@@ -98,6 +97,37 @@ jobs:
           console.log("nhanDinh",d.nhanDinh,d.nhanDinhErr||"",d.minutes,"phut");
           const ij=J("data/indices.json");console.log("indices dates:",ij?Object.keys(ij.hist||{}).length:null);
           '
+
+  dang-web:
+    needs: so-lieu
+    if: ${{ !cancelled() && needs.so-lieu.result != 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: dang-web
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      # luôn lấy bản web mới nhất trên main, không lấy bản lúc lượt này bắt đầu
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Khoi phuc so lieu lan truoc
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Lay gia trong phien (DNSE)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node scripts/live_dnse.mjs
       - name: Tao trang con tu index.html
         run: node scripts/pages/build_pages.mjs --toi-uu
       - name: Dong goi trang
@@ -108,13 +138,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
-    steps:
       - id: d
         uses: actions/deploy-pages@v4
