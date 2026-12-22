@@ -61,7 +61,7 @@ main{padding:14px 30px 14px;display:flex;flex-direction:column;gap:12px;height:1
 .ft b{color:var(--gold2);font-size:24px;font-weight:900}
 """
 L=d
-logo='<svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#06123A" stroke="#F5B82E" stroke-width="14"/><circle cx="256" cy="256" r="168" fill="#F5B82E"/><rect x="150" y="164" width="212" height="56" rx="14" fill="#06123A"/><rect x="228" y="164" width="56" height="196" rx="14" fill="#06123A"/></svg>'
+logo='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0A090B"/><circle cx="50" cy="50" r="40" fill="none" stroke="#D4AE5E" stroke-width="6"/><rect x="30" y="29" width="40" height="11" rx="2" fill="#F0D595"/><rect x="44.5" y="29" width="11" height="44" rx="2" fill="#F0D595"/></svg>'
 chart=''
 if L.get('chart'):
     pts=L['chart']['pts']; ref=L['chart']['ref']

@@ -1,9 +1,8 @@
-/* Giá trong phiên từ API DNSE, qua tệp data/live.json do GitHub Actions lấy về
-   (trình duyệt không gọi thẳng được API DNSE vì bị chặn CORS)
+/* Giá trong phiên: nền là data/live.json (GitHub Actions lấy từ DNSE), trong phiên ghép giá mới nhất từ bảng giá VPS (assets/vps.js)
    1) Dải "Thị trường trực tiếp": VN-Index, VN30, HNX-Index, UPCoM-Index, HĐTL VN30F1M
    2) Mục tra cứu mã: cập nhật nến phiên hôm nay, giá, % thay đổi, khối lượng
    3) Danh mục theo dõi (ngôi sao): giá + % trực tiếp
-   Trong giờ giao dịch trang đọc lại data/live.json mỗi 60 giây; máy chủ cập nhật tệp khoảng 15 phút/lần.
+   Trong giờ giao dịch trang tự lấy lại mỗi 60 giây.
    Nếu chưa có data/live.json, trang giữ nguyên số liệu cuối ngày như trước. */
 (function () {
   'use strict';
@@ -35,13 +34,14 @@
     liveAt = Date.now();
     liveP = fetch('/data/live.json?t=' + Math.floor(Date.now() / 30000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { return window.GIA_VPS ? window.GIA_VPS.chiSo(j) : j; })
       .then(function (j) { if (j && j.updated) LIVE = j; return LIVE; })
       .catch(function (e) { console.warn('[live] live.json', e && e.message); return LIVE; });
     return liveP;
   }
   /* nến ngày của một mã: [{d,o,h,l,c,v}] (giá đồng) */
   function daily(code) {
-    return loadLive().then(function (j) {
+    return loadLive().then(function (j) { return window.GIA_VPS ? window.GIA_VPS.ma(j, [code]) : j; }).then(function (j) {
       var a = j && j.st && j.st[code];
       return (a || []).map(function (b) { return { d: b[0], o: b[1], h: b[2], l: b[3], c: b[4], v: b[5] }; });
     });
@@ -180,7 +180,7 @@
     var els = [].slice.call(wl.querySelectorAll('em[id^="wl-"]'));
     if (!els.length) return Promise.resolve();
     wlBusy = true;
-    return Promise.all(els.map(function (el) {
+    return loadLive().then(function (j) { return window.GIA_VPS && window.GIA_VPS.ma(j, els.map(function (el) { return el.id.slice(3); })); }).then(function () { return Promise.all(els.map(function (el) {
       var c = el.id.slice(3);
       return daily(c).then(function (a) {
         if (a.length < 2) return;
@@ -189,7 +189,7 @@
         el.textContent = fmtP0(L.c) + ' ' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%';
         el.setAttribute('data-lv', '1');
       }).catch(function () {});
-    })).then(function () { wlBusy = false; }, function () { wlBusy = false; });
+    })); }).then(function () { wlBusy = false; }, function () { wlBusy = false; });
   }
   if (wl && window.MutationObserver) {
     new MutationObserver(function () { if (wl.querySelector('em[id^="wl-"]:not([data-lv])')) setTimeout(patchWatch, 400); })

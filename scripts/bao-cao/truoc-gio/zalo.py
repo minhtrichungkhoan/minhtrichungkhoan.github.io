@@ -139,7 +139,7 @@ main{padding:12px 22px 14px;gap:10px}
 .ev .h{padding:8px 14px 4px}.ev ul{padding:0 18px 10px}.ev li{font-size:15.5px;margin-bottom:2px}
 .ft{height:50px;font-size:15px}.ft b{font-size:20px}
 """
-logo = '<svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#06123A" stroke="#F5B82E" stroke-width="14"/><circle cx="256" cy="256" r="168" fill="#F5B82E"/><rect x="150" y="164" width="212" height="56" rx="14" fill="#06123A"/><rect x="228" y="164" width="56" height="196" rx="14" fill="#06123A"/></svg>'
+logo = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0A090B"/><circle cx="50" cy="50" r="40" fill="none" stroke="#D4AE5E" stroke-width="6"/><rect x="30" y="29" width="40" height="11" rx="2" fill="#F0D595"/><rect x="44.5" y="29" width="11" height="44" rx="2" fill="#F0D595"/></svg>'
 body = f'''<div class="hero">
 <div class="top"><div class="logo">{logo}<div class="lt"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div></div><div class="pill"><small>TRƯỚC GIỜ MỞ CỬA</small>{e(thu)}, {e(ngay)}</div></div>
 <div class="row"><div class="ttl"><span class="t1">NHỊP ĐẬP</span><span class="t2">THỊ TRƯỜNG</span><span class="t3">CHỨNG KHOÁN</span><span class="t4">Những điều cần biết trước phiên giao dịch</span></div>

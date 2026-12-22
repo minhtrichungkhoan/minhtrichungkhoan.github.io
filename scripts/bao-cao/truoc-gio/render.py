@@ -107,7 +107,7 @@ h1{{font-weight:900;font-size:62px;letter-spacing:-1px;line-height:1}}h1 em{{fon
 .ft .r{{font-weight:800;font-size:22px;text-align:right}}.ft .r span{{display:block;font-weight:600;font-size:16px;color:var(--mut);margin-top:4px}}
 .dis{{font-size:15px;color:var(--mut);margin-top:12px;text-align:center}}
 </style></head><body>
-<div class="hd"><div class="logo"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#18161A"/><circle cx="256" cy="256" r="168" fill="#D4AE5E"/><rect x="150" y="164" width="212" height="56" rx="14" fill="#18161A"/><rect x="228" y="164" width="56" height="196" rx="14" fill="#18161A"/></svg>
+<div class="hd"><div class="logo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0A090B"/><circle cx="50" cy="50" r="40" fill="none" stroke="#D4AE5E" stroke-width="6"/><rect x="30" y="29" width="40" height="11" rx="2" fill="#F0D595"/><rect x="44.5" y="29" width="11" height="44" rx="2" fill="#F0D595"/></svg>
 <div class="lt"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div></div>
 <div class="date">{thu}<b>{e(d["ngay_hien_thi"])}</b>Trước giờ mở cửa</div></div>
 <h1>NHỊP ĐẬP <em>THỊ TRƯỜNG</em></h1>

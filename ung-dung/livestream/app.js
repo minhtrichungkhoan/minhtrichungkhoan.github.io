@@ -343,7 +343,7 @@ const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>
 const loadRp=async()=>{RP=[];RPU='';const j=await getJ('bao-cao.json');if(!j)return;RPU=j.updated||'';
   RP=(j.items||[]).map(r=>Object.assign(r,{s:secOf(r.n)||r.n})).sort((a,b)=>(dk(b.d)||0)-(dk(a.d)||0))};const load=()=>Promise.all([
   fetch('/data/tin-7-ngay.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'').then(t=>t.trim()?t:fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')),
-  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json'),getJ('/data/sectors.json'),getJ('/data/khoi-ngoai.json'),getJ('xnk.json'),
+  getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json').then(j=>window.GIA_VPS?GIA_VPS.chiSo(j).then(k=>GIA_VPS.ma(k)).catch(()=>j):j),getJ('/data/sectors.json'),getJ('/data/khoi-ngoai.json'),getJ('xnk.json'),
   fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
   fetch('/nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),loadRp()
 ]).then(([t,sm,su,ta,ev,rk,lv,sx,kn,xn,bt,nd])=>{

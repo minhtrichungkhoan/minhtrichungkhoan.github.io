@@ -10,3 +10,4 @@ Bộ mẫu chuyển từ thư mục bao-cao cũ ngày 18/12/2026, dùng cho tác
 - `truoc-gio/`: mẫu ảnh Zalo trước giờ giao dịch; `phien-sang*.html`: mẫu phiên sáng.
 - `vi-du/`: JSON mẫu nến cho scripts/tiktok/mau-nen.py và bản .md cuối phiên 17/12.
 - HNX: cổ phiếu niêm yết chuyển sang HOSE (phiên cuối trên HNX 23/12/2026, phiên đầu trên HOSE 28/12/2026). Từ 24/12/2026 lay-so-lieu.mjs không bắt buộc có số HNX; thiếu thì ghi trong canh_bao và bỏ dòng HNX-Index khỏi ảnh, bản tin.
+- Ảnh TikTok (điểm tin, bộ 3 trang, mẫu nến): lưu vào thư mục làm việc rồi gửi người dùng và chèn nhật ký; KHÔNG `git add` ảnh vào repo (thư mục /tiktok/ đã bị .gitignore bỏ qua). Trong repo chỉ commit ban-tin/<ngày>.json, ban-tin/<ngày>.png, ban-tin/danh-sach.txt và scripts/tiktok/du-lieu/<ngày>.json.

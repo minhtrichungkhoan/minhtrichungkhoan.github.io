@@ -3,3 +3,6 @@
 /ban-tin/*/
 /data/tin-7-ngay.txt
 /data/theo-doi.json
+# ảnh TikTok gửi qua chat và nhật ký, không lưu trên web (từ 22/12/2026)
+/tiktok/
+__pycache__/

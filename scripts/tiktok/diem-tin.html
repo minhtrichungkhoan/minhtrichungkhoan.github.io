@@ -55,7 +55,7 @@ const D=window.DATA;
 const e=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 const hl=s=>e(s).replace(/\*\*(.+?)\*\*/g,'<em>$1</em>');
 const cls=s=>/^[-−]/.test(String(s).trim())?'dn':'up';
-let h=`<div class="top"><div class="lg">T</div><div class="br"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div><div class="day"><b>${e(D.thu)}</b>${e(D.ngay)}</div></div>
+let h=`<div class="top"><div class="lg" style="background:none;box-shadow:none;border:0;border-radius:0"><svg style="width:100%;height:100%;display:block" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0A090B"/><circle cx="50" cy="50" r="40" fill="none" stroke="#D4AE5E" stroke-width="6"/><rect x="30" y="29" width="40" height="11" rx="2" fill="#F0D595"/><rect x="44.5" y="29" width="11" height="44" rx="2" fill="#F0D595"/></svg></div><div class="br"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div><div class="day"><b>${e(D.thu)}</b>${e(D.ngay)}</div></div>
 <h1>ĐIỂM TIN<span>CHỨNG KHOÁN</span></h1><div class="dt">NGÀY ${e(D.ngay)}</div>`;
 if(D.vnindex)h+=`<div class="ix"><div><div class="n">VN-Index</div><div class="v">${e(D.vnindex.diem)}</div></div><div class="c ${cls(D.vnindex.thay_doi)}">${e(D.vnindex.thay_doi)}</div>${D.vnindex.ghi_chu?`<div class="note">${hl(D.vnindex.ghi_chu)}</div>`:''}</div>`;
 h+=`<div class="sec">TÂM ĐIỂM HÔM NAY</div><div class="td">${D.tam_diem.map((t,i)=>`<div><i>${i+1}</i><span>${hl(t)}</span></div>`).join('')}</div>`;

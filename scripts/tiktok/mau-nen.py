@@ -141,7 +141,7 @@ def page(m, k, n, fb):
     ft = ('<div class="ft"><span>Minh Trí Chứng Khoán · <b>0833 703 936</b></span><span>Tham khảo, không phải khuyến nghị đầu tư</span></div>' if fb
           else '<div class="ft"><span>Thông tin tham khảo, không phải khuyến nghị đầu tư.</span></div>')
     return f"""<!doctype html><html lang="vi" style="--h:{h};--pad:{pad}"><head><meta charset="utf-8"><link rel="stylesheet" href="{fonts.resolve().as_uri()}"><style>{CSS}</style></head><body class="{'fb' if fb else 'tt'}"><div class="pg" id="pg">
-<div class="top"><div class="lg">T</div><div class="br"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div><div class="pn">{k}/{n}</div></div>
+<div class="top"><div class="lg" style="background:none;box-shadow:none;border:0;border-radius:0"><svg style="width:100%;height:100%;display:block" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0A090B"/><circle cx="50" cy="50" r="40" fill="none" stroke="#D4AE5E" stroke-width="6"/><rect x="30" y="29" width="40" height="11" rx="2" fill="#F0D595"/><rect x="44.5" y="29" width="11" height="44" rx="2" fill="#F0D595"/></svg></div><div class="br"><b>MINH TRÍ</b><span>CHỨNG KHOÁN</span></div><div class="pn">{k}/{n}</div></div>
 <div class="kick"><b>MẪU NẾN ĐÁNG CHÚ Ý</b><span>{d["ngay"]}</span></div>
 <div class="hd"><b>{m["ma"]}</b><span class="p">{vn(last*1000,0)}đ</span><span class="c {cls}">{"+" if pct>=0 else ""}{vn(pct)}%</span></div>
 <div class="mau"><small>TÊN MẪU NẾN<i>Tín hiệu {m["huong"]}</i></small><div>{m["mau"]}</div></div>
