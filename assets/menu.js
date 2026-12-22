@@ -54,4 +54,20 @@
   b.addEventListener('click', function () { set(p.hidden); });
   D.addEventListener('click', function (e) { if (!p.hidden && (!e.target.closest('.mn-p,.mn-b') || e.target.closest('.mn-p a'))) set(false); });
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); } });
+  // Nút Zalo nổi ở góc phải dưới, có trên mọi trang dùng menu này.
+  // Bỏ qua trang bảng tin livestream (có dòng chữ chạy ở đáy, hay được quay lên video).
+  if (P !== '/ung-dung/livestream/') {
+    S.insertAdjacentHTML('beforebegin', '<style>' +
+      '.mn-z{position:fixed;right:20px;bottom:20px;z-index:39;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:999px;background:#0068FF;color:#fff!important;font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.24)}' +
+      '.mn-z:hover{background:#0054CC}.mn-z:focus-visible{outline:3px solid #22D3EE;outline-offset:3px}.mn-z svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}' +
+      // điện thoại: nút tròn; trang có nút gọi (.fab) thì nằm phía trên nút đó
+      '@media(max-width:760px){.mn-z{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;justify-content:center;font-size:14px}.mn-z svg,.mn-z i{display:none}.mn-z.mn-z2{bottom:84px}.mn-z.mn-z0{display:none}}' +
+      '@media print{.mn-z{display:none}}</style>' +
+      '<a class="mn-z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="zalo-nut-noi" aria-label="Nhắn Zalo tư vấn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><i style="font-style:normal">Nhắn </i>Zalo</span></a>');
+    D.addEventListener('DOMContentLoaded', function () {
+      var z = D.querySelector('.mn-z');
+      if (D.querySelector('.fab')) z.classList.add('mn-z2');
+      if (P === '/mo-tai-khoan/') z.classList.add('mn-z0'); // trang này đã có thanh nút ở đáy trên điện thoại
+    });
+  }
 })();
