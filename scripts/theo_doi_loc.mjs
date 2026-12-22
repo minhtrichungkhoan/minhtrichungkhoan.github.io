@@ -3,7 +3,7 @@
 export const CHUNG = { gtgd: 10, von: 3000 }; // GTGD TB20 (tỷ/phiên), vốn hoá (tỷ)
 export const NHOM = [
   { k: 'khoe', t: 'Tài chính khoẻ', tc: ['ROE 12 tháng từ 15%, năm gần nhất từ 12%', 'Dòng tiền kinh doanh 3 năm từ 80% lợi nhuận', 'Nợ vay không quá 1 lần vốn chủ', 'Lợi nhuận quý gần nhất không giảm so với cùng kỳ'], gc: 'Không xét ngân hàng, chứng khoán, bảo hiểm vì cấu trúc tài chính khác.' },
-  { k: 'cotuc', t: 'Cổ tức tiền mặt đều', tc: ['Có chi cổ tức tiền mặt cả 5 năm gần nhất, năm nào cũng có lãi', 'Cổ tức đã chi năm gần nhất từ 4% vốn hoá', 'Không chi quá lợi nhuận trong năm'], gc: 'Không xét ngân hàng, chứng khoán, bảo hiểm.' },
+  { k: 'cotuc', t: 'Cổ tức tiền mặt đều', tc: ['Có chi cổ tức tiền mặt cả 5 năm gần nhất, năm nào cũng có lãi', 'Cổ tức đã chi năm gần nhất từ 4% vốn hoá', 'Không chi quá lợi nhuận trong năm, quý gần nhất không lỗ'], gc: 'Không xét ngân hàng, chứng khoán, bảo hiểm.' },
   { k: 'tang', t: 'Tăng trưởng lợi nhuận', tc: ['Lợi nhuận quý gần nhất tăng từ 20% so với cùng kỳ', 'Doanh thu quý tăng từ 10%', 'Lợi nhuận năm tăng cả 2 năm gần nhất', 'ROE 12 tháng từ 15%'], gc: '' },
 ];
 const ok = (x) => typeof x === 'number' && isFinite(x);
@@ -29,7 +29,7 @@ export function xet(s, nganh, r, a, h, p) {
   const taiChinh = k !== 'dn' || /ngân hàng|bảo hiểm|dịch vụ tài chính/i.test(nganh), o = {};
   if (!taiChinh && roe >= 0.15 && ry >= 0.12 && tl >= 0.8 && de != null && de <= 1 && gq != null && gq >= 0) o.khoe = [['ROE 12 tháng', pc(roe, 1)], ['Dòng tiền / lợi nhuận 3 năm', pc(tl)], ['Nợ vay / vốn chủ', nf(de, 2) + ' lần'], ['Lợi nhuận ' + q, sg(gq)]];
   if (!taiChinh && dv) { const d5 = dv.slice(-5), y5 = me.slice(-5), dl = Math.abs(dv[L] || 0);
-    if (d5.length === 5 && d5.every((x) => ok(x) && x < 0) && y5.every((x) => x > 0) && dl / cap >= 0.04 && dl <= ln[L]) o.cotuc = [['Đã chi năm ' + Y[L], nf(dl) + ' tỷ'], ['So với vốn hoá', pc(dl / cap, 1)], ['So với lợi nhuận', pc(dl / ln[L])], ['Số năm chi liên tục', '5 năm']]; }
+    if (d5.length === 5 && d5.every((x) => ok(x) && x < 0) && y5.every((x) => x > 0) && dl / cap >= 0.04 && dl <= ln[L] && F.np[m] > 0) o.cotuc = [['Đã chi năm ' + Y[L], nf(dl) + ' tỷ'], ['So với vốn hoá', pc(dl / cap, 1)], ['So với lợi nhuận', pc(dl / ln[L])], ['Số năm chi liên tục', '5 năm']]; }
   if (gq >= 0.2 && gd >= 0.1 && g1 > 0 && g2 > 0 && roe >= 0.15) o.tang = [['Lợi nhuận ' + q, sg(gq)], ['Doanh thu ' + q, sg(gd)], ['Lợi nhuận năm ' + Y[L], sg(g1)], ['ROE 12 tháng', pc(roe, 1)]];
   if (!Object.keys(o).length) return null;
   // điểm cần kiểm tra: luôn nêu mặt trái, không chỉ nêu điểm đạt
@@ -45,5 +45,15 @@ export function xet(s, nganh, r, a, h, p) {
   if (a[10] >= 30) c.push(`Giá đã tăng ${pc(a[10] / 100)} trong 20 phiên`);
   if (pe > 25) c.push(`P/E cao: ${nf(pe, 1)} lần`);
   if (k === 'nh') c.push('Xem thêm nợ xấu ở trang Dữ liệu ngành Ngân hàng');
-  return { s, n: nganh, o, c: c.slice(0, 3) };
+  return { s, n: nganh, g: a[0], o, c: c.slice(0, 3) };
+}
+
+/** Ghép toàn bộ: doc(duong_dan) trả JSON hoặc null (đọc tệp trên máy chủ, fetch khi chạy thử) */
+export async function lap(doc) {
+  const rk = await doc('rank.json'), ta = await doc('ta.json'); if (!rk?.groups || !ta?.rows) throw new Error('thiếu rank.json hoặc ta.json');
+  const D = Object.values(ta.rows).map((r) => r[12]).filter(Boolean).sort().at(-1), S = new Map();
+  for (const [g, rows] of Object.entries(rk.groups)) for (const x of rows) if (!S.has(x[0])) S.set(x[0], [g, x]);
+  const U = [...S].filter(([s, [, x]]) => { const a = ta.rows[s]; return a && a[12] === D && a[11] >= CHUNG.gtgd && x[5] >= CHUNG.von; }), ma = [], thieu = [];
+  for (let i = 0; i < U.length; i += 10) await Promise.all(U.slice(i, i + 10).map(async ([s, [g, x]]) => { const [h, p] = await Promise.all([doc(`hs/${s}.json`), doc(`px/${s}.json`)]); if (!h?.y?.is || !p?.fin) { thieu.push(s); return; } const z = xet(s, g, x, ta.rows[s], h, p); if (z) ma.push(z); }));
+  return { phien: D, luc: ta.updated || '', xet: U.length - thieu.length, thieu: thieu.sort(), chung: CHUNG, nhom: NHOM, ma: ma.sort((a, b) => (a.s < b.s ? -1 : 1)) };
 }

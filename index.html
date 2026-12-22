@@ -852,7 +852,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 @media(max-width:560px){.nav-gn{padding:6px 11px!important;font-size:13.5px}}
 /* watermark Minh Trí trên các khối tra cứu */
 .chartbox,#ratios,#qp,#rank,#screener,#qinfo,#ctck,.pt-c,.hs-c{position:relative}
-.chartbox::after,#ratios::after,#qp::after,#rank::after,#screener::after,#ctck::after,.pt-c::after,.hs-c::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20560%20120%22%3E%3Cg%20transform%3D%22translate%288%2C12%29%20scale%28.1875%29%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22236%22%20fill%3D%22%23D4AE5E%22/%3E%3Crect%20x%3D%22138%22%20y%3D%22150%22%20width%3D%22236%22%20height%3D%2262%22%20rx%3D%2216%22%20fill%3D%22%230A090B%22/%3E%3Crect%20x%3D%22225%22%20y%3D%22150%22%20width%3D%2262%22%20height%3D%22220%22%20rx%3D%2216%22%20fill%3D%22%230A090B%22/%3E%3C/g%3E%3Ctext%20x%3D%22122%22%20y%3D%2264%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%23D4AE5E%22%20letter-spacing%3D%221%22%3EMINH%20TR%C3%8D%3C/text%3E%3Ctext%20x%3D%22124%22%20y%3D%22100%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%23D4AE5E%22%20letter-spacing%3D%226%22%3ECH%E1%BB%A8NG%20KHO%C3%81N%3C/text%3E%3C/svg%3E") center/min(62%,320px) no-repeat;opacity:.1}
+.chartbox::after,#ratios::after,#qp::after,#rank::after,#screener::after,#ctck::after,.pt-c::after,.hs-c::after,#theoDoi::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20560%20120%22%3E%3Cg%20transform%3D%22translate%288%2C12%29%20scale%28.1875%29%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22236%22%20fill%3D%22%23D4AE5E%22/%3E%3Crect%20x%3D%22138%22%20y%3D%22150%22%20width%3D%22236%22%20height%3D%2262%22%20rx%3D%2216%22%20fill%3D%22%230A090B%22/%3E%3Crect%20x%3D%22225%22%20y%3D%22150%22%20width%3D%2262%22%20height%3D%22220%22%20rx%3D%2216%22%20fill%3D%22%230A090B%22/%3E%3C/g%3E%3Ctext%20x%3D%22122%22%20y%3D%2264%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%23D4AE5E%22%20letter-spacing%3D%221%22%3EMINH%20TR%C3%8D%3C/text%3E%3Ctext%20x%3D%22124%22%20y%3D%22100%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%23D4AE5E%22%20letter-spacing%3D%226%22%3ECH%E1%BB%A8NG%20KHO%C3%81N%3C/text%3E%3C/svg%3E") center/min(62%,320px) no-repeat;opacity:.1}
 .chartbox::after{background-size:min(46%,380px);opacity:.12}
 #screener::after{background-position:center 70%}
 
@@ -1194,6 +1194,7 @@ html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{padding:
       <p class="sig-n">Tín hiệu kỹ thuật được tính tự động từ giá đóng cửa, chỉ để tham khảo, không phải khuyến nghị mua/bán. Bấm vào mã để xem đồ thị.</p>
       <div class="cta-z"><p>Tín hiệu kỹ thuật chỉ là một phần. Cần đánh giá thêm cơ bản và vùng giá trước khi quyết định?</p><a data-goatcounter-click="zalo-tin-hieu" href="https://zalo.me/0833703936" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span>Hỏi anh Trí về mã có tín hiệu</span></a></div>
     </div>
+    <div class="card" id="theoDoi"></div>
     <div class="sc card" id="screener">
       <div class="sc-h"><div><h3>Bộ lọc cổ phiếu</h3><p>Lọc toàn thị trường theo chỉ số tài chính quý gần nhất và tín hiệu phân tích kỹ thuật</p></div>
         <div class="sc-pre" id="scPre"><button type="button" data-p="val">Giá trị: P/E &lt; 10, ROE &gt; 15%</button><button type="button" data-p="bank">Ngân hàng ROE cao</button><button type="button" data-p="big">Vốn hoá lớn, P/B thấp</button><button type="button" data-p="nm">Biên lợi nhuận cao</button><button type="button" data-p="up" class="t">Xu hướng tăng</button><button type="button" data-p="bo" class="t">Bứt phá khối lượng</button><button type="button" data-p="macd" class="t">MACD cắt lên</button><button type="button" data-p="os" class="t">RSI quá bán</button></div></div>
@@ -1830,7 +1831,7 @@ fetch('ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then
 
 /* ===== tab con: gom các khối trong mục Dòng tiền và Thị trường (mục Giới thiệu hiện liền một trang, không tách tab) ===== */
 {const TABS={'dong-tien':[['ban-do','Bản đồ ngành','#smap'],['dong-tien-nganh','Dòng tiền ngành',null],['khoi-ngoai','Khối ngoại','#knBox']],
-  'thi-truong':[['tra-cuu','Tra cứu mã',null],['bo-loc','Bộ lọc cổ phiếu','#screener'],['tin-hieu','Tín hiệu cuối phiên','#sig']]};
+  'thi-truong':[['tra-cuu','Tra cứu mã',null],['bo-loc','Bộ lọc cổ phiếu','#screener'],['tin-hieu','Tín hiệu cuối phiên','#sig'],['theo-doi','Danh mục theo dõi','#theoDoi']]};
  const KEEP=el=>el.classList.contains('label')||el.classList.contains('sec-h')||el.classList.contains('sec-p')||el.classList.contains('disc-b')||el.classList.contains('dt-q')||el.id==='dtRes'||el.id==='dtLive';
  const save=(k,v)=>{try{localStorage.setItem('tab-'+k,v)}catch(e){}},load=k=>{try{return localStorage.getItem('tab-'+k)}catch(e){return null}};
  for(const [sid,defs] of Object.entries(TABS)){const sec=document.getElementById(sid);if(!sec)continue;const wrap=sec.querySelector('.wrap');if(!wrap)continue;
@@ -2002,6 +2003,7 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 <script>/* trang con: luôn mở các mục của trang (không thu gọn) */
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
 <script src="/khoa.js?v=1" defer></script>
+<script src="/theo-doi.js?v=1" defer></script>
 <script src="/pttc.js?v=2" defer></script>
 <script src="/hs.js?v=4" defer></script>
 <script src="/ctck.js?v=3" defer></script>

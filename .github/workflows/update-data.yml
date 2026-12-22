@@ -130,6 +130,9 @@ jobs:
         run: node scripts/live_dnse.mjs
       - name: Tao trang con tu index.html
         run: node scripts/pages/build_pages.mjs --toi-uu
+      - name: Lap danh muc theo doi
+        continue-on-error: true
+        run: node scripts/theo_doi.mjs
       # tin 7 ngày cho trang Bản tin thị trường: đọc lại từ lịch sử tin-noi-bat.txt (lỗi thì trang tự dùng tin hiện có)
       - name: Gom tin 7 ngay
         continue-on-error: true
