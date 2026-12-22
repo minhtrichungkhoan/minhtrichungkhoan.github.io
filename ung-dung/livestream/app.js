@@ -358,7 +358,7 @@ const loadRp=async()=>{RP=[];RPU='';const j=await getJ('bao-cao.json');if(!j)ret
   ORDER=[MAC,EVT,SIG,XNK,...has];if(NEWS.some(x=>x.s===OTH))ORDER.push(OTH);ORDER.push(...names.filter(n=>!cnt(n)));
   const LB={VNINDEX:'VN-Index',VN30:'VN30',HNXINDEX:'HNX-Index',HNX:'HNX-Index',HNXIndex:'HNX-Index',UPCOM:'UPCoM',VN30F1M:'VN30F1M'};
   let note='';
-  if(lv&&lv.idx&&Object.keys(lv.idx).length){IXR=Object.entries(lv.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,{c:x.c,chp:x.p?(x.c/x.p-1)*100:null,t:x.d}]);
+  if(lv&&lv.idx&&Object.keys(lv.idx).length){IXR=Object.entries(lv.idx).filter(([k,x])=>x&&x.c&&!(lv.idx.VNINDEX&&x.d<lv.idx.VNINDEX.d)).map(([k,x])=>[LB[k]||k,{c:x.c,chp:x.p?(x.c/x.p-1)*100:null,t:x.d}]);
     const t=new Date((lv.updated+7*3600)*1000);note=`Cập nhật ${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')} ${dmy(IXR[0][1].t)}`}
   else{IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];const dd=IXR.length&&IXR[0][1].t;note=dd?`Đóng cửa ${dmy(dd)}`:''}
   $('ix').innerHTML=IXR.map(([k,x])=>`<div><small>${k}</small><b>${vn(x.c)}</b><span class="${cl(x.chp)}">${sg(x.chp)}</span></div>`).join('')+(note?`<div class="nt">${note}</div>`:'');

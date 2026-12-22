@@ -1,5 +1,5 @@
 """Tạo dữ liệu mục "Khuyến nghị CTCK" (trang Tra cứu) từ các gói dữ liệu của trang
-"Bàn làm việc đầu tư" (từ 18/12/2026 thay cho nhap_ctck.py đọc Excel trực tiếp).
+"Bàn làm việc đầu tư" (cách duy nhất từ 18/12/2026).
 
 Chạy:  python3 scripts/ctck/tu_ban_lam_viec.py
 - Đọc mọi file ctck/goi/data*.json (cùng định dạng gói của Bàn làm việc đầu tư:

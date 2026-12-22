@@ -23,6 +23,9 @@ async function j(u) {
 }
 const r2 = (x, n = 2) => +(+x).toFixed(n), ty = x => r2(x / 1e9, 1), sum = a => a.reduce((s, x) => s + x, 0);
 const canhBao = [], chuaChot = [];
+// Cổ phiếu niêm yết HNX: phiên cuối 23/12/2026, nghỉ 24–25/12, từ 28/12/2026 giao dịch trên HOSE → từ 24/12 không bắt buộc có số HNX.
+const HNX_TUY_CHON = D >= '2026-12-24';
+if (D >= '2026-12-28' && D <= '2027-01-26') canhBao.push('Từ 28/12/2026 HOSE gồm cả các mã chuyển từ HNX: thanh khoản, độ rộng HOSE và mức so với TB20 chưa cùng phạm vi với các phiên trước, khi so sánh phải nói rõ');
 
 // 1. Chỉ số, thanh khoản 5 phút, khối ngoại theo sàn, P/E (giống vnd-fetch.js)
 const prev = (await j(`trading_calendars?q=holiday:false~date:lt:${D}&sort=date:desc&size=1&fields=date`))[0].date;
@@ -30,14 +33,16 @@ const idx = {};
 for (const c of ['VNINDEX', 'HNX', 'UPCOM']) {
   const x = (await j(`index_intraday_histories?sort=time:desc&q=code:${c}~tradingDate:${D}&size=1`))[0]
     || (await j(`index_intraday_latest?sort=time:desc&q=code:${c}~tradingDate:${D}&size=1`))[0];
+  if (c === 'HNX' && HNX_TUY_CHON && !(x?.accumulatedVal > 0)) { canhBao.push('Không có giao dịch cổ phiếu trên HNX: bỏ dòng HNX-Index và độ rộng HNX khỏi ảnh, bản tin; không dùng lại số cũ'); continue; }
   if (!x) { console.error(`DUNG: chưa có số liệu ${c} ngày ${D} (ngày nghỉ hoặc nguồn chưa cập nhật)`); process.exit(3); }
   const p = (await j(`vnmarket_prices?q=code:${c}~date:lt:${D}&sort=date:desc&size=1&fields=close,date`))[0];
   idx[c] = { last: x.last, prevClose: p?.close, chg: r2(x.last - p.close), pct: r2((x.last / p.close - 1) * 100), high: x.high, low: x.low, up: x.advance, ref: x.noChange, dn: x.decline, vol: x.accumulatedVol, val: r2(x.accumulatedVal), ptVal: r2(x.accumulatedPtVal), time: x.time };
-  if (x.time < '14:45') chuaChot.push(`${c} mới có số tới ${x.time}`);
+  const batBuoc = !(c === 'HNX' && HNX_TUY_CHON);
+  if (batBuoc && x.time < '14:45') chuaChot.push(`${c} mới có số tới ${x.time}`);
   // Điểm chốt chính thức (UPCoM tính lại sau 15:00 nên khác số trong phiên)
   const q = (await j(`vnmarket_prices?q=code:${c}~date:${D}&size=1`))[0];
   if (q?.close && q.time >= '15:00') Object.assign(idx[c], { last: q.close, chg: r2(q.close - p.close), pct: r2((q.close / p.close - 1) * 100) });
-  else chuaChot.push(`${c} chưa có điểm chốt chính thức`);
+  else if (batBuoc) chuaChot.push(`${c} chưa có điểm chốt chính thức`);
 }
 const chuoi = async d => {
   const s = await j(`index_intraday_histories?sort=time:asc&q=code:VNINDEX~tradingDate:${d}&fields=tradingDate_Time,accumulatedVal,last&size=100000`), kl = {}, diem = {};
@@ -62,7 +67,7 @@ for (const f of ['HOSE', 'HNX', 'UPCOM']) {
   const g = (await j(`stock_prices?q=floor:${f}~date:${D}&size=2000`)).filter(x => x.type === 'STOCK' || x.type === 'IFC' || x.type === 'ETF');
   for (const x of g) gia[x.code] = x;
   { const k = g.filter(x => x.type === 'STOCK' && x.nmVolume > 0), c = { HOSE: 'VNINDEX', HNX: 'HNX', UPCOM: 'UPCOM' }[f];  // gồm cả mã trần/sàn
-    Object.assign(idx[c], { up: k.filter(x => x.change > 0).length, ref: k.filter(x => x.change === 0).length, dn: k.filter(x => x.change < 0).length }); }
+    if (idx[c]) Object.assign(idx[c], { up: k.filter(x => x.change > 0).length, ref: k.filter(x => x.change === 0).length, dn: k.filter(x => x.change < 0).length }); }
   if (f === 'HOSE') doRong.san = g.filter(x => x.type === 'STOCK' && x.nmVolume > 0 && x.close === x.floorPrice).map(x => x.code), doRong.tran = g.filter(x => x.type === 'STOCK' && x.nmVolume > 0 && x.close === x.ceilingPrice).map(x => x.code);
   if (f === 'HOSE') for (const x of await j(`foreigns?q=floor:HOSE~tradingDate:${D}&size=2000`)) if (/^[A-Z0-9]{3}$/.test(x.code)) ngoai[x.code] = x;
 }

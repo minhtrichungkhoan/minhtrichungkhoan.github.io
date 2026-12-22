@@ -9,3 +9,4 @@ Bộ mẫu chuyển từ thư mục bao-cao cũ ngày 18/12/2026, dùng cho tác
 - `zalo.py du-lieu.json out.png`: ảnh Zalo 1 trang; ví dụ JSON ở `vi-du/zalo-cuoi-phien-2026-12-17.json`.
 - `truoc-gio/`: mẫu ảnh Zalo trước giờ giao dịch; `phien-sang*.html`: mẫu phiên sáng.
 - `vi-du/`: JSON mẫu nến cho scripts/tiktok/mau-nen.py và bản .md cuối phiên 17/12.
+- HNX: cổ phiếu niêm yết chuyển sang HOSE (phiên cuối trên HNX 23/12/2026, phiên đầu trên HOSE 28/12/2026). Từ 24/12/2026 lay-so-lieu.mjs không bắt buộc có số HNX; thiếu thì ghi trong canh_bao và bỏ dòng HNX-Index khỏi ảnh, bản tin.

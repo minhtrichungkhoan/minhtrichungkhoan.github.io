@@ -106,7 +106,8 @@
   function renderIndices(j) {
     var any = false;
     IDX.forEach(function (x) {
-      var o = j && j.idx && j.idx[x[0]], el = D.getElementById('lv-' + x[0]);
+      var o = j && j.idx && j.idx[x[0]], el = D.getElementById('lv-' + x[0]), vni = j && j.idx && j.idx.VNINDEX;
+      if (o && vni && o.d < vni.d) o = null; // chỉ số không còn số mới (ngày cũ hơn VN-Index) thì ẩn
       if (!o || !el) { if (el) el.hidden = true; return; }
       var ch = o.p != null ? o.c - o.p : null, chp = o.p ? ch / o.p * 100 : null;
       el.querySelector('small').textContent = x[1] + ' · ' + dmy(o.d);
