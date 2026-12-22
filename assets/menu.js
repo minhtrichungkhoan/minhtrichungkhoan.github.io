@@ -32,7 +32,7 @@
     g[1].forEach(function (x) { if (x[4]) bar += a(x); });
     panel += '<div class="mn-g' + (g[1].every(function (x) { return x[4]; }) ? ' mn-m' : '') + '"><p>' + g[0] + '</p><div>' + g[1].map(function (x) { return a(x, 1).replace('<a ', '<a ' + (x[4] ? 'class="mn-m" ' : '')); }).join('') + '</div></div>';
   });
-  var css = '.mn{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid #DCE3EE;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}' +
+  var css = '.mn{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #DCE3EE;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}' +
     '.mn *{box-sizing:border-box}.mn a{text-decoration:none;color:#334155}' +
     '.mn-w{max-width:1180px;margin:auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:20px;position:relative}' +
     '.mn .mn-br{font-size:18px;font-weight:800;color:#0F172A;white-space:nowrap;margin-right:auto}.mn-br b{color:#0E7490}' +
