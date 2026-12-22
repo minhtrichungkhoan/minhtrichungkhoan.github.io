@@ -32,7 +32,7 @@
   }
   function baseNote() {
     var d = (BASE.sf && BASE.sf.date) || (BASE.sm && BASE.sm.days && BASE.sm.days.at(-1));
-    setNote(false, 'Trong phiên (9h00–15h00, thứ 2–6) tự cập nhật mỗi 1 phút; ngoài giờ hiện số liệu cuối phiên, máy chủ cập nhật lúc 15h33' + (d ? ' · đang hiện số liệu phiên <b>' + dmy(d) + '</b>' : ''));
+    setNote(false, 'Trong phiên (9h00–15h00, thứ 2–6) tự cập nhật mỗi 1 phút; ngoài giờ hiện số liệu cuối phiên, máy chủ cập nhật lúc 15h05' + (d ? ' · đang hiện số liệu phiên <b>' + dmy(d) + '</b>' : ''));
   }
 
   function loadBase() {
@@ -180,7 +180,7 @@
       var kn = BASE.kn && need(BASE.kn, BASE.kn.date) ? liveKN(L, d) : null;
       if (kn && window.knApi && window.knApi.set) window.knApi.set(kn);
       var at = vnNow().toISOString().slice(11, 16);
-      setNote(inSession(), (inSession() ? 'Đang trong phiên: tự cập nhật mỗi 1 phút' : 'Phiên đã đóng: đang hiện số liệu cuối phiên từ bảng giá, máy chủ chốt số chính thức lúc 15h33')
+      setNote(inSession(), (inSession() ? 'Đang trong phiên: tự cập nhật mỗi 1 phút' : 'Phiên đã đóng: đang hiện số liệu cuối phiên từ bảng giá, máy chủ chốt số chính thức lúc 15h05')
         + ' · số liệu lúc <b>' + at + ' ' + dmy(d) + '</b>' + (t ? ' (chỉ số HOSE lúc ' + t.slice(0, 5) + ')' : ''));
     }).catch(function () { baseNote(); }).then(function () { busy = false; });
   }

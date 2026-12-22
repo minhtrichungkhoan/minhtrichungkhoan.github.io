@@ -2,15 +2,15 @@ name: Cap nhat so lieu tai chinh
 
 on:
   schedule:
-    # lượt lấy số liệu chính: 15h33 giờ VN thứ 2–6 (đặt lệch phút tròn để GitHub ít chạy trễ)
-    - cron: "33 8 * * 1-5"
+    # lượt lấy số liệu chính sau phiên: 15h05 giờ VN thứ 2–6.
+    # GitHub hay chạy lịch trễ nhiều giờ, nên cuoi-phien.yml còn gọi lượt này ngay khi Bản tin cuối phiên được đăng.
+    - cron: "5 8 * * 1-5"
     # cuối tuần: lấy hồ sơ doanh nghiệp xoay vòng (11h07 giờ VN)
     - cron: "7 4 * * 0,6"
     - cron: "30 1 * * 2-6"
     - cron: "20 13 * * 1-5"
-    # giá trong phiên từ DNSE: 9h00–14h45 giờ VN mỗi 15 phút, và 15h05 chốt phiên
+    # giá trong phiên từ DNSE: 9h00–14h45 giờ VN mỗi 15 phút (lượt 15h05 ở trên chốt phiên)
     - cron: "*/15 2-7 * * 1-5"
-    - cron: "5 8 * * 1-5"
   push:
     branches: [main]
   workflow_dispatch:
@@ -48,11 +48,11 @@ jobs:
         with:
           node-version: "22"
       - name: Cai thu vien
-        if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5' && github.event.schedule != '5 8 * * 1-5'
+        if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5'
         run: npm install --no-save --ignore-scripts vnstock-js
       - name: Lay so lieu
-        if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5' && github.event.schedule != '5 8 * * 1-5' && inputs.mode != 'hs'
-        run: node scripts/update_data.mjs --mode=${{ inputs.mode || ((github.event.schedule == '30 1 * * 2-6' || github.event.schedule == '*/15 2-7 * * 1-5' || github.event.schedule == '5 8 * * 1-5') && 'none') || 'daily' }}
+        if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5' && inputs.mode != 'hs'
+        run: node scripts/update_data.mjs --mode=${{ inputs.mode || ((github.event.schedule == '30 1 * * 2-6' || github.event.schedule == '*/15 2-7 * * 1-5') && 'none') || 'daily' }}
       - name: Lay ho so doanh nghiep
         if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'hs') || github.event.schedule == '20 13 * * 1-5' || github.event.schedule == '7 4 * * 0,6'
         continue-on-error: true
@@ -62,7 +62,7 @@ jobs:
           HS_MIN: ${{ inputs.mode == 'hs' && '240' || '20' }}
         run: node scripts/hs_data.mjs ${{ inputs.mode == 'hs' && '--all' || '' }}
       - name: Lay khoi ngoai cuoi phien
-        if: github.event.schedule == '5 8 * * 1-5' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'none')
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'none')
         continue-on-error: true
         timeout-minutes: 8
         run: |

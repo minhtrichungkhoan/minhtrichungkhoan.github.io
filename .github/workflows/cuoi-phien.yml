@@ -1,0 +1,28 @@
+name: Chot so lieu cuoi phien
+
+# Khi Bản tin cuối phiên của hôm nay được đăng (khoảng 15h05–15h45), gọi ngay lượt lấy số liệu chính,
+# không phải chờ lịch hẹn giờ của GitHub (thường trễ nhiều giờ).
+on:
+  push:
+    branches: [main]
+    paths: ["ban-tin/*.json"]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  goi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          D=$(TZ=Asia/Ho_Chi_Minh date +%F); H=$(TZ=Asia/Ho_Chi_Minh date +%-H)
+          if [ "$H" -lt 15 ]; then echo "Chưa hết phiên, bỏ qua"; exit 0; fi
+          if ! gh api "repos/$REPO/contents/ban-tin/$D.json" --silent; then echo "Chưa có bản tin $D, bỏ qua"; exit 0; fi
+          gh workflow run update-data.yml -R "$REPO" --ref main -f mode=daily
+          echo "Đã gọi lượt chốt số liệu phiên $D"
