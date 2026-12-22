@@ -917,6 +917,10 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 .portrait img{-webkit-mask-image:none;mask-image:none;height:auto;width:min(100%,430px);aspect-ratio:4/5;object-fit:cover;object-position:50% 14%;border-radius:32px;border:6px solid #fff;box-shadow:0 30px 60px -24px rgba(15,23,42,.38)}
 .portrait::before{width:92%;top:4%;left:4%;background:radial-gradient(circle,rgba(34,195,224,.28),rgba(167,139,250,.16) 45%,transparent 70%)}
 .hub-c,.card,.step,.fact,.tn{box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -14px rgba(15,23,42,.18)}
+/* dải Mở tài khoản trên trang chủ */
+.mtk{display:flex;align-items:center;gap:16px;margin-top:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(100deg,#0E7490,#0B5A78);color:#fff;text-decoration:none;transition:filter .2s}.mtk:hover{filter:brightness(1.08)}
+.mtk-i{flex:none;width:46px;height:46px;border-radius:13px;background:#FBBF24;color:#0F172A;display:grid;place-items:center}.mtk-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtk-t{flex:1;min-width:0}.mtk-t b{display:block;font-size:18px}.mtk-t small{color:#D5EEF5;font-size:14px}.mtk-g{flex:none;padding:9px 16px;border-radius:999px;background:#fff;color:#0B5A78;font-weight:700;font-size:14px}@media(max-width:620px){.mtk{flex-wrap:wrap}.mtk-t{flex:1 1 60%}.mtk-g{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -949,6 +953,8 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
           <div class="dd-h">Công cụ</div>
           <a role="menuitem" href="/cam-nang-nen-nhat/" data-goatcounter-click="menu-cam-nang-nen"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M4 8h6v8H4zM14 6h6v6h-6z"/></svg></span><span><b>Cẩm nang nến Nhật</b><small>51 mẫu nến</small></span></a>
           <a role="menuitem" href="/ung-dung/" data-goatcounter-click="menu-ung-dung"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span><b>Ứng dụng hỗ trợ</b><small>Bản tin, máy tính đầu tư, máy quay</small></span></a>
+          <div class="dd-h">Tài khoản FPTS</div>
+          <a role="menuitem" href="/mo-tai-khoan/" data-goatcounter-click="menu-mo-tai-khoan"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.8 1.8-2.5 3-2.5s2.4.7 3 2.5M15 10h3M15 14h3"/></svg></span><span><b>Mở tài khoản</b><small>Hướng dẫn 8 bước, phí từ 0,03%</small></span></a>
           <div class="dd-h">Về tôi</div>
           <a role="menuitem" href="/gioi-thieu/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>Giới thiệu</b><small>Lê Minh Trí, hoạt động</small></span></a>
           <a role="menuitem" class="dd-all" href="#lien-he"><span>Liên hệ tư vấn</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -967,6 +973,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
   <a href="/ngan-hang/"><b>Dữ liệu ngành</b><small>Ngân hàng, chứng khoán Q3/2026</small></a>
   <a href="/cam-nang-nen-nhat/"><b>Cẩm nang nến Nhật</b><small>51 mẫu nến</small></a>
   <a href="/ung-dung/"><b>Ứng dụng hỗ trợ</b><small>Bản tin, máy tính đầu tư, máy quay</small></a>
+  <a href="/mo-tai-khoan/"><b>Mở tài khoản FPTS</b><small>Hướng dẫn 8 bước có hình, phí từ 0,03%</small></a>
   <a href="/gioi-thieu/"><b>Giới thiệu</b><small>Lê Minh Trí, hoạt động</small></a>
   <a href="#lien-he"><b>Liên hệ</b><small>Gọi hoặc nhắn Zalo</small></a>
 </div>
@@ -1044,6 +1051,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
       <a class="hub-c c5" href="/cam-nang-nen-nhat/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="5" width="5" height="7" rx="1"/></svg></span><b>Cẩm nang nến Nhật</b><small>51 mẫu nến, kiểm chứng trên sàn Việt Nam</small></a>
       <a class="hub-c c7" href="/ung-dung/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><b>Ứng dụng hỗ trợ</b><small>Máy tính lãi lỗ, giá vốn, ký quỹ; máy quay nhắc chữ cho TikTok, YouTube</small></a>
     </div>
+    <a class="mtk" href="/mo-tai-khoan/" data-goatcounter-click="home-mo-tai-khoan"><span class="mtk-i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.8 1.8-2.5 3-2.5s2.4.7 3 2.5M15 10h3M15 14h3"/></svg></span><span class="mtk-t"><b>Mở tài khoản FPTS online</b><small>Hướng dẫn 8 bước có hình minh hoạ, phí giao dịch từ 0,03%</small></span><span class="mtk-g">Xem hướng dẫn →</span></a>
   </div>
 </section>
 <section class="band" id="goc-nhin" data-pg="gioi-thieu" data-n="01">
@@ -1277,7 +1285,7 @@ var path=location.pathname;[].forEach.call(p.querySelectorAll('a[href^="/"]'),fu
     <div class="rv steps ct-steps">
       <div class="step"><b>01</b><h3>Bản tin cuối phiên</h3><p>Nhận bản tin tổng hợp thị trường mỗi ngày giao dịch qua Zalo.</p></div>
       <div class="step"><b>02</b><h3>Báo cáo lọc cổ phiếu</h3><p>Bản đầy đủ có giá mục tiêu, điểm cắt lỗ, gửi riêng qua Zalo.</p></div>
-      <div class="step"><b>03</b><h3>Mở tài khoản online</h3><p>Hướng dẫn mở tài khoản FPTS trực tuyến, cài ứng dụng giao dịch.</p></div>
+      <div class="step"><b>03</b><h3>Mở tài khoản online</h3><p>Hướng dẫn mở tài khoản FPTS trực tuyến, cài ứng dụng giao dịch.</p><p style="margin-top:8px"><a href="/mo-tai-khoan/" data-goatcounter-click="lien-he-mo-tai-khoan" style="color:var(--gold);font-weight:700">Xem hướng dẫn có hình →</a></p></div>
       <div class="step"><b>04</b><h3>Phí giao dịch 0,1%</h3><p>Mức phí giao dịch tại FPTS, có người đồng hành khi đặt lệnh.</p></div>
     </div>
   </div>
