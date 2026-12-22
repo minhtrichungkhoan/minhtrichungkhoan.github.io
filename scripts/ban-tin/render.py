@@ -4,7 +4,7 @@ Cách dùng:  python3 scripts/ban-tin/render.py du-lieu.json ban-tin/2026-11-20.
 
 Khoá JSON (khối nào không có số liệu xác thực thì bỏ khoá đó):
   ngay, thu, tieu_de, phu_de,
-  diem_nhan: [câu],                               ** ** = vàng nhạt, ++ ++ = xanh, -- -- = đỏ
+  diem_nhan: [câu],                               ** ** = cam đậm, ++ ++ = xanh, -- -- = đỏ
   chi_so: [[tên, đóng cửa, thay đổi, giá trị khớp]], chi_so_cot4, chi_so_ghi_chu,
   do_rong: {san, tang, dung, giam, ghi_chu},
   dong_tien: [câu],
@@ -32,4 +32,10 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     pg.locator("#pg").screenshot(path=out)
     b.close()
+# nén bảng màu để ảnh nhẹ (nền sáng, màu phẳng nên không giảm chất lượng); thiếu Pillow thì bỏ qua
+try:
+    from PIL import Image
+    Image.open(out).convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out)
+except ImportError:
+    pass
 print("Đã lưu " + out)

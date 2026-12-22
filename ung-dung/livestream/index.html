@@ -102,9 +102,6 @@ a{color:var(--acc)}
 .rpc h3{margin:0 0 6px;font-size:clamp(20px,1.8vw,24px)}
 .rpc p{margin:0;white-space:pre-line;font-size:clamp(16px,1.3vw,18px);color:#334155}
 .rpc ul{margin:6px 0 0;padding-left:20px;font-size:clamp(16px,1.3vw,18px);color:#334155}
-.nt-box textarea{width:100%;min-height:150px;resize:vertical;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;line-height:1.5}
-.nt-box textarea:focus{outline:2px solid var(--acc)}
-.nt-box small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.chips button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mute)}.chips button.on{background:rgba(34,211,238,.14);border-color:var(--acc);color:var(--acc)}
 .ev-d{margin:4px 0 8px;font-size:18px;font-weight:800;color:var(--yel)}.ev-d small{color:var(--mute);font-weight:600;font-size:14px;margin-left:8px}
 .ev{display:grid;grid-template-columns:64px minmax(0,190px) minmax(0,1fr);gap:4px 14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:17px}
@@ -181,7 +178,7 @@ svg.sp{width:100%;height:90px;display:block}
 .xfb{display:flex;flex-direction:column;gap:6px}.xfb>div{display:grid;grid-template-columns:40% minmax(0,1fr) 92px 44px;gap:8px;align-items:center;font-size:14px}.xfb .bw{height:9px;background:#E2E8F0;border-radius:6px;overflow:hidden}.xfb .bw i{display:block;height:100%;border-radius:6px}.xfb b{font-size:14px;white-space:nowrap;text-align:right}.xfb small{color:var(--mute);text-align:right}
 @media(max-width:860px){.xfg{grid-template-columns:minmax(0,1fr)}}
 /* watermark Minh Trí Chứng Khoán trên các khối có số liệu */
-.xb,.evc,.sgg,.qg,.evl,#det aside .sd:not(.nt-box){position:relative}.xb::after,.evc::after,.sgg::after,.qg::after,.evl::after,#det aside .sd:not(.nt-box)::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAzMDAgODAiPjxnIGZpbGw9IiNENEFFNUUiIGZpbGwtb3BhY2l0eT0iMC4xNiIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNENEFFNUUiIHN0cm9rZS1vcGFjaXR5PSIwLjE2IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI0MCIgeT0iNTIiIGZvbnQtc2l6ZT0iMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlQ8L3RleHQ+PHRleHQgeD0iODQiIHk9IjM2IiBmb250LXNpemU9IjIyIj5NSU5IIFRSw408L3RleHQ+PHRleHQgeD0iODQiIHk9IjYwIiBmb250LXNpemU9IjE3IiBsZXR0ZXItc3BhY2luZz0iMSI+Q0jhu6hORyBLSE/DgU48L3RleHQ+PC9nPjwvc3ZnPg==") center/min(280px,60%) auto no-repeat;opacity:.9;z-index:2}
+.xb,.evc,.sgg,.qg,.evl,.rpc,#det aside .sd{position:relative}.rpc::after,.xb::after,.evc::after,.sgg::after,.qg::after,.evl::after,#det aside .sd::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAzMDAgODAiPjxnIGZpbGw9IiNENEFFNUUiIGZpbGwtb3BhY2l0eT0iMC4xNiIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNENEFFNUUiIHN0cm9rZS1vcGFjaXR5PSIwLjE2IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI0MCIgeT0iNTIiIGZvbnQtc2l6ZT0iMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlQ8L3RleHQ+PHRleHQgeD0iODQiIHk9IjM2IiBmb250LXNpemU9IjIyIj5NSU5IIFRSw408L3RleHQ+PHRleHQgeD0iODQiIHk9IjYwIiBmb250LXNpemU9IjE3IiBsZXR0ZXItc3BhY2luZz0iMSI+Q0jhu6hORyBLSE/DgU48L3RleHQ+PC9nPjwvc3ZnPg==") center/min(280px,60%) auto no-repeat;opacity:.9;z-index:2}
 .upd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 12px;padding:7px 12px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:13px}.upd b{color:var(--ink);font-weight:600}.upd i{font-style:normal;color:var(--acc)}
 
 .xl{display:flex;flex-direction:column;gap:8px;margin-top:12px}.xl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--yel);border-radius:10px;padding:9px 12px;font-size:15px}.xl span{color:var(--mute)}
@@ -219,7 +216,30 @@ svg.sp{width:100%;height:90px;display:block}
 
 .tl,.xb,.evc,.it,.sd{box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -14px rgba(15,23,42,.18)}
 :fullscreen .mn{display:none}
-@media(min-width:641px){.xnav{top:62px}}@media(max-width:640px){.xnav{top:58px}}
+/* phóng to một ô ngay trên lưới */
+html.dov-on{overflow:hidden}
+.dov{position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);overflow-y:auto;overscroll-behavior:contain;padding:4vh 16px 72px;cursor:zoom-out}
+.dov .dv{cursor:auto;width:min(1240px,100%);margin:0 auto;background:var(--bg);border:1px solid #C7D2E2;border-radius:20px;padding:20px 22px 22px;box-shadow:0 20px 60px rgba(15,23,42,.28);animation:zo .18s ease-out}
+@keyframes zo{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.tk{z-index:58}
+.dx{position:sticky;top:12px;z-index:8;height:0;display:flex;justify-content:flex-end}
+.dx button{width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px;font-weight:700;box-shadow:0 2px 8px rgba(15,23,42,.12)}.dx button:hover{border-color:var(--acc)}
+.dh{padding-right:56px}.xnav{top:0;padding-right:56px}
+/* thẻ tin dạng lưới */
+.dg .nw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));grid-auto-flow:dense;align-items:stretch}
+.nw>.evc,.nw>.em,.nw>.zc.on{grid-column:1/-1}
+.zc{display:flex;flex-direction:column;cursor:zoom-in;transition:border-color .15s}.zc:hover{border-color:var(--acc)}.zc.on,.zc.zn{cursor:auto}
+.zc h3{font-size:18px}.zc.on h3{font-size:clamp(20px,1.8vw,24px)}
+.zc .zs{font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.zc .zb,.zc.on .zs{display:none}.zc.on .zb{display:block;animation:fi .18s ease-out}
+.zt{align-self:flex-start;margin-top:auto;border:0;background:none;padding:12px 0 0;color:var(--acc);font-size:14px;font-weight:700;position:relative;z-index:3}
+.rpc.blk{border-color:#A5DDE9;border-left-color:var(--acc);background:linear-gradient(135deg,#E3F6FA,#FFFFFF)}.rpc.blk .mt{color:#0E7490}
+/* ảnh bản tin: hiện phần đầu, bấm nút để xem hết hoặc thu gọn */
+.bi{margin-top:14px;max-width:760px;scroll-margin-top:12px}.bi-w{position:relative;max-height:300px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}.bi-w img{display:block;width:100%;height:auto}
+.bi-w::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#fff)}.bi.on .bi-w{max-height:none}.bi.on .bi-w::after{display:none}
+.bi-b{position:sticky;bottom:10px;z-index:4;display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.bi-b>*{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(15,23,42,.1)}.bi-b .bi-t{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:640px){.dov{padding:10px 8px 64px}.dov .dv{padding:14px 14px 18px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.dov .dv,.zc.on .zb{animation:none}}
 </style>
 </head>
 <body>
@@ -242,13 +262,13 @@ svg.sp{width:100%;height:90px;display:block}
     <div class="grid" id="grid"></div>
   </section>
 
-  <section id="det" class="dv" hidden></section>
+  <div class="dov" id="dov" hidden><section id="det" class="dv" role="dialog" aria-modal="true"></section></div>
 
   <div class="tk" id="tk" hidden><div class="lb">ĐIỂM TIN</div><div class="vw"><div class="tr" id="tkr"></div></div></div>
-  <p class="ft">Tin tổng hợp trong 4 ngày gần nhất. Biến động ngành tính theo giá đóng cửa phiên gần nhất, bình quân theo vốn hoá các mã trong ngành. Phím ← → để chuyển ngành, Esc để quay lại.</p>
+  <p class="ft">Tin tổng hợp trong 4 ngày gần nhất. Biến động ngành tính theo giá đóng cửa phiên gần nhất, bình quân theo vốn hoá các mã trong ngành. Nhấn vào một ô để phóng to, nhấn vùng ngoài để đóng. Phím ← → để chuyển ô, Esc để thu lại.</p>
 </div>
 
-<script src="app.js?v=2213"></script>
+<script src="app.js?v=2222"></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
