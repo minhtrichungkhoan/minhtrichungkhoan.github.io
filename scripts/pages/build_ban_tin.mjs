@@ -80,7 +80,7 @@ const hai = (t1, a, t2, b) => `<div class="g">${a?.length ? `<div><h3>${t1}</h3>
 
 function trang(it, truoc, sau) {
   const { d, iso } = it; const td = tron(d.tieu_de); const url = `${SITE}/ban-tin/${iso}/`;
-  const coAnh = fs.existsSync(path.join(ROOT, 'ban-tin', iso + '.png')); const img = coAnh ? `${SITE}/ban-tin/${iso}.png` : SITE + '/og.jpg';
+  const coAnh = fs.existsSync(path.join(ROOT, 'ban-tin', iso + '.png')); const img = coAnh ? `${SITE}/ban-tin/${iso}.png` : SITE + '/og.jpg?v=2';
   const title = `${td} | Bản tin chứng khoán ${d.ngay}`;
   const desc = cat(`Thị trường chứng khoán ${d.ngay}: ${tron(d.diem_nhan?.[0] || d.phu_de || td)}`, 158);
   const B = [];
@@ -125,7 +125,7 @@ if (ok.length) {
   const thang = new Map(); for (const it of ok) { const k = it.iso.slice(0, 7); thang.set(k, [...(thang.get(k) || []), it]); }
   const title = 'Bản tin chứng khoán cuối phiên hằng ngày: VN-Index, khối ngoại | Lê Minh Trí';
   const desc = 'Tổng hợp thị trường chứng khoán Việt Nam sau mỗi phiên: VN-Index, thanh khoản, khối ngoại, nhóm ngành, cổ phiếu nổi bật và sự kiện doanh nghiệp.';
-  ghi('ban-tin/index.html', khung({ title, desc, url: SITE + '/ban-tin/', img: SITE + '/og.jpg', type: 'website', head: ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Bản tin cuối phiên', description: desc, url: SITE + '/ban-tin/', inLanguage: 'vi', author: TAC_GIA }),
+  ghi('ban-tin/index.html', khung({ title, desc, url: SITE + '/ban-tin/', img: SITE + '/og.jpg?v=2', type: 'website', head: ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Bản tin cuối phiên', description: desc, url: SITE + '/ban-tin/', inLanguage: 'vi', author: TAC_GIA }),
     body: `<p class="bc"><a href="/">Trang chủ</a> › Bản tin cuối phiên</p>
 <h1>Bản tin chứng khoán cuối phiên</h1>
 <p class="lead">Diễn biến VN-Index, thanh khoản, khối ngoại, nhóm ngành và cổ phiếu nổi bật sau mỗi phiên giao dịch.</p>
