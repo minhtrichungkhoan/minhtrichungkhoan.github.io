@@ -130,6 +130,13 @@ jobs:
         run: node scripts/live_dnse.mjs
       - name: Tao trang con tu index.html
         run: node scripts/pages/build_pages.mjs --toi-uu
+      # tin 7 ngày cho trang Bản tin thị trường: đọc lại từ lịch sử tin-noi-bat.txt (lỗi thì trang tự dùng tin hiện có)
+      - name: Gom tin 7 ngay
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          git fetch -q --shallow-since="13 days ago" --filter=blob:none origin main || true
+          node scripts/livestream/tin_7_ngay.mjs
       # trang chữ cho từng Bản tin cuối phiên + sitemap (lỗi ở đây không chặn việc đăng web)
       - name: Tao trang ban tin tung ngay
         continue-on-error: true

@@ -1,5 +1,5 @@
 /* Bản tin thị trường (bản tin livestream) — Minh Trí Chứng Khoán
-   Nguồn: /tin-noi-bat.txt (tin nổi bật), /data/sector-map.json (giá ngành), /data/summary.json (chỉ số),
+   Nguồn: /data/tin-7-ngay.txt (tin nổi bật 7 ngày, tạo bằng scripts/livestream/tin_7_ngay.mjs; dự phòng /tin-noi-bat.txt), /data/sector-map.json (giá ngành), /data/summary.json (chỉ số),
           /data/ta.json (tín hiệu kỹ thuật), /data/lich-su-kien.json (lịch sự kiện),
           bao-cao.json (báo cáo ngành — tạo bằng scripts/livestream/bao_cao.mjs) */
 (()=>{
@@ -44,6 +44,7 @@ let XN=null,KN=null,LV=null,SYMS=null,SECP='',SEC={},MKT=null,SECD='',BT=null,ND
 const nowVN=()=>new Date(Date.now()+7*3600e3);
 const dk=s=>{const m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?Date.UTC(+m[3],m[2]-1,+m[1]):null};
 
+const TIN_NGAY=7,EV_NGAY=20; /* số ngày hiện tin; số ngày tới hiện lịch sự kiện */
 const parse=t=>{const out=[];const td=nowVN(),today=Date.UTC(td.getUTCFullYear(),td.getUTCMonth(),td.getUTCDate());
   for(const blk of t.split(/^\s*---\s*$/m)){const it={li:[],codes:[]};let last=null;
     for(let line of blk.split(/\r?\n/)){if(/^\s*#/.test(line))continue;const m=line.match(/^\s*([^:]{2,12}):\s*(.*)$/);const k=m?nk(m[1]):'';
@@ -51,7 +52,7 @@ const parse=t=>{const out=[];const td=nowVN(),today=Date.UTC(td.getUTCFullYear()
       else if(k==='ma'){it.codes=m[2].toUpperCase().split(/[^A-Z0-9]+/).filter(c=>c.length===3);last=null}
       else if(k==='nguon'||k==='zalo'){last=null}
       else{const x=line.trim();if(!x)continue;if(/^[-•*+]\s*/.test(x))it.li.push(x.replace(/^[-•*+]\s*/,''));else if(last==='p')it.p+=' '+x}}
-    if(!it.t)continue;const d=dk(it.d);if(d!=null&&(today-d)/864e5>=4)continue;it.ts=d||0;it.isNew=d===today;out.push(it)}
+    if(!it.t)continue;const d=dk(it.d);if(d!=null&&(today-d)/864e5>=TIN_NGAY)continue;it.ts=d||0;it.isNew=d===today;out.push(it)}
   return out};
 const classify=it=>{const parts=it.t.split(/\s+·\s+/);const pre=parts.length>1?parts[0].trim():'';
   if(/^[A-Z0-9]{3}$/.test(pre))return {s:C2S[pre]||OTH,code:pre};
@@ -89,7 +90,8 @@ const sigCount=()=>{const d=taDate();if(!d)return null;let n=0;for(const a of Ob
 /* lịch sự kiện: nhóm theo loại */
 const EVK=[['dh','Đại hội cổ đông',x=>/dai hoi|dhcd|dhdcd/.test(x)],['tien','Cổ tức tiền',x=>/tien mat|bang tien/.test(x)],['cp','Cổ tức cổ phiếu, thưởng',x=>/co phieu/.test(x)&&!/phat hanh them|chao ban|rieng le/.test(x)],['ph','Phát hành, chào bán',x=>/phat hanh|chao ban|quyen mua/.test(x)]];
 const evKind=e=>{const x=nk(e[2]+' '+e[3]);const k=EVK.find(k=>k[2](x));return k?k[0]:'khac'};
-const evList=()=>{if(!EV||!EV.items)return [];const td=nowVN().toISOString().slice(0,10);return EV.items.filter(e=>e[1]>=td)};
+const evHet=()=>new Date(nowVN().getTime()+EV_NGAY*864e5).toISOString().slice(0,10);
+const evList=()=>{if(!EV||!EV.items)return [];const td=nowVN().toISOString().slice(0,10),h=evHet();return EV.items.filter(e=>e[1]>=td&&e[1]<=h)};
 
 /* bản tin cuối phiên (ban-tin/danh-sach.txt) và nhận định hôm nay (nhan-dinh.txt) của trang chủ */
 const parseBlocks=t=>{const out=[];for(const blk of String(t||'').split(/^\s*---\s*$/m)){const it={li:[]};
@@ -151,8 +153,8 @@ const rankHtml=()=>{const L=Object.entries(EVA).filter(([,e])=>e.r20!=null).sort
   return `<div class="sd"><h4>Sức mạnh ngành 1 tháng</h4><div class="mv">${L.map(([n,e])=>`<b style="font-size:15px">${esc(n)}</b><span class="lvs ${e.lv[1]}">${e.lv[0]}</span><em class="${cl(e.r20)}">${sg(e.r20)}</em>`).join('')}</div></div>`};
 
 const tile=(n,i)=>{
-  if(n===EVT){const L=evList();const t7=new Date(nowVN().getTime()+7*864e5).toISOString().slice(0,10);const w=L.filter(e=>e[1]<=t7).length;
-    return `<button type="button" class="tl evt" data-i="${i}"><span class="bar" style="background:var(--pur)"></span><b>${EVT}</b><span class="ct">${EV?`<em>${w}</em> sự kiện trong 7 ngày tới`:'Sẽ có sau lượt cập nhật số liệu'}</span></button>`}
+  if(n===EVT){const w=evList().length;
+    return `<button type="button" class="tl evt" data-i="${i}"><span class="bar" style="background:var(--pur)"></span><b>${EVT}</b><span class="ct">${EV?`<em>${w}</em> sự kiện trong ${EV_NGAY} ngày tới`:'Sẽ có sau lượt cập nhật số liệu'}</span></button>`}
   if(n===XNK){const L=XN&&XN.thang[XN.thang.length-1];const b=L?L.xk-L.nk:null;
     return `<button type="button" class="tl xnk" data-i="${i}"><span class="bar" style="background:var(--yel)"></span><b>${XNK}</b>${L?`<span class="ch ${cl(b)}" style="font-size:18px">T${L.t}: ${b>=0?'xuất siêu':'nhập siêu'} ${vn(Math.abs(b),2)} tỷ USD</span>`:''}<span class="ct">${L?`Lũy kế ${L.t} tháng: <em>${vn(L.lk_xk+L.lk_nk,2)}</em> tỷ USD`:'Chưa có số liệu'}</span></button>`}
   if(n===SIG){const c=sigCount();return `<button type="button" class="tl sig" data-i="${i}"><span class="bar" style="background:var(--acc)"></span><b>${SIG}</b><span class="ct">${c==null?'Sẽ có sau lượt cập nhật cuối phiên':`<em>${c}</em> mã có tín hiệu tích cực`}</span></button>`}
@@ -171,7 +173,7 @@ const drawDet=(i,keep)=>{const moi=CUR==null;if(CUR!==i){ZO='';BIO=false}CUR=i;C
   if(n===EVT){const L=evList();const cnt=k=>L.filter(e=>evKind(e)===k).length;
     const F=L.filter(e=>!EVF||evKind(e)===EVF);const by={};F.forEach(e=>(by[e[1]]||=[]).push(e));
     const W=['CN','T2','T3','T4','T5','T6','T7'];
-    html=head(i,EVT,EV?`<span class="dt" style="color:var(--mute)">GDKHQ từ hôm nay đến ${dmy(EV.to)}</span>`:'')+
+    html=head(i,EVT,EV?`<span class="dt" style="color:var(--mute)">GDKHQ trong ${EV_NGAY} ngày tới, đến ${dmy(evHet())}</span>`:'')+
       (EV?upd('hằng ngày lúc 15h05, thứ 2–6',hm(EV.updated))+`<div class="chips" id="evf"><button type="button" data-k="" class="${EVF?'':'on'}">Tất cả (${L.length})</button>${[...EVK.map(k=>[k[0],k[1]]),['khac','Khác']].map(([k,t])=>`<button type="button" data-k="${k}" class="${EVF===k?'on':''}">${t} (${cnt(k)})</button>`).join('')}</div>`+
         (F.length?'<div class="evl">'+Object.entries(by).map(([d,es])=>`<div class="ev-d">${dmy(d)}<small>${W[new Date(d+'T00:00:00Z').getUTCDay()]} · ngày giao dịch không hưởng quyền</small></div>`+es.map(e=>`<div class="ev"><b>${e[0]}</b><span>${esc(e[2])}</span><em>${esc(e[3])}</em>${C2S[e[0]]?`<i>${C2S[e[0]]}</i>`:''}</div>`).join('')).join('')+'</div>':'<div class="em">Không có sự kiện trong khoảng này.</div>')
       :'<div class="em">Lịch sự kiện được tổng hợp tự động mỗi ngày sau lượt cập nhật số liệu (15h05 thứ 2–6). Dữ liệu sẽ có từ lượt cập nhật tới.</div>')}
@@ -191,7 +193,7 @@ const drawDet=(i,keep)=>{const moi=CUR==null;if(CUR!==i){ZO='';BIO=false}CUR=i;C
         (up.length?`<div class="sd"><h4>Tăng mạnh nhất</h4><div class="mv">${up.map(row).join('')}</div></div>`:'')+(dn.length?`<div class="sd"><h4>Giảm mạnh nhất</h4><div class="mv">${dn.map(row).join('')}</div></div>`:'')}
     if(n===MAC)side+=rankHtml();if(n===MAC&&IXR.length)side+=`<div class="sd"><h4>Chỉ số phiên gần nhất</h4><div class="mv">${IXR.map(([k,x])=>`<b>${k}</b><span>${vn(x.c)}</span><em class="${cl(x.chp)}">${sg(x.chp)}</em>`).join('')}</div></div>`;
     html=head(i,n,n!==MAC&&ch!=null?`<span class="ch ${cl(ch)}">${sg(ch)}</span>`:'')+
-      upd(`giá mỗi 15 phút trong phiên (9h00–14h45) ; chốt phiên, dòng tiền, đánh giá ngành${n===MAC?', khối ngoại':''} từ 15h05, thứ 2–6`,[lvTime()?'giá '+lvTime():(SM&&SM.updated?'giá '+hm(SM.updated):''),SECD?'dòng tiền phiên '+dmy(SECD):''].filter(Boolean).join(' · '))+`<div class="dg"><div class="nw">${n===MAC?blockHtml('NHẬN ĐỊNH HÔM NAY',ND)+blockHtml('BẢN TIN CUỐI PHIÊN',BT,1):''}${evalHtml(n)}${rpHtml(rp)}${list.length?newsHtml(list):'<div class="em">Chưa có thông tin nổi bật trong 4 ngày gần nhất.</div>'}</div><aside>${side}</aside></div>`}
+      upd(`giá mỗi 15 phút trong phiên (9h00–14h45) ; chốt phiên, dòng tiền, đánh giá ngành${n===MAC?', khối ngoại':''} từ 15h05, thứ 2–6`,[lvTime()?'giá '+lvTime():(SM&&SM.updated?'giá '+hm(SM.updated):''),SECD?'dòng tiền phiên '+dmy(SECD):''].filter(Boolean).join(' · '))+`<div class="dg"><div class="nw">${n===MAC?blockHtml('NHẬN ĐỊNH HÔM NAY',ND)+blockHtml('BẢN TIN CUỐI PHIÊN',BT,1):''}${evalHtml(n)}${rpHtml(rp)}${list.length?newsHtml(list):`<div class="em">Chưa có thông tin nổi bật trong ${TIN_NGAY} ngày gần nhất.</div>`}</div><aside>${side}</aside></div>`}
   const ov=$('dov');$('det').innerHTML=html;$('det').setAttribute('aria-label',n);ov.hidden=false;document.documentElement.classList.add('dov-on');if(!keep)ov.scrollTop=0;if(moi)$('bk').focus({preventScroll:true});
   $('bk').onclick=back;$('pv').onclick=()=>drawDet((i-1+ORDER.length)%ORDER.length);$('nx').onclick=()=>drawDet((i+1)%ORDER.length);
   const ef=$('evf');if(ef)ef.onclick=e=>{const b=e.target.closest('button');if(b){EVF=b.dataset.k;drawDet(i)}};
@@ -260,7 +262,7 @@ const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/
      <div class="qb"><h4>Định giá, hiệu quả${qLab?' · theo BCTC '+qLab:''}</h4><div class="qm">${cell('P/E',r&&r[1]>0?vn(r[1],1)+'x':'–')}${cell('P/B',r&&r[2]>0?vn(r[2],2)+'x':'–')}${cell('ROE',r?pc(r[3]):'–')}${cell('Biên LN ròng',r?pc(r[4]):'–')}${cell('Vốn hoá',r&&r[5]?vn(r[5],0)+' tỷ':'–')}${cell('KL phiên',L&&L[5]?vn(L[5],0):'–')}</div></div>
      ${kq}${tags}
    </div><div>
-     <div class="qb"><h4>Tin liên quan (4 ngày)</h4>${news.length?`<div class="qn">${news.map(x=>`<div><small>${esc(x.d||'')}</small><b>${esc(x.t)}</b></div>`).join('')}</div>`:'<div class="q0">Không có tin nổi bật về mã này trong 4 ngày.</div>'}${hn.length?`<h4 style="margin-top:12px">Tin doanh nghiệp gần đây</h4><div class="qn">${hn.map(x=>`<div style="border-left-color:var(--pur)"><small>${dmy(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div>`:''}</div>${kn}${ow}
+     <div class="qb"><h4>Tin liên quan (${TIN_NGAY} ngày)</h4>${news.length?`<div class="qn">${news.map(x=>`<div><small>${esc(x.d||'')}</small><b>${esc(x.t)}</b></div>`).join('')}</div>`:`<div class="q0">Không có tin nổi bật về mã này trong ${TIN_NGAY} ngày.</div>`}${hn.length?`<h4 style="margin-top:12px">Tin doanh nghiệp gần đây</h4><div class="qn">${hn.map(x=>`<div style="border-left-color:var(--pur)"><small>${dmy(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div>`:''}</div>${kn}${ow}
      <div class="qb"><h4>Sự kiện sắp tới</h4>${evs.length?`<div class="qe">${evs.map(e=>`<b>${dmy(e[1])}</b><span>${esc(e[2])}${e[3]&&e[3]!==e[2]?': '+esc(e[3]):''}</span>`).join('')}</div>`:'<div class="q0">Chưa có sự kiện trong 30 ngày tới.</div>'}</div>
      ${sec&&EVA[sec]?`<div class="qb"><h4>Ngành ${esc(sec)}</h4><div class="qs"><span class="${EVA[sec].lv[1]==='up'?'p':EVA[sec].lv[1]==='dn'?'n':''}">${EVA[sec].lv[0]}</span>${CH[sec]!=null?`<span class="${CH[sec]>0?'p':CH[sec]<0?'n':''}">Hôm nay ${sg(CH[sec])}</span>`:''}${EVA[sec].r20!=null?`<span>1 tháng ${sg(EVA[sec].r20)}</span>`:''}${rp.length?'<span>Có báo cáo ngành</span>':''}</div></div>`:''}
    </div></div>
@@ -340,7 +342,7 @@ const drawTicker=()=>{const on=ls.get('ls-tk')==='1';$('tk').hidden=!on;document
 const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const loadRp=async()=>{RP=[];RPU='';const j=await getJ('bao-cao.json');if(!j)return;RPU=j.updated||'';
   RP=(j.items||[]).map(r=>Object.assign(r,{s:secOf(r.n)||r.n})).sort((a,b)=>(dk(b.d)||0)-(dk(a.d)||0))};const load=()=>Promise.all([
-  fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
+  fetch('/data/tin-7-ngay.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'').then(t=>t.trim()?t:fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')),
   getJ('/data/sector-map.json'),getJ('/data/summary.json'),getJ('/data/ta.json'),getJ('/data/lich-su-kien.json'),getJ('/data/rank.json'),getJ('/data/live.json'),getJ('/data/sectors.json'),getJ('/data/khoi-ngoai.json'),getJ('xnk.json'),
   fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),
   fetch('/nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),loadRp()
