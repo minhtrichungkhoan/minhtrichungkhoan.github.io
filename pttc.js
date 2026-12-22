@@ -27,7 +27,7 @@
     '.pt-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}.pt-n div{border:1px solid var(--line);border-top:4px solid #94A3B8;border-radius:12px;padding:9px 12px}.pt-n small{display:block;color:var(--muted);font-size:12.5px}.pt-n b{font-size:15px}.pt-n .g{border-top-color:#10B981}.pt-n .g b{color:#047857}.pt-n .b{border-top-color:#EF4444}.pt-n .b b{color:#C81E1E}' +
     '.pt-t{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.pt-t button{font:inherit;font-size:13.5px;font-weight:600;min-height:38px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}.pt-t button[aria-pressed="true"]{background:#0E7490;border-color:#0E7490;color:#fff}' +
     '.pt-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pt-f h4,.pt-h{font-size:15px;font-weight:700;margin:0 0 8px}.pt-f .gx{color:#047857}.pt-f .bx{color:#C81E1E}' +
-    '.pt-i{border-left:3px solid #10B981;background:#F0FDF8;border-radius:0 10px 10px 0;padding:9px 12px;margin-bottom:8px}.pt-i.b{border-color:#EF4444;background:#FEF4F4}.pt-i b{display:block;font-size:14.5px;line-height:1.4}.pt-i span{color:#475569;font-size:13.5px}' +
+    '.pt-i{border-left:3px solid #10B981;background:#F0FDF8;border-radius:0 10px 10px 0;padding:9px 12px;margin-bottom:8px}.pt-i.b{border-color:#EF4444;background:#FEF4F4}.pt-i.n{border-color:#64748B;background:#F1F5FB;margin:6px 0 0}.pt-i b{display:block;font-size:14.5px;line-height:1.4}.pt-i span{color:#475569;font-size:13.5px}' +
     '.pt-d{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:6px;text-align:center;margin-bottom:14px}.pt-d.b2{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr)}.pt-d div{background:#F1F5FB;border-radius:12px;padding:10px 6px}.pt-d div.k{background:#E0F2F7}.pt-d small{display:block;font-size:12.5px;color:var(--muted)}.pt-d b{font-size:18px}.pt-d i{font-style:normal;color:var(--muted);font-weight:700}' +
     '.pt-w{overflow-x:auto;border:1px solid var(--line);border-radius:14px}.pt-w table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.pt-w th,.pt-w td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #EAF0F8}.pt-w th{color:var(--muted);font-weight:600;background:#F6F8FC}.pt-w td:first-child,.pt-w th:first-child{text-align:left;white-space:normal;min-width:140px}.pt-w tr:last-child td{border-bottom:0}.pt-w tr.s td{font-weight:700}' +
     '.pt-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}.pt-in label{font-size:13.5px;font-weight:600}.pt-in small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:4px}.pt-c input{font:inherit;font-size:16px;width:100%;min-height:42px;border:1px solid #C7D2E2;border-radius:10px;padding:0 10px;background:#fff;color:var(--ink);margin-top:4px}.pt-w input{width:74px;min-height:34px;margin:0;text-align:right}.pt-c input:focus-visible,.pt-c button:focus-visible{outline:3px solid #0E7490;outline-offset:1px}' +
@@ -96,9 +96,9 @@
       if (ok(a.hh) && a.hh < 1) X('at', 'Tài sản ngắn hạn không đủ trả nợ ngắn hạn', y + ': ' + lan(a.hh));
       if (ok(a.rong) && a.rong > 0) T('at', 'Tiền nhiều hơn nợ vay', y + ': tiền ròng ' + nf(a.rong) + ' tỷ đồng');
       var sc = 0, sl = 0, m3 = 0; for (var i = Math.max(0, L - 2); i <= L; i++) if (at(d.C.cfo, i) != null && at(d.ln, i) != null) { sc += d.C.cfo[i]; sl += d.ln[i]; m3++; }
-      if (m3 >= 2 && sl > 0) { if (sc / sl < .7) X('tien', 'Lợi nhuận chưa chuyển thành tiền', 'Dòng tiền kinh doanh ' + m3 + ' năm bằng ' + pc(sc / sl, 0) + ' lợi nhuận'); else if (sc / sl >= 1) T('tien', 'Dòng tiền kinh doanh tốt hơn lợi nhuận', 'Tổng ' + m3 + ' năm bằng ' + pc(sc / sl, 0) + ' lợi nhuận'); }
+      if (m3 >= 2 && sl > 0) { if (sc / sl < .7) X('tien', 'Lợi nhuận chưa chuyển thành tiền', 'Dòng tiền kinh doanh ' + m3 + ' năm bằng ' + pc(sc / sl, 0) + ' lợi nhuận'); else if (sc / sl >= 1) T('tien', 'Dòng tiền kinh doanh tốt hơn lợi nhuận', m3 + ' năm: dòng tiền kinh doanh ' + nf(sc) + ' tỷ, lợi nhuận ' + nf(sl) + ' tỷ'); }
       if (a.fcf < 0 && b.fcf < 0 && ok(a.fcf) && ok(b.fcf)) X('tien', 'Dòng tiền tự do âm 2 năm liền', Y[L - 1] + ': ' + nf(b.fcf) + ' tỷ; ' + y + ': ' + nf(a.fcf) + ' tỷ');
-      var ts = at(d.B.ta, L), kt = function (f, t, ng) { var v = at(d.B[f], L), gx = gr(v, at(d.B[f], L - 1)); if (gx != null && gd[0] != null && gx - gd[0] > ng && v > .05 * ts) X('tien', t + ' tăng nhanh hơn doanh thu', y + ': ' + t.toLowerCase() + ' ' + sg(gx) + ', doanh thu ' + sg(gd[0])); };
+      var ts = at(d.B.ta, L), kt = function (f, t, ng) { var v = at(d.B[f], L), gx = gr(v, at(d.B[f], L - 1)); if (gx != null && gd[0] != null && gx - gd[0] > ng && v > .05 * ts) X('tien', t + (gx < 0 ? ' giảm chậm hơn doanh thu' : gd[0] < 0 ? ' tăng trong khi doanh thu giảm' : ' tăng nhanh hơn doanh thu'), y + ': ' + t.toLowerCase() + ' ' + sg(gx) + ', doanh thu ' + sg(gd[0])); };
       kt('recv', 'Phải thu', .1); kt('inv', 'Tồn kho', .15);
       var ct = at(d.C.div, L); if (ct != null && at(d.me, L) > 0 && Math.abs(ct) > d.me[L]) X('tien', 'Cổ tức tiền vượt lợi nhuận', y + ': bằng ' + pc(Math.abs(ct) / d.me[L], 0) + ' lợi nhuận');
     } else if (d.k === 'nh') {
@@ -111,16 +111,20 @@
       if (a.mg >= 1.5) X('at', 'Dư nợ cho vay gần trần 200% vốn chủ', y + ': ' + pc(a.mg, 0) + ' vốn chủ');
       if (a.fv >= .5) X('at', 'Tài sản tập trung vào tự doanh', y + ': tài sản FVTPL chiếm ' + pc(a.fv, 0) + ' tổng tài sản');
     }
-    if (g.pe && g.hpe) { var ss = 'P/E ' + nf(g.pe, 1) + ' so với trung bình ' + g.hpe.n + ' quý là ' + nf(g.hpe.tb, 1); if (g.pe < g.hpe.tb * .8) T('dg', 'P/E thấp hơn trung bình lịch sử', ss); else if (g.pe > g.hpe.tb * 1.2) X('dg', 'P/E cao hơn trung bình lịch sử', ss); }
-    if (g.pb && g.hpb) { var s2 = 'P/B ' + nf(g.pb, 2) + ' so với trung bình ' + g.hpb.n + ' quý là ' + nf(g.hpb.tb, 2); if (g.pb < g.hpb.tb * .8) T('dg', 'P/B thấp hơn trung bình lịch sử', s2); else if (g.pb > g.hpb.tb * 1.2) X('dg', 'P/B cao hơn trung bình lịch sử', s2); }
     return out;
+  }
+
+  /* so P/E, P/B với lịch sử của chính mã: chỉ nêu cao/thấp, KHÔNG chấm tốt/xấu (P/E thấp có thể do lợi nhuận đột biến hoặc rủi ro cao) */
+  function ls(g) {
+    var o = [], s = 0, f = function (t, v, h, d) { if (!v || !h) return; var r = v / h.tb; s += r < .8 ? -1 : r > 1.2 ? 1 : 0; o.push(t + ' hiện tại ' + nf(v, d) + ', trung bình ' + h.n + ' quý ' + nf(h.tb, d)); };
+    f('P/E', g.pe, g.hpe, 1); f('P/B', g.pb, g.hpb, 2); return { co: o.length, s: s, t: o.join('; ') };
   }
 
   /* ---------- các mục ---------- */
   var bang = function (Y, rows) { var r = rows.filter(function (x) { return x[1].some(ok); }); return r.length ? '<div class="pt-w"><table><thead><tr><th></th>' + Y.map(function (t) { return '<th>' + esc(t) + '</th>'; }).join('') + '</tr></thead><tbody>' + r.map(function (x) { return '<tr' + (x[3] ? ' class="s"' : '') + '><td>' + x[0] + '</td>' + x[1].map(function (v) { return '<td>' + x[2](v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : '<p class="pt-o">Chưa đủ số liệu.</p>'; };
-  function mDN(F) {
+  function mDN(F, V) {
     var cot = function (s, t, c) { var A = F.filter(function (x) { return x[0] === s; }); return '<div><h4 class="' + (s > 0 ? 'gx' : 'bx') + '">' + t + ' (' + A.length + ')</h4>' + (A.length ? A.map(function (x) { return '<div class="pt-i' + (s < 0 ? ' b' : '') + '"><b>' + esc(x[2]) + '</b><span>' + esc(x[3]) + '</span></div>'; }).join('') : '<p class="pt-o">' + c + '</p>') + '</div>'; };
-    return '<div class="pt-f">' + cot(1, 'Điểm tích cực', 'Không có tiêu chí nào đạt ngưỡng tích cực.') + cot(-1, 'Cờ đỏ cần kiểm tra', 'Không có tiêu chí nào chạm ngưỡng cảnh báo.') + '</div><p class="pt-o">Máy chấm theo ngưỡng cố định, giống nhau cho mọi mã cùng loại. Cờ đỏ là chỗ cần đọc kỹ thêm, chưa phải kết luận xấu.</p>';
+    return '<div class="pt-f">' + cot(1, 'Điểm tích cực', 'Không có tiêu chí nào đạt ngưỡng tích cực.') + cot(-1, 'Cờ đỏ cần kiểm tra', 'Không có tiêu chí nào chạm ngưỡng cảnh báo.') + '</div>' + (V.co ? '<div class="pt-i n"><b>Định giá so với lịch sử của chính mã này</b><span>' + V.t + '. P/E hoặc P/B thấp chưa chắc là rẻ: cần xem lợi nhuận có đột biến không và rủi ro của doanh nghiệp.</span></div>' : '') + '<p class="pt-o">Máy chấm theo ngưỡng cố định, giống nhau cho mọi mã cùng loại. Cờ đỏ là chỗ cần đọc kỹ thêm, chưa phải kết luận xấu.</p>';
   }
   function mROE(d) {
     var a = d.r[d.L], f = function (k) { return d.r.map(function (r) { return r[k]; }); }, o = function (t, v, k) { return '<div' + (k ? ' class="k"' : '') + '><small>' + t + '</small><b>' + v + '</b></div>'; };
@@ -142,8 +146,8 @@
     var v = function (k) { return GT[k] == null ? '' : esc(GT[k]); };
     return '<h4 class="pt-h">Thử định giá theo giả định của bạn</h4><div class="pt-in">' +
       '<label>Tăng trưởng lợi nhuận năm tới (%)<input inputmode="decimal" data-g="g" value="' + v('g') + '" placeholder="Bạn tự nhập"><small>EPS 4 quý gần nhất: ' + nf(g.eps) + 'đ</small></label>' +
-      '<label>P/E áp dụng (lần)<input inputmode="decimal" data-g="pe" value="' + v('pe') + '" placeholder="Bạn tự nhập"><small>Hiện tại ' + nf(g.pe, 1) + (g.hpe ? ' · 3 năm: ' + nf(g.hpe.min, 1) + ' – ' + nf(g.hpe.max, 1) : '') + '</small></label>' +
-      '<label>P/B áp dụng (lần, có thể bỏ trống)<input inputmode="decimal" data-g="pb" value="' + v('pb') + '" placeholder="Bạn tự nhập"><small>Hiện tại ' + nf(g.pb, 2) + (g.hpb ? ' · 3 năm: ' + nf(g.hpb.min, 2) + ' – ' + nf(g.hpb.max, 2) : '') + '</small></label></div>' +
+      '<label>P/E áp dụng (lần)<input inputmode="decimal" data-g="pe" value="' + v('pe') + '" placeholder="Bạn tự nhập"><small>Hiện tại ' + nf(g.pe, 1) + (g.hpe ? ' · ' + g.hpe.n + ' quý: ' + nf(g.hpe.min, 1) + ' – ' + nf(g.hpe.max, 1) : '') + '</small></label>' +
+      '<label>P/B áp dụng (lần, có thể bỏ trống)<input inputmode="decimal" data-g="pb" value="' + v('pb') + '" placeholder="Bạn tự nhập"><small>Hiện tại ' + nf(g.pb, 2) + (g.hpb ? ' · ' + g.hpb.n + ' quý: ' + nf(g.hpb.min, 2) + ' – ' + nf(g.hpb.max, 2) : '') + '</small></label></div>' +
       '<div id="ptKQ" aria-live="polite">' + kqDG(g) + '</div>' +
       '<p class="pt-o">Theo P/E: EPS × (1 + tăng trưởng) × P/E. Theo P/B: giá trị sổ sách mỗi cổ phiếu (' + nf(g.bv) + 'đ) × P/B. Có cả hai thì lấy bình quân. Kết quả hoàn toàn phụ thuộc số bạn nhập, không phải giá mục tiêu hay khuyến nghị của Minh Trí.</p>';
   }
@@ -174,11 +178,11 @@
   function ve() {
     if (!H) { box.innerHTML = ''; return; }
     var d = goc(); if (d.n < 2) { box.innerHTML = ''; return; }
-    var g = gia(), F = co(d, g), T = [['dn', 'Điểm nhấn và cờ đỏ'], ['roe', 'Hiệu quả vốn'], ['no', d.k === 'dn' ? 'Nợ và vốn lưu động' : 'An toàn'], ['dg', 'Thử định giá']]; if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
+    var g = gia(), F = co(d, g), V = ls(g), T = [['dn', 'Điểm nhấn và cờ đỏ'], ['roe', 'Hiệu quả vốn'], ['no', d.k === 'dn' ? 'Nợ và vốn lưu động' : 'An toàn'], ['dg', 'Thử định giá']]; if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
     if (!T.some(function (t) { return t[0] === TAB; })) TAB = 'dn';
-    var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền'], ['dg', 'Định giá']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
-    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + (g.q ? ', định giá theo ' + g.q : '') + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + '</div>' +
-      '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F)) + '</div>' +
+    var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
+    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + (g.q ? ', định giá theo ' + g.q : '') + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + (V.co ? '<div><small>Định giá so với lịch sử</small><b>' + (V.s < 0 ? 'Thấp hơn' : V.s > 0 ? 'Cao hơn' : 'Quanh trung bình') + '</b></div>' : '') + '</div>' +
+      '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F, V)) + '</div>' +
       '<p class="pt-u">Tự động cập nhật: giá sau mỗi phiên, thứ 2–6; báo cáo tài chính khoảng 30 ngày một lần. Dữ liệu hiện tại: giá phiên ' + dmy(g.ngay) + (H.fy ? ', báo cáo tài chính lấy ngày ' + dmy(H.fy) : '') + '. Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p></div>';
   }
   box.addEventListener('click', function (e) {
