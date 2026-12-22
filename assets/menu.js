@@ -7,6 +7,7 @@
   var G = [
     ['Thị trường', [
       ['/', 'Thị trường hôm nay', 'Bản tin cuối phiên, tin nổi bật', 'menu-thi-truong', 1],
+      ['/ban-tin/', 'Bản tin cuối phiên', 'Tổng kết từng phiên, xem lại các ngày', 'menu-ban-tin-cuoi-phien'],
       ['/dong-tien/', 'Dòng tiền', 'Bản đồ ngành, khối ngoại', 'menu-dong-tien', 1],
       ['/ung-dung/livestream/', 'Bản tin thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1]]],
     ['Cổ phiếu và dữ liệu', [

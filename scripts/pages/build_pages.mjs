@@ -14,14 +14,20 @@ const PAGES = {
   'tra-cuu': {
     title: 'Tra cứu cổ phiếu: đồ thị giá, SuperTrend, định giá, hồ sơ doanh nghiệp | Lê Minh Trí',
     desc: 'Nhập mã cổ phiếu để xem đồ thị giá, SuperTrend, P/E P/B so với lịch sử, kết quả kinh doanh, dòng tiền, cổ đông lớn, sự kiện và bộ lọc cổ phiếu.',
+    h1: ["<h2 class=\"sec-h rv\" data-i=\"mH\">Nhập mã, xem ngay giá và định giá</h2>",
+      "<h1 class=\"sec-h rv\" data-i=\"mH\">Tra cứu cổ phiếu: nhập mã, xem ngay giá và định giá</h1>"],
   },
   'dong-tien': {
     title: 'Dòng tiền ngành: bản đồ 20 ngành, khối ngoại | Lê Minh Trí',
     desc: 'Giá trị giao dịch và biến động giá theo nhóm ngành, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.',
+    h1: ["<h2 class=\"sec-h rv\">Dòng tiền đang chảy vào đâu?</h2>",
+      "<h1 class=\"sec-h rv\">Dòng tiền ngành: tiền đang chảy vào đâu?</h1>"],
   },
   'gioi-thieu': {
     title: 'Giới thiệu Lê Minh Trí – Tư vấn đầu tư chứng khoán FPTS',
     desc: 'Lê Minh Trí, tư vấn đầu tư chứng khoán tại FPTS từ 2016, chứng chỉ Quản lý quỹ 002059/QLQ. Hoạt động, hội thảo và video góc nhìn thị trường.',
+    h1: ["<h2 class=\"sec-h rv\">Hơn 10 năm đồng hành cùng nhà đầu tư</h2>",
+      "<h1 class=\"sec-h rv\">Lê Minh Trí: hơn 10 năm đồng hành cùng nhà đầu tư</h1>"],
   },
 };
 
@@ -58,6 +64,11 @@ for (const [pg, meta] of Object.entries(PAGES)) {
   h = h.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(meta.title)}">`);
   h = h.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(meta.desc)}">`);
   h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}/${pg}/">`);
+  h = h.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}/${pg}/">`);
+  // mỗi trang một tiêu đề lớn (h1) riêng: bỏ h1 của trang chủ (đang ẩn), nâng tiêu đề mục chính của trang thành h1
+  h = h.replace(/<h1 class="name"([\s\S]*?)<\/h1>/, '<p class="name"$1</p>');
+  const truoc = h; h = h.replace(meta.h1[0], () => meta.h1[1]);
+  if (h === truoc) console.log('CẢNH BÁO: không thấy tiêu đề để làm h1 cho trang', pg);
   h = absPaths(h);
   h = toiUu(h);
   h = h.replace('<!DOCTYPE html>', `<!DOCTYPE html>\n<!-- Tệp tạo tự động từ /index.html bằng scripts/pages/build_pages.mjs — đừng sửa trực tiếp -->`);

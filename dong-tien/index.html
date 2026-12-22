@@ -11,6 +11,8 @@ if(q.get('ma'))location.replace('/tra-cuu/'+location.search+(h||''));else if(M[h
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dòng tiền ngành: bản đồ 20 ngành, khối ngoại | Lê Minh Trí</title>
 <meta name="description" content="Giá trị giao dịch và biến động giá theo nhóm ngành, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.">
+<link rel="canonical" href="https://minhtrichungkhoan.com.vn/dong-tien/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://minhtrichungkhoan.com.vn/#le-minh-tri","name":"Lê Minh Trí","alternateName":"Minh Trí Chứng Khoán","jobTitle":"Tư vấn đầu tư chứng khoán","worksFor":{"@type":"Organization","name":"Công ty Cổ phần Chứng khoán FPT (FPTS)","url":"https://www.fpts.com.vn"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Chứng chỉ hành nghề Quản lý quỹ","identifier":"002059/QLQ"},"url":"https://minhtrichungkhoan.com.vn/gioi-thieu/","image":"https://minhtrichungkhoan.com.vn/og.jpg","sameAs":["https://www.youtube.com/@MinhTriChungKhoan","https://www.tiktok.com/@minhtrifpts"]},{"@type":"WebSite","@id":"https://minhtrichungkhoan.com.vn/#website","name":"Minh Trí Chứng Khoán","alternateName":"Lê Minh Trí","url":"https://minhtrichungkhoan.com.vn/","inLanguage":"vi","publisher":{"@id":"https://minhtrichungkhoan.com.vn/#le-minh-tri"}}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lê Minh Trí – Tư vấn chứng khoán">
 <meta property="og:title" content="Dòng tiền ngành: bản đồ 20 ngành, khối ngoại | Lê Minh Trí">
@@ -753,6 +755,7 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 .bt ul{margin:0 0 14px;padding-left:18px;color:#334155;font-size:14.5px;line-height:1.6}
 .bt-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .bt-a .btn-v{min-height:42px;padding:0 18px;border-radius:10px;border:0;background:var(--accbg);color:#0B1220;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.bt-a a.btn-v{display:inline-flex;align-items:center;text-decoration:none}.bt-a .btn-i:not(.btn-v){min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:#334155;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.bt-all{color:var(--gold2);font-weight:600;font-size:14px;text-decoration:none}
 .bt-old{position:relative}.bt-old summary{list-style:none;cursor:pointer;color:var(--gold2);font-weight:600;font-size:14px;padding:8px 0}.bt-old summary::-webkit-details-marker{display:none}
 .bt-old div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.bt-old button{background:none;border:1px solid var(--line);color:#334155;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
 @media(max-width:560px){.bt{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px}.bt-th{height:130px}.bt ul{font-size:14px}}
@@ -973,7 +976,7 @@ html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{padding:
     <div class="hero-text">
       <div class="label">Tư vấn đầu tư<i>·</i>FPTS<i>·</i>Từ 2016</div>
       <p class="hello" data-i="hello">Xin chào, tôi là</p>
-      <h1 class="name" aria-label="Lê Minh Trí"><span class="o">LÊ MINH</span> <span class="f">TRÍ</span></h1>
+      <p class="name" aria-label="Lê Minh Trí"><span class="o">LÊ MINH</span> <span class="f">TRÍ</span></p>
       <p class="role">Tư vấn đầu tư chứng khoán <span>·</span> FPTS</p>
       <p class="intro" data-i="intro">Hơn 10 năm đồng hành cùng nhà đầu tư. Giúp bạn hiểu thị trường và ra quyết định có cơ sở.</p>
       <div class="btns">
@@ -1110,7 +1113,7 @@ html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{padding:
 <section class="band" id="dong-tien" data-pg="dong-tien" data-n="03" hidden>
   <div class="wrap">
     <div class="label">03<i>/</i><span>Dòng tiền ngành</span></div>
-    <h2 class="sec-h rv">Dòng tiền đang chảy vào đâu?</h2>
+    <h1 class="sec-h rv">Dòng tiền ngành: tiền đang chảy vào đâu?</h1>
     <p class="sec-p rv" id="sfSub">Giá trị giao dịch và biến động giá theo từng nhóm ngành, cùng giao dịch khối ngoại toàn thị trường, tự cập nhật liên tục trong phiên.</p>
     <div class="dt-q">
       <form id="dtForm" autocomplete="off" role="search"><input id="dtCode" maxlength="10" placeholder="Nhập mã cổ phiếu, VD: HPG" aria-label="Mã cổ phiếu cần tìm trong ngành"><button class="btn btn-gold" type="submit">Tìm mã</button></form>
@@ -1738,10 +1741,11 @@ fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').the
     addEventListener('keydown',kd);lb.querySelector('button').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});
     if(window.goatcounter&&goatcounter.count)try{goatcounter.count({path:'ban-tin-'+it.img,title:'Bản tin '+it.d,event:true})}catch(e){}};
   const it=L[0],box=document.getElementById('banTin');
+  /* trang chữ của bản tin: tạo tự động bằng scripts/pages/build_ban_tin.mjs */const cm=it.img.match(/^(\d{4}-\d\d-\d\d)\.png$/),ct=cm?'/ban-tin/'+cm[1]+'/':'';
   box.innerHTML=`<button type="button" class="bt-th" aria-label="Xem bản tin ${esc(it.d)}"><img src="${src(it)}" alt="" loading="lazy"></button>
     <div><div class="bt-tag">Bản tin cuối phiên <span>${esc(it.d)}</span></div>${it.t?`<h3>${esc(it.t)}</h3>`:''}${it.li.length?`<ul>${it.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-    <div class="bt-a"><button type="button" class="btn-v">Xem bản tin đầy đủ</button>${L.length>1?`<details class="bt-old"><summary>Các phiên trước (${L.length-1}) ▾</summary><div>${L.slice(1,21).map((x,i)=>`<button type="button" data-i="${i+1}">${esc(x.d)}</button>`).join('')}</div></details>`:''}</div></div>`;
-  box.querySelector('.bt-th').onclick=()=>open(it);box.querySelector('.btn-v').onclick=()=>open(it);
+    <div class="bt-a">${ct?`<a class="btn-v" href="${ct}" data-goatcounter-click="home-doc-ban-tin">Đọc bản tin đầy đủ</a><button type="button" class="btn-i">Xem ảnh</button>`:'<button type="button" class="btn-v btn-i">Xem bản tin đầy đủ</button>'}<a class="bt-all" href="/ban-tin/" data-goatcounter-click="home-tat-ca-ban-tin">Tất cả bản tin →</a>${L.length>1?`<details class="bt-old"><summary>Các phiên trước (${L.length-1}) ▾</summary><div>${L.slice(1,21).map((x,i)=>`<button type="button" data-i="${i+1}">${esc(x.d)}</button>`).join('')}</div></details>`:''}</div></div>`;
+  box.querySelector('.bt-th').onclick=()=>open(it);box.querySelector('.btn-i').onclick=()=>open(it);
   box.querySelectorAll('.bt-old button').forEach(b=>b.onclick=()=>open(L[+b.dataset.i]));
   box.hidden=false;document.getElementById('nhan-dinh').hidden=false;window.ndMerge&&window.ndMerge()}).catch(()=>{});
 
