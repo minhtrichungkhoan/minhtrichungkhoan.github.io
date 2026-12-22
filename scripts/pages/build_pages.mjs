@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const SITE = 'https://minhtrichungkhoan.github.io';
+const SITE = 'https://minhtrichungkhoan.com.vn';
 
 const PAGES = {
   'tra-cuu': {
