@@ -1,4 +1,4 @@
-/* Danh mục theo dõi (trang Tra cứu): đọc /data/theo-doi.json, tạo bằng scripts/theo_doi.mjs. Chỉ nêu mã đạt tiêu chí, không khuyến nghị. */
+/* Danh mục theo dõi (trang Tra cứu): đọc /data/theo-doi.json, tạo bằng scripts/theo_doi.mjs, đã mã hoá: phải nhập mã truy cập (khoa.js) mới xem được, không có xem thử. Chỉ nêu mã đạt tiêu chí, không khuyến nghị. */
 (function () {
   'use strict';
   var D = document, box = D.getElementById('theoDoi'); if (!box || (window.PG && window.PG !== 'tra-cuu')) return;
@@ -9,6 +9,7 @@
     '.td-c{background:#F1F5FB;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px;line-height:1.55;color:#334155}.td-c b{color:#0F172A}.td-c ul{margin:4px 0 0;padding-left:18px}' +
     '.td-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.td-m{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.td-m header{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.td-m header b{font-size:20px}.td-m header span{color:var(--muted);font-size:13px;flex:1}.td-m header em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}' +
     '.td-m dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 10px;font-size:14px}.td-m dt{color:#475569}.td-m dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.td-w{border-left:3px solid #D97706;background:#FFF8EB;border-radius:0 10px 10px 0;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#573A08;margin-bottom:10px}.td-w b{display:block;font-size:13px}.td-m a{margin-top:auto;color:#0E7490;font-weight:700;font-size:14px;text-decoration:none;padding:4px 0}' +
+    '.td-k{max-width:560px;margin:14px auto}.td-k h3{font-size:22px;font-weight:800;margin:0 0 8px}.td-k p{color:#475569;margin:0 0 14px;line-height:1.55}.td-k form{display:flex;gap:8px;flex-wrap:wrap}.td-k label{flex-basis:100%;font-size:14px;font-weight:600}.td-k input{flex:1 1 180px;min-height:48px;border:1px solid #94A3B8;border-radius:12px;padding:0 14px;font:inherit;font-size:17px;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--ink)}.td-k button{min-height:48px;border:0;border-radius:12px;background:#0E7490;color:#fff;font:inherit;font-weight:700;padding:0 22px;cursor:pointer}.td-k .er{color:#C81E1E;font-size:14px;min-height:21px;margin:8px 0 6px}.td-k .za{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:#0068FF;color:#fff;font-weight:700;text-decoration:none}.td-k :focus-visible{outline:3px solid #0E7490;outline-offset:2px}' +
     '.td-n{color:var(--muted);font-size:13px;line-height:1.6;margin:14px 0 0}@media(max-width:640px){#theoDoi{padding:16px 14px}}';
   D.head.appendChild(css);
   function ve() {
@@ -21,5 +22,14 @@
       '<p class="td-n">Xếp theo bảng chữ cái, không phải xếp hạng. Đã xét ' + J.xet + ' mã; ' + J.thieu.length + ' mã đủ quy mô nhưng thiếu số liệu nên chưa xét: ' + J.thieu.join(', ') + '.<br>Tự động cập nhật sau mỗi phiên lúc 15h05, thứ 2–6. Dữ liệu hiện tại: phiên ' + dmy(J.phien) + '. Mã đạt tiêu chí vẫn có thể giảm giá. Thông tin chỉ để tham khảo, không phải khuyến nghị mua/bán.</p>';
   }
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; K = b.dataset.k; ve(); var n = box.querySelector('[data-k="' + K + '"]'); if (n) n.focus({ preventScroll: true }); if (window.gc) window.gc('theo-doi/' + K, 'Danh mục theo dõi: ' + K); });
-  fetch('/data/theo-doi.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { J = j; ve(); }).catch(function () { box.innerHTML = '<div class="sc-empty">Danh mục theo dõi sẽ có sau lượt cập nhật cuối phiên.</div>'; });
+  var trong = function () { box.innerHTML = '<div class="sc-empty">Danh mục theo dõi sẽ có sau lượt cập nhật cuối phiên.</div>'; };
+  function hoi() {
+    box.innerHTML = '<div class="td-k"><h3>Danh mục theo dõi</h3><p>Danh sách cổ phiếu đạt bộ tiêu chí về tài chính, cổ tức và tăng trưởng lợi nhuận, kèm điểm cần kiểm tra của từng mã. Mục này dành cho khách hàng của Minh Trí, cần mã truy cập để xem.</p><form><label for="tdMa">Mã truy cập</label><input id="tdMa" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="submit">Mở danh mục</button></form><p class="er" role="alert"></p><a class="za" data-goatcounter-click="zalo-ma-theo-doi" href="https://zalo.me/0833703936" target="_blank" rel="noopener">Nhận mã qua Zalo</a></div>';
+    var f = box.querySelector('form'), i = box.querySelector('input'), b = box.querySelector('button'), er = box.querySelector('.er');
+    f.onsubmit = function (e) { e.preventDefault(); if (!i.value.trim()) { er.textContent = 'Bạn chưa nhập mã.'; i.focus(); return; } b.disabled = true; er.textContent = ''; window.KHOA.thu(i.value).then(function (ok) { b.disabled = false; if (!ok) { er.textContent = 'Mã chưa đúng. Bạn kiểm tra lại, hoặc nhắn Zalo để nhận mã mới.'; i.select(); } }); };
+  }
+  function nap() {
+    fetch('/data/theo-doi.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (P) { return window.KHOA.giai(P); }).then(function (j) { if (j) { J = j; ve(); } else hoi(); }).catch(trong);
+  }
+  D.addEventListener('khoa:mo', nap); nap();
 })();

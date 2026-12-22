@@ -7,7 +7,18 @@
   var D = document, W = D.querySelector('#thi-truong .wrap'); if (!W) return;
   var mem = {}, ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k]; } }, set: function (k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} } };
   var dem = function (p, t) { if (window.gc) window.gc(p, t); };
-  fetch('/assets/khoa.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (C) {
+  var hex = function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); };
+  var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }, unhex = function (s) { return new Uint8Array(s.match(/../g).map(function (x) { return parseInt(x, 16); })); };
+  var CFG = fetch('/assets/khoa.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var bam = function (C, m, muoi) { var E = new TextEncoder(); return crypto.subtle.importKey('raw', E.encode(m.toUpperCase().replace(/[^A-Z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']).then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: E.encode(muoi), iterations: C.iter }, k, 256); }).then(hex); };
+  /* dùng chung cho khoa.js và theo-doi.js: thu(mã) kiểm mã rồi báo khoa:mo; giai(gói) mở dữ liệu đã mã hoá, trả null nếu chưa có mã */
+  window.KHOA = {
+    thu: function (m) { return CFG.then(function (C) { if (!C || !C.ma) return false; return bam(C, m, C.salt).then(function (h) { if (C.ma.indexOf(h) < 0) return false; return bam(C, m, C.salt + '|td').then(function (k) { ls.set('tc-ma', h); ls.set('tc-key', k); dem('khoa/mo', 'Khoá tra cứu: mở thành công'); D.dispatchEvent(new Event('khoa:mo')); return true; }); }); }); },
+    giai: function (P) { return CFG.then(function (C) {
+      var h = ls.get('tc-ma'), key = ls.get('tc-key'), g = C && C.khoa && C.khoa.filter(function (x) { return x.h === h; })[0]; if (!g || !key) return null; var S = crypto.subtle;
+      return S.importKey('raw', unhex(key), 'AES-GCM', false, ['decrypt']).then(function (k) { return S.decrypt({ name: 'AES-GCM', iv: b64(g.iv) }, k, b64(g.d)); }).then(function (r) { return S.importKey('pkcs8', r, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']); }).then(function (r) { return S.decrypt({ name: 'RSA-OAEP' }, r, b64(P.k)); }).then(function (a) { return S.importKey('raw', a, 'AES-GCM', false, ['decrypt']); }).then(function (k) { return S.decrypt({ name: 'AES-GCM', iv: b64(P.iv) }, k, b64(P.d)); }).then(function (x) { return JSON.parse(new TextDecoder().decode(x)); }).catch(function () { return null; }); }); }
+  };
+  CFG.then(function (C) {
     if (!C || !C.ma || !C.ma.length || !crypto.subtle || C.ma.indexOf(ls.get('tc-ma')) >= 0) return; // lỗi cấu hình thì để mở, không chặn nhầm khách
     var HAN = C.phut * 60, da = Math.min(HAN, +ls.get('tc-giay') || 0), khoa = false;
     var s = D.createElement('style');
@@ -16,21 +27,20 @@
       '.wrap.kh-on>[data-kh]{filter:blur(7px);opacity:.55;max-height:420px;overflow:hidden;pointer-events:none;user-select:none}';
     D.head.appendChild(s);
     var moc = W.querySelector('.sec-p') || W.querySelector('.sec-h'), chip = D.createElement('div'), hop = null; chip.className = 'kh-c'; moc.after(chip);
-    var hex = function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); };
-    var bam = function (m) { var E = new TextEncoder(); return crypto.subtle.importKey('raw', E.encode(m.toUpperCase().replace(/[^A-Z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']).then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: E.encode(C.salt), iterations: C.iter }, k, 256); }).then(hex); };
     var moHop = function () {
       if (hop) { hop.querySelector('input').focus(); return; }
       hop = D.createElement('div'); hop.className = 'kh-b';
       hop.innerHTML = '<h2></h2><p>Tra cứu, phân tích tài chính, tín hiệu và bộ lọc cổ phiếu dành cho khách hàng của Minh Trí. Nhắn Zalo để nhận mã truy cập.</p><form><label for="khMa">Mã truy cập</label><input id="khMa" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="submit">Mở khoá</button></form><p class="er" role="alert"></p><div class="z"><a class="za" href="https://zalo.me/0833703936" target="_blank" rel="noopener">Nhận mã qua Zalo</a><a class="mo" href="/mo-tai-khoan/">Mở tài khoản FPTS</a></div>';
       chip.after(hop); hop.querySelector('.za').onclick = function () { dem('khoa/zalo', 'Khoá tra cứu: xin mã qua Zalo'); };
       hop.querySelector('form').onsubmit = function (e) { e.preventDefault(); var i = hop.querySelector('input'), er = hop.querySelector('.er'), b = hop.querySelector('button'); if (!i.value.trim()) { er.textContent = 'Bạn chưa nhập mã.'; i.focus(); return; } b.disabled = true; er.textContent = '';
-        bam(i.value).then(function (h) { b.disabled = false; if (C.ma.indexOf(h) >= 0) { ls.set('tc-ma', h); dem('khoa/mo', 'Khoá tra cứu: mở thành công'); xong(); } else { er.textContent = 'Mã chưa đúng. Bạn kiểm tra lại, hoặc nhắn Zalo để nhận mã mới.'; i.select(); } }); };
+        window.KHOA.thu(i.value).then(function (ok) { b.disabled = false; if (!ok) { er.textContent = 'Mã chưa đúng. Bạn kiểm tra lại, hoặc nhắn Zalo để nhận mã mới.'; i.select(); } }); };
       ve();
     };
     var phu = function (on) { W.classList.toggle('kh-on', on); Array.prototype.forEach.call(W.children, function (c) { if (c === chip || c === hop || c === moc || c.matches('.label,.sec-h,.sec-p,.disc-b')) return; c.inert = on; if (on) c.setAttribute('data-kh', ''); else c.removeAttribute('data-kh'); }); };
     var ve = function () { var c = Math.max(0, HAN - da), t = Math.floor(c / 60) + ':' + String(Math.floor(c % 60)).padStart(2, '0'); if (hop) hop.querySelector('h2').textContent = khoa ? 'Bạn đã dùng hết ' + C.phut + ' phút xem thử' : 'Nhập mã để dùng không giới hạn'; chip.hidden = khoa; chip.style.display = khoa ? 'none' : ''; var b = chip.querySelector('b'); if (b) b.textContent = t; };
     chip.innerHTML = '<span>Xem thử miễn phí, còn <b></b></span><button type="button">Nhập mã truy cập</button>'; chip.querySelector('button').onclick = moHop;
     var xong = function () { clearInterval(T); khoa = false; phu(false); chip.remove(); if (hop) hop.remove(); };
+    D.addEventListener('khoa:mo', xong);
     var nhip = function () {
       if (!khoa && D.visibilityState === 'visible') { da = Math.min(HAN, Math.max(da, +ls.get('tc-giay') || 0) + 1); ls.set('tc-giay', da); }
       if (da >= HAN) { if (!khoa) { khoa = true; moHop(); dem('khoa/het-gio', 'Khoá tra cứu: hết giờ xem thử'); var r = hop.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight) hop.scrollIntoView({ block: 'center' }); } phu(true); }
