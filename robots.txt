@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://minhtrichungkhoan.com.vn/sitemap.xml

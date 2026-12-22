@@ -1,4 +1,4 @@
-/* Bản tin thị trường (bảng tin livestream) — Minh Trí Chứng Khoán
+/* Bản tin thị trường (bản tin livestream) — Minh Trí Chứng Khoán
    Nguồn: /tin-noi-bat.txt (tin nổi bật), /data/sector-map.json (giá ngành), /data/summary.json (chỉ số),
           /data/ta.json (tín hiệu kỹ thuật), /data/lich-su-kien.json (lịch sự kiện),
           bao-cao.json (báo cáo ngành — tạo bằng scripts/livestream/bao_cao.mjs) */
@@ -159,7 +159,7 @@ const rpHtml=list=>list.map(r=>`<article class="rpc"><div class="mt">BÁO CÁO N
 const noteHtml=n=>`<div class="sd nt-box"><h4>Ghi chú của tôi</h4><textarea id="note" placeholder="Gõ ý chính sẽ nói về ${esc(n)}…">${esc(ls.get('ls-note-'+n)||'')}</textarea><small>Tự lưu trên trình duyệt này, chỉ máy này thấy.</small></div>`;
 
 const gc=(p,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
-const drawDet=(i,keep)=>{CUR=i;if(!keep)gc('bang-tin/'+nk(ORDER[i]).replace(/[^a-z0-9]+/g,'-'),'Bảng tin: '+ORDER[i]);const n=ORDER[i];let html='';
+const drawDet=(i,keep)=>{CUR=i;if(!keep)gc('bang-tin/'+nk(ORDER[i]).replace(/[^a-z0-9]+/g,'-'),'Bản tin: '+ORDER[i]);const n=ORDER[i];let html='';
   if(n===EVT){const L=evList();const cnt=k=>L.filter(e=>evKind(e)===k).length;
     const F=L.filter(e=>!EVF||evKind(e)===EVF);const by={};F.forEach(e=>(by[e[1]]||=[]).push(e));
     const W=['CN','T2','T3','T4','T5','T6','T7'];
@@ -199,7 +199,7 @@ const loadSyms=()=>SYMS?Promise.resolve(SYMS):getJ('/data/symbols.json').then(j=
 const spark=bars=>{const c=bars.map(b=>b[4]).filter(Boolean);if(c.length<2)return '';const mn=Math.min(...c),mx=Math.max(...c),w=600,h=90;
   const pt=c.map((v,i)=>`${(i/(c.length-1)*w).toFixed(1)},${(h-4-(v-mn)/(mx-mn||1)*(h-8)).toFixed(1)}`).join(' ');const up=c[c.length-1]>=c[0];
   return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pt}" fill="none" stroke="${up?'#34D399':'#F87171'}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`};
-const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<3)return;gc('bang-tin/tra-nhanh/'+code,'Bảng tin tra nhanh '+code);
+const quick=async code=>{code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<3)return;gc('bang-tin/tra-nhanh/'+code,'Bản tin tra nhanh '+code);
   const qo=$('qo'),qc=$('qc');qc.innerHTML=`<div class="q0">Đang tải ${code}…</div>`;qo.hidden=false;
   const [px,sy,hs]=await Promise.all([getJ(`/data/px/${code}.json`),loadSyms(),getJ(`/data/hs/${code}.json`)]);
   let bars=(px&&px.bars||[]).slice(-120);const lb=LV&&LV.st&&LV.st[code];

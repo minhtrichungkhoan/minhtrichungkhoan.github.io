@@ -6,7 +6,7 @@
   'use strict';
   var D = document, box = D.getElementById('ctck');
   if (!box || (window.PG && window.PG !== 'tra-cuu')) return;
-  var IDX = null, CODE = '', DATA = null, TAB = 'bc', OPEN = {};
+  var IDX = null, CODE = '', DATA = null, TAB = 'bc', OPEN = {}, ALL = false, N0 = 3;
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var nf = function (x, d) { return Number(x).toLocaleString('vi-VN', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
@@ -36,6 +36,7 @@
     '.ck-m strong{font-weight:700;color:#0F172A}.ck-m b{color:#B45309;font-variant-numeric:tabular-nums}',
     '.ck-t{white-space:pre-line;color:#334155;font-size:14px;line-height:1.6;overflow:hidden}.ck-t.cut{max-height:6.4em;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}',
     '.ck-more{background:none;border:0;color:var(--gold);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}',
+    '.ck-all{display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid var(--line);background:#F1F5FB;color:#0E7490;font:inherit;font-size:14px;font-weight:700;cursor:pointer}#ctck{scroll-margin-top:76px}',
     '.ck-tw{overflow-x:auto}.ck-tb{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}.ck-tb th{color:var(--muted);font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}',
     '.ck-tb td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.ck-tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ck-tb th.n{text-align:right}',
     '#ctck .up{color:#059669}#ctck .dn{color:#DC2626}',
@@ -72,18 +73,20 @@
     var tabs = [['bc', 'Báo cáo doanh nghiệp', d.bc.length], ['nganh', 'Báo cáo ngành, vĩ mô có nhắc ' + CODE, d.nganh.length], ['nb', 'Giao dịch nội bộ', d.nb.length]].filter(function (t) { return t[2]; });
     if (!tabs.length) { box.hidden = true; return; }
     if (!tabs.some(function (t) { return t[0] === TAB; })) TAB = tabs[0][0];
-    var body = '';
-    if (TAB === 'bc') body = d.bc.map(function (r, i) {
+    var body = '', cut = function (L) { return ALL ? L : L.slice(0, N0); };
+    if (TAB === 'bc') body = cut(d.bc).map(function (r, i) {
       var up = r[3] != null ? ' · <span class="' + cl(r[3]) + '">' + pc(r[3]) + '</span> <small style="color:var(--muted)">so với giá lúc ra báo cáo</small>' : '';
       return item('bc' + i, '<time>' + dmy(r[0]) + '</time><em>' + esc(r[1]) + '</em>' + (r[2] ? '<strong>Giá mục tiêu <b>' + nf(r[2]) + '</b></strong>' + up : ''), r[4]);
     }).join('');
-    if (TAB === 'nganh') body = d.nganh.map(function (r, i) {
+    if (TAB === 'nganh') body = cut(d.nganh).map(function (r, i) {
       return item('ng' + i, '<time>' + dmy(r[0]) + '</time><em>' + esc(r[1]) + '</em><strong>' + esc(r[2]) + '</strong>', r[3]);
     }).join('');
     if (TAB === 'nb') body = '<div class="ck-tw"><table class="ck-tb"><thead><tr><th>Người đăng ký</th><th class="n">Đăng ký mua</th><th class="n">Đăng ký bán</th><th>Thời gian</th><th class="n">Đã thực hiện</th><th>Ghi chú</th></tr></thead><tbody>' +
       d.nb.map(function (r) {
         return '<tr><td>' + esc(r[0]) + '</td><td class="n up">' + (r[1] ? nf(r[1]) : '') + '</td><td class="n dn">' + (r[2] ? nf(r[2]) : '') + '</td><td>' + esc(r[3]) + '</td><td class="n">' + (r[4] ? nf(r[4]) : '') + '</td><td>' + esc(r[5]) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
+    var len = TAB === 'nb' ? 0 : d[TAB].length;
+    if (len > N0) body += '<button type="button" class="ck-all">' + (ALL ? 'Thu gọn ▴' : 'Xem thêm ' + (len - N0) + ' báo cáo ▾') + '</button>';
     var ky = (IDX.ky || []).join(', ');
     box.innerHTML = '<div class="ck-h"><div><h3>Khuyến nghị từ các công ty chứng khoán <span>' + CODE + '</span></h3><p>' +
       [d.bc.length ? d.bc.length + ' báo cáo doanh nghiệp' : '', d.nganh.length ? d.nganh.length + ' báo cáo ngành, vĩ mô' : '', d.nb.length ? d.nb.length + ' giao dịch nội bộ' : ''].filter(Boolean).join(' · ') + (ky ? ' · ' + esc(ky) : '') + '</p></div></div>' +
@@ -97,13 +100,14 @@
   }
 
   box.addEventListener('click', function (e) {
-    var t = e.target.closest('.ck-tabs button'); if (t) { TAB = t.dataset.t; render(); return; }
+    var t = e.target.closest('.ck-tabs button'); if (t) { TAB = t.dataset.t; ALL = false; render(); return; }
+    if (e.target.closest('.ck-all')) { ALL = !ALL; render(); if (!ALL) box.scrollIntoView({ block: 'start' }); return; }
     var m = e.target.closest('.ck-more'); if (m) { OPEN[m.dataset.k] = !OPEN[m.dataset.k]; render(); }
   });
 
   function load(code) {
     if (!code || code === CODE) return;
-    CODE = code; DATA = null; OPEN = {}; TAB = 'bc'; box.hidden = true;
+    CODE = code; DATA = null; OPEN = {}; ALL = false; TAB = 'bc'; box.hidden = true;
     (IDX ? Promise.resolve(IDX) : Promise.all([fetch('/ctck/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }), fetch('/ctck/gia.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (a) { GIA = a[1]; return (IDX = a[0]); }))
       .then(function (j) {
         if (!j || !j.ma || !j.ma[code]) return null;

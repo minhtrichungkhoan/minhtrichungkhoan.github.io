@@ -1,0 +1,56 @@
+/* Menu dùng chung cho mọi trang nền sáng: sửa ở ĐÂY là đổi trên tất cả các trang.
+   Gắn bằng <script src="/assets/menu.js"></script> ngay đầu <body> (chạy đồng bộ nên không bị nháy). */
+(function () {
+  'use strict';
+  var D = document, S = D.currentScript;
+  // [đường dẫn, tên, mô tả ngắn, tên đếm lượt bấm, 1 = hiện thẳng trên thanh menu máy tính]
+  var G = [
+    ['Thị trường', [
+      ['/', 'Thị trường hôm nay', 'Bản tin cuối phiên, tin nổi bật', 'menu-thi-truong', 1],
+      ['/dong-tien/', 'Dòng tiền', 'Bản đồ ngành, khối ngoại', 'menu-dong-tien', 1],
+      ['/ung-dung/livestream/', 'Bản tin thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1]]],
+    ['Cổ phiếu và dữ liệu', [
+      ['/tra-cuu/', 'Tra cứu & Bộ lọc', 'Đồ thị, định giá, tín hiệu', 'menu-tra-cuu', 1],
+      ['/ngan-hang/', 'Ngành Ngân hàng', '27 ngân hàng, Q3/2026', 'menu-ngan-hang'],
+      ['/chung-khoan/', 'Ngành Chứng khoán', '16 công ty, Q3/2026', 'menu-chung-khoan']]],
+    ['Học và công cụ', [
+      ['/kien-thuc/', 'Kiến thức', 'Video YouTube, TikTok', 'menu-kien-thuc', 1],
+      ['/cam-nang-nen-nhat/', 'Cẩm nang nến Nhật', '51 mẫu nến', 'menu-cam-nang-nen'],
+      ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh'],
+      ['/ung-dung/', 'Ứng dụng hỗ trợ', 'Máy quay nhắc chữ', 'menu-ung-dung']]],
+    ['Minh Trí', [
+      ['/gioi-thieu/', 'Giới thiệu', 'Lê Minh Trí, hoạt động', 'menu-gioi-thieu'],
+      ['https://zalo.me/0833703936', 'Nhắn Zalo tư vấn', '0833.70.3936', 'zalo']]]
+  ];
+  var P = location.pathname.replace(/index\.html$/, '');
+  var a = function (x, small) {
+    return '<a href="' + x[0] + '" data-goatcounter-click="' + x[3] + '"' + (x[0] === P ? ' aria-current="page"' : '') +
+      (x[0].charAt(0) !== '/' ? ' target="_blank" rel="noopener"' : '') + '>' + (small ? '<b>' + x[1].replace('&', '&amp;') + '</b><small>' + x[2] + '</small>' : x[1].replace('&', '&amp;').replace(' hôm nay', '')) + '</a>';
+  };
+  var bar = '', panel = '';
+  G.forEach(function (g) {
+    g[1].forEach(function (x) { if (x[4]) bar += a(x); });
+    panel += '<div class="mn-g' + (g[1].every(function (x) { return x[4]; }) ? ' mn-m' : '') + '"><p>' + g[0] + '</p><div>' + g[1].map(function (x) { return a(x, 1).replace('<a ', '<a ' + (x[4] ? 'class="mn-m" ' : '')); }).join('') + '</div></div>';
+  });
+  var css = '.mn{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid #DCE3EE;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}' +
+    '.mn *{box-sizing:border-box}.mn a{text-decoration:none;color:#334155}' +
+    '.mn-w{max-width:1180px;margin:auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:20px;position:relative}' +
+    '.mn .mn-br{font-size:18px;font-weight:800;color:#0F172A;white-space:nowrap;margin-right:auto}.mn-br b{color:#0E7490}' +
+    '.mn-l{display:flex;gap:20px;font-size:14.5px;font-weight:500;white-space:nowrap}.mn-l a{padding:10px 0}.mn-l a:hover{color:#0E7490}.mn-l a[aria-current]{color:#0E7490;font-weight:700;box-shadow:inset 0 -2px #0E7490}' +
+    '.mn .mn-mo{background:#0E7490;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px;white-space:nowrap}.mn .mn-mo:hover{background:#0B5A78}' +
+    '.mn-b{display:flex;align-items:center;gap:7px;font:inherit;font-size:14.5px;font-weight:600;color:#0F172A;background:#F1F5FB;border:1px solid #DCE3EE;border-radius:12px;height:42px;padding:0 13px;cursor:pointer}.mn-b svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}' +
+    '.mn a:focus-visible,.mn-b:focus-visible{outline:3px solid #22D3EE;outline-offset:2px}' +
+    '.mn-p{position:absolute;right:20px;top:calc(100% + 6px);width:560px;background:#fff;border:1px solid #DCE3EE;border-radius:18px;box-shadow:0 24px 50px rgba(15,23,42,.16);padding:16px;display:grid;gap:14px}.mn-p[hidden]{display:none}' +
+    '.mn-g p{margin:0 0 6px 10px;font-size:12.5px;font-weight:700;color:#B45309}.mn-g>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}' +
+    '.mn-g a{display:block;padding:9px 10px;border-radius:12px}.mn-g a:hover,.mn-g a[aria-current]{background:#E6F6FA}.mn-g b{display:block;font-size:15px;color:#0F172A}.mn-g small{display:block;font-size:12.5px;color:#55657D}' +
+    '@media(min-width:961px){.mn-p .mn-m{display:none}}' +
+    '@media(max-width:960px){.mn-l{display:none}.mn-w{height:58px;padding:0 16px;gap:10px}.mn-p{left:0;right:0;top:100%;width:auto;border-radius:0 0 18px 18px;border-width:0 0 1px;padding:14px 10px 18px;max-height:calc(100vh - 58px);max-height:calc(100dvh - 58px);overflow:auto}}' +
+    '@media(max-width:380px){.mn .mn-br{font-size:16px}.mn .mn-mo{padding:8px 12px;font-size:13px}.mn-b span{display:none}}@media print{.mn{display:none}}';
+  S.insertAdjacentHTML('beforebegin', '<style>' + css + '</style><div class="mn" role="navigation" aria-label="Menu chính"><div class="mn-w"><a class="mn-br" href="/">Lê Minh <b>Trí</b></a><div class="mn-l">' + bar +
+    '</div><a class="mn-mo" href="/mo-tai-khoan/" data-goatcounter-click="menu-mo-tai-khoan">Mở tài khoản</a><button type="button" class="mn-b" aria-expanded="false" aria-controls="mnP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="mn-p" id="mnP" hidden>' + panel + '</div></div></div>');
+  var b = D.querySelector('.mn-b'), p = D.getElementById('mnP');
+  var set = function (o) { p.hidden = !o; b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', function () { set(p.hidden); });
+  D.addEventListener('click', function (e) { if (!p.hidden && (!e.target.closest('.mn-p,.mn-b') || e.target.closest('.mn-p a'))) set(false); });
+  D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); } });
+})();
