@@ -934,6 +934,10 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 html[data-page="tra-cuu"] #truc-tiep{display:none}
 html[data-page="tra-cuu"] .ct-steps,html[data-page="dong-tien"] .ct-steps{display:none}
 html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{padding:36px 0}
+/* trang Tra cứu: đồ thị rộng hết khung, chỉ số định giá nằm dưới chia 2 cột nên không còn khoảng trống */
+.mk{grid-template-columns:minmax(0,1fr)}.ratios{min-height:0}
+@media(min-width:761px){.chartbox{height:440px!important}}
+@media(min-width:701px){.rt-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;align-items:start}.rt-body>div+div>.rt-h:first-child,.rt-body>div+div>.rt-ins:first-child{margin-top:0}}
 #bao-cao-nganh .reports{display:block}#bao-cao-nganh .rp-side{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:860px){.hero .btns{justify-content:flex-start}#lvG{display:flex;overflow-x:auto;gap:10px;margin:0 -16px;padding:2px 16px 10px;scroll-snap-type:x proximity}#lvG .lv-c{flex:0 0 max(41%,164px);max-width:200px;scroll-snap-align:start;scroll-margin-left:16px}}
 @media(max-width:700px){
@@ -1429,22 +1433,22 @@ const renderRatios=(code,r,g,price)=>{r=fillPS(code,r);const ra=document.getElem
    val:()=>`<div class="rt-big">
       <div class="rt-t"><small>P/E${r.q?` · cuối ${r.q}`:''}</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'TB quá khứ',true)}${cmpB(r.pe,G.pe,'TB ngành',true)}</div>
       <div class="rt-t"><small>P/B${r.q?` · cuối ${r.q}`:''}</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'TB quá khứ',true)}${cmpB(r.pb,G.pb,'TB ngành',true)}</div></div>
-      ${valBand(r,h,price)}${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung bình</span></div>${qBars(h.pe,h.q,v=>v.toFixed(1).replace('.',',')+'x')}`:''}
+      ${valBand(r,h,price)}</div><div>${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung bình</span></div>${qBars(h.pe,h.q,v=>v.toFixed(1).replace('.',',')+'x')}`:''}
       <div class="rt-row"><div><small>Vốn hoá</small><b>${fmtBig(r.cap)}</b></div><div><small>EPS</small><b>${r.eps!=null?fmtP(r.eps)+' đ':'–'}</b></div><div><small>BVPS</small><b>${r.bvps!=null?fmtP(r.bvps)+' đ':'–'}</b></div></div>`,
    eff:()=>`<div class="rt-big">
       <div class="rt-t"><small>ROE</small><b>${r.roe!=null?pctv(r.roe).toFixed(1).replace('.',',')+'%':'–'}</b>${cmpB(r.roe,G.roe,'TB ngành',false)}${sparkG(h.roe)}</div>
       <div class="rt-t"><small>ROA</small><b>${r.roa!=null?pctv(r.roa).toFixed(1).replace('.',',')+'%':'–'}</b>${sparkG(h.roa)}</div>
       <div class="rt-t"><small>Biên lợi nhuận ròng</small><b>${r.nm!=null?pctv(r.nm).toFixed(1).replace('.',',')+'%':'–'}</b>${cmpB(r.nm,G.nm,'TB ngành',false)}${sparkG(h.nm)}</div>
       <div class="rt-t"><small>Biên lợi nhuận gộp</small><b>${r.gm!=null?pctv(r.gm).toFixed(1).replace('.',',')+'%':'–'}</b>${sparkG(h.gm)}</div></div>
-      ${h.roe?`<div class="rt-h">ROE theo quý<span>đường gạch: trung bình</span></div>${qBars(h.roe.map(pctv),h.q,v=>v.toFixed(1).replace('.',',')+'%')}`:''}`,
+      </div><div>${h.roe?`<div class="rt-h">ROE theo quý<span>đường gạch: trung bình</span></div>${qBars(h.roe.map(pctv),h.q,v=>v.toFixed(1).replace('.',',')+'%')}`:''}`,
    hlt:()=>{const f=(typeof FIN!=='undefined'&&FIN[code])||null;return `<div class="rt-big">
       <div class="rt-t"><small>Nợ phải trả / Vốn chủ</small><b>${r.de!=null?r.de.toFixed(2).replace('.',',')+'x':(f&&f.eq?(f.liab/f.eq).toFixed(2).replace('.',',')+'x':'–')}</b>${sparkG(h.de)}</div>
       <div class="rt-t"><small>EPS 4 quý</small><b>${r.eps!=null?fmtP(r.eps)+' đ':'–'}</b>${sparkG(h.eps)}</div>
       <div class="rt-t"><small>Tổng nợ phải trả</small><b>${f&&f.liab!=null?fmtBig(f.liab*1e9):'–'}</b></div>
-      <div class="rt-t"><small>Vốn chủ sở hữu</small><b>${f&&f.eq!=null?fmtBig(f.eq*1e9):'–'}</b></div></div>`}};
+      <div class="rt-t"><small>Vốn chủ sở hữu</small><b>${f&&f.eq!=null?fmtBig(f.eq*1e9):'–'}</b></div></div></div><div>`}};
   const lbl={val:'Định giá',eff:'Hiệu quả',hlt:'Sức khoẻ'};
   ra.innerHTML=`<div class="rt-tabs">${Object.keys(tabs).map(k=>`<button type="button" data-t="${k}" class="${k===RT_TAB?'on':''}">${lbl[k]}</button>`).join('')}</div>
-   <div class="rt-body">${tabs[RT_TAB]()}${ins.length?`<div class="rt-ins">${ins.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="rt-note">Theo báo cáo ${r.q||'gần nhất'}</p></div>`;
+   <div class="rt-body"><div>${tabs[RT_TAB]()}${ins.length?`<div class="rt-ins">${ins.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="rt-note">Theo báo cáo ${r.q||'gần nhất'}</p></div></div>`;
   ra.querySelectorAll('.rt-tabs button').forEach(b=>b.onclick=()=>{RT_TAB=b.dataset.t;renderRatios(code,r,g,price)});
 };
 
