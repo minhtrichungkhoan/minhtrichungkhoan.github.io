@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 22/12/2026
+Ảnh: 2026-12-22.png
+Tiêu đề: VN-Index tăng 0,93 điểm lên 1.619,59; khối ngoại mua ròng 384,9 tỷ
+- VN-Index tăng 0,93 điểm (+0,06%) lên 1.619,59, ngắt chuỗi 5 phiên giảm; thấp nhất 1.593,94 đầu phiên chiều; MCH, VPL, GAS, VPB, MBB góp 2,77 điểm, BSR, BID, TCX, LPB, VJC lấy đi 2,81 điểm
+- Khớp lệnh HOSE 8.801 tỷ, thấp hơn phiên trước 8,0%; HOSE 142 mã tăng, 164 mã giảm; công nghệ +1,47%, dầu khí −2,80%; BSI, FTS, TVS tăng trần
+- Khối ngoại mua ròng 384,9 tỷ toàn thị trường (HOSE 360,0 tỷ), mạnh nhất FPT (91,3 tỷ), VPB (80,9 tỷ), ACB (58,0 tỷ); bán ròng VIC (50,5 tỷ)
+---
 Ngày: 21/12/2026
 Ảnh: 2026-12-21.png
 Tiêu đề: VN-Index giảm 24,67 điểm về 1.618,66; khối ngoại bán ròng 761,3 tỷ

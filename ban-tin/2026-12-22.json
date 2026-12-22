@@ -1,0 +1,301 @@
+{
+ "ngay": "22/12/2026",
+ "thu": "Thứ Ba",
+ "tieu_de": "VN-Index **ngắt chuỗi 5 phiên giảm**, khối ngoại mua ròng 360 tỷ",
+ "phu_de": "Thủng 1.600 điểm đầu phiên chiều rồi hồi 25,65 điểm; cổ phiếu chứng khoán BSI, FTS, TVS tăng trần; khớp lệnh HOSE giảm 8,0% còn 8.801 tỷ",
+ "diem_nhan": [
+  "VN-Index tăng ++0,93 điểm (+0,06%)++ lên **1.619,59**, ngắt chuỗi 5 phiên giảm; thấp nhất **1.593,94** đầu phiên chiều, cao nhất 1.623,32",
+  "MCH, VPL, GAS, VPB, MBB góp ++2,77 điểm++; BSR, BID, TCX, LPB, VJC lấy đi --2,81 điểm--. HOSE ++142 mã tăng++, --164 mã giảm--; 10/19 ngành tăng, công nghệ +++1,47%++, dầu khí --−2,80%--",
+  "Khối ngoại mua ròng ++360,0 tỷ++ trên HOSE sau phiên bán ròng 765 tỷ, mạnh nhất FPT (**+91,3 tỷ**), VPB (**+80,9 tỷ**), ACB (**+58,0 tỷ**); bán ròng VIC (--−50,5 tỷ--)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.619,59",
+   "+0,93 (+0,06%)",
+   "8.801 tỷ"
+  ],
+  [
+   "HNX-Index",
+   "244,24",
+   "+5,56 (+2,33%)",
+   "638 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,39",
+   "-0,27 (-0,23%)",
+   "256 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **462,3 triệu cp**, bằng 108% TB20; phiên trước khớp 9.568 tỷ. Thỏa thuận HOSE **5.758 tỷ**. P/E VN-Index **10,2 lần** (21/12), thấp nhất 1 năm",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 142,
+  "dung": 64,
+  "giam": 164,
+  "ghi_chu": "HNX 57 tăng · 44 đứng · 68 giảm; UPCoM 88 tăng · 84 đứng · 103 giảm"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 3.621 tỷ, thấp hơn sáng phiên trước 3,6%; chỉ số tạm dừng 1.604,01",
+  "**Chiều:** thêm 5.180 tỷ (ATC 679 tỷ); chỉ số rơi về 1.594,66 lúc 13h10 rồi bật lên 1.618,87 lúc 13h50, đóng cửa 1.619,59",
+  "**Cả ngày:** KL khớp HOSE bằng 108% trung bình 20 phiên"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.933,4 tỷ**, bán **1.573,4 tỷ**, mua ròng ++360,0 tỷ++. Toàn thị trường mua ròng ++384,9 tỷ++ (HNX +25,0 tỷ, UPCoM −0,05 tỷ). 13/20 phiên gần nhất bán ròng, tổng −12.735 tỷ.",
+  "mua": [
+   [
+    "FPT",
+    "+91,3 tỷ"
+   ],
+   [
+    "VPB",
+    "+80,9 tỷ"
+   ],
+   [
+    "ACB",
+    "+58,0 tỷ"
+   ],
+   [
+    "SSI",
+    "+53,2 tỷ"
+   ],
+   [
+    "VIX",
+    "+29,9 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VIC",
+    "-50,5 tỷ"
+   ],
+   [
+    "CTG",
+    "-21,7 tỷ"
+   ],
+   [
+    "BSR",
+    "-21,1 tỷ"
+   ],
+   [
+    "VCI",
+    "-18,5 tỷ"
+   ],
+   [
+    "BID",
+    "-17,7 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Công nghệ",
+    "+1,47%"
+   ],
+   [
+    "Xây dựng & VL",
+    "+1,19%"
+   ],
+   [
+    "Bán lẻ",
+    "+1,09%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Dầu khí",
+    "-2,80%"
+   ],
+   [
+    "Hóa chất",
+    "-1,07%"
+   ],
+   [
+    "Hàng & DV CN",
+    "-0,99%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++MCH +0,94++ · ++VPL +0,66++ · ++GAS +0,55++ · ++VPB +0,31++ điểm · CMG ++6,87%++, BSI ++6,82%++, FTS ++6,71%++, KLB ++5,71%++, CTS ++5,53%++"
+  ],
+  [
+   "GHÌ",
+   "--BSR −0,88-- · --BID −0,85-- · --TCX −0,41-- · --LPB −0,34-- điểm · DCL --−6,70%--, BSR --−3,99%--, PVT --−3,63%--, DCM --−3,42%--"
+  ],
+  [
+   "THANH KHOẢN",
+   "VIX ++1,74%++ khớp **385 tỷ** cao nhất sàn · SSI ++1,68%++ khớp 332 tỷ · FPT ++1,59%++ khớp 302 tỷ · MBB ++0,86%++ khớp 292 tỷ · VIC đứng giá khớp 291 tỷ"
+  ]
+ ],
+ "su_kien": [
+  [
+   "CHỨNG KHOÁN",
+   "BSI, FTS, TVS tăng trần, CTS +5,53%; MBS ước ETF theo FTSE có thể giải ngân hơn **1,5 tỷ USD** vào Việt Nam năm 2027"
+  ],
+  [
+   "DCL",
+   "Giảm sàn trở lại về 10.450đ, khớp **34 tỷ**, sau phiên 21/12 dứt chuỗi 21 phiên giảm sàn"
+  ],
+  [
+   "LỊCH",
+   "23/12 GDKHQ CMG cổ tức cổ phiếu 10%, CCI 600đ; 24/12 DHG 6.000đ, DHC 1.000đ; 28/12 SAB 3.000đ, HCM 400đ"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "HDBank lập ngân hàng con 100% vốn tại Trung tâm Tài chính quốc tế; HDX (Chứng khoán HD) lên HOSE giá chào sàn 38.900đ; HAG nhận thêm 16,5 triệu cp Cà phê HAGL, nâng sở hữu lên 96,05%; TMB GDKHQ cổ tức tiền 241,42%"
+  ],
+  [
+   "VĨ MÔ",
+   "Brent tiến sát 91 USD/thùng; NHNN rút ròng 15.169 tỷ tuần 14–18/12, lãi suất qua đêm về khoảng 2%"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "VCI",
+   "++Bullish Harami++ tại vùng đáy 60 phiên · KL **2,0 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "MBB",
+   "++Bullish Harami++ tại vùng đáy 60 phiên · KL **1,7 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "MWG",
+   "++Hammer (búa)++ tại vùng đáy 60 phiên · KL **1,6 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "VCB",
+   "++Inverted Hammer (búa ngược)++ tại vùng đáy 60 phiên · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "SSI",
+   "++Bullish Engulfing++ tại vùng đáy 60 phiên · KL **1,3 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "VN-Index thủng **1.600**, vì sao vẫn đóng cửa **tăng điểm**?",
+  "mo_ta": "Hồi **25,65 điểm** từ đáy 1.593,94; cổ phiếu chứng khoán **BSI, FTS, TVS** tăng trần, ngoại mua ròng **360 tỷ**",
+  "gt_ghi_chu": "Khớp lệnh HOSE, thấp hơn phiên trước 8,0%",
+  "kn_rong": "+360,0 tỷ",
+  "kn_ghi_chu": "Mua 1.933,4 · Bán 1.573,4 tỷ",
+  "keo": [
+   [
+    "MCH",
+    "+0,94"
+   ],
+   [
+    "VPL",
+    "+0,66"
+   ],
+   [
+    "GAS",
+    "+0,55"
+   ],
+   [
+    "VPB",
+    "+0,31"
+   ]
+  ],
+  "de": [
+   [
+    "BSR",
+    "-0,88"
+   ],
+   [
+    "BID",
+    "-0,85"
+   ],
+   [
+    "TCX",
+    "-0,41"
+   ],
+   [
+    "LPB",
+    "-0,34"
+   ]
+  ],
+  "tang": [
+   [
+    "CMG",
+    "+6,87%"
+   ],
+   [
+    "BSI",
+    "+6,82%"
+   ],
+   [
+    "FTS",
+    "+6,71%"
+   ],
+   [
+    "KLB",
+    "+5,71%"
+   ],
+   [
+    "CTS",
+    "+5,53%"
+   ],
+   [
+    "ELC",
+    "+5,45%"
+   ]
+  ],
+  "giam": [
+   [
+    "DCL",
+    "-6,70%"
+   ],
+   [
+    "BSR",
+    "-3,99%"
+   ],
+   [
+    "PVT",
+    "-3,63%"
+   ],
+   [
+    "DCM",
+    "-3,42%"
+   ],
+   [
+    "VTP",
+    "-2,44%"
+   ],
+   [
+    "BMP",
+    "-2,42%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "BSI",
+    "Tăng trần, khớp **49,6 tỷ**"
+   ],
+   [
+    "FPT",
+    "Ngoại mua ròng **91,3 tỷ**"
+   ],
+   [
+    "VIX",
+    "Khớp **385 tỷ**, cao nhất sàn"
+   ],
+   [
+    "KLB",
+    "Tăng **5,71%**, vượt đỉnh lịch sử"
+   ],
+   [
+    "HDB",
+    "Lập ngân hàng con tại **IFC**"
+   ],
+   [
+    "DCL",
+    "Giảm sàn trở lại"
+   ]
+  ]
+ }
+}

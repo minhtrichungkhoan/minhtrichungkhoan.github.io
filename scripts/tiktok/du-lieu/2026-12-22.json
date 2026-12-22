@@ -1,0 +1,56 @@
+{
+ "ngay": "22/12/2026",
+ "thu": "Thứ Ba",
+ "vnindex": {
+  "diem": "1.619,59",
+  "thay_doi": "+0,93 (+0,06%)",
+  "ghi_chu": "Ngoại mua ròng 384,9 tỷ"
+ },
+ "tam_diem": [
+  "Thủng 1.600 rồi hồi **25,65 điểm** từ đáy",
+  "Ngoại mua ròng **360 tỷ** trên HOSE",
+  "Chứng khoán **BSI, FTS, TVS** tăng trần"
+ ],
+ "tin": [
+  {
+   "ma": "FPT",
+   "noi_dung": "Ngoại mua ròng **91,3 tỷ**"
+  },
+  {
+   "ma": "MCH",
+   "noi_dung": "Góp **0,94 điểm** cho VN-Index"
+  },
+  {
+   "ma": "VIX",
+   "noi_dung": "Khớp **385 tỷ**, cao nhất sàn"
+  },
+  {
+   "ma": "KLB",
+   "noi_dung": "Tăng **5,71%**, vượt đỉnh lịch sử"
+  },
+  {
+   "ma": "BSR",
+   "noi_dung": "Giảm 3,99%, lấy đi **0,88 điểm**"
+  },
+  {
+   "ma": "HDB",
+   "noi_dung": "Lập ngân hàng con tại **IFC**"
+  },
+  {
+   "ma": "HDX",
+   "noi_dung": "Lên HOSE, giá chào sàn **38.900đ**"
+  },
+  {
+   "ma": "HAG",
+   "noi_dung": "Sở hữu Cà phê HAGL **96,05%**"
+  },
+  {
+   "ma": "TMB",
+   "noi_dung": "GDKHQ cổ tức tiền **241,42%**"
+  },
+  {
+   "ma": "VCB",
+   "noi_dung": "KBSV dự báo LNTT 2027 **58.500 tỷ**"
+  }
+ ]
+}
