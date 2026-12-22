@@ -99,15 +99,17 @@
       rows.map(function (r) { return '<tr' + (r.c ? ' class="' + r.c + '"' : '') + '><td>' + esc(r.n) + '</td>' + r.v.map(function (x) { return '<td' + (r.cls ? ' class="' + r.cls(x) + '"' : '') + '>' + (r.f ? r.f(x) : ty(x)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   }
 
+  /* báo cho pttc.js (khối Phân tích tài chính) */
+  var bao = function () { D.dispatchEvent(new CustomEvent('hs:load', { detail: { code: CODE, H: H } })); };
   /* ---------- tải dữ liệu ---------- */
   function load(code) {
     if (!code || code === CODE) return;
     CODE = code; H = null; QALL = false; if (NHO.matches) TAB = '';
     box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp ' + esc(code) + '</h3><small>Đang tải…</small></div></div>';
     fetch('/data/hs/' + code + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-      if (CODE !== code) return; H = j; render();
+      if (CODE !== code) return; H = j; render(); bao();
     }).catch(function () {
-      if (CODE !== code) return;
+      if (CODE !== code) return; H = null; bao();
       box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp ' + esc(code) + '</h3></div><p class="hs-note">Chưa có hồ sơ mở rộng cho mã này. Phần hồ sơ chỉ được tổng hợp tự động cho khoảng 500 mã có thanh khoản cao nhất; với các mã khác, bạn vẫn xem được đồ thị giá, định giá và kết quả kinh doanh quý ở phía trên.</p></div>';
     });
   }
@@ -268,16 +270,16 @@
 
   function render() {
     if (!H) return;
-    var d = derive(), q = quick(d), tabs = TABS(d.k);
+    var d = derive(), q = quick(d).filter(function (x) { return x[1] === 'n'; }) /* nhận xét số liệu đã chuyển sang pttc.js, ở đây chỉ giữ sự kiện sắp tới */, tabs = TABS(d.k);
     var MB = NHO.matches;
     if (!tabs.some(function (t) { return t[0] === TAB; })) TAB = MB ? '' : 'tq';
     var body = !TAB ? '' : TAB === 'tq' ? tabTQ(d) : TAB === 'kq' ? tabKQ(d) : TAB === 'cc' ? tabCC(d) : TAB === 'dt' ? tabDT(d) : TAB === 'sk' ? tabSK() : tabKN();
-    box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ & phân tích sâu ' + esc(CODE) + '</h3><small>BCTC năm hợp nhất · đơn vị tỷ đồng · cập nhật ' + dmy(H.upd) + '</small></div>' +
+    box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp và báo cáo 8 năm ' + esc(CODE) + '</h3><small>BCTC năm hợp nhất · đơn vị tỷ đồng · cập nhật ' + dmy(H.upd) + '</small></div>' +
       (q.length ? '<div class="hs-q">' + (MB && !QALL ? q.slice(0, 4) : q).map(function (x) { return '<span class="' + x[1] + '">' + esc(x[0]) + '</span>'; }).join('') + (MB && !QALL && q.length > 4 ? '<button type="button" class="hs-more" id="hsQ">Xem thêm ' + (q.length - 4) + ' nhận xét ▾</button>' : '') + '</div>' : '') +
       (MB
         ? '<div class="hs-t hs-acc">' + tabs.map(function (t) { var on = TAB === t[0]; return '<button type="button" data-t="' + t[0] + '" aria-expanded="' + on + '">' + esc(t[1]) + '<i aria-hidden="true">' + (on ? '−' : '+') + '</i></button>' + (on ? '<div id="hsBody">' + body + '</div>' : ''); }).join('') + '</div>'
         : '<div class="hs-t">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (TAB === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div><div id="hsBody">' + body + '</div>') +
-      '<p class="hs-note">Các nhận xét tự động ở trên chỉ mô tả số liệu, không phải khuyến nghị mua/bán.</p></div>';
+      '</div>';
     box.querySelector('.hs-t').onclick = function (e) { var b = e.target.closest('button'); if (!b || !b.dataset.t) return; var t = b.dataset.t; TAB = MB && TAB === t ? '' : t; render(); if (MB && TAB) { var o = box.querySelector('[data-t="' + t + '"]'); if (o && o.getBoundingClientRect().top < 70) o.scrollIntoView({ block: 'start' }); } };
     var qb = D.getElementById('hsQ'); if (qb) qb.onclick = function () { QALL = true; render(); };
     var m = D.getElementById('hsMore');

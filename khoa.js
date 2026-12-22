@@ -1,0 +1,41 @@
+/* Xem thử có giới hạn cho trang Tra cứu: khách dùng 5 phút, sau đó cần mã truy cập.
+   Cấu hình ở /assets/khoa.json (chỉ chứa bản băm của mã, KHÔNG chứa mã). Đổi mã: node scripts/khoa/doi_ma.mjs
+   Lưu ý: web tĩnh nên đây là lớp chặn ở trình duyệt, không dùng để bảo vệ thông tin riêng tư. */
+(function () {
+  'use strict';
+  if (window.PG !== 'tra-cuu') return;
+  var D = document, W = D.querySelector('#thi-truong .wrap'); if (!W) return;
+  var mem = {}, ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k]; } }, set: function (k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} } };
+  var dem = function (p, t) { if (window.gc) window.gc(p, t); };
+  fetch('/assets/khoa.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (C) {
+    if (!C || !C.ma || !C.ma.length || !crypto.subtle || C.ma.indexOf(ls.get('tc-ma')) >= 0) return; // lỗi cấu hình thì để mở, không chặn nhầm khách
+    var HAN = C.phut * 60, da = Math.min(HAN, +ls.get('tc-giay') || 0), khoa = false;
+    var s = D.createElement('style');
+    s.textContent = '.kh-c{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#334155;font-size:14px}.kh-c b{font-variant-numeric:tabular-nums}.kh-c button{font:inherit;font-weight:700;color:#0E7490;background:none;border:0;cursor:pointer;padding:4px 0}' +
+      '.kh-b{position:relative;z-index:5;max-width:560px;margin:0 auto 22px;background:#fff;border:1px solid #C7D2E2;border-radius:20px;padding:24px;box-shadow:0 20px 50px -20px rgba(15,23,42,.35)}.kh-b h2{font-size:23px;line-height:1.3;margin:0 0 8px;color:#0F172A}.kh-b p{margin:0 0 14px;color:#475569;font-size:15.5px;line-height:1.55}.kh-b form{display:flex;gap:8px;flex-wrap:wrap}.kh-b label{flex-basis:100%;font-size:14px;font-weight:600;color:#0F172A}.kh-b input{flex:1 1 180px;min-height:48px;border:1px solid #94A3B8;border-radius:12px;padding:0 14px;font:inherit;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#0F172A;background:#fff}.kh-b button[type=submit]{min-height:48px;border:0;border-radius:12px;background:#0E7490;color:#fff;font:inherit;font-weight:700;padding:0 22px;cursor:pointer}.kh-b .er{color:#C81E1E;font-size:14px;min-height:21px;margin:8px 0 6px}.kh-b .z{display:flex;gap:10px;flex-wrap:wrap}.kh-b .z a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}.kh-b .z .za{background:#0068FF;color:#fff}.kh-b .z .mo{border:1px solid #0E7490;color:#0E7490}.kh-b input:focus-visible,.kh-b button:focus-visible,.kh-b a:focus-visible{outline:3px solid #0E7490;outline-offset:2px}' +
+      '.wrap.kh-on>[data-kh]{filter:blur(7px);opacity:.55;max-height:420px;overflow:hidden;pointer-events:none;user-select:none}';
+    D.head.appendChild(s);
+    var moc = W.querySelector('.sec-p') || W.querySelector('.sec-h'), chip = D.createElement('div'), hop = null; chip.className = 'kh-c'; moc.after(chip);
+    var hex = function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); };
+    var bam = function (m) { var E = new TextEncoder(); return crypto.subtle.importKey('raw', E.encode(m.toUpperCase().replace(/[^A-Z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']).then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: E.encode(C.salt), iterations: C.iter }, k, 256); }).then(hex); };
+    var moHop = function () {
+      if (hop) { hop.querySelector('input').focus(); return; }
+      hop = D.createElement('div'); hop.className = 'kh-b';
+      hop.innerHTML = '<h2></h2><p>Tra cứu, phân tích tài chính, tín hiệu và bộ lọc cổ phiếu dành cho khách hàng của Minh Trí. Nhắn Zalo để nhận mã truy cập.</p><form><label for="khMa">Mã truy cập</label><input id="khMa" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="submit">Mở khoá</button></form><p class="er" role="alert"></p><div class="z"><a class="za" href="https://zalo.me/0833703936" target="_blank" rel="noopener">Nhận mã qua Zalo</a><a class="mo" href="/mo-tai-khoan/">Mở tài khoản FPTS</a></div>';
+      chip.after(hop); hop.querySelector('.za').onclick = function () { dem('khoa/zalo', 'Khoá tra cứu: xin mã qua Zalo'); };
+      hop.querySelector('form').onsubmit = function (e) { e.preventDefault(); var i = hop.querySelector('input'), er = hop.querySelector('.er'), b = hop.querySelector('button'); if (!i.value.trim()) { er.textContent = 'Bạn chưa nhập mã.'; i.focus(); return; } b.disabled = true; er.textContent = '';
+        bam(i.value).then(function (h) { b.disabled = false; if (C.ma.indexOf(h) >= 0) { ls.set('tc-ma', h); dem('khoa/mo', 'Khoá tra cứu: mở thành công'); xong(); } else { er.textContent = 'Mã chưa đúng. Bạn kiểm tra lại, hoặc nhắn Zalo để nhận mã mới.'; i.select(); } }); };
+      ve();
+    };
+    var phu = function (on) { W.classList.toggle('kh-on', on); Array.prototype.forEach.call(W.children, function (c) { if (c === chip || c === hop || c === moc || c.matches('.label,.sec-h,.sec-p,.disc-b')) return; c.inert = on; if (on) c.setAttribute('data-kh', ''); else c.removeAttribute('data-kh'); }); };
+    var ve = function () { var c = Math.max(0, HAN - da), t = Math.floor(c / 60) + ':' + String(Math.floor(c % 60)).padStart(2, '0'); if (hop) hop.querySelector('h2').textContent = khoa ? 'Bạn đã dùng hết ' + C.phut + ' phút xem thử' : 'Nhập mã để dùng không giới hạn'; chip.hidden = khoa; chip.style.display = khoa ? 'none' : ''; var b = chip.querySelector('b'); if (b) b.textContent = t; };
+    chip.innerHTML = '<span>Xem thử miễn phí, còn <b></b></span><button type="button">Nhập mã truy cập</button>'; chip.querySelector('button').onclick = moHop;
+    var xong = function () { clearInterval(T); khoa = false; phu(false); chip.remove(); if (hop) hop.remove(); };
+    var nhip = function () {
+      if (!khoa && D.visibilityState === 'visible') { da = Math.min(HAN, Math.max(da, +ls.get('tc-giay') || 0) + 1); ls.set('tc-giay', da); }
+      if (da >= HAN) { if (!khoa) { khoa = true; moHop(); dem('khoa/het-gio', 'Khoá tra cứu: hết giờ xem thử'); var r = hop.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight) hop.scrollIntoView({ block: 'center' }); } phu(true); }
+      ve();
+    };
+    var T = setInterval(nhip, 1000); if (da >= HAN) nhip(); else ve();
+  });
+})();
