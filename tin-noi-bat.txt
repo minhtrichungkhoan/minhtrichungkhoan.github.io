@@ -10,6 +10,98 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 23/12/2026
+Tiêu đề: Thị trường · VN-Index hồi phục phút chót, giữ mốc 1.619,5 điểm
+Nội dung: Phiên 22/12 VN-Index tăng nhẹ 0,93 điểm (+0,06%) lên 1.619,5 điểm, dứt chuỗi 5 phiên giảm sau khi có lúc lùi về 1.593,9 điểm; giá trị giao dịch HOSE khoảng 13.849 tỷ đồng.
+- VIC, VHM gây áp lực mạnh phiên sáng; nhóm chứng khoán và công nghệ dẫn dắt nhịp hồi.
+Mã: VIC, VHM
+---
+Ngày: 23/12/2026
+Tiêu đề: Khối ngoại · Đảo chiều mua ròng khoảng 385 tỷ đồng, gom FPT, VPB, ACB
+Nội dung: Phiên 22/12 khối ngoại mua ròng 360 tỷ đồng trên HOSE, mạnh nhất FPT 91,2 tỷ đồng, VPB 80,8 tỷ đồng, ACB 58 tỷ đồng, SSI 53,2 tỷ đồng.
+- Chiều bán ròng: VIC 50,6 tỷ đồng, CTG 21,8 tỷ đồng, BSR 21,2 tỷ đồng.
+Mã: FPT, VPB, ACB, SSI, VIC, CTG, BSR
+---
+Ngày: 23/12/2026
+Tiêu đề: Tự doanh · Mua ròng hơn 114 tỷ đồng, gom HCM 363 tỷ
+Nội dung: Phiên 22/12 tự doanh công ty chứng khoán mua ròng HCM 363 tỷ đồng, FRT 273,5 tỷ đồng, MWG 147 tỷ đồng, TCB 101,5 tỷ đồng; bán ròng mạnh STB 636 tỷ đồng, VPX 216 tỷ đồng.
+Mã: HCM, FRT, MWG, TCB, STB, VPX
+---
+Ngày: 23/12/2026
+Tiêu đề: Chứng khoán · BSI, FTS, TVS tăng trần, dẫn dắt nhịp hồi
+Nội dung: Phiên 22/12 nhóm chứng khoán bật mạnh: CTS +5,53%, SHS +2,61%, MBS +2,11%, VIX +1,74%, SSI +1,68%. Nhóm công nghệ cũng tăng với CMG +6,87%, FPT +1,59%; năng lượng giảm với BSR −3,99%, PVT −3,63%.
+Mã: BSI, FTS, TVS, CTS, SHS, SSI, CMG, FPT, BSR
+---
+Ngày: 23/12/2026
+Tiêu đề: GAS · Lãi trước thuế 2026 ước 22.600 tỷ đồng, kế hoạch 2027 giảm 42,9%
+Nội dung: PV GAS ước doanh thu 2026 đạt 175.700 tỷ đồng (+29%), lãi trước thuế tăng 57%. Kế hoạch 2027: doanh thu 165.200 tỷ đồng, lãi trước thuế 12.900 tỷ đồng.
+Mã: GAS
+---
+Ngày: 23/12/2026
+Tiêu đề: VGC · Kế hoạch lãi 2027 thấp hơn kết quả 9 tháng 2026
+Nội dung: Viglacera đặt mục tiêu hợp nhất 2027 doanh thu 16.330 tỷ đồng, lãi trước thuế 2.150 tỷ đồng; trong khi 9 tháng 2026 đã lãi trước thuế khoảng 2.281 tỷ đồng (+73%).
+Mã: VGC
+---
+Ngày: 23/12/2026
+Tiêu đề: TMB, CLM · Cổ tức tiền mặt trên 240%, cùng tăng trần lên đỉnh lịch sử
+Nội dung: Phiên 22/12 TMB tăng trần lên 23.600 đồng, CLM lên 31.000 đồng (phiên trần thứ 4). TMB trả cổ tức tiền mặt 241,4%, CLM 254%; hai công ty chi tổng khoảng 730 tỷ đồng.
+Mã: TMB, CLM
+---
+Ngày: 23/12/2026
+Tiêu đề: KLB · 20 phiên tăng liên tiếp, tăng khoảng 154% dù không được cấp margin
+Nội dung: KLB tăng 5,7% lên 25.900 đồng phiên 22/12, từ mức 10.200 đồng ngày 23/11; khối ngoại bán ròng 19/20 phiên. Vốn hóa lên khoảng 19.399 tỷ đồng.
+Mã: KLB
+---
+Ngày: 23/12/2026
+Tiêu đề: BAB · Bốn phiên tăng trần liên tiếp, lên 15.000 đồng
+Nội dung: BAB tăng khoảng 48,5% sau 5 phiên tăng; trước đó Phó Tổng giám đốc đã bán xong 8 triệu cổ phiếu trong 3–11/12.
+Mã: BAB
+---
+Ngày: 23/12/2026
+Tiêu đề: DXG · Thành viên HĐQT đăng ký mua 20 triệu cổ phiếu
+Nội dung: Ông Lương Trí Thìn đăng ký mua từ 25/12/2026 đến 23/01/2027; nếu hoàn tất sẽ nắm hơn 217,2 triệu cổ phiếu (17,11%).
+Mã: DXG
+---
+Ngày: 23/12/2026
+Tiêu đề: DIG · Chủ tịch mua xong 5 triệu cổ phiếu
+Nội dung: Ông Nguyễn Hùng Cường mua trong 02–21/12, nâng sở hữu lên hơn 38,76 triệu cổ phiếu (4,59%).
+Mã: DIG
+---
+Ngày: 23/12/2026
+Tiêu đề: KSF · Chuyển nhượng 28,6% vốn Imperia Living, dự thu 1.144 tỷ đồng
+Nội dung: Sunshine Group thông qua chuyển nhượng hơn 26,22 triệu cổ phần Imperia Living.
+Mã: KSF
+---
+Ngày: 23/12/2026
+Tiêu đề: SMC · Chào bán 36,8 triệu cổ phiếu giá 10.000 đồng, lãnh đạo đăng ký mua
+Nội dung: Tỷ lệ 2:1, dự thu hơn 368 tỷ đồng, hạn nộp tiền lùi đến 05/01/2027. Phó Chủ tịch đăng ký mua 100.000 cổ phiếu; Hanwa giảm sở hữu xuống 13,06%.
+Mã: SMC
+---
+Ngày: 23/12/2026
+Tiêu đề: VEIL · Quỹ của Dragon Capital đổi chiến lược, không bám tỷ trọng VN-Index
+Nội dung: VEIL chuyển sang đầu tư tập trung theo tiềm năng dài hạn, chuyển đổi dần; nhóm Vingroup đang chiếm 23,6% VN-Index. Quỹ dự kiến chào mua lại tối đa 10% cổ phiếu đầu 2027.
+Mã: VIC, VHM
+---
+Ngày: 23/12/2026
+Tiêu đề: Chuyển sàn · 299 mã HNX giao dịch phiên cuối hôm nay, lên HOSE từ 28/12
+Nội dung: Các mã tạm ngừng giao dịch 24–25/12 để chuyển hệ thống, bắt đầu giao dịch trên HOSE từ 28/12/2026.
+Mã: HNX
+---
+Ngày: 23/12/2026
+Tiêu đề: Quốc tế · Phố Wall dứt chuỗi 4 phiên tăng, Nasdaq giảm 1,08%
+Nội dung: Phiên 22/12 S&P 500 giảm 0,42% về 7.318,07 điểm, Dow Jones giảm 0,04%. Lợi suất TPCP Mỹ 10 năm đi ngang quanh 5,02%.
+Mã: Quốc tế
+---
+Ngày: 23/12/2026
+Tiêu đề: Hàng hóa · Brent tăng 3,63% lên 93,90 USD, vàng SJC giảm 1 triệu đồng
+Nội dung: Giá dầu tăng mạnh do các vụ tấn công tàu chở dầu vùng Vịnh; vàng thế giới lùi về quanh 3.600 USD/ounce. Vàng miếng SJC sáng 23/12 ở 130,5–134,5 triệu đồng/lượng.
+Mã: Dầu khí, Vàng
+---
+Ngày: 23/12/2026
+Tiêu đề: Tỷ giá · Tỷ giá trung tâm tăng 2 đồng lên 25.722 đồng/USD
+Nội dung: NHNN niêm yết tỷ giá trung tâm ngày 22/12 ở 25.722 đồng/USD; biên trần 27.008, sàn 24.436 đồng.
+Mã: Ngân hàng
+---
 Ngày: 22/12/2026
 Tiêu đề: Thị trường · VN-Index mất 24,67 điểm về 1.618,66, giảm 5 phiên liên tiếp
 Nội dung: Phiên 21/12 VN-Index giảm 1,5%, HOSE có 63 mã tăng, 270 mã giảm (12 mã sàn); giá trị giao dịch HOSE 14.722 tỷ đồng, cao hơn 18% so với trung bình 20 phiên.
