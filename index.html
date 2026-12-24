@@ -1411,34 +1411,34 @@ const qBars=(vals,qs,fmt)=>{const v=(vals||[]).map(x=>x==null?0:x);const n=v.len
 /* EPS, BVPS, vốn hoá hiện tại: suy ra từ vốn hoá cuối quý, giá cuối quý và BCTC */
 const qEnd=q=>{const m=String(q||'').match(/Q(\d)\/(\d\d)/);return m?`20${m[2]}-${['03-31','06-30','09-30','12-31'][m[1]-1]}`:null};
 const pxAt=d=>{if(!d)return null;for(let i=curBars.length-1;i>=0;i--)if(curBars[i][0]<=d)return curBars[i][4];return null};
-const fillPS=(code,r)=>{r={...r};const pq=pxAt(qEnd(r.q));const f=FIN[code];
-  const cap0=r._cap0!=null?r._cap0:r.cap;r._cap0=cap0;const sh=cap0&&pq?cap0/pq:null;
-  if(r.eps==null){const np=f&&f.np&&f.np.slice(-4);if(sh&&np&&np.length===4&&np.every(v=>v!=null))r.eps=np.reduce((a,b)=>a+b,0)*1e9/sh;else if(pq&&r.pe>0)r.eps=pq/r.pe}
-  if(r.bvps==null){if(sh&&f&&f.eq)r.bvps=f.eq*1e9/sh;else if(pq&&r.pb>0)r.bvps=pq/r.pb}
+/* Nguồn trả vốn hoá, P/E, P/B theo giá lúc lấy số: giá đó = vốn hoá / số cổ phiếu (sh). EPS, BVPS suy từ đó, rồi P/E, P/B, vốn hoá tính lại theo giá hôm nay */
+const fillPS=(code,r0,price)=>{const raw=r0._raw||r0,r={...raw,_raw:raw};const f=FIN[code];
+  const ref=r.sh>0&&r.cap>0?r.cap/r.sh:null;
+  if(ref){if(r.pe)r.eps=ref/r.pe;if(r.pb>0)r.bvps=ref/r.pb;if(price>0){const k=price/ref;if(r.pe!=null)r.pe*=k;if(r.pb!=null)r.pb*=k;r.cap=r.sh*price}}
   if(r.nm==null&&f&&f.rev&&f.np){const n=f.np.slice(-4),v=f.rev.slice(-4);if(n.length===4&&n.every(x=>x!=null)&&v.every(x=>x!=null)){const sv=v.reduce((a,b)=>a+b,0);if(sv>0)r.nm=n.reduce((a,b)=>a+b,0)/sv}}
   if(f&&f.rev&&f.np&&!(r.hist&&r.hist.nm)){const e=f.rev.map((v,i)=>v>0&&f.np[i]!=null?f.np[i]/v:null);if(e.filter(x=>x!=null).length>1)r.hist={...(r.hist||{}),nm:e}}
-  const L=curBars.at(-1);if(sh&&L)r.cap=sh*L[4];
-  const h=r.hist||{};if(!h.eps&&h.pe&&h.q){const e=h.q.map((q,i)=>{const p=pxAt(qEnd(q)),pe=h.pe[i];return p&&pe>0?p/pe:null});if(e.some(v=>v!=null))r.hist={...h,eps:e}}
+  /* điểm cuối của lịch sử cũng là số lúc lấy: tách ra khỏi phần so sánh và thay bằng số theo giá hôm nay */
+  const h=r.hist||{},n=h.q?h.q.length-1:-1;if(n>0&&h.q[n]===r.q){const cu=a=>a&&a.slice(0,n),nay=(a,v)=>a&&[...a.slice(0,n),v];r.hist={...h,qv:[...h.q.slice(0,n),'Nay'],pe:nay(h.pe,r.pe),pb:nay(h.pb,r.pb),pe0:cu(h.pe),pb0:cu(h.pb)}}
+  {const h=r.hist||{};if(!h.eps&&h.pe&&h.q){const e=h.q.map((q,i)=>{if(i===h.q.length-1)return r.eps??null;const p=pxAt(qEnd(q)),pe=h.pe[i];return p&&pe>0?p/pe:null});if(e.some(v=>v!=null))r.hist={...h,eps:e}}}
   return r};
 const valBand=(r,h,price)=>{const one=(lab,now,arr,fmt)=>{const a=(arr||[]).filter(v=>v!=null&&v>0&&v<200);if(now==null||!(now>0)||a.length<6)return'';
     const lo=Math.min(...a,now),hi=Math.max(...a,now),srt=[...a].sort((x,y)=>x-y),md=srt[srt.length>>1];const below=a.filter(v=>v<now).length/a.length*100;const pos=v=>((v-lo)/(hi-lo||1)*100).toFixed(1);
     const yrs=Math.round(a.length/4*10)/10;const txt=below<=20?'<b>rẻ</b> so với lịch sử':below>=80?'<b>đắt</b> so với lịch sử':'ở <b>vùng giữa</b> lịch sử';
-    return `<div class="vb"><h5>${lab} hiện tại so với ${yrs>=4.8?'5 năm':yrs+' năm'} qua</h5><p>${lab} theo giá hôm nay là <b>${fmt(now)}</b>, ${below===0?`thấp hơn tất cả ${a.length} quý gần nhất`:below===100?`cao hơn tất cả ${a.length} quý gần nhất`:`cao hơn ${below.toFixed(0)}% trong ${a.length} quý gần nhất`}, nghĩa là đang ${txt}.</p>
+    return `<div class="vb"><h5>${lab} hiện tại so với ${yrs>=4.8?'5 năm':String(yrs).replace('.',',')+' năm'} qua</h5><p>${lab} theo giá hôm nay là <b>${fmt(now)}</b>, ${below===0?`thấp hơn tất cả ${a.length} quý gần nhất`:below===100?`cao hơn tất cả ${a.length} quý gần nhất`:`cao hơn ${below.toFixed(0)}% trong ${a.length} quý gần nhất`}, nghĩa là đang ${txt}.</p>
       <div class="vb-t"><u style="left:${pos(md)}%" title="Trung vị"></u><i style="left:${pos(now)}%"></i></div><div class="vb-l"><span>Thấp nhất ${fmt(lo)}</span><span>Trung vị ${fmt(md)}</span><span>Cao nhất ${fmt(hi)}</span></div></div>`};
-  const peNow=r.eps>0&&price?price/r.eps:null,pbNow=r.bvps>0&&price?price/r.bvps:null;
-  return one('P/E',peNow,h.pe,v=>v.toFixed(1).replace('.',',')+'x')+one('P/B',pbNow,h.pb,v=>v.toFixed(2).replace('.',',')+'x')};
-const renderRatios=(code,r,g,price)=>{r=fillPS(code,r);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(SUM&&SUM.groups&&SUM.groups[g])||{};
+  return one('P/E',r.pe,h.pe0||h.pe,v=>v.toFixed(1).replace('.',',')+'x')+one('P/B',r.pb,h.pb0||h.pb,v=>v.toFixed(2).replace('.',',')+'x')};
+const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(SUM&&SUM.groups&&SUM.groups[g])||{};
   const mk=document.querySelector('.mk');if(!Object.keys(r).some(k=>RL[k]&&r[k]!=null)){ra.parentElement.hidden=true;mk.classList.add('solo');return}ra.parentElement.hidden=false;mk.classList.remove('solo');
-  const peAvg=avgOf(h.pe),pbAvg=avgOf(h.pb),roeAvg=avgOf(h.roe);
+  const peQ=h.pe0||h.pe,peAvg=avgOf(peQ),pbAvg=avgOf(h.pb0||h.pb),roeAvg=avgOf(h.roe);
   const ins=[];
-  if(r.pe!=null&&peAvg)ins.push(`P/E ${r.q?'cuối '+r.q:'theo báo cáo gần nhất'} ${r.pe.toFixed(1).replace('.',',')}x, ${r.pe<peAvg?'thấp':'cao'} hơn trung bình ${h.pe.filter(v=>v!=null).length} quý gần đây (${peAvg.toFixed(1).replace('.',',')}x).`);
+  if(r.pe!=null&&peAvg)ins.push(`P/E theo giá hôm nay ${r.pe.toFixed(1).replace('.',',')}x, ${r.pe<peAvg?'thấp':'cao'} hơn trung bình ${peQ.filter(v=>v!=null).length} quý trước (${peAvg.toFixed(1).replace('.',',')}x).`);
   if(r.pe!=null&&G.pe)ins.push(`So với trung vị nhóm ${GN[g]} (${G.pe.toFixed(1).replace('.',',')}x), P/E của ${code} ${r.pe<G.pe?'thấp':'cao'} hơn ${Math.abs((r.pe/G.pe-1)*100).toFixed(0)}%.`);
   if(r.roe!=null&&roeAvg)ins.push(`ROE ${pctv(r.roe).toFixed(1).replace('.',',')}%, ${r.roe>=roeAvg?'cải thiện':'giảm'} so với trung bình các quý trước (${pctv(roeAvg).toFixed(1).replace('.',',')}%).`);
   const tabs={
    val:()=>`<div class="rt-big">
-      <div class="rt-t"><small>P/E${r.q?` · cuối ${r.q}`:''}</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'TB quá khứ',true)}${cmpB(r.pe,G.pe,'TB ngành',true)}</div>
-      <div class="rt-t"><small>P/B${r.q?` · cuối ${r.q}`:''}</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'TB quá khứ',true)}${cmpB(r.pb,G.pb,'TB ngành',true)}</div></div>
-      ${valBand(r,h,price)}</div><div>${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung bình</span></div>${qBars(h.pe,h.q,v=>v.toFixed(1).replace('.',',')+'x')}`:''}
+      <div class="rt-t"><small>P/E · theo giá hôm nay</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'TB quá khứ',true)}${cmpB(r.pe,G.pe,'TB ngành',true)}</div>
+      <div class="rt-t"><small>P/B · theo giá hôm nay</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'TB quá khứ',true)}${cmpB(r.pb,G.pb,'TB ngành',true)}</div></div>
+      ${valBand(r,h,price)}</div><div>${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung bình</span></div>${qBars(h.pe,h.qv||h.q,v=>v.toFixed(1).replace('.',',')+'x')}`:''}
       <div class="rt-row"><div><small>Vốn hoá</small><b>${fmtBig(r.cap)}</b></div><div><small>EPS</small><b>${r.eps!=null?fmtP(r.eps)+' đ':'–'}</b></div><div><small>BVPS</small><b>${r.bvps!=null?fmtP(r.bvps)+' đ':'–'}</b></div></div>`,
    eff:()=>`<div class="rt-big">
       <div class="rt-t"><small>ROE</small><b>${r.roe!=null?pctv(r.roe).toFixed(1).replace('.',',')+'%':'–'}</b>${cmpB(r.roe,G.roe,'TB ngành',false)}${sparkG(h.roe)}</div>
@@ -1453,16 +1453,21 @@ const renderRatios=(code,r,g,price)=>{r=fillPS(code,r);const ra=document.getElem
       <div class="rt-t"><small>Vốn chủ sở hữu</small><b>${f&&f.eq!=null?fmtBig(f.eq*1e9):'–'}</b></div></div></div><div>`}};
   const lbl={val:'Định giá',eff:'Hiệu quả',hlt:'Sức khoẻ'};
   ra.innerHTML=`<div class="rt-tabs">${Object.keys(tabs).map(k=>`<button type="button" data-t="${k}" class="${k===RT_TAB?'on':''}">${lbl[k]}</button>`).join('')}</div>
-   <div class="rt-body"><div>${tabs[RT_TAB]()}${ins.length?`<div class="rt-ins">${ins.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="rt-note">Theo báo cáo ${r.q||'gần nhất'}</p></div></div>`;
+   <div class="rt-body"><div>${tabs[RT_TAB]()}${ins.length?`<div class="rt-ins">${ins.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="rt-note">Giá hôm nay, lợi nhuận và vốn chủ theo báo cáo ${r.q||'gần nhất'}</p></div></div>`;
   ra.querySelectorAll('.rt-tabs button').forEach(b=>b.onclick=()=>{RT_TAB=b.dataset.t;renderRatios(code,r,g,price)});
+  RT_LAST=[code,r,g];
 };
+/* giá trong phiên đổi (live.js báo) thì tính lại P/E, P/B, vốn hoá */
+let RT_LAST=null;document.addEventListener('gia:moi',e=>{if(RT_LAST&&RT_LAST[0]===e.detail.code&&window.curCode===RT_LAST[0])renderRatios(...RT_LAST,e.detail.gia)});
 
 
 /* bảng xếp hạng trong ngành (data/rank.json) */
 let RANK=null,RK_M='roe',RK_LAST=null;
 const RKM={roe:['ROE',3,false,v=>pctv(v).toFixed(1).replace('.',',')+'%','cao'],nm:['Biên LN ròng',4,false,v=>pctv(v).toFixed(1).replace('.',',')+'%','cao'],pe:['P/E',1,true,v=>v.toFixed(1).replace('.',',')+'x','thấp'],pb:['P/B',2,true,v=>v.toFixed(2).replace('.',',')+'x','thấp'],cap:['Vốn hoá',5,false,v=>fmtBig(v*1e9),'lớn']};
 const RK_NAME={bank:'Ngân hàng',sec:'Chứng khoán'};
-const loadRank=()=>RANK?Promise.resolve(RANK):fetch('data/rank.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>(RANK=j)).catch(()=>null);
+/* nhân P/E, P/B, vốn hoá trong rank.json theo giá trong phiên (cột 6 = giá đóng cửa đã dùng khi tính) */
+const theoGiaNay=async j=>{if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));if(!j||!j.groups||!window.GIA_NAY)return j;const all=Object.values(j.groups).flat();return window.GIA_NAY([...new Set(all.map(r=>r[0]))]).then(G=>{all.forEach(r=>{const p=G[r[0]];if(!(p>0)||!(r[6]>0))return;const k=p/r[6];if(r[1]!=null)r[1]*=k;if(r[2]!=null)r[2]*=k;if(r[5]!=null)r[5]*=k;r[6]=p});return j}).catch(()=>j)};
+const loadRank=()=>RANK?Promise.resolve(RANK):fetch('data/rank.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>theoGiaNay(j)).then(j=>(RANK=j)).catch(()=>null);
 const renderRank=(code,key)=>{const box=document.getElementById('rank');RK_LAST=[code,key];if(!key){box.hidden=true;return}
   loadRank().then(j=>{const rows=j&&j.groups&&j.groups[key];if(!rows||rows.length<3||window.curCode!==code){box.hidden=true;return}
     const [lab,ix,asc,fmt,word]=RKM[RK_M];
@@ -1472,7 +1477,7 @@ const renderRank=(code,key)=>{const box=document.getElementById('rank');RK_LAST=
     const shown=L.slice(0,5).map((x,i)=>[i,x]);if(pos>=5)shown.push(null,[pos,L[pos]]);
     const mx=Math.max(...shown.filter(Boolean).map(([,x])=>Math.abs(x.v)))||1;
     const row=([i,x])=>`<button type="button" class="rk-r${x.s===code?' me':''}" data-s="${x.s}"><i>#${i+1}</i>${logo(x.s)}<strong>${x.s}</strong><span class="rk-b"><u style="width:${Math.max(3,Math.abs(x.v)/mx*100)}%"></u></span><em>${fmt(x.v)}</em></button>`;
-    box.innerHTML=`<div class="rk-h"><div><h3>Xếp hạng trong ngành <span>${RK_NAME[key]||key}</span></h3><p>${L.length} mã có số liệu · theo báo cáo quý gần nhất</p></div>
+    box.innerHTML=`<div class="rk-h"><div><h3>Xếp hạng trong ngành <span>${RK_NAME[key]||key}</span></h3><p>${L.length} mã có số liệu · ${RK_M==='pe'||RK_M==='pb'||RK_M==='cap'?'theo giá hôm nay':'theo báo cáo quý gần nhất'}</p></div>
       <div class="rk-tabs">${Object.entries(RKM).map(([k,v])=>`<button type="button" data-m="${k}" class="${k===RK_M?'on':''}">${v[0]}</button>`).join('')}</div></div>
       <div class="rk-sum">${pos>=0?`<b>#${pos+1}<small>/${L.length}</small></b><span>${code} có ${lab} ${word} thứ ${pos+1} trong ngành${pos<3?' – thuộc nhóm dẫn đầu':pos>=L.length*.75?' – thuộc nhóm cuối':''}.</span>`:`<span>Chưa có số liệu ${lab} của ${code} để xếp hạng.</span>`}</div>
       ${shown.map(x=>x?row(x):'<div class="rk-gap">···</div>').join('')}
@@ -2004,11 +2009,11 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
 <script src="/khoa.js?v=3" defer></script>
 <script src="/theo-doi.js?v=4" defer></script>
-<script src="/pttc.js?v=5" defer></script>
+<script src="/pttc.js?v=6" defer></script>
 <script src="/hs.js?v=5" defer></script>
 <script src="/ctck.js?v=3" defer></script>
 <script src="/assets/vps.js?v=1" defer></script>
-<script src="live.js?v=6" defer></script>
+<script src="live.js?v=7" defer></script>
 <script src="/dong-tien-live.js?v=3" defer></script>
 <script src="/assets/toan-canh.js?v=2" defer></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

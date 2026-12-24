@@ -47,6 +47,13 @@
     });
   }
 
+  /* giá mới nhất của nhiều mã: { MÃ: giá } (dùng cho bảng xếp hạng, bộ lọc) */
+  window.GIA_NAY = function (codes) {
+    return loadLive().then(function (j) { return window.GIA_VPS ? window.GIA_VPS.ma(j, codes) : j; }).then(function (j) {
+      var o = {}; codes.forEach(function (c) { var a = j && j.st && j.st[c]; if (a && a.length) o[c] = a[a.length - 1][4]; }); return o;
+    });
+  };
+
   var fmtI = function (v) { return v == null ? '–' : v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var fmtP0 = function (v) { return v == null ? '–' : Math.round(v).toLocaleString('vi-VN'); };
   var fmtV = function (v) {
@@ -158,6 +165,7 @@
       var pc = LV().pct(chp);
       pxEl.innerHTML = fmtP0(L[4]) + pc + '<span class="lv-tag' + (on ? '' : ' off') + '">' + (on ? '● Trong phiên · ' + vnHM(LIVE.updated) : 'Đóng cửa ' + dmy(L[0])) + '</span>';
       pxEl.setAttribute('data-lv', code);
+      D.dispatchEvent(new CustomEvent('gia:moi', { detail: { code: code, gia: L[4], ngay: L[0] } })); // P/E, P/B tính theo giá này
       var kv = qi.querySelector('.kv b');
       if (kv) kv.textContent = fmtP0(L[5]);
       var sm = qi.querySelector('.sym small');

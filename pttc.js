@@ -5,7 +5,7 @@
   'use strict';
   var D = document, box = D.getElementById('pttc');
   if (!box || (window.PG && window.PG !== 'tra-cuu')) return;
-  var CODE = '', H = null, P = null, TAB = 'dn', GT = {}, TL0 = { tien: 100, dtnh: 90, pt: 70, htk: 50, tscd: 40, khac: 30 }, TL = Object.assign({}, TL0);
+  var NAY = {}, CODE = '', H = null, P = null, TAB = 'dn', GT = {}, TL0 = { tien: 100, dtnh: 90, pt: 70, htk: 50, tscd: 40, khac: 30 }, TL = Object.assign({}, TL0);
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ok = function (x) { return typeof x === 'number' && isFinite(x); };
@@ -66,11 +66,14 @@
   }
   function gia() {
     var b = P && P.bars, L = b && b[b.length - 1], R = P && P.ratios || {}, h = R.hist || {}, o = { px: L ? L[4] : null, ngay: L ? L[0] : '' };
-    var tk = function (f) { var v = (h[f] || []).filter(function (x) { return ok(x) && x > 0 && x < (f === 'pe' ? 200 : 50); }); return v.length >= 4 ? { n: v.length, tb: v.reduce(function (a, x) { return a + x; }, 0) / v.length, min: Math.min.apply(null, v), max: Math.max.apply(null, v) } : null; };
-    o.pe = ok(R.pe) && R.pe > 0 ? R.pe : null; o.pb = ok(R.pb) && R.pb > 0 ? R.pb : null; o.hpe = tk('pe'); o.hpb = tk('pb'); o.q = quy(R.q);
-    var sh = H.p && H.p.sh; o.sh = sh > 0 ? sh : null;
+    var tk = function (f) { var v = (h[f] || []).slice(0, h.q && h.q[h.q.length - 1] === R.q ? -1 : undefined).filter(function (x) { return ok(x) && x > 0 && x < (f === 'pe' ? 200 : 50); }); return v.length >= 4 ? { n: v.length, tb: v.reduce(function (a, x) { return a + x; }, 0) / v.length, min: Math.min.apply(null, v), max: Math.max.apply(null, v) } : null; };
+    // P/E, P/B của nguồn theo giá lúc lấy số (= vốn hoá / số cổ phiếu); quy về giá hôm nay
+    if (NAY.code === CODE && NAY.gia > 0) { o.px = NAY.gia; o.ngay = NAY.ngay || o.ngay; }
+    var ref = R.sh > 0 && R.cap > 0 ? R.cap / R.sh : null, k = ref && o.px ? o.px / ref : 1;
+    o.pe = ok(R.pe) && R.pe > 0 ? R.pe * k : null; o.pb = ok(R.pb) && R.pb > 0 ? R.pb * k : null; o.hpe = tk('pe'); o.hpb = tk('pb'); o.q = quy(R.q);
+    var sh = R.sh || H.p && H.p.sh; o.sh = sh > 0 ? sh : null;
     // EPS 4 quý và giá trị sổ sách phần công ty mẹ, suy từ vốn hoá và P/E, P/B cùng kỳ
-    o.eps = o.sh && ok(R.cap) && o.pe ? R.cap / o.pe / o.sh : null; o.bv = o.sh && ok(R.cap) && o.pb ? R.cap / o.pb / o.sh : null;
+    o.eps = o.sh && ok(R.cap) && o.pe ? R.cap / R.pe / o.sh : null; o.bv = o.sh && ok(R.cap) && o.pb ? R.cap / R.pb / o.sh : null;
     return o;
   }
 
@@ -116,7 +119,7 @@
 
   /* so P/E, P/B với lịch sử của chính mã: chỉ nêu cao/thấp, KHÔNG chấm tốt/xấu (P/E thấp có thể do lợi nhuận đột biến hoặc rủi ro cao) */
   function ls(g) {
-    var o = [], s = 0, f = function (t, v, h, d) { if (!v || !h) return; var r = v / h.tb; s += r < .8 ? -1 : r > 1.2 ? 1 : 0; o.push(t + (g.q ? ' cuối ' + g.q + ' là ' : ' là ') + nf(v, d) + ', trung bình ' + h.n + ' quý ' + nf(h.tb, d)); };
+    var o = [], s = 0, f = function (t, v, h, d) { if (!v || !h) return; var r = v / h.tb; s += r < .8 ? -1 : r > 1.2 ? 1 : 0; o.push(t + ' theo giá hôm nay là ' + nf(v, d) + ', trung bình ' + h.n + ' quý ' + nf(h.tb, d)); };
     f('P/E', g.pe, g.hpe, 1); f('P/B', g.pb, g.hpb, 2); return { co: o.length, s: s, t: o.join('; ') };
   }
 
@@ -146,8 +149,8 @@
     var v = function (k) { return GT[k] == null ? '' : esc(GT[k]); };
     return '<h4 class="pt-h">Thử định giá theo giả định của bạn</h4><div class="pt-in">' +
       '<label>Tăng trưởng lợi nhuận năm tới (%)<input inputmode="decimal" data-g="g" value="' + v('g') + '" placeholder="Bạn tự nhập"><small>EPS 4 quý gần nhất: ' + nf(g.eps) + 'đ</small></label>' +
-      '<label>P/E áp dụng (lần)<input inputmode="decimal" data-g="pe" value="' + v('pe') + '" placeholder="Bạn tự nhập"><small>' + (g.q ? 'Cuối ' + g.q + ': ' : '') + nf(g.pe, 1) + (g.hpe ? ' · ' + g.hpe.n + ' quý: ' + nf(g.hpe.min, 1) + ' – ' + nf(g.hpe.max, 1) : '') + '</small></label>' +
-      '<label>P/B áp dụng (lần, có thể bỏ trống)<input inputmode="decimal" data-g="pb" value="' + v('pb') + '" placeholder="Bạn tự nhập"><small>' + (g.q ? 'Cuối ' + g.q + ': ' : '') + nf(g.pb, 2) + (g.hpb ? ' · ' + g.hpb.n + ' quý: ' + nf(g.hpb.min, 2) + ' – ' + nf(g.hpb.max, 2) : '') + '</small></label></div>' +
+      '<label>P/E áp dụng (lần)<input inputmode="decimal" data-g="pe" value="' + v('pe') + '" placeholder="Bạn tự nhập"><small>Theo giá hôm nay: ' + nf(g.pe, 1) + (g.hpe ? ' · ' + g.hpe.n + ' quý: ' + nf(g.hpe.min, 1) + ' – ' + nf(g.hpe.max, 1) : '') + '</small></label>' +
+      '<label>P/B áp dụng (lần, có thể bỏ trống)<input inputmode="decimal" data-g="pb" value="' + v('pb') + '" placeholder="Bạn tự nhập"><small>Theo giá hôm nay: ' + nf(g.pb, 2) + (g.hpb ? ' · ' + g.hpb.n + ' quý: ' + nf(g.hpb.min, 2) + ' – ' + nf(g.hpb.max, 2) : '') + '</small></label></div>' +
       '<div id="ptKQ" aria-live="polite">' + kqDG(g) + '</div>' +
       '<p class="pt-o">Theo P/E: EPS × (1 + tăng trưởng) × P/E. Theo P/B: giá trị sổ sách mỗi cổ phiếu (' + nf(g.bv) + 'đ) × P/B. Có cả hai thì lấy bình quân. Kết quả hoàn toàn phụ thuộc số bạn nhập, không phải giá mục tiêu hay khuyến nghị của Minh Trí.</p>';
   }
@@ -181,7 +184,7 @@
     var g = gia(), F = co(d, g), V = ls(g), T = [['dn', 'Điểm nhấn và rủi ro'], ['roe', 'Hiệu quả vốn'], ['no', d.k === 'dn' ? 'Nợ và vốn lưu động' : 'An toàn'], ['dg', 'Thử định giá']]; if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
     if (!T.some(function (t) { return t[0] === TAB; })) TAB = 'dn';
     var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
-    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + (g.q ? ', định giá theo ' + g.q : '') + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + (V.co ? '<div><small>Định giá so với lịch sử</small><b>' + (V.s < 0 ? 'Thấp hơn' : V.s > 0 ? 'Cao hơn' : 'Quanh trung bình') + '</b></div>' : '') + '</div>' +
+    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + ', định giá theo giá hôm nay' + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + (V.co ? '<div><small>Định giá so với lịch sử</small><b>' + (V.s < 0 ? 'Thấp hơn' : V.s > 0 ? 'Cao hơn' : 'Quanh trung bình') + '</b></div>' : '') + '</div>' +
       '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F, V)) + '</div>' +
       '<p class="pt-u">Cập nhật gần nhất: giá phiên ' + dmy(g.ngay) + (H.fy ? ', báo cáo tài chính ngày ' + dmy(H.fy) : '') + '. Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p></div>';
   }
@@ -194,6 +197,8 @@
     if (t.dataset.g) { GT[t.dataset.g] = t.value; D.getElementById('ptKQ').innerHTML = kqDG(g); }
     if (t.dataset.tl) { TL[t.dataset.tl] = Math.min(100, Math.max(0, so(t.value) || 0)); var x = tlTinh(goc(), g); D.getElementById('ptTL').innerHTML = tlKQ(x, g); box.querySelectorAll('[data-th]').forEach(function (c) { var k = c.dataset.th; c.textContent = nf(k === 'con' ? x.con : x.x[k] * TL[k] / 100); }); }
   });
+  // giá trong phiên đổi: tính lại, trừ khi khách đang nhập số trong khung này
+  D.addEventListener('gia:moi', function (e) { NAY = e.detail; if (P && NAY.code === CODE && !(D.activeElement && D.activeElement.tagName === 'INPUT' && box.contains(D.activeElement))) ve(); });
   D.addEventListener('hs:load', function (e) {
     var c = e.detail.code; CODE = c; H = e.detail.H; P = null; GT = {}; TL = Object.assign({}, TL0); if (!H) { box.innerHTML = ''; return; }
     fetch('/data/px/' + c + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { if (CODE !== c) return; P = j; ve(); });

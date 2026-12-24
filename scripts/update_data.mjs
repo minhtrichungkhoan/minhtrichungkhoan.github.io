@@ -235,10 +235,16 @@ const RATIO_KEYS = {
   pb: ['pb', 'p b', 'price to book'],
   roe: ['roe', 'return on equity'], roa: ['roa', 'return on assets'],
   eps: ['eps', 'earning per share', 'earnings per share'], bvps: ['bvps', 'book value per share'],
-  cap: ['market cap', 'market capitalization', 'von hoa'],
+  cap: ['market cap', 'market capitalization', 'von hoa'], sh: ['number of shares mkt cap'],
   gm: ['gross margin', 'gross profit margin', 'bien loi nhuan gop'], nm: ['net margin', 'net profit margin', 'bien loi nhuan rong'],
   de: ['debt to equity', 'de', 'd e', 'liabilities to equity'], dy: ['dividend yield'],
 };
+// Nguồn trả vốn hoá, P/E, P/B của quý mới nhất theo giá LÚC LẤY SỐ (không phải giá cuối quý). Giá đó = vốn hoá / số cổ phiếu.
+// Quy về giá px: lợi nhuận, vốn chủ và số cổ phiếu giữ nguyên, chỉ giá thay đổi.
+export function theoGia(r, px) {
+  const o = { ...r }; if (!(o.sh > 0) || !(o.cap > 0) || !(px > 0)) return o;
+  const k = px / (o.cap / o.sh); for (const f of ['pe', 'pb']) if (o[f] != null) o[f] *= k; o.cap = o.sh * px; return o;
+}
 export function ratiosLatest(raw) {
   let row = null, label = null;
   const map = toPeriodMap(raw);
@@ -271,7 +277,7 @@ export function ratiosLatest(raw) {
 
 // ---------- điều phối: toàn bộ mã, giá đầy đủ, BCTC xoay vòng ----------
 const argv = process.argv.slice(2);
-const MODE = (argv.find((a) => a.startsWith('--mode=')) || '--mode=daily').split('=')[1]; // daily | full | none
+const MODE = (argv.find((a) => a.startsWith('--mode=')) || '--mode=daily').split('=')[1]; // daily | full | none | ratio (chỉ lấy lại P/E, P/B, vốn hoá, số cổ phiếu)
 const ONLY = argv.filter((a) => !a.startsWith('--'));
 const WORKERS = 3, CALL_GAP = 350, TIME_BUDGET_MS = 4.5 * 3600e3, ROTATE_DAYS = 7;
 const T0 = Date.now();
@@ -456,7 +462,7 @@ async function main() {
     debug.universe = codes.length;
 
     // 2) chỉ số thị trường
-    for (const ix of ['VNINDEX', 'VN30', 'HNXINDEX', 'UPCOMINDEX']) {
+    for (const ix of MODE === 'ratio' ? [] : ['VNINDEX', 'VN30', 'HNXINDEX', 'UPCOMINDEX']) {
       try {
         const f = path.join(pxDir, ix + '.json'); const old = readJ(f, null);
         const fresh = old?.bars?.length > 50;
@@ -473,9 +479,9 @@ async function main() {
     }
 
     // 2b) khối ngoại: bảng giá cuối phiên + bản ghi lịch sử -> data/khoi-ngoai.json (xem scripts/khoi_ngoai.mjs)
-    try { knSym = await khoiNgoai(vn, root, errors, debug, updated); } catch (e) { errors.khoiNgoai = String(e.message || e).slice(0, 200); }
+    if (MODE !== 'ratio') try { knSym = await khoiNgoai(vn, root, errors, debug, updated); } catch (e) { errors.khoiNgoai = String(e.message || e).slice(0, 200); }
 
-    await fptsIndices(vn, root, errors, debug, updated);
+    if (MODE !== 'ratio') await fptsIndices(vn, root, errors, debug, updated);
 
     // 3) giá + BCTC
     const day = Math.floor(Date.now() / 86400e3);
@@ -486,7 +492,7 @@ async function main() {
       const f = path.join(pxDir, t + '.json'); const old = readJ(f, {}) || {};
       const rec = { ...old, s: t, n: symbols[t]?.n || old.n, ex: symbols[t]?.ex || old.ex, ind: symbols[t]?.ind || old.ind, g: GROUP[t] || old.g || 'other' };
       const st = vn.stock(t);
-      try {
+      if (MODE !== 'ratio') try {
         const fresh = old.bars?.length > 50 && (Date.now() - new Date(old.bars.at(-1)[0]).getTime()) < 25 * 86400e3;
         let raw; try { raw = await retry(() => st.history(fresh ? '1mo' : 'max')); } catch { raw = await retry(() => st.history('5y')); }
         if (k < 2) debug[t + '_hist'] = clip(Array.isArray(raw) ? raw.slice(-2) : raw);
@@ -495,15 +501,16 @@ async function main() {
         if (bars.length) { rec.bars = compactBars(bars); pxCount++; }
       } catch (e) { errors[t] = 'giá: ' + String(e.message || e).slice(0, 150); }
       // BCTC: mã cốt lõi mỗi ngày, các mã khác xoay vòng 7 ngày (hoặc tất cả khi --mode=full)
-      const doFin = MODE === 'full' || ONLY.length || core.has(t) || (k % ROTATE_DAYS) === (day % ROTATE_DAYS) || !old.fin;
+      const doFin = MODE !== 'ratio' && (MODE === 'full' || ONLY.length || core.has(t) || (k % ROTATE_DAYS) === (day % ROTATE_DAYS) || !old.fin);
       if (doFin && Date.now() - T0 < TIME_BUDGET_MS) {
         try {
           const inc = await retry(() => st.financials('income', { period: 'quarter' }));
           const bs = await retry(() => st.financials('balance', { period: 'quarter' }));
           rec.fin = build(inc, bs); finCount++;
         } catch (e) { errors[t] = ((errors[t] || '') + ' bctc: ' + String(e.message || e)).slice(0, 300); }
-        try { const rat = await retry(() => st.financials('ratios', { period: 'quarter' })); rec.ratios = ratiosLatest(rat); } catch {}
       }
+      // P/E, P/B, số cổ phiếu: lấy mỗi ngày cho mọi mã (một lượt gọi) để số cổ phiếu kịp cập nhật sau chia, phát hành
+      if (Date.now() - T0 < TIME_BUDGET_MS) try { const rat = ratiosLatest(await retry(() => st.financials('ratios', { period: 'quarter' }))); if (rat) rec.ratios = rat; } catch {}
       if (rec.bars?.length) {
         fs.writeFileSync(f, JSON.stringify(rec));
         if (core.has(t)) { const L = rec.bars.at(-1), P = rec.bars.at(-2) || L; summary.items[t] = { c: L[4], chp: P[4] ? (L[4] / P[4] - 1) * 100 : 0, v: L[5], t: L[0] }; }
@@ -543,21 +550,16 @@ async function main() {
     if (d.s.length === 3 && d.bars?.length) { try { const t = taOf(d.bars); if (t) taAll[d.s] = t; } catch {} }
     if (!d.ratios) continue;
     const nmOf = (f) => { if (!f?.rev || !f?.np) return null; const n = f.np.slice(-4), v = f.rev.slice(-4); if (n.length < 4 || n.some((x) => x == null) || v.some((x) => x == null)) return null; const sv = v.reduce((a, b) => a + b, 0); return sv > 0 ? n.reduce((a, b) => a + b, 0) / sv : null; };
-    const rr = { ...d.ratios }; if (rr.nm == null) rr.nm = nmOf(d.fin);
+    const rr = theoGia(d.ratios, d.bars?.at(-1)?.[4]); if (rr.nm == null) rr.nm = nmOf(d.fin);
     for (const g of new Set([d.g || 'other', d.ind].filter(Boolean))) (grp[g] ||= []).push(rr);
     if (SM_CODES.has(d.s) && d.bars?.length) {
-      let cap = null; const mq = String(rr.q || '').match(/Q(\d)\/(\d\d)/);
-      if (rr.cap && mq) { const end = `20${mq[2]}-${['03-31', '06-30', '09-30', '12-31'][mq[1] - 1]}`; let pq = null; for (let i = d.bars.length - 1; i >= 0; i--) if (d.bars[i][0] <= end) { pq = d.bars[i][4]; break; } if (pq) cap = rr.cap / pq * d.bars.at(-1)[4]; }
-      SM_DATA[d.s] = { cap, bars: d.bars, fin: d.fin };
+      SM_DATA[d.s] = { cap: rr.cap || null, bars: d.bars, fin: d.fin };
     }
-    // bảng xếp hạng trong ngành: vốn hoá hiện tại = số cp (vốn hoá cuối quý / giá cuối quý) × giá mới nhất
+    // bảng xếp hạng trong ngành: P/E, P/B, vốn hoá tính theo giá đóng cửa mới nhất (cột gia) để trang nhân tiếp theo giá trong phiên
     const rk = d.ind || (d.g !== 'other' ? d.g : null);
     if (rk && d.s.length === 3) {
-      let capNow = null;
-      const m = String(rr.q || '').match(/Q(\d)\/(\d\d)/);
-      if (rr.cap && m && d.bars?.length) { const end = `20${m[2]}-${['03-31', '06-30', '09-30', '12-31'][m[1] - 1]}`; let pq = null; for (let i = d.bars.length - 1; i >= 0; i--) if (d.bars[i][0] <= end) { pq = d.bars[i][4]; break; } if (pq) capNow = rr.cap / pq * d.bars.at(-1)[4]; }
       const r4 = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Math.round(Number(v) * 1e4) / 1e4);
-      (rank[rk] ||= []).push([d.s, r4(rr.pe), r4(rr.pb), r4(rr.roe), r4(rr.nm), capNow ? Math.round(capNow / 1e9) : null]);
+      (rank[rk] ||= []).push([d.s, r4(rr.pe), r4(rr.pb), r4(rr.roe), r4(rr.nm), rr.cap ? Math.round(rr.cap / 1e9) : null, rr.sh && rr.cap ? d.bars?.at(-1)?.[4] ?? null : null]);
     }
   }
   // bản đồ 20 ngành: 121 phiên giá đóng cửa gần nhất của từng mã (canh theo ngày của VN-Index), vốn hoá, LNST quý so với cùng kỳ
@@ -602,9 +604,9 @@ async function main() {
   } catch (e) { errors.lichSuKien = String(e.message || e).slice(0, 200); }
   fs.writeFileSync(path.join(root, 'ta.json'), JSON.stringify({ updated, cols: ['c', 'ma20', 'ma50', 'ma200', 'rsi', 'macd', 'mx', 'vr', 'hi52', 'bo20', 'r20', 'val20', 'd', 'x50', 'x200'], rows: taAll }));
   debug.taCount = Object.keys(taAll).length;
-  fs.writeFileSync(path.join(root, 'rank.json'), JSON.stringify({ updated, cols: ['s', 'pe', 'pb', 'roe', 'nm', 'cap'], groups: rank }));
+  fs.writeFileSync(path.join(root, 'rank.json'), JSON.stringify({ updated, cols: ['s', 'pe', 'pb', 'roe', 'nm', 'cap', 'gia'], groups: rank }));
   // dòng tiền theo ngành: giá trị giao dịch (giá đóng cửa × khối lượng), biến động giá, khối ngoại ròng
-  try {
+  if (MODE !== 'ratio') try {
     // lấy 21 phiên gần nhất: các ngày xuất hiện ở đa số mã cốt lõi (tránh lệch ngày giữa chỉ số và cổ phiếu)
     const cnt = new Map(); let seen = 0;
     for (const t of TICKERS) { const d = readJ(path.join(pxDir, t + '.json'), null); if (!d?.bars?.length) continue; seen++; for (const b of d.bars.slice(-30)) cnt.set(b[0], (cnt.get(b[0]) || 0) + 1); }

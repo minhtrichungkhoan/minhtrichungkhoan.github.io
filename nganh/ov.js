@@ -64,8 +64,10 @@
     var q = new URLSearchParams(location.search).get('ma');
     if (q && j.cos.some(function (c) { return c.id === q.toUpperCase(); })) CODE = q.toUpperCase();
     build();
-    // định giá theo giá gần nhất (tệp giá DNSE trên web, cập nhật 15 phút/lần trong phiên)
-    if (j.lv) fetch('/data/live.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (L) { if (L && L.st) { applyLive(L); render(); } }).catch(function () {});
+    // định giá theo giá hôm nay: tệp giá trên web, trong phiên ghép giá mới nhất từ bảng giá
+    if (j.lv) (window.NGANH_GIA = fetch('/data/live.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (L) {
+      var V = window.GIA_VPS; return L && V ? V.chiSo(L).then(function (x) { return V.ma(x, j.cos.map(function (c) { return c.id; })); }).catch(function () { return L; }) : L;
+    })).then(function (L) { if (L && L.st) { applyLive(L); render(); } }).catch(function () {});
   }).catch(function () { root.innerHTML = '<div class="ov"><div class="empty">Không tải được số liệu. Vui lòng tải lại trang.</div></div>'; });
 
   function build() {
@@ -118,7 +120,7 @@
     D.getElementById('ovSub').textContent = 'Kỳ số liệu: ' + per().label + ' · đơn vị ' + (BANK ? 'nghìn tỷ đồng' : 'tỷ đồng') + ' (trừ tỷ lệ)';
     kpis(); profile(); table();
     D.getElementById('ovN').textContent = per().basis + '. Bấm tên cột để sắp xếp, bấm một dòng để xem hồ sơ mã đó; chọn “Biểu đồ cột” để so sánh trực quan từng chỉ tiêu.' +
-      (J.lvNote ? ' Định giá theo giá ' + (LIVE_AT ? 'ngày ' + LIVE_AT : 'gần nhất') + '; ' + J.lvNote + '.' : '');
+      (J.lvNote ? ' P/E, P/B, vốn hoá theo giá ' + (LIVE_AT ? 'ngày ' + LIVE_AT : 'gần nhất') + '; ' + J.lvNote + '.' : '');
   }
 
   /* ---------- số liệu toàn ngành ---------- */

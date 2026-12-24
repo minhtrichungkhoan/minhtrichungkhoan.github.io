@@ -16,9 +16,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily = hằng ngày | full = lấy lại toàn bộ | none = chỉ đăng trang | hs = lấy lại toàn bộ hồ sơ doanh nghiệp"
+        description: "daily = hằng ngày | full = lấy lại toàn bộ | none = chỉ đăng trang | hs = lấy lại toàn bộ hồ sơ doanh nghiệp | ratio = chỉ lấy lại P/E, P/B, vốn hoá"
         type: choice
-        options: [daily, full, none, hs]
+        options: [daily, full, none, hs, ratio]
         default: daily
 
 permissions:
