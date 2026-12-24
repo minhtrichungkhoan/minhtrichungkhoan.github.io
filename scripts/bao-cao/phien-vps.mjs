@@ -28,10 +28,12 @@ for (const x of await lay(V + 'getlistindexdetail/10,02,03')) {
 if (!idx.VNINDEX || idx.VNINDEX.time > GIO || Math.abs(idx.VNINDEX.last - cu.at(-1)[4]) < 0.006) dung('bảng giá vẫn là phiên trước (ngày nghỉ?)');
 let chart = [], liq = {};
 try {
-  const t0 = Date.parse(D) / 1000, k = await lay(`https://services.entrade.com.vn/chart-api/v2/ohlcs/index?from=${t0}&to=${t0 + 86400}&symbol=VNINDEX&resolution=1`), diem = {}, kl = {}; let lk = 0; const T = sum(k.v || []);
+  const t0 = Date.parse(D) / 1000, k = await lay(`https://services.entrade.com.vn/chart-api/v2/ohlcs/index?from=${t0}&to=${Math.floor(Date.now() / 1000) + 60}&symbol=VNINDEX&resolution=1`), diem = {}, kl = {}; let lk = 0; const T = Math.max(sum(k.v || []), idx.VNINDEX.vol);
   (k.t || []).forEach((t, i) => { const h = new Date((t + 7 * 3600) * 1000).toISOString(); if (h.slice(0, 10) !== D) return; const m = h.slice(11, 14) + String(Math.floor(+h.slice(14, 16) / 5) * 5).padStart(2, '0'); lk += k.v[i]; diem[m] = r2(k.c[i]); kl[m] = Math.round(lk / T * idx.VNINDEX.val); });
   if (k.h?.length) Object.assign(idx.VNINDEX, { high: r2(Math.max(...k.h, idx.VNINDEX.last)), low: r2(Math.min(...k.l, idx.VNINDEX.last)) });
   chart = Object.entries(diem); liq = kl;
+  const cuoi = chart.at(-1)?.[0] || '00:00', phut = (h) => +h.slice(0, 2) * 60 + +h.slice(3, 5);
+  if (phut(idx.VNINDEX.time) - phut(cuoi) > 12) (idx.VNINDEX.time >= '14:45' ? chuaChot : canhBao).push(`đường VN-Index trong phiên mới có tới ${cuoi}`);
 } catch (e) { canhBao.push('Không có đường VN-Index trong phiên (DNSE): ' + e.message); }
 
 // 2. Từng mã
