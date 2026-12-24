@@ -1,0 +1,52 @@
+{
+ "ngay": "24/12/2026",
+ "thu": "Thứ Năm",
+ "vnindex": {
+  "diem": "1.571,11",
+  "thay_doi": "-34,48 (-2,15%)",
+  "ghi_chu": "Ngoại mua ròng 158,1 tỷ"
+ },
+ "tam_diem": [
+  "Mất **34,48 điểm**, thủng 1.580",
+  "**11 mã** giảm sàn trên HOSE",
+  "Ngoại mua ròng **157 tỷ**"
+ ],
+ "tin": [
+  {
+   "ma": "DHG",
+   "noi_dung": "GDKHQ cổ tức tiền **60%**"
+  },
+  {
+   "ma": "DHC",
+   "noi_dung": "Cổ tức 1.000đ, thưởng **10%**"
+  },
+  {
+   "ma": "TDB",
+   "noi_dung": "GDKHQ cổ tức **1.500đ**"
+  },
+  {
+   "ma": "DMX",
+   "noi_dung": "Trả cổ tức **2.000đ** hôm nay"
+  },
+  {
+   "ma": "VHM",
+   "noi_dung": "Phát hành **3.000 tỷ** trái phiếu"
+  },
+  {
+   "ma": "SSI",
+   "noi_dung": "Khớp **571 tỷ**, cao nhất sàn"
+  },
+  {
+   "ma": "HPG",
+   "noi_dung": "Ngoại mua ròng **60,1 tỷ**"
+  },
+  {
+   "ma": "DXG",
+   "noi_dung": "Giảm sàn cùng **DIG**"
+  },
+  {
+   "ma": "SAB",
+   "noi_dung": "28/12 GDKHQ cổ tức **3.000đ**"
+  }
+ ]
+}

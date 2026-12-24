@@ -1,0 +1,273 @@
+{
+ "ngay": "24/12/2026",
+ "thu": "Thứ Năm",
+ "tieu_de": "VN-Index **mất 34,48 điểm**, về thấp nhất kể từ tháng 8/2025",
+ "phu_de": "Đóng cửa đúng mức thấp nhất ngày 1.571,11; VIC, VHM lấy đi 9,74 điểm; 11 mã giảm sàn; khớp lệnh HOSE 13.077 tỷ; khối ngoại vẫn mua ròng 157 tỷ",
+ "diem_nhan": [
+  "VN-Index giảm --34,48 điểm (−2,15%)-- về **1.571,11**, thấp nhất kể từ 05/08/2025 và giảm phiên thứ 2 liên tiếp; cao nhất 1.597,47, đóng cửa đúng mức thấp nhất ngày",
+  "VIC, VHM, GAS, VCB, VPB lấy đi --14,53 điểm--; MCH, VJC, VPL góp ++1,36 điểm++. HOSE ++46 mã tăng++, --284 mã giảm--, 11 mã giảm sàn; chỉ 1/19 ngành tăng, du lịch & giải trí ++0,35%++, viễn thông --−4,93%--",
+  "Khối ngoại mua ròng ++157,0 tỷ++ trên HOSE sau phiên bán ròng 229,5 tỷ, mạnh nhất HPG (**+60,1 tỷ**), FPT (**+43,7 tỷ**), MBB (**+32,7 tỷ**); bán ròng TCX (--−57,4 tỷ--)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.571,11",
+   "-34,48 (-2,15%)",
+   "13.077 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,49",
+   "-0,72 (-0,60%)",
+   "360 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **685,6 triệu cp**. Cổ phiếu HNX tạm ngừng giao dịch 24–25/12, giao dịch lại trên HOSE từ **28/12**",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 46,
+  "dung": 33,
+  "giam": 284,
+  "ghi_chu": "UPCoM 61 tăng · 67 đứng · 136 giảm · Trần HOSE: COM, PJT, PLP, SBV, SMA"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 4.263 tỷ tới 11h25; chỉ số trượt dần từ 1.596 về 1.583,18",
+  "**Chiều:** giằng co quanh 1.583–1.587 tới 14h, rồi từ 14h đến 14h45 khớp thêm 5.011 tỷ, chỉ số đóng cửa 1.571,11",
+  "**Cả ngày:** khớp lệnh HOSE 13.077 tỷ, KL 685,6 triệu cp"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.630,3 tỷ**, bán **1.473,3 tỷ**, mua ròng ++157,0 tỷ++. Toàn thị trường mua ròng ++158,1 tỷ++ (UPCoM +1,1 tỷ). 13/20 phiên gần nhất bán ròng, tổng −12.151 tỷ.",
+  "mua": [
+   [
+    "HPG",
+    "+60,1 tỷ"
+   ],
+   [
+    "FPT",
+    "+43,7 tỷ"
+   ],
+   [
+    "MBB",
+    "+32,7 tỷ"
+   ],
+   [
+    "MSN",
+    "+31,3 tỷ"
+   ],
+   [
+    "VIC",
+    "+29,0 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "TCX",
+    "-57,4 tỷ"
+   ],
+   [
+    "SHB",
+    "-29,2 tỷ"
+   ],
+   [
+    "VPB",
+    "-26,2 tỷ"
+   ],
+   [
+    "VIB",
+    "-19,1 tỷ"
+   ],
+   [
+    "HDB",
+    "-18,8 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Du lịch & GT",
+    "+0,35%"
+   ],
+   [
+    "Thực phẩm & ĐU",
+    "-1,00%"
+   ],
+   [
+    "Xây dựng & VL",
+    "-1,10%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Viễn thông",
+    "-4,93%"
+   ],
+   [
+    "Dầu khí",
+    "-4,44%"
+   ],
+   [
+    "Bán lẻ",
+    "-3,91%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++MCH +0,63++ · ++VJC +0,47++ · ++VPL +0,26++ · ++HDB +0,14++ điểm · FTS ++2,72%++, VJC ++2,12%++, MCH ++1,94%++, TVS ++1,70%++, VPL ++0,74%++"
+  ],
+  [
+   "GHÌ",
+   "--VIC −6,82-- · --VHM −2,92-- · --GAS −1,87-- · --VCB −1,66-- điểm · DIG --−6,99%--, DXG --−6,94%--, CMG --−6,86%--, TCX --−6,59%--, VTP --−6,45%--"
+  ],
+  [
+   "THANH KHOẢN",
+   "SSI --−4,49%-- khớp **571 tỷ** cao nhất sàn · VIX --−3,49%-- khớp 471 tỷ · HPG --−3,17%-- khớp 433 tỷ · VHM --−3,29%-- khớp 379 tỷ · HDB ++0,50%++ khớp 366 tỷ"
+  ]
+ ],
+ "su_kien": [
+  [
+   "GIẢM SÀN",
+   "11 mã HOSE giảm sàn: BHN, CIG, CMG, CRE, CSV, DCL, DIG, DXG, HRC, PIT, VID"
+  ],
+  [
+   "LỊCH",
+   "24/12 GDKHQ DHG 6.000đ, DHC 1.000đ + cổ phiếu thưởng 10%, TDB 1.500đ, A32 1.000đ; DMX trả cổ tức 2.000đ · 28/12 GDKHQ SAB 3.000đ, HCM 400đ"
+  ],
+  [
+   "CHUYỂN SÀN",
+   "Cổ phiếu niêm yết HNX tạm ngừng giao dịch 24–25/12, giao dịch lại trên HOSE từ 28/12/2026"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "Vinhomes (VHM) sắp phát hành 3.000 tỷ trái phiếu riêng lẻ kỳ hạn 36 tháng; DRC, IRC họp ĐHĐCĐ bất thường, bầu bổ sung HĐQT; LIX, G36 cũng họp ĐHĐCĐ bất thường hôm nay"
+  ],
+  [
+   "THỊ TRƯỜNG",
+   "Chuyên gia ước dư nợ margin khoảng 460.000 tỷ, mức kỷ lục, dù thanh khoản chỉ quanh 15.000 tỷ mỗi phiên"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "Vì sao VN-Index mất **34 điểm** dù khối ngoại **mua ròng**?",
+  "mo_ta": "VIC, VHM lấy đi **9,74 điểm**; **284 mã** giảm, 11 mã giảm sàn; ngoại vẫn mua ròng **157 tỷ**",
+  "gt_ghi_chu": "Khớp lệnh HOSE, 685,6 triệu cp",
+  "kn_rong": "+157,0 tỷ",
+  "kn_ghi_chu": "Mua 1.630,3 · Bán 1.473,3 tỷ",
+  "keo": [
+   [
+    "MCH",
+    "+0,63"
+   ],
+   [
+    "VJC",
+    "+0,47"
+   ],
+   [
+    "VPL",
+    "+0,26"
+   ],
+   [
+    "HDB",
+    "+0,14"
+   ]
+  ],
+  "de": [
+   [
+    "VIC",
+    "-6,82"
+   ],
+   [
+    "VHM",
+    "-2,92"
+   ],
+   [
+    "GAS",
+    "-1,87"
+   ],
+   [
+    "VCB",
+    "-1,66"
+   ]
+  ],
+  "tang": [
+   [
+    "FTS",
+    "+2,72%"
+   ],
+   [
+    "VJC",
+    "+2,12%"
+   ],
+   [
+    "MCH",
+    "+1,94%"
+   ],
+   [
+    "TVS",
+    "+1,70%"
+   ],
+   [
+    "DHC",
+    "+1,55%"
+   ],
+   [
+    "VPL",
+    "+0,74%"
+   ]
+  ],
+  "giam": [
+   [
+    "DIG",
+    "-6,99%"
+   ],
+   [
+    "DXG",
+    "-6,94%"
+   ],
+   [
+    "CMG",
+    "-6,86%"
+   ],
+   [
+    "CSV",
+    "-6,81%"
+   ],
+   [
+    "HHS",
+    "-6,61%"
+   ],
+   [
+    "TCX",
+    "-6,59%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "VIC",
+    "Lấy đi **6,82 điểm**"
+   ],
+   [
+    "SSI",
+    "Khớp **571 tỷ**, cao nhất sàn"
+   ],
+   [
+    "HPG",
+    "Ngoại mua ròng **60,1 tỷ**"
+   ],
+   [
+    "DIG",
+    "Giảm sàn cùng **DXG, CRE**"
+   ],
+   [
+    "DHG",
+    "GDKHQ cổ tức **6.000đ**"
+   ],
+   [
+    "VHM",
+    "Phát hành **3.000 tỷ** trái phiếu"
+   ]
+  ]
+ }
+}
