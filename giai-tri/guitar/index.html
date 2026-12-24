@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Tập guitar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b130c);--ink:light-dark(#2b1a0e,#f7ead9);--dim:light-dark(#735a45,#c7ab8f);--line:light-dark(#ecdfd0,#41301f);--soft:light-dark(#f8efe2,#30231a);--gr:light-dark(#f2b648,#5b3a12);--on:light-dark(#2b1a0e,#fdeed3);--glass:light-dark(#ffffff80,#ffffff1f);--dk:light-dark(#2b1a0e,#f2b648);--ondk:light-dark(#fff,#2b1a0e);--hot:#d8323c;--key:light-dark(#b3202b,#ffb14a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.15;font-weight:900}h3{font-size:18px;font-weight:900;margin:26px 0 8px}p+p{margin-top:10px}
+button{font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;color:inherit;background:var(--soft);border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:72px}
+.stage{background:var(--gr);color:var(--on);padding:12px 16px 18px}.in{width:100%;max-width:600px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.top h1{font-size:19px;font-weight:900}.top span{font-size:14px;font-weight:700}
+#say{min-height:50px;display:flex;align-items:center;font-weight:900;font-size:19px;line-height:1.25;padding:6px 0}
+#neck{display:block;width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;border-radius:10px}
+#neck text{font-family:Nunito,system-ui,sans-serif;font-weight:900}
+#neck .st{stroke:#e9dcc3;transition:stroke .5s}#neck .st.on{stroke:#ffd257;transition:none}
+#neck .dot circle{fill:#fff3dc;transition:fill .4s}#neck .dot.on circle{fill:#ffd257;transition:none}
+#row{display:grid;gap:4px;margin-top:10px}#row span{background:var(--glass);border-radius:8px;text-align:center;font-weight:900;font-size:16px;padding:7px 0;line-height:1.2;min-height:46px;display:grid;align-content:center}#row small{display:block;font-size:13px;font-weight:700;line-height:1}#row .on{background:var(--hot);color:#fff}
+#tab{margin-top:10px;background:var(--glass);border-radius:10px;padding:8px 6px;display:grid;grid-template-columns:18px minmax(0,1fr);font-weight:900;font-size:15px;line-height:20px}#tab .n{color:inherit;font-size:13px}#tab .c{display:grid;background:repeating-linear-gradient(transparent 0 9.5px,color-mix(in srgb,var(--on) 45%,transparent) 9.5px 10.5px,transparent 10.5px 20px)}#tab .c div{text-align:center;border-radius:6px}#tab .c b{display:block;height:20px}#tab .c i{font-style:normal;background:var(--dk);color:var(--ondk);border-radius:6px;padding:0 5px;display:inline-block;line-height:18px}#tab .on{background:#d8323c40}#tab .on i{background:var(--hot);color:#fff}
+#seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#seq button{background:var(--glass);font-size:18px;font-weight:900;padding:6px 13px}#seq .on{background:var(--dk);color:var(--ondk)}
+#ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:12px}
+#go{background:var(--hot);color:#fff;font-size:18px;font-weight:900;min-height:54px;padding:8px 22px}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);background:none}#ctl label{font-weight:900;font-variant-numeric:tabular-nums;font-size:16px;white-space:nowrap}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.act button{flex:1 1 auto;background:var(--glass)}.act button.main{background:var(--dk);color:var(--ondk)}.act button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--dk)}
+#pegs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#pegs button{background:#3a2015;color:#ffe9c4;padding:14px 0;font-size:24px;font-weight:900;display:grid;gap:4px;border-radius:14px 14px 40px 40px;min-height:112px;align-content:center}#pegs small{font-size:13px}#pegs .on{background:var(--hot);color:#fff}
+#beats{display:flex;gap:10px;justify-content:center;margin-top:16px}#beats i{width:26px;height:26px;border-radius:50%;background:var(--glass)}#beats i:first-child{width:34px;height:34px;margin-top:-4px}#beats .on{background:var(--hot)}
+#tapit{width:100%;min-height:120px;font-size:46px;font-weight:900;background:var(--dk);color:var(--ondk);margin-top:10px;display:grid;line-height:1.1;place-content:center}#tapit small{font-size:15px}
+</style>
+<div id="app">
+<section class="stage"><div class="in">
+<div class="top"><h1>Tập guitar</h1><span id="prog"></span></div>
+<div id="say" aria-live="polite" aria-atomic="true"></div>
+<svg id="neck" viewBox="0 0 360 196" role="img" aria-label="Cần đàn, chạm để nghe nốt"></svg>
+<div id="pegs" hidden></div>
+<div id="seq"></div><div id="tab"></div><div id="row"></div>
+<div id="beats" hidden></div>
+<button id="tapit" hidden></button>
+<div id="ctl"><button id="go">Tập</button><input id="bpm" type="range" min="40" max="160" step="1" aria-labelledby="bl"><label id="bl" for="bpm"></label></div>
+<div class="act" id="act"></div>
+</div></section>
+<style>
+.panel{padding:22px 16px 28px;width:100%;max-width:640px;margin:auto}
+.seg{display:flex;gap:8px;margin-bottom:20px}.seg button{flex:1}.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--dk);color:var(--ondk)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:8px 13px}
+.list{margin:0;padding:0;list-style:none}.list button{width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;min-height:50px;padding:8px 4px;font-weight:400}.list button[aria-current=true]{color:var(--key);font-weight:900}.list small{color:var(--dim);font-size:14px;font-weight:400;flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}.cards button{padding:10px 6px 6px;font-weight:900;font-size:18px;display:grid;justify-items:center;gap:4px}.cards svg{width:80px;display:block;color:var(--ink)}
+.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.fig strong{display:block;font-size:28px;font-weight:900;line-height:1.2}.fig span{font-size:14px;color:var(--dim)}
+.note{color:var(--dim);font-size:14px;margin-top:18px}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);z-index:9}nav button{background:none;border-radius:0;min-height:58px;padding:6px 2px;font-size:14px;font-weight:400;color:var(--dim)}nav button[aria-current=page]{color:var(--key);font-weight:900;box-shadow:inset 0 3px var(--key)}
+@media(min-width:900px){#app{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:100dvh}.stage{padding:28px 32px}.stage .in{position:sticky;top:24px}.panel{padding:36px 40px;margin:0}}
+</style>
+<main class="panel" id="panel"></main>
+</div>
+<nav id="nav" aria-label="Chức năng"></nav>
+<script src="guitar.js"></script><script src="audio.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), KEY = "hoc-guitar-1", TABS = [["bai-hoc", "Bài học"], ["hop-am", "Hợp âm"], ["dem-hat", "Đệm hát"], ["len-day", "Lên dây"]];
+let S = { tab: "bai-hoc", lv: 1, les: 0, ex: 0, done: {}, root: "C", q: "", seq: "Am F C G", pat: "ballad", key: 0, sbpm: 72, met: 80, sig: 4, tune: 0, tick: true, log: {}, best: {}, pair: ["Am", "C"] };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const say = t => $("say").textContent = t, day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const acts = a => { $("act").innerHTML = a.map((x, i) => `<button id="a${i}" class="${x[2] || ""}"${x[3] === undefined ? "" : ` aria-pressed="${x[3]}"`}>${x[0]}</button>`).join(""); a.forEach((x, i) => $("a" + i).onclick = x[1]); };
+const show = l => { for (const i of ["neck", "pegs", "seq", "tab", "row", "beats", "tapit", "ctl"]) $(i).toggleAttribute("hidden", !l.includes(i)); };
+function streak() { let n = 0; const d = new Date(); if (!((S.log[day(d)] || 0) >= 60)) d.setDate(d.getDate() - 1); while ((S.log[day(d)] || 0) >= 60) { n++; d.setDate(d.getDate() - 1); } return n; }
+const prog = () => { const n = streak(); $("prog").textContent = `Hôm nay ${Math.floor((S.log[day()] || 0) / 60)} phút${n > 1 ? `, chuỗi ${n} ngày` : ""}`; };
+let t0 = 0; const began = () => { t0 = Date.now(); }, ended = () => { if (t0) { const k = day(); S.log[k] = (S.log[k] || 0) + Math.min(3600, (Date.now() - t0) / 1000); t0 = 0; save(); prog(); } };
+
+/* ---- Cần đàn ---- */
+const X0 = 40, FW = 62, SY = s => 20 + (s - 1) * 29; let base = 1;
+function neck(dots, marks = {}) {
+  const fr = dots.map(d => d.f).filter(f => f > 0), hi = Math.max(5, ...fr), lo = fr.length ? Math.min(...fr) : 1; base = hi <= 5 ? 1 : lo; const nut = base === 1;
+  let h = `<rect x="${X0}" y="4" width="320" height="176" fill="#3a2015"/><rect x="0" y="4" width="${X0}" height="176" fill="#28150d"/>`;
+  for (let i = 0; i <= 5; i++) h += `<rect x="${X0 + i * FW - (i || !nut ? 1.5 : 5)}" y="4" width="${i || !nut ? 3 : 7}" height="176" fill="${i || !nut ? "#b9b2a4" : "#f7ecd2"}"/>`;
+  for (let i = 0; i < 5; i++) { const f = base + i, x = X0 + i * FW + FW / 2; if ([3, 5, 7, 9, 15, 17].includes(f)) h += `<circle cx="${x}" cy="92" r="5.500" fill="#cdbb9a"/>`; if (f === 12) h += `<circle cx="${x}" cy="63" r="5.500" fill="#cdbb9a"/><circle cx="${x}" cy="121" r="5.500" fill="#cdbb9a"/>`; h += `<text x="${x}" y="194" text-anchor="middle" font-size="13" fill="currentColor">${f}</text>`; }
+  for (let s = 1; s < 7; s++) { h += `<line class="st" data-s="${s}" x1="0" x2="360" y1="${SY(s)}" y2="${SY(s)}" stroke-width="${.9 + s * .45}"/><text x="7" y="${SY(s) - 4}" font-size="11.5" fill="#e8cfa6">${"EBGDAE"[s - 1]}</text>`; if (marks[s] !== undefined) h += `<text x="27" y="${SY(s) + 5}" text-anchor="middle" font-size="16" fill="${marks[s] === "x" ? "#ff8f87" : "#ffe9c4"}" stroke="#28150d" stroke-width="4" paint-order="stroke">${marks[s]}</text>`; }
+  const bars = {}; dots.forEach(d => { if (d.g === 1 && d.f) (bars[d.f] ||= []).push(d.s); });
+  for (const f in bars) if (bars[f].length > 1 && dots.chord) { const a = Math.min(...bars[f]), b = Math.max(...bars[f]); h += `<rect x="${X0 + (f - base) * FW + FW / 2 - 12}" y="${SY(a) - 12}" width="24" height="${SY(b) - SY(a) + 24}" rx="12" fill="#fff3dc" opacity=".55"/>`; }
+  dots.forEach(d => { if (d.f > 0) h += `<g class="dot" data-k="${d.s}:${d.f}"><circle cx="${X0 + (d.f - base) * FW + FW / 2}" cy="${SY(d.s)}" r="12.500"/><text x="${X0 + (d.f - base) * FW + FW / 2}" y="${SY(d.s) + 5.5}" text-anchor="middle" font-size="16" fill="#2b1a0e">${d.g || ""}</text></g>`; });
+  $("neck").innerHTML = h;
+}
+const chordNeck = n => { const c = shape(n), d = c.f.map((f, i) => ({ s: 6 - i, f, g: c.g[i] })); d.chord = 1; neck(d.filter(x => x.f > 0).length ? Object.assign(d.filter(x => x.f > 0), { chord: 1 }) : [], Object.fromEntries(d.filter(x => x.f < 1).map(x => [x.s, x.f < 0 ? "x" : "o"]))); $("neck").setAttribute("aria-label", `Thế bấm ${n}: ${d.map(x => `dây ${x.s} ${x.f < 0 ? "bỏ" : x.f ? "ngăn " + x.f : "buông"}`).join(", ")}`); };
+const flash = (s, f) => { const l = $("neck").querySelector(`.st[data-s="${s}"]`), d = f ? $("neck").querySelector(`[data-k="${s}:${f}"]`) : null; for (const e of [l, d]) if (e) { e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 140); } };
+let now = null; // hợp âm đang hiện trên cần, để dây chạm vào phát đúng nốt
+$("neck").addEventListener("pointerdown", e => {
+  const r = $("neck").getBoundingClientRect(), x = (e.clientX - r.x) / r.width * 360, y = (e.clientY - r.y) / r.height * 196, s = Math.max(1, Math.min(6, Math.round((y - 20) / 29) + 1)); if (y > 182) return;
+  let f = x < X0 ? 0 : base + Math.min(4, Math.floor((x - X0) / FW)); Sound.on(); Sound.pluck(s, OPEN[s] + f, 0); flash(s, f); if (!playing) say(`Dây ${s}, ${f ? "ngăn " + f : "dây buông"}: nốt ${NOTES[(OPEN[s] + f) % 12]}`);
+});
+function strum(f, t, up, v = 1) { const l = f.map((x, i) => [6 - i, x]).filter(x => x[1] >= 0), o = up ? l.reverse().slice(0, 4) : l; o.forEach(([s, x], i) => Sound.pluck(s, OPEN[s] + x, t + i * .016, v * (up ? .7 : .85))); return o; }
+
+/* ---- Trình phát theo nhịp ---- */
+let playing = false, timer = 0, vis = [], raf = 0, P = null, after = null;
+function chordPiece(names, pat) {
+  const p = PAT[pat], ev = []; names.forEach((n, i) => {
+    const c = shape(n), low = c.f.findIndex(f => f >= 0), root = 6 - low, alt = root - 1;
+    p.s.forEach((k, j) => {
+      const at = i * p.m + j * p.u, e = { at, i, j, n: [] }; if (!k) return ev.push(e);
+      if (k === "D" || k === "U") e.st = k; else for (const ch of k) { const s = ch === "P" ? root : ch === "Q" ? alt : +ch; if (c.f[6 - s] >= 0) e.n.push([s, c.f[6 - s]]); } ev.push(e);
+    });
+  });
+  return { kind: "c", names, pat: p, ev, len: names.length * p.m, m: p.m === 8 ? 4 : p.m };
+}
+function tabPiece(x) {
+  let at = 0; const ev = x.tab.split(" ").map((k, i) => { const [a, d] = k.split("*"), e = { at, i, n: a.split("+").map(q => { const m = q.match(/(\d):(\d+)([hpb]?)/); return [+m[1], +m[2], m[3]]; }) }; at += +(d || x.u || .5); return e; });
+  return { kind: "t", ev, len: Math.ceil(at / 4 - 1e-6) * 4, m: 4, base: x.base || 1 };
+}
+function load(p, bpm) { stop(); P = p; $("bpm").value = bpm; lab(); $("seq").innerHTML = ""; if (p.kind === "c") { rowUI(); seqUI(0); } else { tabUI(0); const seen = {}; P.ev.forEach(e => e.n.forEach(n => seen[n[0] + ":" + n[1]] = { s: n[0], f: n[1], g: n[1] ? n[1] - P.base + 1 : 0 })); neck(Object.values(seen)); $("neck").setAttribute("aria-label", "Cần đàn với các nốt của bài tập"); } }
+const lab = () => $("bl").textContent = $("bpm").value + " nhịp/phút";
+$("bpm").oninput = () => { lab(); if (S.tab === "dem-hat") S.sbpm = +$("bpm").value; if (S.tab === "len-day") S.met = +$("bpm").value; save(); };
+const ARR = { D: "↓", U: "↑" };
+function rowUI() { const p = P.pat; $("row").style.gridTemplateColumns = `repeat(${p.s.length > 8 ? p.s.length === 12 ? 6 : 8 : p.s.length},minmax(0,1fr))`; $("row").innerHTML = p.s.map((k, j) => { const b = j * p.u; return `<span>${ARR[k] || (k === "P321" ? "P+" : k === "321" ? "móc" : k === "P" || k === "Q" ? (k === "P" ? "trầm" : "phụ") : k) || "·"}<small>${Math.abs(b - Math.round(b)) < .01 ? Math.round(b) % 4 + 1 : p.u === .5 ? "và" : "&nbsp;"}</small></span>`; }).join(""); }
+let shown = -1; function seqUI(i) { if (shown !== i || !$("seq").children.length) { shown = i; $("seq").innerHTML = P.names.map((n, j) => `<button data-q="${j}" class="${j === i ? "on" : ""}">${n}</button>`).join(""); chordNeck(P.names[i]); } }
+let page = -1; function tabUI(i) { const W = 8, g = Math.floor(i / W); page = g; const l = P.ev.slice(g * W, g * W + W); $("tab").innerHTML = `<div class="n">${[1, 2, 3, 4, 5, 6].map(s => `<b style="display:block;height:20px">${s}</b>`).join("")}</div><div class="c" style="grid-template-columns:repeat(${W},minmax(0,1fr))">${l.map(e => `<div>${[1, 2, 3, 4, 5, 6].map(s => { const n = e.n.find(n => n[0] === s); return `<b>${n ? `<i>${n[2] === "h" || n[2] === "p" ? n[2] : ""}${n[1]}${n[2] === "b" ? "b" : ""}</i>` : ""}</b>`; }).join("")}</div>`).join("")}</div>`; }
+function mark(e) {
+  if (P.kind === "c") { seqUI(e.i); [...$("row").children].forEach((c, j) => c.classList.toggle("on", j === e.j)); }
+  else { if (Math.floor(e.i / 8) !== page) tabUI(e.i);[...$("tab").querySelectorAll(".c>div")].forEach((c, j) => c.classList.toggle("on", j === e.i % 8)); }
+  (e.hit || e.n).forEach(n => flash(n[0], n[1]));
+}
+function start() {
+  if (playing) return stop(); const ac = Sound.on(); playing = true; began(); $("go").textContent = "Dừng"; let t = ac.currentTime + .15, k = -P.m, ix = 0, loop = 0; const count = P.m; // đếm trước một ô nhịp
+  const all = new Set(); if (P.kind === "c") P.names.forEach(n => pitches(shape(n).f).forEach(m => m && all.add(m))); else P.ev.forEach(e => e.n.forEach(n => all.add(OPEN[n[0]] + n[1]))); Sound.warm([...all]); t = Sound.now + .15;
+  // Con trỏ thời gian đi từng sự kiện: tiếng nhịp và nốt được trộn theo phách
+  const items = [...Array(P.len).keys()].map(b => ({ at: b, click: 1, hi: b % P.m === 0 })).concat(P.ev.map(e => ({ at: e.at, e }))).sort((a, b) => a.at - b.at || (a.click ? -1 : 1));
+  let prev = 0, cnt = 0; const spb = () => 60 / +$("bpm").value;
+  const tick = () => {
+    if (!playing) return; const lim = Sound.now + .14;
+    while (cnt < count && t < lim) { Sound.click(t, cnt === 0); vis.push({ t, c: count - cnt }); t += spb(); cnt++; }
+    if (cnt >= count) for (; ;) {
+      const x = items[ix], dt = (x.at - prev) * spb(); if (t + dt > lim) break; t += dt; prev = x.at;
+      if (x.click) { if (S.tick) Sound.click(t, x.hi); } else { const e = x.e; if (e.st) e.hit = strum(shape(P.names[e.i]).f, t, e.st === "U"); else e.n.forEach(n => n[2] === "b" ? Sound.pluck(n[0], OPEN[n[0]] + n[1], t, .9, 2) : Sound.pluck(n[0], OPEN[n[0]] + n[1], t, n[2] ? .6 : .95)); vis.push({ t, e }); }
+      if (++ix >= items.length) { ix = 0; t += (P.len - prev) * spb(); prev = 0; vis.push({ t, loop: ++loop }); }
+    }
+    timer = setTimeout(tick, 30);
+  }; tick();
+  const draw = () => { if (!playing) return; while (vis.length && vis[0].t <= Sound.now + .01) { const v = vis.shift(); if (v.c) say(`Chuẩn bị… ${v.c}`); else if (v.loop) { if (after) after(v.loop); } else { if (!v.e.i && !(v.e.j)) say(title()); mark(v.e); } } raf = requestAnimationFrame(draw); }; draw();
+}
+let title = () => "";
+function stop() { const was = playing; playing = false; clearTimeout(timer); cancelAnimationFrame(raf); vis = []; Sound.mute(); ended(); $("go").textContent = "Tập"; if (met) metStop(); if (was) { say(title()); document.querySelectorAll("#row .on,#tab .on").forEach(e => e.classList.remove("on")); } }
+$("seq").onclick = e => { const j = e.target.dataset.q; if (j !== undefined && !playing) { seqUI(+j); strum(shape(P.names[j]).f, 0); if (S.tab === "dem-hat") { pick = +j; panelSong(); } } };
+const tickBtn = () => ["Tiếng gõ nhịp", () => { S.tick = !S.tick; save(); $("a0").setAttribute("aria-pressed", S.tick); }, "", S.tick];
+
+/* ---- Bài học ---- */
+function lesson(i, x = 0) {
+  S.les = i; S.ex = x; const L = LESSONS[i], E = L.ex[x]; S.lv = L.lv; save(); show(E.c ? ["neck", "seq", "row", "ctl"] : ["neck", "tab", "ctl"]); shown = -1; load(E.c ? chordPiece(E.c.split(" "), E.pat) : tabPiece(E), E.bpm); title = () => E.t; say(E.t);
+  $("go").onclick = start; after = n => say(n < 3 ? `Xong lượt ${n}. Tiếp tục nào` : `Lượt ${n + 1}. Thấy đều rồi thì tăng tốc độ`);
+  const next = LESSONS[i + 1]; acts([tickBtn(), x + 1 < L.ex.length ? ["Bài tập tiếp", () => { lesson(i, x + 1); }, "main"] : [S.done[L.id] ? "Bài học tiếp" : "Đã tập được", () => { S.done[L.id] = 1; save(); if (next) { lesson(i + 1); scrollTo(0, 0); } else panelLesson(); }, "main"]]); panelLesson();
+}
+function panelLesson() {
+  const L = LESSONS[S.les]; let part = "", h = `<div class="seg"><button data-lv="1" aria-pressed="${S.lv === 1}">Cơ bản</button><button data-lv="2" aria-pressed="${S.lv === 2}">Nâng cao</button></div><h2>${L.t}</h2><div style="margin-top:12px">${L.p.map(p => `<p>${p}</p>`).join("")}</div>`;
+  if (L.ex.length > 1) h += `<h3>Bài tập</h3><div class="chips">${L.ex.map((e, j) => `<button data-e="${j}" aria-pressed="${j === S.ex}">${e.t}</button>`).join("")}</div>`;
+  const cs = [...new Set(L.ex.flatMap(e => e.c ? e.c.split(" ") : []))]; if (cs.length) h += `<h3>Hợp âm trong bài</h3><div class="cards">${cs.map(card).join("")}</div>`;
+  LESSONS.forEach((l, i) => { if (l.lv !== S.lv) return; if (l.part !== part) h += (part ? "</ul>" : "") + `<h3>${part = l.part}</h3><ul class="list">`; h += `<li><button data-l="${i}" aria-current="${i === S.les}"><span>${l.t}</span><small>${S.done[l.id] ? "Đã xong" : ""}</small></button></li>`; });
+  $("panel").innerHTML = h + "</ul>";
+}
+/* Sơ đồ hợp âm nhỏ theo kiểu sách: dây 6 bên trái, ngăn 1 ở trên */
+function card(n) {
+  const c = shape(n), fr = c.f.filter(f => f > 0), hi = Math.max(...fr), b = hi <= 4 ? 1 : Math.min(...fr); let h = "";
+  for (let i = 0; i < 6; i++) h += `<path d="M${12 + i * 12} 16V72"/>`; for (let i = 0; i < 5; i++) h += `<path d="M12 ${16 + i * 14}H72"${i || b > 1 ? "" : ' stroke-width="4"'}/>`;
+  let d = ""; c.f.forEach((f, i) => { const x = 12 + i * 12; d += f < 1 ? `<text x="${x}" y="11" text-anchor="middle" font-size="11">${f < 0 ? "x" : "o"}</text>` : `<circle cx="${x}" cy="${23 + (f - b) * 14}" r="5"/>`; }); if (b > 1) d += `<text x="1" y="27" font-size="11">${b}</text>`;
+  return `<button data-h="${n}"><svg viewBox="0 0 80 78" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1" opacity=".75">${h}</g><g fill="currentColor" font-weight="700">${d}</g></svg>${n}</button>`;
+}
+
+/* ---- Hợp âm ---- */
+let change = null;
+function chords(n = S.root + S.q) {
+  stop(); clearChange(); show(["neck"]); chordNeck(n); const [r, q] = split(n), Q = QUAL[q], c = shape(n), names = [...new Set(pitches(c.f).filter(x => x !== null).map(m => NOTES[m % 12]))]; title = () => ""; say(`${n}: ${names.join(", ")}`); if (Q) { S.root = NOTES[r]; S.q = q; save(); }
+  acts([["Quạt", () => { Sound.on(); strum(c.f, 0).forEach(x => flash(...x)); }, "main"], ["Nghe từng dây", () => { Sound.on(); c.f.map((f, i) => [6 - i, f]).filter(x => x[1] >= 0).forEach(([s, f], i) => { Sound.pluck(s, OPEN[s] + f, Sound.now + i * .38 + .02); setTimeout(() => flash(s, f), i * 380 + 20); }); }], ["Luyện chuyển 60 giây", trainer]]);
+  $("panel").innerHTML = `<h2>Tra hợp âm</h2><h3>Nốt gốc</h3><div class="chips">${NOTES.map(x => `<button data-root="${x}" aria-pressed="${x === S.root && !!Q}">${x}</button>`).join("")}</div><h3>Loại</h3><div class="chips">${Object.keys(QUAL).sort((a, b) => ["", "m", "7", "m7", "maj7", "sus4", "add9"].indexOf(a) - ["", "m", "7", "m7", "maj7", "sus4", "add9"].indexOf(b)).map(x => `<button data-qual="${x}" aria-pressed="${x === S.q && !!Q}">${QUAL[x][0]}</button>`).join("")}</div><h3>Hay dùng nhất</h3><div class="cards">${["C", "D", "E", "G", "A", "F", "Am", "Em", "Dm", "Bm", "E7", "G7"].map(card).join("")}</div><h3>Hợp âm màu</h3><div class="cards">${["Cadd9", "Fmaj7", "Dm9", "G13", "Cmaj9", "Bm7b5", "Adim7"].map(card).join("")}</div><p class="note">Số trên chấm là ngón tay trái: 1 trỏ, 2 giữa, 3 áp út, 4 út. x là không gảy, o là dây buông.</p>`;
+}
+const clearChange = () => { if (change) { clearInterval(change.id); change = null; ended(); } };
+function trainer() {
+  stop(); clearChange(); const [a, b] = S.pair, k = [a, b].sort().join("-"); show(["neck", "tapit"]); chordNeck(a); title = () => ""; say(`Chuyển ${a} và ${b}`); $("tapit").innerHTML = `Bắt đầu<small>Chạm mỗi lần chuyển xong</small>`;
+  $("tapit").onclick = () => {
+    if (!change) { Sound.on(); change = { n: 0, end: Date.now() + 60000 }; began(); $("tapit").innerHTML = `0<small>Chạm khi hợp âm đã vang rõ</small>`; say(`Bấm ${b}, còn 60 giây`); chordNeck(b);
+      change.id = setInterval(() => { const l = Math.ceil((change.end - Date.now()) / 1000); if (l > 0) return say(`Bấm ${change.n % 2 ? a : b}, còn ${l} giây`); const n = change.n, old = S.best[k] || 0; clearChange(); Sound.click(Sound.now + .02, 1); if (n > old) S.best[k] = n; save(); say(n > old ? `${n} lần, kỷ lục mới!` : `${n} lần. Kỷ lục là ${old}`); $("tapit").innerHTML = `Lại lần nữa<small>Kỷ lục ${S.best[k] || 0} lần mỗi phút</small>`; pt(); }, 200); return; }
+    change.n++; $("tapit").firstChild.data = change.n; const cur = change.n % 2 ? b : a; strum(shape(cur).f, 0); chordNeck(change.n % 2 ? a : b);
+  };
+  acts([["Quay lại tra hợp âm", () => chords()]]);
+  const pt = () => { const all = ["C", "D", "E", "F", "G", "A", "Am", "Em", "Dm", "Bm", "E7", "G7"], pr = Object.entries(S.best); $("panel").innerHTML = `<h2>Chuyển hợp âm 60 giây</h2><p style="margin-top:12px">Bấm hợp âm trên đàn của bạn, quạt một cái, rồi chạm nút và chuyển sang hợp âm kia. Đạt 30 lần mỗi phút là đủ để đệm hát chậm, 60 lần là thoải mái.</p><h3>Hợp âm thứ nhất</h3><div class="chips">${all.map(x => `<button data-p0="${x}" aria-pressed="${x === S.pair[0]}">${x}</button>`).join("")}</div><h3>Hợp âm thứ hai</h3><div class="chips">${all.map(x => `<button data-p1="${x}" aria-pressed="${x === S.pair[1]}">${x}</button>`).join("")}</div>${pr.length ? `<h3>Kỷ lục của bạn</h3><ul class="list">${pr.map(([k, v]) => `<li><button data-pr="${k}"><span>${k.replace("-", " và ")}</span><small>${v} lần</small></button></li>`).join("")}</ul>` : ""}`; }; pt();
+}
+
+/* ---- Đệm hát ---- */
+let pick = 0;
+function song() { const n = S.seq.split(" ").map(c => transpose(c, S.key)); show(["neck", "seq", "row", "ctl"]); shown = -1; const go = playing; load(chordPiece(n, S.pat), S.sbpm); pick = Math.min(pick, n.length - 1); title = () => PAT[S.pat].t; say(PAT[S.pat].t); after = null; $("go").onclick = start; acts([tickBtn(), ["Hạ nửa cung", () => key(-1)], ["Nâng nửa cung", () => key(1)]]); if (go) start(); panelSong(); }
+const key = d => { S.key = (S.key + d + 18) % 12 - 6; save(); song(); };
+function panelSong() {
+  const n = S.seq.split(" "), capo = (S.key + 12) % 12, root = [...new Set(["C", "Dm", "Em", "F", "G", "Am", "Bm", "D", "E", "A", "E7", "A7", "D7", "G7", "B7", "F#m", "Bb", "Gm", "Cm", "Fmaj7", "Cadd9", "Dsus4"])];
+  $("panel").innerHTML = `<h2>Đệm hát</h2>${S.key ? `<p style="margin-top:12px">Đang ${S.key > 0 ? "nâng" : "hạ"} ${Math.abs(S.key)} nửa cung. Muốn giữ thế bấm gốc ${n.slice(0, 4).join(", ")}, hãy kẹp capo ngăn ${capo}.</p>` : `<p style="margin-top:12px">Chọn điệu và vòng hợp âm rồi đàn theo. Hát không tới thì nâng hoặc hạ tông.</p>`}<h3>Điệu</h3><div class="chips">${Object.entries(PAT).map(([k, p]) => `<button data-pat="${k}" aria-pressed="${k === S.pat}">${p.t}</button>`).join("")}</div><h3>Vòng có sẵn</h3><ul class="list">${PROG.map(([t, s]) => `<li><button data-prog="${s}" aria-current="${s === S.seq}"><span>${t}</span><small>${s.split(" ").length} ô</small></button></li>`).join("")}</ul><h3>Tự soạn vòng hợp âm</h3><p>Chạm một ô hợp âm phía trên để chọn (đang chọn ô ${pick + 1}), rồi thay bằng hợp âm dưới đây.</p><div class="chips" style="margin-top:10px">${root.map(c => `<button data-set="${c}">${transpose(c, S.key)}</button>`).join("")}</div><div class="chips" style="margin-top:12px"><button data-add="1">Thêm một ô</button><button data-add="-1">Xóa ô đang chọn</button></div><p class="note">Mỗi hợp âm kéo dài một ô nhịp (riêng Bossa nova là hai ô). Chữ "trầm" là gảy dây gốc bằng ngón cái, "phụ" là dây trầm kế bên, "móc" là móc ba dây 3, 2, 1 cùng lúc. Bolero và Bossa nova ở đây là bản rút gọn.</p>`;
+}
+
+/* ---- Lên dây và đếm nhịp ---- */
+const TUNE = [["Chuẩn", [0, 0, 0, 0, 0, 0]], ["Hạ nửa cung", [-1, -1, -1, -1, -1, -1]], ["Drop D", [-2, 0, 0, 0, 0, 0]]]; let ring = 0, met = null, taps = [];
+function tuner() {
+  stop(); show(["pegs", "beats", "ctl"]); title = () => "Chạm một dây để nghe âm chuẩn"; say(title()); const T = TUNE[S.tune][1];
+  $("pegs").innerHTML = [6, 5, 4, 3, 2, 1].map((s, i) => { const m = OPEN[s] + T[i]; return `<button data-s="${s}" data-m="${m}" aria-label="Dây ${s}, nốt ${NOTES[m % 12]}">${NOTES[m % 12]}<small>dây ${s}</small></button>`; }).join("");
+  $("bpm").value = S.met; lab(); beats(-1); $("go").textContent = "Đếm nhịp"; $("go").onclick = () => met ? metStop() : metStart();
+  acts([["Gõ theo để lấy nhịp", () => { const t = Date.now(); taps = taps.filter(x => t - x < 4000); if (taps.length && t - taps[taps.length - 1] > 1800) taps = []; taps.push(t); if (taps.length > 2) { S.met = Math.max(40, Math.min(160, Math.round(60000 * (taps.length - 1) / (t - taps[0])))); $("bpm").value = S.met; lab(); save(); } else say("Gõ thêm vài lần"); if (taps.length > 2) say(`${S.met} nhịp mỗi phút`); }]]);
+  const wk = [...Array(7).keys()].map(i => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [["CN", "T2", "T3", "T4", "T5", "T6", "T7"][d.getDay()], Math.round((S.log[day(d)] || 0) / 60)]; }), tot = wk.reduce((a, x) => a + x[1], 0);
+  $("panel").innerHTML = `<h2>Lên dây bằng tai</h2><p style="margin-top:12px">Chạm một dây, âm chuẩn sẽ lặp lại. Gảy dây đó trên đàn và vặn khóa cho tới khi hai âm hòa làm một, không còn nghe tiếng rung lúc nhanh lúc chậm. Chạm lần nữa để tắt.</p><p>Nên vặn từ thấp lên cao. Nếu lỡ vặn quá, hạ xuống thấp hơn rồi lên lại, và vặn chậm để tránh đứt dây.</p><h3>Kiểu lên dây</h3><div class="chips">${TUNE.map((t, i) => `<button data-tune="${i}" aria-pressed="${i === S.tune}">${t[0]}</button>`).join("")}</div><h3>Số phách mỗi ô nhịp</h3><div class="chips">${[2, 3, 4, 6].map(n => `<button data-sig="${n}" aria-pressed="${n === S.sig}">${n}</button>`).join("")}</div><h3>Thời gian tập 7 ngày qua</h3><div class="fig" style="margin-top:4px"><div><strong>${tot}</strong><span>Phút trong 7 ngày</span></div><div><strong>${wk.filter(x => x[1]).length}</strong><span>Ngày có tập</span></div><div><strong>${streak()}</strong><span>Chuỗi ngày</span></div></div><p class="note">Ứng dụng không nghe được qua micro nên không tự đo cao độ, bạn so bằng tai. Không nghe tiếng trên iPhone thì tắt chế độ im lặng.</p>`;
+}
+const beats = i => $("beats").innerHTML = [...Array(S.sig).keys()].map(j => `<i class="${j === i ? "on" : ""}"></i>`).join("");
+function metStart() { ringOff(); Sound.on(); met = {}; began(); $("go").textContent = "Dừng"; let t = Sound.now + .08, n = 0; const f = () => { if (!met) return; while (t < Sound.now + .14) { const k = n++ % S.sig; Sound.click(t, k === 0); setTimeout(() => met && beats(k), Math.max(0, (t - Sound.now) * 1000)); t += 60 / +$("bpm").value; } met.id = setTimeout(f, 30); }; f(); }
+function metStop() { clearTimeout(met.id); met = null; ended(); beats(-1); $("go").textContent = S.tab === "len-day" ? "Đếm nhịp" : "Tập"; }
+const ringOff = () => { clearInterval(ring); ring = 0; $("pegs").querySelectorAll(".on").forEach(b => b.classList.remove("on")); Sound.mute(); };
+$("pegs").onclick = e => { const b = e.target.closest("button"); if (!b) return; const was = b.classList.contains("on"); ringOff(); if (was) return say(title()); if (met) metStop(); Sound.on(); b.classList.add("on"); const p = () => Sound.pluck(+b.dataset.s, +b.dataset.m, 0, 1.3); p(); ring = setInterval(p, 2200); say(`Dây ${b.dataset.s}: nốt ${NOTES[b.dataset.m % 12]}, ${(440 * 2 ** ((b.dataset.m - 69) / 12)).toFixed(1).replace(".", ",")} Hz`); };
+
+/* ---- Điều hướng ---- */
+$("panel").addEventListener("click", e => {
+  const b = e.target.closest("button"), d = b?.dataset; if (!d) return; let up = true;
+  if (d.lv) { S.lv = +d.lv; const l = LESSONS.findIndex(x => x.lv === S.lv && !S.done[x.id]); lesson(l < 0 ? LESSONS.findIndex(x => x.lv === S.lv) : l); }
+  else if (d.l) lesson(+d.l); else if (d.e) lesson(S.les, +d.e);
+  else if (d.h) { if (S.tab === "bai-hoc") { if (playing) stop(); chordNeck(d.h); say(d.h); strum(shape(d.h).f, 0); } else { chords(d.h); strum(shape(d.h).f, 0); } }
+  else if (d.root) chords(d.root + S.q); else if (d.qual !== undefined) chords(S.root + d.qual);
+  else if (d.p0 || d.p1) { S.pair[d.p0 ? 0 : 1] = d.p0 || d.p1; if (S.pair[0] === S.pair[1]) S.pair[d.p0 ? 1 : 0] = S.pair[0] === "C" ? "G" : "C"; save(); trainer(); up = false; } else if (d.pr) { S.pair = d.pr.split("-"); save(); trainer(); }
+  else if (d.pat) { S.pat = d.pat; S.sbpm = PAT[d.pat].bpm; save(); song(); } else if (d.prog) { S.seq = d.prog; S.key = 0; pick = 0; save(); song(); }
+  else if (d.set) { const s = S.seq.split(" "); s[pick] = d.set; S.seq = s.join(" "); save(); song(); seqUI(pick); strum(shape(transpose(d.set, S.key)).f, 0); up = false; }
+  else if (d.add) { const s = S.seq.split(" "); if (d.add === "1") { if (s.length < 16) { s.splice(pick + 1, 0, s[pick]); pick++; } } else if (s.length > 1) { s.splice(pick, 1); pick = Math.max(0, pick - 1); } S.seq = s.join(" "); save(); song(); seqUI(pick); up = false; }
+  else if (d.tune) { S.tune = +d.tune; save(); ringOff(); tuner(); up = false; } else if (d.sig) { S.sig = +d.sig; save(); beats(-1); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); up = false; }
+  if (up) scrollTo(0, 0);
+});
+$("nav").innerHTML = TABS.map(t => `<button data-t="${t[0]}">${t[1]}</button>`).join(""); $("nav").onclick = e => { const t = e.target.dataset.t; if (t) go(t); };
+function go(t) {
+  stop(); clearChange(); ringOff(); S.tab = t; save(); if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+  $("nav").querySelectorAll("button").forEach(b => b.dataset.t === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  ({ "bai-hoc": () => lesson(S.les, S.ex), "hop-am": () => chords(), "dem-hat": song, "len-day": tuner })[t](); scrollTo(0, 0);
+}
+const tabOf = () => TABS.map(t => t[0]).find(t => t === location.hash.slice(1));
+addEventListener("hashchange", () => { const t = tabOf(); if (t && t !== S.tab) go(t); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (playing) stop(); if (met) metStop(); ringOff(); } });
+function boot(d) { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {} if (d && d.done) Object.assign(S, d); prog(); go(tabOf() || S.tab); }
+const hot = window.claude?.hot; hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body></html>

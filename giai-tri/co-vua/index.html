@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Học cờ vua</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0c10);--ink:light-dark(#2a1015,#f8e9e4);--dim:light-dark(#76535a,#c9a5a5);--line:light-dark(#ecd9d6,#4a262c);--soft:light-dark(#fbefec,#331820);--lac:light-dark(#7c1a28,#4c0f1a);--red:light-dark(#a3202f,#ff9a94);--gold:#f5bd3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.2;font-weight:800}h3{font-size:17px;font-weight:800;margin:26px 0 8px}p+p{margin-top:10px}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.25;color:inherit;background:var(--soft);border:0;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.main{background:var(--gold);color:#2a1015}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:72px}
+.stage{background:var(--lac);color:#fff;padding:12px 16px 18px}
+.in{width:100%;max-width:min(560px,calc(100dvh - 235px));min-width:min(100%,300px);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.top h1{font-size:18px;font-weight:800}.top span{font-size:14px;color:#f3cfc9}
+#say{min-height:52px;display:flex;align-items:center;font-weight:600;font-size:17px;line-height:1.35;padding:6px 0}
+#say.ok{color:#ffd978}#say.bad{color:#ffc3ba}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:6px;overflow:hidden;position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#board button{all:unset;box-sizing:border-box;position:relative;background:#f7dfce;cursor:pointer;min-width:0;min-height:0}
+#board button.d{background:#c4634b}
+#board button.last{background:#f6cf6f}#board button.d.last{background:#dba036}
+#board button.sel{background:#ffe9a6;box-shadow:inset 0 0 0 3px #2a1015}
+#board button.chk{box-shadow:inset 0 0 0 4px #e0102a}
+#board button:focus-visible{outline:3px solid #2a1015;outline-offset:-3px}
+#board svg{position:absolute;inset:3%;width:94%;height:94%;pointer-events:none;z-index:1}
+#board .dot::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#2a1015;opacity:.55}
+#board .cap::after{content:"";position:absolute;inset:4%;border-radius:50%;border:4px solid #2a1015;opacity:.6}
+#board .star::before{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,6vw,36px);color:#2a1015;line-height:1}
+#board i{position:absolute;font:600 11px/1 "Be Vietnam Pro",sans-serif;color:#5a1a14;z-index:2;pointer-events:none}#board .d i{color:#fff}
+#board i.r{left:3px;top:3px}#board i.f{right:3px;bottom:3px}
+#promo{position:absolute;inset:0;background:#2a1015cc;display:grid;place-content:center;grid-template-columns:repeat(4,minmax(0,64px));gap:8px;z-index:5}
+#board #promo button{background:#f7dfce;border-radius:10px;aspect-ratio:1;width:100%}
+.act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.act button{flex:1 1 auto;background:#ffffff24;color:#fff}.act button.main{background:var(--gold);color:#2a1015}
+.act button[aria-pressed=true]{background:#fff;color:#7c1a28}
+</style>
+<div id="app">
+<section class="stage"><div class="in">
+<div class="top"><h1>Học cờ vua</h1><span id="prog"></span></div>
+<div id="say" aria-live="polite" aria-atomic="true"></div>
+<div id="board"></div>
+<div class="act" id="act"></div>
+</div></section>
+<style>
+.panel{padding:22px 16px 28px;width:100%;max-width:640px;margin:auto}
+.list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.list button{width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;min-height:50px;padding:8px 4px}
+.list button[aria-current=true]{color:var(--red);font-weight:800}
+.list small{color:var(--dim);font-size:14px;font-weight:400;flex:none}
+.cap2{display:flex;gap:8px;margin-bottom:20px}.cap2 button{flex:1}.cap2 button[aria-pressed=true]{background:var(--lac);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button[aria-pressed=true]{background:var(--lac);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}.nums button{padding:0}
+.done{background:var(--gold)!important;color:#2a1015!important}.cur{outline:3px solid var(--red)}
+.mv{font-weight:600;line-height:1.9}.mv b{background:var(--gold);color:#2a1015;border-radius:5px;padding:2px 6px}
+dl{margin:14px 0 0;display:grid;gap:12px}dt{font-weight:800}dd{margin:2px 0 0}
+.note{color:var(--dim);font-size:14px;margin-top:18px}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);z-index:9}
+nav button{background:none;border-radius:0;min-height:58px;padding:6px 2px;font-size:14px;font-weight:400;color:var(--dim)}
+nav button[aria-current=page]{color:var(--red);font-weight:800;box-shadow:inset 0 3px var(--red)}
+@media(min-width:900px){#app{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100dvh}.stage{padding:28px 32px}.stage .in{position:sticky;top:24px}.panel{padding:36px 40px;margin:0}}
+</style>
+<main class="panel" id="panel"></main>
+</div>
+<nav id="nav" aria-label="Phần học"></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="base"><path d="M9 37v-3q0-3 4-3.500h14q4 .5 4 3.500v3z"/></g>
+<symbol id="p" viewBox="0 0 40 40"><use href="#base"/><path d="M15 20h10l-1.500 2q1 6 4 9h-15q3-3 4-9z"/><circle cx="20" cy="14" r="6"/></symbol>
+<symbol id="r" viewBox="0 0 40 40"><use href="#base"/><path d="M10 6h5v3.500h2.500V6h5v3.500H25V6h5v8l-3.500 3v11l2 3h-17l2-3V17L10 14z"/><path class="ln" d="M13.500 17h13"/></symbol>
+<symbol id="n" viewBox="0 0 40 40"><use href="#base"/><path d="M12.500 31q0-7 7-11.500-4 1-6.500 3.500-1 1.500-2.500.500l-2-1.500q-1-1.500 0-3l5.500-8.500L14 5l4.500 3.500Q30 9 30.500 21q.2 6-1.500 10z"/><circle class="dt" cx="17" cy="13.500" r="1.400"/><path class="ln" d="M24 12q3.500 5 2.500 14"/></symbol>
+<symbol id="b" viewBox="0 0 40 40"><use href="#base"/><path d="M20 8q9 7 8 13.500-.8 3.500-4 5l2 4.500H14l2-4.500q-3.200-1.500-4-5Q11 15 20 8z"/><circle cx="20" cy="6" r="2.300"/><path class="ln" d="M20 14v7M16.500 17.500h7"/></symbol>
+<symbol id="q" viewBox="0 0 40 40"><use href="#base"/><path d="M7 11l6 9 1.500-12L20 18l5.500-10L27 20l6-9-4.500 20h-17z"/><circle cx="7" cy="10" r="2.200"/><circle cx="14.300" cy="6.500" r="2.200"/><circle cx="25.700" cy="6.500" r="2.200"/><circle cx="33" cy="10" r="2.200"/><path class="ln" d="M12.500 26.500h15"/></symbol>
+<symbol id="k" viewBox="0 0 40 40"><use href="#base"/><path d="M18.500 2.500h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/><path d="M20 15q3-4.500 8-3 6.500 2.500 4 9-1.500 4-5 6v4H13v-4q-3.500-2-5-6-2.500-6.500 4-9 5-1.500 8 3z"/><path class="ln" d="M20 16v9M13.500 27h13"/></symbol>
+</defs></svg>
+<style>
+.W{fill:#fffdf8;stroke:#2a1015;stroke-width:1.500;stroke-linejoin:round}.B{fill:#2a1015;stroke:#f7dfce;stroke-width:1;stroke-linejoin:round}
+.ln{fill:none;stroke-linecap:round}.W .dt{fill:#2a1015}.dt{stroke:none}.W{--e:#2a1015}.B{--e:#f7dfce}.dt{fill:var(--e)!important}
+</style>
+<script src="chess.js"></script><script src="engine.js"></script><script src="content.js"></script><script src="puzzles.js"></script><script src="advanced.js"></script><script src="puzzles2.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), KEY = "hoc-co-vua-1";
+const VN = { K: "V", Q: "H", R: "X", B: "T", N: "M" }, NAME = { p: "Tốt", n: "Mã", b: "Tượng", r: "Xe", q: "Hậu", k: "Vua" };
+const vn = s => s.replace(/[KQRBN]/g, c => VN[c]);
+LESSONS.push(...ADV_LESSONS.map(l => ({ ...l, lv: 2 }))); OPENINGS.push(...ADV_OPENINGS); PUZZLES.push(...PUZZLES2);
+const HARD = { m3: 1, w: 1 }, capL = l => (l.lv || 1) === S.cap, capP = p => (HARD[p.k] ? 2 : 1) === S.cap;
+const capBar = () => `<div class="cap2"><button data-cap="1" aria-pressed="${S.cap === 1}">Cơ bản</button><button data-cap="2" aria-pressed="${S.cap === 2}">Nâng cao</button></div>`;
+const TABS = [["bai-hoc", "Bài học"], ["khai-cuoc", "Khai cuộc"], ["bai-tap", "Bài tập"], ["dau-may", "Đấu máy"]];
+const LV = [["Mới học", { depth: 1, noise: 220 }], ["Dễ", { depth: 2, noise: 90 }], ["Vừa", { depth: 3, noise: 25 }], ["Khó", { depth: 5, ms: 1300 }], ["Rất khó", { depth: 8, ms: 3000 }]];
+const KIND = { m1: "Chiếu hết trong 1 nước", t: "Đòn đôi", m2: "Chiếu hết trong 2 nước", m3: "Chiếu hết trong 3 nước", w: "Tìm đòn thắng quân" };
+let S = { tab: "bai-hoc", cap: 1, done: {}, les: 0, op: 0, pz: 0, pgn: "", side: "w", lv: 0, coach: true };
+
+/* ---- Bàn cờ ---- */
+let G = new Chess(), flip = false, sel = null, last = [], stars = [], can = () => false, onMove = () => {}, onTap = null, timer = 0;
+const mk = fen => { const c = new Chess(); c.load(fen); return c; };
+const say = (t, k = "") => { $("say").textContent = t; $("say").className = k; };
+const use = (p, cls) => `<svg class="${cls}" aria-hidden="true"><use href="#${p}"/></svg>`;
+function draw(slide) {
+  const focus = document.activeElement?.dataset?.s, to = sel ? G.moves({ square: sel, verbose: true }) : [];
+  let h = "";
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const f = flip ? 7 - x : x, r = flip ? y + 1 : 8 - y, s = "abcdefgh"[f] + r, p = G.get(s), m = to.some(v => v.to === s);
+    const c = [(f + r) % 2 ? "d" : "", last.includes(s) ? "last" : "", sel === s ? "sel" : "", stars.includes(s) && !p ? "star" : "", m ? (p ? "cap" : "dot") : "", p && p.type === "k" && p.color === G.turn() && G.in_check() ? "chk" : ""].join(" ");
+    h += `<button data-s="${s}" class="${c}" aria-label="${s}${p ? ", " + NAME[p.type] + (p.color === "w" ? " Trắng" : " Đen") : ""}">${p ? use(p.type, p.color === "w" ? "W" : "B") : ""}${onTap ? "" : (x ? "" : `<i class="r">${r}</i>`) + (y < 7 ? "" : `<i class="f">${s[0]}</i>`)}</button>`;
+  }
+  $("board").innerHTML = h;
+  if (focus) $("board").querySelector(`[data-s=${focus}]`)?.focus({ preventScroll: true });
+  if (slide && last.length && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const q = s => $("board").querySelector(`[data-s=${s}]`), a = q(last[0]).getBoundingClientRect(), b = q(last[1]), e = b.getBoundingClientRect();
+    b.style.zIndex = 3; b.querySelector("svg")?.animate([{ transform: `translate(${a.x - e.x}px,${a.y - e.y}px)` }, { transform: "none" }], { duration: 180, easing: "ease-out" });
+  }
+}
+function tap(s) {
+  if (onTap) return onTap(s);
+  const p = G.get(s);
+  if (sel && sel !== s && G.moves({ square: sel, verbose: true }).some(m => m.to === s)) {
+    const from = sel, pr = G.get(from).type === "p" && /[18]/.test(s[1]); sel = null;
+    if (pr && S.tab === "dau-may") return promo(from, s);
+    return onMove({ from, to: s, promotion: "q" });
+  }
+  sel = p && p.color === G.turn() && can() && sel !== s ? s : null; draw();
+}
+function promo(from, to) {
+  draw(); const d = document.createElement("div"); d.id = "promo"; const c = G.turn() === "w" ? "W" : "B";
+  d.innerHTML = [..."qrbn"].map(t => `<button data-p="${t}" aria-label="Phong ${NAME[t]}">${use(t, c)}</button>`).join("");
+  $("board").append(d); d.firstChild.focus();
+}
+let down = null;
+$("board").addEventListener("pointerdown", e => { const b = e.target.closest("[data-s]"); down = null; if (e.pointerType !== "mouse" || !b || onTap) return; const p = G.get(b.dataset.s); if (p && p.color === G.turn() && can() && sel !== b.dataset.s) { down = b.dataset.s; } });
+$("board").addEventListener("pointerup", e => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest("#board [data-s]"); if (down && b && b.dataset.s !== down) { sel = down; tap(b.dataset.s); } down = null; });
+$("board").addEventListener("click", e => {
+  const p = e.target.closest("[data-p]"), b = e.target.closest("[data-s]");
+  if (p) { const m = lastPromo; $("promo").remove(); return onMove({ ...m, promotion: p.dataset.p }); }
+  if (b) tap(b.dataset.s);
+});
+let lastPromo = null; { const o = promo; promo = (f, t) => { lastPromo = { from: f, to: t }; o(f, t); }; }
+const same = (m, u) => m.from + m.to === u.slice(0, 4);
+const play = u => { const m = G.move(typeof u === "string" ? { from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" } : u); if (m) last = [m.from, m.to]; return m; };
+const later = (f, t = 450) => { clearTimeout(timer); timer = setTimeout(f, t); };
+function setup(fen, o = {}) { clearTimeout(timer); G = mk(fen); sel = null; last = []; stars = o.stars || []; onTap = o.tap || null; can = o.can || (() => true); onMove = o.move || (() => {}); flip = !!o.flip; draw(); }
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const acts = a => { $("act").innerHTML = a.map((x, i) => `<button id="a${i}" class="${x[2] || ""}"${x[3] === undefined ? "" : ` aria-pressed="${x[3]}"`}>${x[0]}</button>`).join(""); a.forEach((x, i) => $("a" + i).onclick = x[1]); };
+const prog = () => { $("prog").textContent = `${LESSONS.filter(l => capL(l) && S.done[l.id]).length}/${LESSONS.filter(capL).length} bài học, ${PUZZLES.filter(p => capP(p) && S.done[p.id]).length}/${PUZZLES.filter(capP).length} bài tập`; };
+const mark = id => { S.done[id] = 1; save(); prog(); };
+
+/* ---- Bài học ---- */
+let task = 0, step = 0;
+function lesson(i, t = 0) {
+  S.les = i; S.cap = LESSONS[i].lv || 1; task = t; step = 0; save(); prog();
+  const L = LESSONS[i], k = L.k[t], pre = L.k.length > 1 ? `(${t + 1}/${L.k.length}) ` : "";
+  const ask = q => say(pre + q);
+  const again = () => lesson(i, t);
+  const buttons = () => acts([...(k.h ? [["Gợi ý", () => say(k.h)]] : []), ...(k.g === "win" || k.g === "queen" || k.g === "hold" ? [["Gợi ý nước", hint]] : []), ["Làm lại", again]]);
+  function hint() { if (G.turn() === "w" && !G.game_over()) { const b = Engine.best(G.fen(), { depth: 6, ms: 500 }).move; sel = b.slice(0, 2); draw(); say(`Thử đi ${NAME[G.get(sel).type]} ${sel} tới ${b.slice(2, 4)}`); } }
+  function ok(m) {
+    can = () => false; const end = t + 1 >= L.k.length; if (end) { mark(L.id); panelLesson(); }
+    say(m || k.ok || "Chính xác!", "ok");
+    acts([["Làm lại", again], end ? (i + 1 < LESSONS.length && capL(LESSONS[i + 1]) ? ["Bài tiếp theo", () => { lesson(i + 1); scrollTo(0, 0); }, "main"] : ["Sang bài tập", () => go("bai-tap"), "main"]) : ["Tiếp tục", () => lesson(i, t + 1), "main"]]);
+  }
+  const wrong = m => { say(m, "bad"); can = () => false; later(() => { G.undo(); last = []; can = () => true; draw(); }, 800); };
+  const o = {};
+  if (k.g === "tap") {
+    const q = () => ask(`Chạm vào ô ${k.sq[step]}`);
+    o.tap = s => { if (s !== k.sq[step]) return say(`Đó là ô ${s}. Hãy tìm ô ${k.sq[step]}`, "bad"); last = [s]; step++; draw(); if (step < k.sq.length) q(); else ok("Bạn đã đọc được tên ô!"); };
+    setup(k.f, o); q();
+  } else if (k.g === "stars") {
+    o.stars = [...k.sq];
+    o.move = m => {
+      const r = play(m); stars = stars.filter(s => s !== r.to);
+      const f = G.fen().split(" "); f[1] = "w"; f[3] = "-"; const l = last; G = mk(f.join(" ")); last = l; draw(true);
+      if (!stars.length) ok("Hoàn thành!"); else say(`Còn ${stars.length} ô: ${stars.join(", ")}`);
+    };
+    setup(k.f, o); ask(k.q);
+  } else {
+    o.move = m => {
+      const r = play(m); draw(true);
+      if (k.g === "any") return ok();
+      if (k.g === "mate") return G.in_checkmate() ? ok("Chiếu hết!") : wrong(G.in_stalemate() ? "Hòa vì hết nước đi. Vua Đen chưa bị chiếu" : "Chưa chiếu hết, thử lại nhé");
+      if (k.g === "moves") return k.m.some(u => same(r, u)) ? ok() : wrong("Chưa đúng, thử lại nhé");
+      if (k.g === "line") {
+        if (!same(r, k.l[step])) return wrong("Nước này chưa đúng theo hướng dẫn");
+        step++; if (step >= k.l.length) return ok();
+        can = () => false; return later(() => { play(k.l[step++]); can = () => true; draw(true); ask(k.qs[step / 2]); });
+      }
+      if (k.g === "queen" && r.promotion) return ok("Phong Hậu thành công!");
+      if (G.in_checkmate()) return ok(`Chiếu hết sau ${Math.ceil(G.history().length / 2)} nước!`);
+      const draw_ = () => { say(G.in_stalemate() ? "Hòa: Đen hết nước đi mà không bị chiếu. Làm lại nhé" : "Ván hòa. Làm lại nhé", "bad"); can = () => false; };
+      if (G.game_over()) return k.g === "hold" ? ok("Hòa! Bạn đã giữ được thế này") : draw_();
+      if (k.g === "hold" && ++step >= k.n) return ok("Đủ 12 nước, bạn đã giữ được hòa!");
+      can = () => false; later(() => { play(Engine.best(G.fen(), { depth: 4, ms: 300 }).move); can = () => true; draw(true);
+        if (k.g === "hold" && (G.in_checkmate() || /=/.test(G.history().slice(-1)[0]))) { can = () => false; return say("Tốt đã phong cấp hoặc bạn bị chiếu hết. Làm lại nhé", "bad"); }
+        if (G.game_over()) k.g === "hold" ? ok("Hòa! Bạn đã giữ được thế này") : draw_(); else say((G.in_check() ? "Bạn đang bị chiếu" : "Tới lượt bạn") + (k.g === "hold" ? `, còn ${k.n - step} nước` : "")); });
+    };
+    setup(k.f, o); ask(k.g === "line" ? k.qs[0] : k.q);
+  }
+  buttons(); panelLesson();
+}
+function panelLesson() {
+  const L = LESSONS[S.les]; let part = "", h = capBar() + `<h2>${L.t}</h2><div style="margin-top:12px">${L.p.map(p => `<p>${p}</p>`).join("")}</div>`;
+  LESSONS.forEach((l, i) => { if (!capL(l)) return; if (l.part !== part) { h += (part ? "</ul>" : "") + `<h3>${part = l.part}</h3><ul class="list">`; } h += `<li><button data-l="${i}" aria-current="${i === S.les}"><span>${l.t}</span><small>${S.done[l.id] ? "Đã xong" : ""}</small></button></li>`; });
+  $("panel").innerHTML = h + "</ul>";
+}
+
+/* ---- Khai cuộc ---- */
+let ply = 0, train = "";
+function opening(i, side = "") {
+  S.op = i; train = side; save(); const O = OPENINGS[i], M = O.l.split(" "); ply = side ? 0 : Math.min(5, M.length);
+  const info = () => {
+    let mv = ""; M.forEach((m, j) => { if (side && j >= ply) return; mv += (j % 2 ? " " : ` ${j / 2 + 1}.`) + (j === ply - 1 ? `<b>${vn(m)}</b>` : vn(m)); });
+    let g = "", h = `<h2>${O.t}</h2><p class="mv" style="margin-top:8px">${mv || "Bắt đầu từ thế ban đầu"}</p><dl><div><dt>Trắng muốn gì</dt><dd>${O.w}</dd></div><div><dt>Đen muốn gì</dt><dd>${O.b}</dd></div><div><dt>Cần chú ý</dt><dd>${O.c}</dd></div></dl>`;
+    OPENINGS.forEach((o, j) => { if (o.g !== g) h += (g ? "</ul>" : "") + `<h3>${g = o.g}</h3><ul class="list">`; h += `<li><button data-o="${j}" aria-current="${j === i}"><span>${o.t}</span><small>${S.done["kc-" + j] ? "Đã thuộc" : o.easy ? "Hợp người mới" : ""}</small></button></li>`; });
+    $("panel").innerHTML = h + `</ul><p class="note">Ký hiệu: V Vua, H Hậu, X Xe, T Tượng, M Mã, x là ăn quân, O-O là nhập thành gần. Nước chỉ ghi tên ô là nước đi Tốt.</p>`;
+  };
+  const show = sl => {
+    setup(START, { can: () => false, flip: side === "b" }); for (let j = 0; j < ply; j++) { const m = G.move(M[j]); last = [m.from, m.to]; } draw(sl); info();
+    say(ply ? (O.n[ply] || `${ply % 2 ? "Trắng" : "Đen"} đi ${vn(M[ply - 1])}`) : "Thế ban đầu, Trắng đi trước");
+  };
+  const modes = () => [["Tập Trắng", () => opening(i, "w"), "", side === "w"], ["Tập Đen", () => opening(i, "b"), "", side === "b"]];
+  if (!side) { show(); acts([["Về đầu", () => { ply = 0; show(); }], ["Lùi", () => { if (ply) { ply--; show(); } }], ["Tiến", () => { if (ply < M.length) { ply++; show(true); } }, "main"], ...modes()]); return; }
+  let miss = 0;
+  const mine = () => (ply % 2 ? "b" : "w") === side;
+  const next = () => {
+    info();
+    if (ply >= M.length) { can = () => false; if (!miss) { mark("kc-" + i); info(); } return say(miss ? `Xong, sai ${miss} lần. Tập lại để thuộc nhé` : "Bạn đã thuộc khai cuộc này!", "ok"); }
+    if (mine()) { can = () => true; say(`Tới lượt bạn: nước thứ ${(ply >> 1) + 1}`); } else { can = () => false; later(() => { const m = G.move(M[ply++]); last = [m.from, m.to]; draw(true); next(); }); }
+  };
+  setup(START, { flip: side === "b", move: m => {
+    const r = play(m);
+    if (r.san !== M[ply]) { miss++; G.undo(); last = []; draw(); return say("Chưa đúng nước của khai cuộc này. Thử lại hoặc xem gợi ý", "bad"); }
+    ply++; draw(true); next();
+  } });
+  acts([["Xem lại", () => opening(i)], ["Gợi ý", () => { if (ply < M.length && mine()) { miss++; say(`Nước cần đi: ${vn(M[ply])}`); } }], ...modes()]);
+  next();
+}
+
+/* ---- Bài tập ---- */
+function puzzle(i) {
+  S.pz = i; S.cap = HARD[PUZZLES[i].k] ? 2 : 1; save(); prog(); const P = PUZZLES[i], side = P.f.split(" ")[1], who = side === "w" ? "Trắng" : "Đen"; let st = 0;
+  const nextUp = () => { const o = [...PUZZLES.keys()].map(j => (i + 1 + j) % PUZZLES.length).filter(j => capP(PUZZLES[j])), n = o.find(j => !S.done[PUZZLES[j].id]); puzzle(n === undefined ? o[0] : n); };
+  const base = [["Gợi ý", () => { const u = P.m[st]; if (!can()) return; sel = u.slice(0, 2); draw(); say(`Hãy xem các nước của ${NAME[G.get(sel).type]} ở ${sel}`); }], ["Lời giải", solve], ["Bài khác", nextUp]];
+  const fin = (t, solved) => { can = () => false; if (solved) mark(P.id); say(t, "ok"); panel(); acts([["Làm lại", () => puzzle(i)], ["Bài tiếp theo", nextUp, "main"]]); };
+  function solve() { can = () => false; const u = P.m[st++]; if (!u) return fin("Hãy làm lại để nhớ thế cờ này"); play(u); draw(true); say("Lời giải: " + vn(G.history().slice(-1)[0])); later(solve, 900); }
+  function panel() {
+    let h = capBar() + `<h2>${KIND[P.k]}</h2><p style="margin-top:10px">${P.k === "t" ? "Tìm một nước tấn công hai mục tiêu cùng lúc." : P.k === "m1" ? "Xét mọi nước chiếu, rồi kiểm tra Vua có chạy, che hoặc ăn lại được không." : P.k === "w" ? "Có một chuỗi nước ép giúp lời từ 2 điểm trở lên. Xét chiếu, ăn quân, rồi tới nước dọa." : "Tìm nước đầu tiên khiến đối phương không còn cách chống đỡ."}</p>`;
+    let k = ""; let num = 0; PUZZLES.forEach((p, j) => { if (!capP(p)) return; num++; if (p.k !== k) h += (k ? "</div>" : "") + `<h3>${KIND[k = p.k]}</h3><div class="nums">`; h += `<button data-z="${j}" class="${S.done[p.id] ? "done" : ""} ${j === i ? "cur" : ""}" aria-label="Bài ${num}${S.done[p.id] ? ", đã giải" : ""}">${num}</button>`; });
+    $("panel").innerHTML = h + `</div>`;
+  }
+  setup(P.f, { flip: side === "b", move: m => {
+    const r = play(m); draw(true); const lastStep = st >= P.m.length - 1;
+    if (P.k !== "t" && G.in_checkmate()) return fin("Chiếu hết!", true);
+    if (P.k === "w" && lastStep && same(r, P.m[st])) return fin("Chính xác, bạn đã thắng quân!", true);
+    if (!same(r, P.m[st]) || (P.k !== "t" && lastStep)) { say("Chưa phải nước tốt nhất, thử lại nhé", "bad"); can = () => false; return later(() => { G.undo(); last = []; can = () => true; draw(); }, 800); }
+    if (P.k === "t") {
+      can = () => false; const t = `${P.n} tấn công cùng lúc ${P.on.join(" và ")}!`; say(t, "ok");
+      return later(() => { play(P.m[1]); draw(true); later(() => { play(P.m[2]); draw(true); fin(t, true); }, 900); }, 900);
+    }
+    st++; can = () => false; say("Đúng rồi, đi tiếp!", "ok"); later(() => { play(P.m[st++]); can = () => true; draw(true); say(P.k === "w" ? "Tìm nước tiếp theo" : st >= P.m.length - 1 ? "Giờ hãy chiếu hết" : "Tiếp tục ép Vua"); }, 700);
+  } });
+  say(`${who} đi: ${KIND[P.k][0].toLowerCase() + KIND[P.k].slice(1)}`); acts(base); panel();
+}
+
+/* ---- Đấu máy ---- */
+let warn = null;
+function game(fresh) {
+  warn = null; const g = new Chess(); if (fresh) S.pgn = ""; else if (S.pgn) S.pgn.split(" ").forEach(m => g.move(m));
+  setup(START, { flip: S.side === "b", can: () => G.turn() === S.side && !warn && !G.game_over(), move: mine });
+  G = g; const v = G.history({ verbose: true }).pop(); last = v ? [v.from, v.to] : []; draw(); turn();
+}
+const keep = () => { S.pgn = G.history().join(" "); save(); panelGame(); };
+function buttonsGame() {
+  if (warn) return acts([["Đi lại", () => { warn = null; G.undo(); last = []; draw(); keep(); turn(); }, "main"], ["Vẫn đi nước này", () => { warn = null; keep(); turn(); }]]);
+  acts([["Gợi ý", () => { if (!can()) return; const b = Engine.best(G.fen(), { depth: 5, ms: 900 }).move; sel = b.slice(0, 2); draw(); say(`Thử ${NAME[G.get(sel).type]} ${sel} tới ${b.slice(2, 4)}`); }],
+    ["Đi lại", () => { clearTimeout(timer); if (!G.history().some((_, i) => (i % 2 ? "b" : "w") === S.side)) return; do G.undo(); while (G.turn() !== S.side); last = []; sel = null; draw(); keep(); turn(); }],
+    ["Ván mới", () => game(true), G.game_over() ? "main" : ""], ...(G.history().length > 7 ? [["Phân tích ván", review]] : [])]);
+}
+function mine(m) {
+  const f = G.fen(), r = play(m); draw(true);
+  if (S.coach && !G.game_over()) {
+    const a = Engine.best(f, { depth: 3, ms: 350 }), b = Engine.best(G.fen(), { depth: 3, ms: 350 }), drop = a.score + b.score;
+    if (!same(r, a.move) && drop > 170 && a.score > -900) {
+      warn = 1; const t = b.move.slice(2, 4), hit = G.get(t);
+      say(b.score > 14000 ? "Cẩn thận: nước này để đối phương chiếu hết" : hit ? `Cẩn thận: đối phương có thể ăn ${NAME[hit.type]} ở ${t}` : a.score > 14000 ? "Bạn vừa bỏ lỡ thế chiếu hết" : `Nước này kém. Đối phương đáp lại mạnh ở ${t}`, "bad"); return buttonsGame();
+    }
+  }
+  keep(); turn();
+}
+function turn() {
+  buttonsGame(); panelGame();
+  if (G.game_over()) return say(G.in_checkmate() ? (G.turn() === S.side ? "Bạn bị chiếu hết. Đi lại hoặc chơi ván mới" : "Chiếu hết, bạn thắng!") : G.in_stalemate() ? "Hòa: hết nước đi" : "Ván hòa", "ok");
+  if (G.turn() === S.side) return say(G.in_check() ? "Bạn đang bị chiếu" : G.history().length ? `Máy đi ${vn(G.history().slice(-1)[0])}. Tới lượt bạn` : "Bạn cầm Trắng, hãy đi trước");
+  say("Máy đang nghĩ…"); later(() => { play(Engine.best(G.fen(), { ms: 700, ...LV[S.lv][1] }).move); draw(true); keep(); turn(); }, 350);
+}
+/* Xem lại ván: so từng nước của người chơi với nước máy chọn */
+function review() {
+  clearTimeout(timer); can = () => false; sel = null; acts([["Về ván cờ", () => game()]]);
+  const ms = G.history(), c = new Chess(), bad = []; let i = 0, total = 0, n = 0;
+  const step = () => {
+    if (i >= ms.length) return done();
+    const f = c.fen(), me = c.turn() === S.side, r = c.move(ms[i]);
+    if (me) {
+      const a = Engine.best(f, { depth: 4, ms: 260 }), b = Engine.best(c.fen(), { depth: 4, ms: 260 }), end = c.game_over(), after = c.in_checkmate() ? 15000 : end ? 0 : -b.score;
+      const d = Math.min(1000, Math.max(0, a.score - after)), won = after > 900 && a.score > 900; n++;
+      if (!won && !same(r, a.move)) { total += d; if (d >= 90) { const q = mk(f), v = q.move({ from: a.move.slice(0, 2), to: a.move.slice(2, 4), promotion: a.move[4] || "q" }); bad.push({ i, f, san: r.san, best: v.san, u: a.move, d }); } }
+    }
+    say(`Đang phân tích ${++i}/${ms.length} nước…`); timer = setTimeout(step, 10);
+  };
+  const done = () => {
+    const top = [...bad].sort((a, b) => b.d - a.d).slice(0, 6).sort((a, b) => a.i - b.i), kind = d => d >= 300 ? "Sai lầm nặng" : d >= 180 ? "Sai lầm" : "Chưa tốt";
+    say(bad.length ? "Chạm vào từng nước để xem lại" : "Ván này bạn chơi rất chắc!", "ok");
+    $("panel").innerHTML = `<h2>Phân tích ván</h2><p style="margin-top:12px">Mỗi nước bạn mất trung bình ${(total / Math.max(1, n) / 100).toFixed(1).replace(".", ",")} điểm (1 điểm bằng 1 Tốt). Dưới 0,5 là tốt với người đang học.</p>${top.length ? `<h3>Những nước cần xem lại</h3><ul class="list">${top.map((x, j) => `<li><button data-r="${j}"><span>${(x.i >> 1) + 1}${x.i % 2 ? "..." : "."} ${vn(x.san)}, nên đi ${vn(x.best)}</span><small>${kind(x.d)}</small></button></li>`).join("")}</ul>` : ""}<p class="note">Máy cờ trong ứng dụng tính khoảng 4 nước, nên kết quả đủ để thấy lỗi mất quân và đòn ngắn, chưa thay được máy phân tích mạnh.</p>`;
+    $("panel").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { const x = top[b.dataset.r]; setup(x.f, { can: () => false, flip: S.side === "b" }); last = [x.u.slice(0, 2), x.u.slice(2, 4)]; draw(); say(`Bạn đi ${vn(x.san)}. Tốt hơn là ${vn(x.best)} (ô tô vàng)`); scrollTo(0, 0); });
+  };
+  say("Đang phân tích…"); timer = setTimeout(step, 30);
+}
+function panelGame() {
+  const H = G.history(); let mv = ""; H.forEach((m, i) => mv += (i % 2 ? " " : ` ${i / 2 + 1}.`) + (i === H.length - 1 ? `<b>${vn(m)}</b>` : vn(m)));
+  const chip = (l, on, d) => `<button ${d} aria-pressed="${on}">${l}</button>`;
+  $("panel").innerHTML = `<h2>Đấu với máy</h2><h3>Độ khó</h3><div class="chips">${LV.map((l, i) => chip(l[0], i === S.lv, `data-v="${i}"`)).join("")}</div><h3>Bạn cầm quân</h3><div class="chips">${chip("Trắng", S.side === "w", 'data-c="w"')}${chip("Đen", S.side === "b", 'data-c="b"')}</div><h3>Huấn luyện viên</h3><div class="chips">${chip("Nhắc khi tôi đi sai", S.coach, 'data-h="1"')}</div><h3>Biên bản</h3><p class="mv">${mv || "Chưa có nước nào"}</p><p class="note">Đổi màu quân sẽ bắt đầu ván mới. Đổi độ khó áp dụng ngay từ nước tiếp theo.</p>`;
+}
+
+/* ---- Điều hướng ---- */
+$("panel").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.cap) { S.cap = +d.cap; if (S.tab === "bai-tap") puzzle(PUZZLES.findIndex(p => capP(p) && !S.done[p.id]) < 0 ? PUZZLES.findIndex(capP) : PUZZLES.findIndex(p => capP(p) && !S.done[p.id])); else lesson(LESSONS.findIndex(l => capL(l) && !S.done[l.id]) < 0 ? LESSONS.findIndex(capL) : LESSONS.findIndex(l => capL(l) && !S.done[l.id])); }
+  else if (d.l) { lesson(+d.l); scrollTo(0, 0); } else if (d.o) { opening(+d.o); scrollTo(0, 0); } else if (d.z) { puzzle(+d.z); scrollTo(0, 0); }
+  else if (d.v) { S.lv = +d.v; save(); panelGame(); } else if (d.c) { if (d.c !== S.side) { S.side = d.c; game(true); save(); scrollTo(0, 0); } } else if (d.h) { S.coach = !S.coach; save(); panelGame(); }
+});
+$("nav").innerHTML = TABS.map(t => `<button data-t="${t[0]}">${t[1]}</button>`).join("");
+$("nav").onclick = e => { const t = e.target.dataset.t; if (t) go(t); };
+function go(t) {
+  S.tab = t; save(); if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+  $("nav").querySelectorAll("button").forEach(b => b.dataset.t === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  ({ "bai-hoc": () => lesson(S.les), "khai-cuoc": () => opening(S.op), "bai-tap": () => puzzle(S.pz), "dau-may": () => game() })[t](); scrollTo(0, 0);
+}
+const tabOf = () => TABS.map(t => t[0]).find(t => t === location.hash.slice(1));
+addEventListener("hashchange", () => { const t = tabOf(); if (t && t !== S.tab) go(t); });
+function boot(d) {
+  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+  if (d && d.done) Object.assign(S, d);
+  prog(); go(tabOf() || S.tab);
+}
+const hot = window.claude?.hot; hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body></html>

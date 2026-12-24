@@ -17,6 +17,7 @@
     ['Học và công cụ', [
       ['/kien-thuc/', 'Kiến thức', 'Video YouTube, TikTok', 'menu-kien-thuc', 1],
       ['/cam-nang-nen-nhat/', 'Cẩm nang nến Nhật', '51 mẫu nến', 'menu-cam-nang-nen'],
+      ['/ung-dung/luyen-nen-nhat/', 'Luyện nến Nhật', 'Nhận diện trên biểu đồ thật', 'menu-luyen-nen'],
       ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh'],
       ['/ung-dung/', 'Ứng dụng hỗ trợ', 'Máy quay nhắc chữ', 'menu-ung-dung']]],
     ['Minh Trí', [

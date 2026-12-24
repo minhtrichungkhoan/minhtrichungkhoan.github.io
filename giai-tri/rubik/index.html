@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Học Rubik 3x3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15102b);--ink:light-dark(#1c1440,#efeafd);--dim:light-dark(#625a82,#b0a7d4);--line:light-dark(#e0dbf0,#352b5c);--soft:light-dark(#efecfa,#271f48);--gr:light-dark(#36277a,#251a57);--key:light-dark(#4b35b0,#cdf25a);--lime:#cdf25a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.2;font-weight:800}h3{font-size:17px;font-weight:800;margin:26px 0 8px}p+p{margin-top:10px}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.25;color:inherit;background:var(--soft);border:0;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:72px}
+.stage{background:var(--gr);color:#fff;padding:12px 16px 18px}.in{width:100%;max-width:560px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.top h1{font-size:18px;font-weight:800}.top span{font-size:14px;color:#cfc6f5}
+#say{min-height:52px;display:flex;align-items:center;font-weight:600;font-size:17px;line-height:1.35;padding:6px 0}#say.ok{color:var(--lime)}#say.bad{color:#ffc2c2}
+#scene{--u:clamp(50px,16.5vw,72px);height:calc(var(--u)*5);perspective:900px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:grid;place-items:center;overflow:hidden}
+#cube,#cube div{position:absolute;transform-style:preserve-3d;width:0;height:0}#cube{position:relative}
+#cube b{position:absolute;width:var(--u);height:var(--u);left:calc(var(--u)/-2);top:calc(var(--u)/-2);background:#110c22;border-radius:9%;backface-visibility:hidden}
+#cube b[data-i]::after{content:"";position:absolute;inset:6%;border-radius:13%;background:var(--c)}
+.act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.act button{flex:1 1 auto;background:#ffffff22;color:#fff}.act button.main{background:var(--lime);color:#1c1440}.act button[aria-pressed=true]{background:#fff;color:#36277a}
+#seq{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;margin-top:4px}#seq span{font-weight:600;font-size:17px;padding:4px 9px;border-radius:8px;background:#ffffff1c}#seq .p{color:#b9adf0;background:none}#seq .c{background:var(--lime);color:#1c1440}
+#pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}#pad button{background:#ffffff22;color:#fff;padding:0;font-size:17px}
+#edit{display:grid;gap:14px;justify-items:center}
+#faces{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}#faces button{background:none;padding:6px;border-radius:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;aspect-ratio:1;min-height:0}#faces button[aria-pressed=true]{background:#ffffff38}
+#faces i{border-radius:2px;background:var(--c);aspect-ratio:1}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(100%,250px);background:#110c22;padding:9px;border-radius:14px}#grid button{aspect-ratio:1;background:var(--c);border-radius:9px;padding:0}#grid button[disabled]{cursor:default;box-shadow:inset 0 0 0 4px #110c2255}
+#pal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:min(100%,340px)}#pal button{aspect-ratio:1;border-radius:50%;background:var(--c);padding:0}#pal button[aria-pressed=true]{outline:4px solid #fff;outline-offset:2px}
+#clock{width:100%;font-size:clamp(48px,17vw,84px);font-weight:800;line-height:1;padding:22px 0;background:#ffffff17;color:#fff;border-radius:16px;font-variant-numeric:tabular-nums}#clock.on{background:var(--lime);color:#1c1440}
+</style>
+<div id="app">
+<section class="stage"><div class="in">
+<div class="top"><h1>Học Rubik 3x3</h1><span id="prog"></span></div>
+<div id="say" aria-live="polite" aria-atomic="true"></div>
+<div id="edit" hidden><div id="faces"></div><div id="grid"></div><div id="pal"></div></div>
+<div id="scene" role="img" aria-label="Khối Rubik 3D, kéo để xoay góc nhìn"><div id="cube"></div></div>
+<div id="seq"></div>
+<button id="clock" hidden>0.00</button>
+<div id="pad" hidden></div>
+<div class="act" id="act"></div>
+</div></section>
+<style>
+.panel{padding:22px 16px 28px;width:100%;max-width:640px;margin:auto}
+.list{margin:0;padding:0;list-style:none}.list button{width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;min-height:50px;padding:8px 4px;font-weight:400;font-size:16px}
+.list button[aria-current=true]{color:var(--key);font-weight:800}.list small{color:var(--dim);font-size:14px;font-weight:400;flex:none}
+.case{display:grid;gap:8px}.case button{text-align:left;display:grid;gap:3px;padding:12px 14px;font-size:16px}.case small{font-size:14px;font-weight:400;color:var(--dim)}.case button[aria-pressed=true]{background:var(--gr);color:#fff}.case button[aria-pressed=true] small{color:#d8d0f7}.case em{font-style:normal;font-weight:800;color:var(--key)}.case [aria-pressed=true] em{color:var(--lime)}
+.case button>span{display:grid;gap:3px}.case .th{grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}.case svg{width:76px;display:block;background:#110c22;border-radius:8px;padding:3px}.case polygon{stroke:#110c22;stroke-width:1.5}
+.lv{display:flex;gap:8px;margin-bottom:20px}.lv button{flex:1}.lv button[aria-pressed=true]{background:var(--gr);color:#fff}
+.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fig strong{display:block;font-size:26px;font-weight:800;line-height:1.2}.fig span{font-size:14px;color:var(--dim)}
+.note{color:var(--dim);font-size:14px;margin-top:18px}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);z-index:9}
+nav button{background:none;border-radius:0;min-height:58px;padding:6px 2px;font-size:14px;font-weight:400;color:var(--dim)}nav button[aria-current=page]{color:var(--key);font-weight:800;box-shadow:inset 0 3px var(--key)}
+@media(min-width:900px){#app{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100dvh}.stage{padding:28px 32px}.stage .in{position:sticky;top:24px}.panel{padding:36px 40px;margin:0}}
+</style>
+<main class="panel" id="panel"></main>
+</div>
+<nav id="nav" aria-label="Chức năng"></nav>
+<script src="cube.js"></script><script src="lessons.js"></script><script src="advanced.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), KEY = "hoc-rubik-1", still = matchMedia("(prefers-reduced-motion:reduce)");
+const HEX = { U: "#ffd91a", D: "#ffffff", F: "#12a150", B: "#1668e3", R: "#ff8a1c", L: "#d81e34" }, GREY = "#6f688c";
+const CN = { U: "vàng", D: "trắng", F: "xanh lá", B: "xanh dương", R: "cam", L: "đỏ" };
+const TABS = [["hoc", "Bài học"], ["giai", "Giải khối"], ["tu-xoay", "Tự xoay"], ["bam-gio", "Bấm giờ"]];
+const blank = () => Array.from({ length: 54 }, (_, i) => i % 9 === 4 ? Cube.FACES[i / 9 | 0] : "");
+let S = { tab: "hoc", lv: 1, les: 0, cas: 0, done: {}, col: blank(), face: "F", times: [], free: [] };
+LESSONS.push(...ADV);
+const inLv = l => (l.lv || 1) === S.lv, FORM = ADV.flatMap(l => l.cases);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const say = (t, k = "") => { $("say").textContent = t; $("say").className = k; };
+const acts = a => { $("act").innerHTML = a.map((x, i) => `<button id="a${i}" class="${x[2] || ""}"${x[3] === undefined ? "" : ` aria-pressed="${x[3]}"`}>${x[0]}</button>`).join(""); a.forEach((x, i) => $("a" + i).onclick = x[1]); };
+const prog = () => $("prog").textContent = S.lv === 2 ? `Đã nhớ ${FORM.filter(c => S.done[c.id]).length}/${FORM.length} công thức` : `${LESSONS.filter(l => inLv(l) && S.done[l.id]).length}/${LESSONS.filter(inLv).length} bài học`;
+
+/* ---- Khối 3D ---- */
+let st = Cube.solved(), vis = () => true, yaw = -34, pitch = -27, busy = false, runId = 0, onTurn = null;
+const cubies = [], NF = [[[1, 0, 0], "rotateY(90deg)"], [[-1, 0, 0], "rotateY(-90deg)"], [[0, 1, 0], "rotateX(90deg)"], [[0, -1, 0], "rotateX(-90deg)"], [[0, 0, 1], ""], [[0, 0, -1], "rotateY(180deg)"]];
+for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) for (let z = -1; z < 2; z++) if (x || y || z) {
+  const p = [x, y, z], el = document.createElement("div");
+  for (const [n, r] of NF) { const b = document.createElement("b"), i = Cube.at.findIndex(a => a.p.join() === p.join() && a.n.join() === n.join()); if (i >= 0) b.dataset.i = i; b.style.transform = `${r} translateZ(calc(var(--u)/2))`; el.append(b); }
+  $("cube").append(el); cubies.push({ p, el });
+}
+const stick = [...$("cube").querySelectorAll("[data-i]")];
+const place = (c, t = "") => c.el.style.transform = `${t} translate3d(calc(var(--u)*${c.p[0]}),calc(var(--u)*${-c.p[1]}),calc(var(--u)*${c.p[2]}))`;
+function paint() { cubies.forEach(c => place(c)); stick.forEach(b => { const id = st[b.dataset.i]; b.style.setProperty("--c", vis(id) ? HEX[Cube.color(id)] : GREY); }); }
+const view = () => $("cube").style.transform = `rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+const front = () => { yaw = -34; pitch = -27; view(); };
+function anim(m, ms, cb) {
+  const id = runId, [a, L, s] = Cube.T[m[0]], q = m.endsWith("2") ? 2 : m.endsWith("'") ? -1 : 1, deg = 90 * q * s, ax = ["X", "Y", "Z"][a], sg = a === 1 ? 1 : -1, set = cubies.filter(c => L.includes(c.p[a]));
+  const end = () => { st = Cube.turn(st, m); busy = false; paint(); cb && cb(); };
+  if (still.matches || !ms) return end();
+  busy = true; const t0 = performance.now(), T = ms * (Math.abs(q) === 2 ? 1.5 : 1);
+  const f = t => { if (id !== runId) return; const k = Math.min(1, Math.max(0, (t - t0) / T)), e = k * k * (3 - 2 * k); set.forEach(c => place(c, `rotate${ax}(${deg * e * sg}deg)`)); k < 1 ? requestAnimationFrame(f) : end(); };
+  requestAnimationFrame(f);
+}
+const stop = () => { runId++; busy = false; playing = false; clearTimeout(wait); };
+let playing = false, wait = 0;
+/* Kéo: trên ô màu thì xoay lớp (khi được phép), chỗ khác thì xoay góc nhìn */
+const scr = v => { const r = Math.PI / 180, x = v[0] * Math.cos(yaw * r) + v[2] * Math.sin(yaw * r), z = -v[0] * Math.sin(yaw * r) + v[2] * Math.cos(yaw * r); return [x, -v[1] * Math.cos(pitch * r) - z * Math.sin(pitch * r)]; };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+let dr = null;
+$("scene").addEventListener("pointerdown", e => { const i = e.target.dataset?.i; dr = { x: e.clientX, y: e.clientY, i: onTurn && i !== undefined ? +i : -1 }; $("scene").setPointerCapture(e.pointerId); });
+$("scene").addEventListener("pointermove", e => {
+  if (!dr) return; const dx = e.clientX - dr.x, dy = e.clientY - dr.y;
+  if (dr.i < 0) { yaw += dx * .5; pitch = Math.max(-75, Math.min(75, pitch - dy * .5)); dr.x = e.clientX; dr.y = e.clientY; return view(); }
+  if (Math.hypot(dx, dy) < 14) return;
+  const { p, n } = Cube.at[dr.i]; let best = null;
+  for (let a = 0; a < 3; a++) { if (n[a]) continue; const ax = [0, 0, 0]; ax[a] = 1; const v = scr(cross(ax, n)), d = v[0] * dx + v[1] * dy; if (!best || Math.abs(d) > Math.abs(best.d)) best = { a, d }; }
+  const [name, t] = Object.entries(Cube.T).find(([, t]) => t[0] === best.a && t[1].length === 1 && t[1][0] === p[best.a]);
+  dr = null; if (!busy) onTurn(name + (t[2] === Math.sign(best.d) ? "" : "'"));
+});
+for (const ev of ["pointerup", "pointercancel"]) $("scene").addEventListener(ev, () => dr = null);
+
+const DIR = { R: ["Mặt phải", "quay lên", "quay xuống"], L: ["Mặt trái", "quay xuống", "quay lên"], U: ["Mặt trên", "quay sang trái", "quay sang phải"], D: ["Mặt dưới", "quay sang phải", "quay sang trái"], F: ["Mặt trước", "theo chiều kim đồng hồ", "ngược chiều kim đồng hồ"], B: ["Mặt sau", "sang trái (nhìn từ trước)", "sang phải (nhìn từ trước)"], y: ["Xoay cả khối", "sang trái", "sang phải"], x: ["Xoay cả khối", "ngửa lên", "úp xuống"], M: ["Lớp giữa", "quay xuống", "quay lên"], r: ["Hai lớp bên phải", "quay lên", "quay xuống"], l: ["Hai lớp bên trái", "quay xuống", "quay lên"], f: ["Hai lớp phía trước", "theo chiều kim đồng hồ", "ngược chiều kim đồng hồ"] };
+const words = m => { const d = DIR[m[0]]; return m.endsWith("2") ? `${m}: ${d[0]} nửa vòng` : `${m}: ${d[0]} ${d[m.endsWith("'") ? 2 : 1]}`; };
+/* ---- Trình phát chuỗi nước ---- */
+let PL = null;
+function player(start, moves, o = {}) { stop(); PL = { start, moves, i: 0, ...o }; onTurn = null; seek(0); }
+function seek(i) { stop(); PL.i = i; st = Cube.run(PL.start, PL.moves.slice(0, i)); paint(); strip(); }
+function strip() {
+  const g = PL.group ? PL.group(Math.min(PL.i, PL.moves.length - 1)) : [0, PL.moves.length];
+  $("seq").innerHTML = PL.moves.slice(...g).map((m, j) => { const k = g[0] + j; return `<span class="${k < PL.i ? "p" : k === PL.i ? "c" : ""}">${m}</span>`; }).join("");
+  PL.at && PL.at(PL.i);
+}
+function fwd(ms = 380, cb) { if (busy || PL.i >= PL.moves.length) return; anim(PL.moves[PL.i], ms, () => { PL.i++; strip(); cb && cb(); }); }
+function toggle() {
+  if (playing) { playing = false; clearTimeout(wait); return ctl(); }
+  if (PL.i >= PL.moves.length) seek(0); playing = true; ctl();
+  const go = () => { if (!playing) return; if (PL.i >= PL.moves.length) { playing = false; return ctl(); } fwd(420, () => { wait = setTimeout(go, 260); }); }; go();
+}
+const ctl = () => acts([["Lùi", () => { if (PL.i) seek(PL.i - 1); ctl(); }], [playing ? "Dừng" : "Phát", toggle, "main"], ["Tiến", () => { if (playing) toggle(); fwd(); }], ...(PL.extra || [])]);
+const show = o => { for (const i of ["edit", "scene", "seq", "clock", "pad"]) $(i).hidden = !o.includes(i); };
+function pad(fn, keys = [..."RLUDFB"]) { $("pad").style.gridTemplateColumns = `repeat(${keys.length},1fr)`; $("pad").innerHTML = ["", "'"].map(q => keys.map(m => `<button data-m="${m + q}">${m + q}</button>`).join("")).join(""); $("pad").onclick = e => { const m = e.target.dataset.m; if (m && !busy) fn(m); }; onTurn = fn; }
+
+/* ---- Bài học ---- */
+const FL = { cross: 1, corner: 2, middle: 3, ycross: 4, yedge: 5, oll: 6, all: 9 };
+function mask(k) {
+  const lv = FL[k], home = {}; for (const g of Object.values(Cube.groups)) for (const i of g) {
+    const c = g.map(Cube.color), D = c.includes("D"), U = c.includes("U");
+    home[i] = lv === 9 || g.length === 1 || (lv === 6 && U) ? lv !== 6 || !U || i < 9 : (g.length === 2 ? (D ? 1 : U ? (lv === 5 || (lv === 4 && i < 9)) : lv >= 3) : D && lv >= 2);
+  }
+  return id => home[id];
+}
+const fits = () => [0, 1, 2, 3].some(k => { let s = st; for (let j = 0; j < k; j++) s = Cube.turn(s, "y"); return s.every((id, p) => !vis(id) || Cube.color(id) === Cube.color(p)); });
+function lesson(i, c = 0) {
+  S.les = i; S.lv = LESSONS[i].lv || 1; S.cas = c = Math.min(c, Math.max(0, LESSONS[i].cases.length - 1)); save(); prog(); const L = LESSONS[i], K = L.cases[c]; vis = mask(L.mask); show(["scene", "seq"]); front();
+  const next = i + 1 < LESSONS.length ? ["Bài tiếp theo", () => { lesson(i + 1); scrollTo(0, 0); }, "main"] : ["Giải khối của tôi", () => go("giai"), "main"];
+  const mark = () => { if (K?.id) S.done[K.id] = 1; if (!K?.id || L.cases.every(x => S.done[x.id])) S.done[L.id] = 1; save(); prog(); panelLesson(); };
+  if (!K) { stop(); st = Cube.solved(); paint(); onTurn = null; show(["scene"]); say("Kéo khối để xem các mặt"); acts([["Đã hiểu, bài tiếp theo", () => { mark(); next[1](); }, "main"]]); return panelLesson(); }
+  const mv = Cube.parse(K.a), start = K.free ? Cube.solved() : Cube.run(Cube.solved(), Cube.invert(mv));
+  const watch = () => {
+    show(["scene", "seq"]);
+    player(start, mv, { at: n => { if (n >= mv.length) { say(K.free ? "Xong. Giờ hãy tự làm thử" : "Vào đúng chỗ rồi. Giờ hãy tự làm thử", "ok"); } else say(n ? words(mv[n]) : K.t); }, extra: [["Tự làm", mine]] }); ctl();
+  };
+  const mine = () => {
+    stop(); PL = null; st = start; paint(); show(["scene", "seq", "pad"]); let n = 0;
+    const bar = () => { $("seq").innerHTML = mv.map((m, j) => `<span class="${j < n ? "p" : j === n ? "c" : ""}">${m}</span>`).join(""); };
+    const hist = []; bar(); say("Kéo trên khối hoặc bấm nút để làm theo công thức");
+    const buttons = () => acts([["Xem mẫu", watch], ["Hoàn tác", () => { if (busy || !hist.length) return; const m = hist.pop(); n = hist.every((x, j) => x === mv1[j]) ? count(hist.length) : n; anim(Cube.inv(m), 150, bar); }], ["Làm lại", mine]]);
+    const mv1 = mv.flatMap(m => m.endsWith("2") ? [m[0], m[0]] : [m]), count = k => { let a = 0, j = 0; while (j < mv.length && a + (mv[j].endsWith("2") ? 2 : 1) <= k) a += mv[j++].endsWith("2") ? 2 : 1; return j; };
+    // Nước nửa vòng làm được theo cả hai chiều
+    pad(m => {
+      const k = hist.length; let u = m; if (mv1[k] && mv1[k] === m[0] && mv[count(k)]?.endsWith("2")) u = m[0]; hist.push(u);
+      const real = m; if (u !== real) { hist[k] = u; }
+      anim(real, 170, () => {
+        const good = hist.every((x, j) => x === mv1[j]); if (good) n = count(hist.length); bar();
+        if (K.free ? good && hist.length === mv1.length : fits()) { onTurn = null; $("pad").hidden = true; mark(); say("Chính xác!", "ok"); return acts([["Làm lại", mine], c + 1 < L.cases.length ? ["Trường hợp tiếp", () => lesson(i, c + 1), "main"] : next]); }
+        say(good ? (n < mv.length ? words(mv[n]) : "") : "Khác công thức rồi. Bấm Hoàn tác hoặc Làm lại", good ? "" : "bad");
+      });
+    }, L.lv === 2 ? [...new Set(mv.map(m => m[0]))] : undefined);
+    buttons();
+  };
+  watch(); panelLesson();
+}
+/* Hình thu nhỏ: nhìn từ trên cho OLL, PLL; nhìn chéo cho F2L */
+function thumb(L, k) {
+  const s = Cube.run(Cube.solved(), Cube.invert(k.a)), v = mask(L.mask), c = p => v(s[p]) ? HEX[Cube.color(s[p])] : GREY; let h = "";
+  if (L.set === "F2L") {
+    const q = (o, a, b, p) => { const P = [o, [o[0] + a[0], o[1] + a[1]], [o[0] + a[0] + b[0], o[1] + a[1] + b[1]], [o[0] + b[0], o[1] + b[1]]]; h += `<polygon points="${P.map(x => x.join()).join(" ")}" fill="${c(p)}"/>`; };
+    const R = [13, -7], F = [-13, -7], D = [0, 14], O = [40, 43], pt = (a, x, b, y) => [O[0] + a[0] * x + b[0] * y, O[1] + a[1] * x + b[1] * y];
+    for (let r = 0; r < 3; r++) for (let x = 0; x < 3; x++) { q(pt(R, 2 - r, F, 2 - x), R, F, r * 3 + x); q(pt(R, x, D, r), R, D, 9 + r * 3 + x); q(pt(F, 2 - x, D, r), F, D, 18 + r * 3 + x); }
+    return `<svg viewBox="0 0 80 87" aria-hidden="true">${h}</svg>`;
+  }
+  const b = (x, y, w, t, p) => h += `<rect x="${x}" y="${y}" width="${w}" height="${t}" rx="2" fill="${c(p)}"/>`;
+  for (let i = 0; i < 9; i++) b(11 + i % 3 * 20, 11 + (i / 3 | 0) * 20, 18, 18, i);
+  for (let i = 0; i < 3; i++) { const z = 11 + i * 20; b(z, 2, 18, 6, 47 - i); b(z, 72, 18, 6, 18 + i); b(2, z, 6, 18, 36 + i); b(72, z, 6, 18, 11 - i); }
+  return `<svg viewBox="0 0 80 80" aria-hidden="true">${h}</svg>`;
+}
+/* Luyện nhớ: hiện một thế ngẫu nhiên, người học tự nhớ công thức rồi mới xem */
+let prev = "";
+function drill(list, title) {
+  stop(); PL = null; onTurn = null; const pool = list.flatMap(l => l.cases.map(k => ({ l, k }))), fresh = pool.filter(x => !S.done[x.k.id] && x.k.id !== prev), any = pool.filter(x => x.k.id !== prev);
+  const from = fresh.length && Math.random() < .75 ? fresh : any.length ? any : pool, { l, k } = from[Math.random() * from.length | 0]; prev = k.id;
+  const auf = l.set === "F2L" ? "" : ["", "U", "U'", "U2"][Math.random() * 4 | 0], mv = Cube.parse(auf + " " + k.a), start = Cube.run(Cube.solved(), Cube.invert(mv));
+  vis = mask(l.mask); st = start; paint(); front(); show(["scene"]); say("Thế nào đây? Nhớ công thức rồi hãy xem");
+  const next = () => drill(list, title), judge = y => () => { if (y) S.done[k.id] = 1; else delete S.done[k.id]; for (const x of ADV) if (x.cases.length) { if (x.cases.every(c => S.done[c.id])) S.done[x.id] = 1; else delete S.done[x.id]; } save(); prog(); next(); };
+  const reveal = () => {
+    show(["scene", "seq"]); const text = () => say(auf ? `${k.t}. Xoay ${auf} trước cho đúng hướng` : k.t);
+    player(start, mv, { at: n => n ? n < mv.length ? say(words(mv[n])) : say(k.t, "ok") : text(), extra: [["Chưa nhớ", judge(0)], ["Đã nhớ", judge(1)]] }); ctl();
+  };
+  acts([["Thoát", () => lesson(S.les, S.cas)], ["Thế khác", next], ["Xem công thức", reveal, "main"]]);
+  const known = pool.filter(x => S.done[x.k.id]).length;
+  $("panel").innerHTML = `<h2>Luyện ${title}</h2><p style="margin-top:12px">Nhìn thế cờ, đọc thầm công thức hoặc làm trên khối thật, rồi bấm Xem công thức để so. Thế chưa nhớ sẽ xuất hiện nhiều hơn.</p><div class="fig" style="margin-top:18px"><div><strong>${known}</strong><span>Đã nhớ</span></div><div><strong>${pool.length - known}</strong><span>Còn lại</span></div></div>`;
+}
+function panelLesson() {
+  const L = LESSONS[S.les], adv = S.lv === 2; let h = `<div class="lv"><button data-v="1" aria-pressed="${!adv}">Cơ bản</button><button data-v="2" aria-pressed="${adv}">Nâng cao</button></div><h2>${L.t}</h2><div style="margin-top:12px">${L.p.map(p => `<p>${p}</p>`).join("")}</div>`, part = "";
+  if (L.set) h += `<div class="lv" style="margin:16px 0 0"><button data-d="1">Luyện nhóm này</button><button data-d="2">Luyện mọi ${L.set}</button></div>`;
+  if (L.cases.length) h += `<h3>${L.cases.length > 1 ? "Các trường hợp" : "Công thức"}</h3><div class="case">${L.cases.map((k, j) => `<button data-c="${j}" aria-pressed="${j === S.cas}" class="${L.set ? "th" : ""}">${L.set ? thumb(L, k) : ""}<span>${k.t}${L.set && S.done[k.id] ? `<small> Đã nhớ</small>` : ""}<em>${k.a}</em>${k.d ? `<small>${k.d}</small>` : ""}</span></button>`).join("")}</div>`;
+  LESSONS.forEach((l, i) => { if (!inLv(l)) return; if (l.part !== part) h += (part ? "</ul>" : "") + `<h3>${part = l.part}</h3><ul class="list">`; h += `<li><button data-l="${i}" aria-current="${i === S.les}"><span>${l.t}</span><small>${l.set ? `${l.cases.filter(c => S.done[c.id]).length}/${l.cases.length}` : S.done[l.id] ? "Đã xong" : ""}</small></button></li>`; });
+  $("panel").innerHTML = h + "</ul>";
+}
+
+/* ---- Giải khối ---- */
+const HOLD = { F: "Tâm xanh lá trước mặt, tâm vàng ở trên", R: "Tâm cam trước mặt, tâm vàng ở trên", B: "Tâm xanh dương trước mặt, tâm vàng ở trên", L: "Tâm đỏ trước mặt, tâm vàng ở trên", U: "Tâm vàng trước mặt, tâm xanh lá ở dưới", D: "Tâm trắng trước mặt, tâm xanh lá ở trên" }, ORD = "FRBLUD";
+let brush = "D";
+function input(msg) {
+  stop(); PL = null; show(["edit"]); save(); const f = Cube.FACES.indexOf(S.face) * 9, c = v => v ? HEX[v] : GREY, left = S.col.filter(v => !v).length;
+  msg ? say(msg, "bad") : say(left ? HOLD[S.face] : "Đã đủ 54 ô, hãy chọn cách giải");
+  $("faces").innerHTML = [...ORD].map(x => { const o = Cube.FACES.indexOf(x) * 9; return `<button data-f="${x}" aria-pressed="${x === S.face}" aria-label="Mặt tâm ${CN[x]}">${S.col.slice(o, o + 9).map(v => `<i style="--c:${c(v)}"></i>`).join("")}</button>`; }).join("");
+  $("grid").innerHTML = S.col.slice(f, f + 9).map((v, i) => `<button data-g="${f + i}" style="--c:${c(v)}" ${i === 4 ? "disabled" : ""} aria-label="Ô ${i + 1}: ${v ? CN[v] : "chưa tô"}"></button>`).join("");
+  $("pal").innerHTML = [..."DUFBRL"].map(x => `<button data-b="${x}" style="--c:${HEX[x]}" aria-pressed="${x === brush}" aria-label="Màu ${CN[x]}"></button>`).join("");
+  const k = ORD.indexOf(S.face), full = !S.col.slice(f, f + 9).includes("");
+  acts([["Xóa hết", () => { S.col = blank(); S.face = "F"; input(); }], ...(left ? [["Khối mẫu", () => { S.col = Cube.run(Cube.solved(), Cube.scramble()).map(Cube.color); input(); }], ["Mặt tiếp theo", () => { S.face = ORD[(k + 1) % 6]; input(); }, full ? "main" : ""]] : [["Giải từng tầng", () => solve()], ["Giải CFOP", () => solve(ADV), "main"]])]);
+  $("panel").innerHTML = `<h2>Giải khối của bạn</h2><p style="margin-top:12px">Chọn một màu rồi chạm vào các ô cho giống mặt khối đang cầm. Làm lần lượt sáu mặt, dòng chữ phía trên cho biết cách cầm. Ô giữa là tâm nên đã có sẵn màu.</p><p>Có hai cách giải: từng tầng theo bài học cơ bản, khoảng 150 nước, và CFOP theo bài nâng cao, khoảng 60 nước, kèm tên thế OLL và PLL.</p><p class="note">Cần khối có màu chuẩn: trắng đối diện vàng, xanh dương đối diện xanh lá, đỏ đối diện cam. Chưa có khối trong tay thì bấm Khối mẫu để xem thử.</p>`;
+}
+$("edit").onclick = e => { const d = e.target.closest("button")?.dataset; if (!d) return; if (d.f) S.face = d.f; else if (d.b) brush = d.b; else if (d.g) S.col[d.g] = S.col[d.g] === brush ? "" : brush; else return; input(); };
+function solve(adv) {
+  let s, sol; try { s = Cube.fromColors(S.col, CN); sol = Cube.solution(s, CN, adv); } catch (e) { return input(e.message); }
+  if (!sol.length) return input("Khối này đã được giải xong rồi");
+  const mv = [], seg = []; sol.forEach((g, a) => g.steps.forEach(x => { seg.push({ a, note: x.note, b: mv.length, e: mv.length + x.moves.length }); mv.push(...x.moves); }));
+  const at = i => seg.find(x => i < x.e) || seg[seg.length - 1]; let cur = -1;
+  vis = () => true; show(["scene", "seq"]); front();
+  const list = a => { cur = a; $("panel").innerHTML = `<h2>${sol[a].t}</h2><p style="margin-top:12px" id="nt"></p><h3>Các bước</h3><ul class="list">${sol.map((g, j) => `<li><button data-j="${seg.find(x => x.a === j).b}" aria-current="${j === a}"><span>${g.t}</span><small>${g.steps.reduce((n, x) => n + x.moves.length, 0)} nước</small></button></li>`).join("")}</ul><p class="note">Bắt đầu: cầm tâm vàng ở trên, tâm xanh lá trước mặt. Gặp y hoặc x thì xoay cả khối trong tay rồi làm tiếp. Lỡ tay thì bấm Lùi để so lại với hình.</p>`; };
+  player(s, mv, { group: i => { const x = at(i); return [x.b, x.e]; }, at: i => { const x = at(i); if (x.a !== cur) list(x.a); $("nt").textContent = `${x.note}. Nước ${Math.min(i + 1, mv.length)}/${mv.length}.`; i >= mv.length ? say("Hoàn thành! Khối đã được giải", "ok") : say(words(mv[i])); }, extra: [["Nhập lại màu", () => input()]] }); ctl();
+}
+
+/* ---- Tự xoay ---- */
+function free() {
+  stop(); PL = null; vis = () => true; st = Cube.run(Cube.solved(), S.free); paint(); front(); show(["scene", "pad"]); $("seq").innerHTML = "";
+  let mixed = !Cube.isSolved(st); const tell = () => say(Cube.isSolved(st) ? (mixed ? "Bạn đã giải xong!" : "Kéo trên ô màu để xoay lớp") : "Kéo ra ngoài khối để đổi góc nhìn", Cube.isSolved(st) && mixed ? "ok" : "");
+  const ok = m => anim(m, 170, () => { S.free.push(m); save(); tell(); if (Cube.isSolved(st)) mixed = false; else mixed = true; });
+  pad(ok); tell();
+  acts([["Xáo trộn", () => { if (busy) return; const q = Cube.scramble(); stop(); const nx = () => { if (!q.length) { mixed = true; save(); return tell(); } const m = q.shift(); anim(m, 60, () => { S.free.push(m); nx(); }); }; nx(); }, "main"], ["Hoàn tác", () => { if (busy || !S.free.length) return; const m = S.free.pop(); anim(Cube.inv(m), 150, () => { save(); tell(); }); }], ["Về ban đầu", () => { S.free = []; save(); free(); }], ["Mặt sau", () => { yaw += 180; pitch = -pitch; view(); }]]);
+  $("panel").innerHTML = `<h2>Tự xoay</h2><p style="margin-top:12px">Kéo trên một ô màu để xoay cả lớp chứa ô đó. Kéo ở vùng trống quanh khối để nhìn sang mặt khác.</p><p>Hãy bấm Xáo trộn rồi thử giải lại bằng các công thức trong bài học.</p><h3>Các bước cần nhớ</h3><ul class="list">${LESSONS.map((l, i) => i > 1 && !l.lv ? `<li><button data-l="${i}" data-go="1"><span>${l.t}</span><small>${l.cases[0].a.length < 28 ? l.cases[0].a : "R' D' R D"}</small></button></li>` : "").join("")}</ul>`;
+}
+
+/* ---- Bấm giờ ---- */
+let t0 = 0, tick = 0, scr20 = null;
+const fmt = ms => { const c = Math.round(ms / 10), m = c / 6000 | 0, s = (c % 6000) / 100; return m ? `${m}:${s.toFixed(2).padStart(5, "0")}` : s.toFixed(2); };
+function timer() {
+  stop(); PL = null; onTurn = null; vis = () => true; scr20 ||= Cube.scramble(); st = Cube.run(Cube.solved(), scr20); paint(); front(); show(["scene", "seq", "clock"]);
+  $("seq").innerHTML = scr20.map(m => `<span>${m}</span>`).join(""); say("Vàng trên, xanh lá trước. Xáo khối theo dãy bên dưới"); idle(); panelTimer();
+}
+const idle = () => acts([["Dãy xáo khác", () => { scr20 = null; timer(); }]]);
+function press() {
+  if (t0) { const ms = performance.now() - t0; halt(); S.times.push(Math.round(ms)); save(); $("clock").textContent = fmt(ms); scr20 = Cube.scramble(); timer(); const b = Math.min(...S.times); return say(S.times.length > 1 && ms <= b + 1 ? "Kỷ lục mới!" : `Lần này: ${fmt(ms)}`, "ok"); }
+  t0 = performance.now(); $("clock").className = "on"; $("scene").hidden = $("seq").hidden = true; say("Chạm đồng hồ để dừng"); acts([["Hủy lần này", () => { halt(); $("clock").textContent = "0.00"; timer(); }]]);
+  const f = () => { if (!t0) return; $("clock").textContent = fmt(performance.now() - t0); tick = requestAnimationFrame(f); }; f();
+}
+const halt = () => { t0 = 0; cancelAnimationFrame(tick); $("clock").className = ""; };
+$("clock").onpointerdown = e => { e.preventDefault(); press(); };
+$("clock").onkeydown = e => { if (e.key === "Enter" && !e.repeat) { e.preventDefault(); press(); } };
+addEventListener("keydown", e => { if (e.code === "Space" && S.tab === "bam-gio" && !e.repeat && (t0 || !e.target.closest("button:not(#clock)"))) { e.preventDefault(); press(); } });
+function panelTimer() {
+  const T = S.times, l5 = T.slice(-5).sort((a, b) => a - b), a5 = l5.length === 5 ? fmt((l5[1] + l5[2] + l5[3]) / 3) : "–";
+  $("panel").innerHTML = `<h2>Bấm giờ</h2><p style="margin-top:12px">Chạm đồng hồ để bắt đầu và dừng. Trên máy tính, dùng phím cách.</p><div class="fig" style="margin-top:18px"><div><strong>${T.length ? fmt(Math.min(...T)) : "–"}</strong><span>Nhanh nhất</span></div><div><strong>${a5}</strong><span>Trung bình 5</span></div><div><strong>${T.length}</strong><span>Số lần</span></div></div>${T.length ? `<h3>Các lần gần đây</h3><ul class="list">${T.map((t, i) => [t, i]).slice(-20).reverse().map(([t, i]) => `<li><button data-x="${i}" aria-label="Xóa lần ${i + 1}"><span>Lần ${i + 1}: ${fmt(t)}</span><small>Xóa</small></button></li>`).join("")}</ul>` : ""}<p class="note">Trung bình 5 lấy năm lần gần nhất, bỏ lần nhanh nhất và chậm nhất, đúng như cách tính khi thi đấu.</p>`;
+}
+
+/* ---- Điều hướng ---- */
+$("panel").addEventListener("click", e => {
+  const d = e.target.closest("button")?.dataset; if (!d) return;
+  if (d.v) { S.lv = +d.v; prog(); lesson(LESSONS.findIndex(inLv)); } else if (d.d) { const L = LESSONS[S.les]; d.d === "1" ? drill([L], L.t) : drill(ADV.filter(l => l.set === L.set), L.set); } else if (d.go) { S.les = +d.l; S.cas = 0; go("hoc"); } else if (d.l) lesson(+d.l); else if (d.c) lesson(S.les, +d.c); else if (d.j) { seek(+d.j); ctl(); } else if (d.x) { S.times.splice(+d.x, 1); save(); return panelTimer(); } else return;
+  scrollTo(0, 0);
+});
+$("nav").innerHTML = TABS.map(t => `<button data-t="${t[0]}">${t[1]}</button>`).join("");
+$("nav").onclick = e => { const t = e.target.dataset.t; if (t) go(t); };
+function go(t) {
+  if (t0) halt(); $("clock").textContent = "0.00"; S.tab = t; save(); if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+  $("nav").querySelectorAll("button").forEach(b => b.dataset.t === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  ({ hoc: () => lesson(S.les, S.cas), giai: () => input(), "tu-xoay": free, "bam-gio": timer })[t](); scrollTo(0, 0);
+}
+const tabOf = () => TABS.map(t => t[0]).find(t => t === location.hash.slice(1));
+addEventListener("hashchange", () => { const t = tabOf(); if (t && t !== S.tab) go(t); });
+function boot(d) { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {} if (d && d.done) Object.assign(S, d); prog(); go(tabOf() || S.tab); }
+const hot = window.claude?.hot; hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body></html>
