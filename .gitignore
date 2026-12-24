@@ -6,3 +6,5 @@
 # ảnh TikTok gửi qua chat và nhật ký, không lưu trên web (từ 22/12/2026)
 /tiktok/
 __pycache__/
+# ảnh và số liệu báo cáo cuối phiên làm trong thư mục làm việc, không lưu trên web
+/bao-cao/
