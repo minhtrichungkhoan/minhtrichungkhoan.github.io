@@ -758,7 +758,12 @@ section.sec-col{padding-bottom:24px!important}section.sec-col .sec-h{margin-bott
 .bt-a a.btn-v{display:inline-flex;align-items:center;text-decoration:none}.bt-a .btn-i:not(.btn-v){min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:#334155;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.bt-all{color:var(--gold2);font-weight:600;font-size:14px;text-decoration:none}
 .bt-old{position:relative}.bt-old summary{list-style:none;cursor:pointer;color:var(--gold2);font-weight:600;font-size:14px;padding:8px 0}.bt-old summary::-webkit-details-marker{display:none}
 .bt-old div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.bt-old button{background:none;border:1px solid var(--line);color:#334155;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
-@media(max-width:560px){.bt{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px}.bt-th{height:130px}.bt ul{font-size:14px}}
+@media(max-width:700px){.bt{grid-template-columns:minmax(0,1fr);padding:18px 16px}.bt-th,.bt-x,.bt-old,.bt-a .btn-i:not(.btn-v),#banTin .bt-codes{display:none}.bt ul{font-size:15px}.bt li:nth-child(n+4){display:none}.bt-a .btn-v{flex:1 1 100%;justify-content:center;min-height:46px}}
+.ql{padding:10px 0 34px}.ql-b{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}.ql h2{font-size:clamp(21px,2.4vw,28px);line-height:1.3;font-weight:800;margin:0 0 18px}
+.ql-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.ql-i{border-top:3px solid #0E7490;padding-top:12px}.ql-i b{display:none}.ql-i h3{font-size:17px;line-height:1.35;margin:0 0 6px}.ql-i p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.ql-a{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}.ql-z{background:#0068FF;color:#fff;font-weight:700;border-radius:12px;padding:13px 22px;text-decoration:none}.ql-m{color:#0E7490;font-weight:700;text-decoration:none}
+@media(max-width:900px){.ql-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ql-b{padding:20px 16px}.ql-g{grid-template-columns:minmax(0,1fr);gap:14px}.ql-z{flex:1 1 100%;text-align:center}}
+html[data-page="home"] .ct-steps{display:none}
 .btlb{position:fixed;inset:0;z-index:200;background:rgba(255,255,255,.94);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:56px 12px 40px}
 .btlb img{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:10px}
 .btlb-x{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:2}.btlb-x a,.btlb-x button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(34,211,238,.45);background:#F1F5FB;color:var(--gold2);font:inherit;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
@@ -999,11 +1004,11 @@ html[data-page="dong-tien"] #bao-cao-nganh.band{padding:0 0 28px}.nganh-l{margin
 <section class="nd-wrap" id="nhan-dinh" data-pg="home" hidden>
   <div class="wrap">
     <div class="nd card">
-      <div class="nd-h"><span class="nd-tag" id="ndTag"><i></i>Nhận định hôm nay</span><span class="nd-date" id="ndDate"></span></div>
+      <div class="nd-h"><span class="nd-tag" id="ndTag"><i></i>Góc nhìn Minh Trí</span><span class="nd-date" id="ndDate"></span></div>
       <h2 class="nd-t" id="ndTitle"></h2>
       <ul class="nd-l" id="ndList"></ul>
       <div class="nd-f"><div class="nd-codes" id="ndCodes"></div></div>
-      <div class="nd-old" id="ndOld" hidden><button type="button" class="nd-ob" id="ndOb">Các nhận định trước <span>▾</span></button><div class="nd-ol" id="ndOl" hidden></div></div>
+      <div class="nd-old" id="ndOld" hidden><button type="button" class="nd-ob" id="ndOb">Các góc nhìn trước <span>▾</span></button><div class="nd-ol" id="ndOl" hidden></div></div>
       <p class="nd-d" id="ndDis">Quan điểm cá nhân của Lê Minh Trí, chỉ để tham khảo, không phải khuyến nghị mua/bán chứng khoán.</p>
     </div>
     <div class="bt card" id="banTin" hidden></div>
@@ -1230,6 +1235,19 @@ html[data-page="dong-tien"] #bao-cao-nganh.band{padding:0 0 28px}.nganh-l{margin
   <div class="wrap"><p class="nganh-l">Xem số liệu kinh doanh từng doanh nghiệp: <a href="/ngan-hang/">Ngành Ngân hàng →</a> <a href="/chung-khoan/">Ngành Chứng khoán →</a></p></div>
 </section>
 
+<section class="ql" id="quyen-loi" data-pg="home">
+  <div class="wrap"><div class="ql-b">
+    <h2>Khách của Minh Trí nhận được gì</h2>
+    <div class="ql-g">
+      <div class="ql-i"><b>01</b><h3>Bản tin mỗi phiên</h3><p>Tổng kết thị trường, khối ngoại, ngành và mã đáng chú ý, gửi qua Zalo.</p></div>
+      <div class="ql-i"><b>02</b><h3>Báo cáo lọc cổ phiếu</h3><p>Bản đầy đủ có phân tích từng mã, giá mục tiêu, điểm cắt lỗ, gửi riêng qua Zalo.</p></div>
+      <div class="ql-i"><b>03</b><h3>Mã truy cập công cụ</h3><p>Phân tích tài chính, bộ lọc, tín hiệu cuối phiên và Danh mục theo dõi, không giới hạn thời gian.</p></div>
+      <div class="ql-i"><b>04</b><h3>Tổng phí 0,1% khi có tư vấn</h3><p>Minh Trí tư vấn, đồng hành trong quá trình giao dịch tại FPTS.</p></div>
+    </div>
+    <div class="ql-a"><a class="ql-z" data-goatcounter-click="zalo-quyen-loi" href="https://zalo.me/0833703936" target="_blank" rel="noopener">Nhắn Zalo để bắt đầu</a><a class="ql-m" data-goatcounter-click="quyen-loi-mo-tai-khoan" href="/mo-tai-khoan/">Mở tài khoản FPTS →</a></div>
+  </div></div>
+</section>
+
 <section class="yt-home" id="video" data-pg="home">
   <div class="wrap">
     <div class="tn-h"><h2><i></i>Video mới nhất trên YouTube</h2><a class="tc-all" data-goatcounter-click="video-xem-tat-ca" href="/kien-thuc/">Xem tất cả danh sách phát →</a></div>
@@ -1253,10 +1271,10 @@ html[data-page="dong-tien"] #bao-cao-nganh.band{padding:0 0 28px}.nganh-l{margin
       <a class="btn btn-yt" data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Kênh YouTube</a>
     </div>
     <div class="rv steps ct-steps">
-      <div class="step"><b>01</b><h3>Bản tin cuối phiên</h3><p>Nhận bản tin tổng hợp thị trường mỗi ngày giao dịch qua Zalo.</p></div>
-      <div class="step"><b>02</b><h3>Báo cáo lọc cổ phiếu</h3><p>Bản đầy đủ có giá mục tiêu, điểm cắt lỗ, gửi riêng qua Zalo.</p></div>
-      <div class="step"><b>03</b><h3>Mở tài khoản online</h3><p>Hướng dẫn mở tài khoản FPTS trực tuyến, cài ứng dụng giao dịch.</p><p style="margin-top:8px"><a href="/mo-tai-khoan/" data-goatcounter-click="lien-he-mo-tai-khoan" style="color:var(--gold);font-weight:700">Xem hướng dẫn có hình →</a></p></div>
-      <div class="step"><b>04</b><h3>Tổng phí 0,1% khi có tư vấn</h3><p>Tổng phí giao dịch tại FPTS khi được Minh Trí tư vấn, đồng hành.</p></div>
+      <div class="step"><b>01</b><h3>Bản tin mỗi phiên</h3><p>Tổng kết thị trường, khối ngoại, ngành và mã đáng chú ý, gửi qua Zalo.</p></div>
+      <div class="step"><b>02</b><h3>Báo cáo lọc cổ phiếu</h3><p>Bản đầy đủ có phân tích từng mã, giá mục tiêu, điểm cắt lỗ, gửi riêng qua Zalo.</p></div>
+      <div class="step"><b>03</b><h3>Mã truy cập công cụ</h3><p>Phân tích tài chính, bộ lọc, tín hiệu cuối phiên và Danh mục theo dõi, không giới hạn thời gian.</p></div>
+      <div class="step"><b>04</b><h3>Tổng phí 0,1% khi có tư vấn</h3><p>Minh Trí tư vấn, đồng hành trong quá trình giao dịch tại FPTS.</p></div>
     </div>
   </div>
 </section>
@@ -1411,8 +1429,8 @@ const fillPS=(code,r0,price)=>{const raw=r0._raw||r0,r={...raw,_raw:raw};const f
   return r};
 const valBand=(r,h,price)=>{const one=(lab,now,arr,fmt)=>{const a=(arr||[]).filter(v=>v!=null&&v>0&&v<200);if(now==null||!(now>0)||a.length<6)return'';
     const lo=Math.min(...a,now),hi=Math.max(...a,now),srt=[...a].sort((x,y)=>x-y),md=srt[srt.length>>1];const below=a.filter(v=>v<now).length/a.length*100;const pos=v=>((v-lo)/(hi-lo||1)*100).toFixed(1);
-    const yrs=Math.round(a.length/4*10)/10;const txt=below<=20?'<b>rẻ</b> so với lịch sử':below>=80?'<b>đắt</b> so với lịch sử':'ở <b>vùng giữa</b> lịch sử';
-    return `<div class="vb"><h5>${lab} hiện tại so với ${yrs>=4.8?'5 năm':String(yrs).replace('.',',')+' năm'} qua</h5><p>${lab} theo giá hôm nay là <b>${fmt(now)}</b>, ${below===0?`thấp hơn tất cả ${a.length} quý gần nhất`:below===100?`cao hơn tất cả ${a.length} quý gần nhất`:`cao hơn ${below.toFixed(0)}% trong ${a.length} quý gần nhất`}, nghĩa là đang ${txt}.</p>
+    const yrs=Math.round(a.length/4*10)/10;const txt=below<=20?'<b>thấp</b> hơn phần lớn lịch sử':below>=80?'<b>cao</b> hơn phần lớn lịch sử':'ở <b>vùng giữa</b> lịch sử';
+    return `<div class="vb"><h5>${lab} hiện tại so với ${yrs>=4.8?'5 năm':String(yrs).replace('.',',')+' năm'} qua</h5><p>${lab} theo giá hôm nay là <b>${fmt(now)}</b>, ${below===0?`thấp hơn tất cả ${a.length} quý gần nhất`:below===100?`cao hơn tất cả ${a.length} quý gần nhất`:`cao hơn ${below.toFixed(0)}% trong ${a.length} quý gần nhất`}${below===0||below===100?'':`, ${txt}`}. Chưa phải tín hiệu mua hay bán.</p>
       <div class="vb-t"><u style="left:${pos(md)}%" title="Trung vị"></u><i style="left:${pos(now)}%"></i></div><div class="vb-l"><span>Thấp nhất ${fmt(lo)}</span><span>Trung vị ${fmt(md)}</span><span>Cao nhất ${fmt(hi)}</span></div></div>`};
   return one('P/E',r.pe,h.pe0||h.pe,v=>v.toFixed(1).replace('.',',')+'x')+one('P/B',r.pb,h.pb0||h.pb,v=>v.toFixed(2).replace('.',',')+'x')};
 const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(SUM&&SUM.groups&&SUM.groups[g])||{};
@@ -1596,9 +1614,9 @@ Promise.all([fetch('/data/nhan-dinh-cu.json',{cache:'no-cache'}).then(r=>r.ok?r.
   const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));let n=5;
   const draw=()=>{ol.innerHTML=it.slice(0,n).map(x=>`<details class="nd-it"><summary><small>${esc(x.d)}</small><b>${esc(x.t||'Nhận định')}</b></summary>${x.li&&x.li.length?`<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${x.codes&&x.codes.length?`<p class="cs">Mã chú ý: ${x.codes.map(esc).join(', ')}</p>`:''}</details>`).join('')+(it.length>n?`<button type="button" class="nd-ob" id="ndMore">Xem thêm ${it.length-n} nhận định ▾</button>`:'');
     const m=document.getElementById('ndMore');if(m)m.onclick=()=>{n+=10;draw()}};
-  ob.innerHTML=`Các nhận định trước (${it.length}) <span>▾</span>`;ob.onclick=()=>{ol.hidden=!ol.hidden;ob.querySelector('span').textContent=ol.hidden?'▾':'▴';if(!ol.hidden)draw()};
+  ob.innerHTML=`Các góc nhìn trước (${it.length}) <span>▾</span>`;ob.onclick=()=>{ol.hidden=!ol.hidden;ob.querySelector('span').textContent=ol.hidden?'▾':'▴';if(!ol.hidden)draw()};
   box.hidden=false;document.getElementById('nhan-dinh').hidden=false;
-  if(!document.getElementById('ndTitle').textContent&&!document.getElementById('ndList').children.length){document.querySelector('#nhan-dinh .nd-t').textContent='Nhận định thị trường';}}).catch(()=>{});
+  if(!document.getElementById('ndTitle').textContent&&!document.getElementById('ndList').children.length){document.querySelector('#nhan-dinh .nd-t').textContent='Góc nhìn Minh Trí';}}).catch(()=>{});
 
 /* ===== tín hiệu cuối phiên (/data/ta.json) ===== */
 {const box=document.getElementById('sig');if(box){let T=null,mode='all',minV=3;
@@ -1736,7 +1754,7 @@ fetch('/ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').the
   const it=L[0],box=document.getElementById('banTin');
   /* trang chữ của bản tin: tạo tự động bằng scripts/pages/build_ban_tin.mjs */const cm=it.img.match(/^(\d{4}-\d\d-\d\d)\.png$/),ct=cm?'/ban-tin/'+cm[1]+'/':'';
   box.innerHTML=`<button type="button" class="bt-th" aria-label="Xem bản tin ${esc(it.d)}"><img src="${src(it)}" alt="" loading="lazy"></button>
-    <div><div class="bt-tag">Bản tin cuối phiên <span>${esc(it.d)}</span></div>${it.t?`<h3>${esc(it.t)}</h3>`:''}${it.li.length?`<ul>${it.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    <div><div class="bt-tag">Bản tin cuối phiên <span>${esc(it.d)}</span></div>${it.t?`<h3>${esc(it.t)}</h3>`:''}${it.li.length?`<ul>${it.li.map(x=>{const k=x.indexOf('; ');return k>0?`<li>${esc(x.slice(0,k))}<span class="bt-x">${esc(x.slice(k))}</span></li>`:`<li>${esc(x)}</li>`}).join('')}</ul>`:''}
     <div class="bt-a">${ct?`<a class="btn-v" href="${ct}" data-goatcounter-click="home-doc-ban-tin">Đọc bản tin đầy đủ</a><button type="button" class="btn-i">Xem ảnh</button>`:'<button type="button" class="btn-v btn-i">Xem bản tin đầy đủ</button>'}<a class="bt-all" href="/ban-tin/" data-goatcounter-click="home-tat-ca-ban-tin">Tất cả bản tin →</a>${L.length>1?`<details class="bt-old"><summary>Các phiên trước (${L.length-1}) ▾</summary><div>${L.slice(1,21).map((x,i)=>`<button type="button" data-i="${i+1}">${esc(x.d)}</button>`).join('')}</div></details>`:''}</div></div>`;
   box.querySelector('.bt-th').onclick=()=>open(it);box.querySelector('.btn-i').onclick=()=>open(it);
   box.querySelectorAll('.bt-old button').forEach(b=>b.onclick=()=>open(L[+b.dataset.i]));
@@ -1994,7 +2012,7 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 </script>
 <script>/* trang con: luôn mở các mục của trang (không thu gọn) */
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
-<script src="/khoa.js?v=3" defer></script>
+<script src="/khoa.js?v=4" defer></script>
 <script src="/theo-doi.js?v=4" defer></script>
 <script src="/pttc.js?v=6" defer></script>
 <script src="/hs.js?v=5" defer></script>

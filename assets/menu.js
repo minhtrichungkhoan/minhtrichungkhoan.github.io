@@ -37,7 +37,7 @@
   var css = '.mn{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #DCE3EE;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}' +
     '.mn *{box-sizing:border-box}.mn a{text-decoration:none;color:#334155}' +
     '.mn-w{max-width:1180px;margin:auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:20px;position:relative}' +
-    '.mn .mn-br{font-size:18px;font-weight:800;color:#0F172A;white-space:nowrap;margin-right:auto}.mn-br b{color:#0E7490}' +
+    '.mn .mn-br{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;line-height:1.12;color:#0A090B;white-space:nowrap;margin-right:auto}.mn-br svg{width:40px;height:40px;flex:none}.mn-br i{display:block;font-style:normal;font-size:12.5px;font-weight:700}' +
     '.mn-l{display:flex;gap:20px;font-size:14.5px;font-weight:500;white-space:nowrap}.mn-l a{padding:10px 0}.mn-l a:hover{color:#0E7490}.mn-l a[aria-current]{color:#0E7490;font-weight:700;box-shadow:inset 0 -2px #0E7490}' +
     '.mn .mn-mo{background:#0E7490;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px;white-space:nowrap}.mn .mn-mo:hover{background:#0B5A78}' +
     '.mn-b{display:flex;align-items:center;gap:7px;font:inherit;font-size:14.5px;font-weight:600;color:#0F172A;background:#F1F5FB;border:1px solid #DCE3EE;border-radius:12px;height:42px;padding:0 13px;cursor:pointer}.mn-b svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}' +
@@ -47,8 +47,8 @@
     '.mn-g a{display:block;padding:9px 10px;border-radius:12px}.mn-g a:hover,.mn-g a[aria-current]{background:#E6F6FA}.mn-g b{display:block;font-size:15px;color:#0F172A}.mn-g small{display:block;font-size:12.5px;color:#55657D}' +
     '@media(min-width:961px){.mn-p .mn-m{display:none}}' +
     '@media(max-width:960px){.mn-l{display:none}.mn-w{height:58px;padding:0 16px;gap:10px}.mn-p{left:0;right:0;top:100%;width:auto;border-radius:0 0 18px 18px;border-width:0 0 1px;padding:14px 10px 18px;max-height:calc(100vh - 58px);max-height:calc(100dvh - 58px);overflow:auto}}' +
-    '@media(max-width:380px){.mn .mn-br{font-size:16px}.mn .mn-mo{padding:8px 12px;font-size:13px}.mn-b span{display:none}}@media print{.mn{display:none}}';
-  S.insertAdjacentHTML('beforebegin', '<style>' + css + '</style><div class="mn" role="navigation" aria-label="Menu chính"><div class="mn-w"><a class="mn-br" href="/">Lê Minh <b>Trí</b></a><div class="mn-l">' + bar +
+    '@media(max-width:380px){.mn .mn-br{font-size:15px;gap:7px}.mn-br svg{width:36px;height:36px}.mn-br i{font-size:11.5px}.mn .mn-mo{padding:8px 12px;font-size:13px}.mn-b span{display:none}}@media print{.mn{display:none}}';
+  S.insertAdjacentHTML('beforebegin', '<style>' + css + '</style><div class="mn" role="navigation" aria-label="Menu chính"><div class="mn-w"><a class="mn-br" href="/" aria-label="Minh Trí Chứng Khoán, trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0A090B" stroke="#D4AE5E" stroke-width="3"/><path d="M13.5 14h21v5.6h-7.4V35h-6.2V19.6h-7.4z" fill="#F0D595"/></svg><span>Minh Trí<i>Chứng Khoán</i></span></a><div class="mn-l">' + bar +
     '</div><a class="mn-mo" href="/mo-tai-khoan/" data-goatcounter-click="menu-mo-tai-khoan">Mở tài khoản</a><button type="button" class="mn-b" aria-expanded="false" aria-controls="mnP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="mn-p" id="mnP" hidden>' + panel + '</div></div></div>');
   var b = D.querySelector('.mn-b'), p = D.getElementById('mnP');
   var set = function (o) { p.hidden = !o; b.setAttribute('aria-expanded', o); };

@@ -1,4 +1,4 @@
-# ===== NHẬN ĐỊNH HÔM NAY =====
+# ===== GÓC NHÌN MINH TRÍ =====
 # Cách sửa: bấm biểu tượng cây bút (Edit) trên GitHub, sửa các dòng bên dưới, rồi bấm "Commit changes".
 # Dòng bắt đầu bằng dấu # là ghi chú, KHÔNG hiện lên trang.
 # Nếu để trống "Tiêu đề" và không có dòng gạch đầu dòng nào, khung nhận định sẽ tự ẩn.
