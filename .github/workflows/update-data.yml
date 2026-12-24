@@ -128,6 +128,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
+      # số liệu ngành nhập theo quý nằm trong repo: lấy bản trong repo, không để bản cũ trong cache đè lên
+      - name: Lay lai so lieu nganh tu repo
+        run: git checkout HEAD -- data/nganh
       - name: Lay gia trong phien (DNSE)
         continue-on-error: true
         timeout-minutes: 8
