@@ -486,7 +486,7 @@ async function main() {
     // 3) giá + BCTC
     const day = Math.floor(Date.now() / 86400e3);
     const core = new Set(TICKERS);
-    let finCount = 0, pxCount = 0;
+    let finCount = 0, pxCount = 0, ratCount = 0, ratMiss = 0; // ratMiss: số mã rỗng liên tiếp; quá 60 thì coi như nguồn đang chặn, dừng lấy
     await pool(codes, WORKERS, async (t, k) => {
       if (Date.now() - T0 > TIME_BUDGET_MS) { errors[t] = 'hết thời gian, để lần sau'; return; }
       const f = path.join(pxDir, t + '.json'); const old = readJ(f, {}) || {};
@@ -510,14 +510,18 @@ async function main() {
         } catch (e) { errors[t] = ((errors[t] || '') + ' bctc: ' + String(e.message || e)).slice(0, 300); }
       }
       // P/E, P/B, số cổ phiếu: lấy mỗi ngày cho mọi mã (một lượt gọi) để số cổ phiếu kịp cập nhật sau chia, phát hành
-      if (Date.now() - T0 < TIME_BUDGET_MS) try { const rat = ratiosLatest(await retry(() => st.financials('ratios', { period: 'quarter' }))); if (rat) rec.ratios = rat; } catch {}
+      // Thư viện nuốt lỗi và trả bảng RỖNG khi nguồn chặn: rỗng thì thử lại, vẫn rỗng thì GIỮ SỐ CŨ (không ghi đè)
+      if (Date.now() - T0 < TIME_BUDGET_MS && ratMiss < 60) try {
+        const rat = await retry(async () => { const x = ratiosLatest(await st.financials('ratios', { period: 'quarter' })); if (!(x?.cap > 0) || x.pe == null) throw new Error('P/E, P/B rỗng'); return x; }, ratMiss > 10 ? 1 : 3);
+        rec.ratios = rat; ratCount++; ratMiss = 0;
+      } catch { ratMiss++; }
       if (rec.bars?.length) {
         fs.writeFileSync(f, JSON.stringify(rec));
         if (core.has(t)) { const L = rec.bars.at(-1), P = rec.bars.at(-2) || L; summary.items[t] = { c: L[4], chp: P[4] ? (L[4] / P[4] - 1) * 100 : 0, v: L[5], t: L[0] }; }
       }
       if (k % 100 === 0) console.log(`[${k}/${codes.length}] ${t} · ${Math.round((Date.now() - T0) / 60000)} phút`);
     });
-    debug.pxCount = pxCount; debug.finCount = finCount;
+    debug.pxCount = pxCount; debug.finCount = finCount; debug.ratCount = ratCount; debug.ratMiss = ratMiss;
   }
 
   if (MODE === 'none') await fptsIndices(null, root, errors, debug, updated);

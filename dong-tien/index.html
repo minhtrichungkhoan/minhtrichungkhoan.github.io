@@ -1437,8 +1437,8 @@ const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.g
   if(r.roe!=null&&roeAvg)ins.push(`ROE ${pctv(r.roe).toFixed(1).replace('.',',')}%, ${r.roe>=roeAvg?'cải thiện':'giảm'} so với trung bình các quý trước (${pctv(roeAvg).toFixed(1).replace('.',',')}%).`);
   const tabs={
    val:()=>`<div class="rt-big">
-      <div class="rt-t"><small>P/E · theo giá hôm nay</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'TB quá khứ',true)}${cmpB(r.pe,G.pe,'TB ngành',true)}</div>
-      <div class="rt-t"><small>P/B · theo giá hôm nay</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'TB quá khứ',true)}${cmpB(r.pb,G.pb,'TB ngành',true)}</div></div>
+      <div class="rt-t"><small>P/E${r.sh?' · theo giá hôm nay':''}</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'TB quá khứ',true)}${cmpB(r.pe,G.pe,'TB ngành',true)}</div>
+      <div class="rt-t"><small>P/B${r.sh?' · theo giá hôm nay':''}</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'TB quá khứ',true)}${cmpB(r.pb,G.pb,'TB ngành',true)}</div></div>
       ${valBand(r,h,price)}</div><div>${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung bình</span></div>${qBars(h.pe,h.qv||h.q,v=>v.toFixed(1).replace('.',',')+'x')}`:''}
       <div class="rt-row"><div><small>Vốn hoá</small><b>${fmtBig(r.cap)}</b></div><div><small>EPS</small><b>${r.eps!=null?fmtP(r.eps)+' đ':'–'}</b></div><div><small>BVPS</small><b>${r.bvps!=null?fmtP(r.bvps)+' đ':'–'}</b></div></div>`,
    eff:()=>`<div class="rt-big">

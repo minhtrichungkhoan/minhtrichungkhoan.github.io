@@ -20,6 +20,10 @@ on:
         type: choice
         options: [daily, full, none, hs, ratio]
         default: daily
+      tu_ban:
+        description: "Khôi phục số liệu từ một lượt cũ (nhập run id), để trống = bản mới nhất"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -45,7 +49,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: data
-          key: data-${{ github.run_id }}
+          key: data-${{ inputs.tu_ban || github.run_id }}
           restore-keys: data-
       - uses: actions/setup-node@v5
         with:
@@ -84,7 +88,7 @@ jobs:
           const fs=require("fs");const J=f=>{try{return JSON.parse(fs.readFileSync(f,"utf8"))}catch{return null}};
           const d=J("data/debug.json")||{};const e=d.errors||{};
           console.log("debug keys:",Object.keys(d).join(","));
-          console.log("deepErr:",d.deepErr,"| fptsIdx:",d.fptsIdx,"| pxCount:",d.pxCount,"| finCount:",d.finCount);
+          console.log("deepErr:",d.deepErr,"| fptsIdx:",d.fptsIdx,"| pxCount:",d.pxCount,"| finCount:",d.finCount,"| ratCount:",d.ratCount,"| ratMiss:",d.ratMiss);
           for(const k of Object.keys(d).filter(k=>/_deep$/.test(k)))console.log(k,JSON.stringify(d[k]));
           const ev=Object.entries(e);console.log("so loi:",ev.length);const g={};for(const[,v] of ev){const t=String(v).slice(0,60);g[t]=(g[t]||0)+1}
           console.log(JSON.stringify(Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,12),null,1));
