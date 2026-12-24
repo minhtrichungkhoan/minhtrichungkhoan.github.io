@@ -1,5 +1,5 @@
 /* Giá trong phiên lấy thẳng từ bảng giá VPS (cho phép trình duyệt gọi), ghép lên số liệu máy chủ data/live.json.
-   Dùng chung cho live.js và ung-dung/livestream/app.js. Không đọc được VPS thì giữ nguyên số máy chủ.
+   Dùng chung cho live.js và ban-tin-thi-truong/app.js. Không đọc được VPS thì giữ nguyên số máy chủ.
    GIA_VPS.chiSo(j)        → j với các chỉ số mới nhất của hôm nay
    GIA_VPS.ma(j, [mã,…])   → ghép thêm nến hôm nay cho các mã (bỏ trống = mọi mã trong j.st) */
 (function (W) {

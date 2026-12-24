@@ -149,8 +149,7 @@ const evalHtml=n=>{const e=EVA[n];if(!e)return '';const f=v=>v==null?'–':sg(v)
    <div class="evw">${e.why.map(([l,t,v])=>`<div class="${v==null?'k-nf':v>0?'k-up':v<0?'k-dn':'k-fl'}">${ic(v)}<span><small>${esc(l)}</small>${esc(t)}</span></div>`).join('')}</div>
    <div class="evm">${cell('1 phiên',f(e.r1),cl(e.r1))}${cell('1 tuần',f(e.r5),cl(e.r5))}${cell('1 tháng',f(e.r20),cl(e.r20))}${cell('3 tháng',f(e.r60),cl(e.r60))}${cell('VN-Index 1 tháng',f(e.vni.r20),cl(e.vni.r20))}${cell('Trên MA50',e.m50==null?'–':vn(e.m50,0)+'%')}${cell('Trên MA200',e.m200==null?'–':vn(e.m200,0)+'%')}${cell('P/E trung vị',e.pe==null?'–':vn(e.pe,1)+'x')}${cell('P/B trung vị',e.pb==null?'–':vn(e.pb,2)+'x')}${cell('ROE trung vị',e.roe==null?'–':vn(Math.abs(e.roe)<=1.5?e.roe*100:e.roe,1)+'%')}</div>
    <p class="evn">Tính từ giá (bình quân theo vốn hoá ${e.n} mã), độ rộng, lợi nhuận quý. Tiêu chí ▲ cộng 1 điểm, ▼ trừ 1 điểm; ô ⓘ chỉ để tham khảo. Không phải khuyến nghị.</p></article>`};
-const rankHtml=()=>{const L=Object.entries(EVA).filter(([,e])=>e.r20!=null).sort((a,b)=>b[1].r20-a[1].r20);if(!L.length)return '';
-  return `<div class="sd"><h4>Sức mạnh ngành 1 tháng</h4><div class="mv">${L.map(([n,e])=>`<b style="font-size:15px">${esc(n)}</b><span class="lvs ${e.lv[1]}">${e.lv[0]}</span><em class="${cl(e.r20)}">${sg(e.r20)}</em>`).join('')}</div></div>`};
+const rankHtml=()=>`<div class="sd"><h4>So sánh sức mạnh các ngành</h4><p style="margin:0"><a href="/dong-tien/">Xem ở trang Dòng tiền →</a></p></div>`;
 
 const tile=(n,i)=>{
   if(n===EVT){const w=evList().length;
@@ -180,10 +179,8 @@ const drawDet=(i,keep)=>{const moi=CUR==null;if(CUR!==i){ZO='';BIO=false}CUR=i;C
   else if(n===XNK){html=head(i,XNK+(XN?' '+XN.nam:''),XN?`<span class="dt" style="color:var(--mute)">Cập nhật ${esc(XN.cap_nhat)}</span>`:'')+xnkHtml()}
   else if(n===SIG){const d=taDate();
     html=head(i,SIG,d?`<span class="dt" style="color:var(--mute)">Phiên ${dmy(d)}</span>`:'')+
-      (d?upd(`phiên ${dmy(d)}`)+`<div class="chips" id="sgv">${[1,3,10,50].map(v=>`<button type="button" data-v="${v}" class="${SIGV===v?'on':''}">GTGD TB20 ≥ ${v} tỷ</button>`).join('')}</div><div class="sgg">${SG.map(([t,ds,f,mk,pos])=>{
-        const L=Object.entries(TA.rows).filter(([,a])=>a[12]===d&&(a[11]??0)>=SIGV&&f(a)).sort((x,y)=>(y[1][11]||0)-(x[1][11]||0));
-        const met=a=>mk==='vr'?'KL x'+vn(a[7],1):mk==='rsi'?'RSI '+vn(a[4],1):(a[10]>0?'+':'')+vn(a[10],1)+'% 20p';
-        return `<div class="sg ${pos?'':'neg'}"><div class="sg-h"><b>${t}</b><em>${L.length}</em></div><p>${ds}</p><div class="sg-l">${L.length?L.slice(0,30).map(([s,a])=>`<span><b>${s}</b><small>${met(a)}</small></span>`).join('')+(L.length>30?`<i>+${L.length-30} mã</i>`:''):'<i>Không có mã</i>'}</div></div>`}).join('')}</div>`
+      (d?upd(`phiên ${dmy(d)}`)+`<div class="sgg">${SG.map(([t,ds,f,mk,pos])=>{const c=Object.values(TA.rows).filter(a=>a[12]===d&&(a[11]??0)>=SIGV&&f(a)).length;
+        return `<div class="sg ${pos?'':'neg'}"><div class="sg-h"><b>${t}</b><em>${c} mã</em></div><p style="margin-bottom:0">${ds}</p></div>`}).join('')}</div><p class="gol"><a class="bt" href="/tra-cuu/?tab=tin-hieu">Xem danh sách mã ở Tra cứu →</a></p>`
       :'<div class="em">Chưa có số liệu tín hiệu kỹ thuật.</div>')}
   else{const list=NEWS.filter(x=>x.s===n),rp=RP.filter(x=>x.s===n),ch=CH[n],mv=MV[n]||[];
     let side=(n!==MAC?flowHtml(n):mktHtml());
@@ -363,7 +360,7 @@ const loadRp=async()=>{RP=[];RPU='';const j=await getJ('bao-cao.json');if(!j)ret
   else{IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];const dd=IXR.length&&IXR[0][1].t;note=dd?`Đóng cửa ${dmy(dd)}`:''}
   $('ix').innerHTML=IXR.map(([k,x])=>`<div><small>${k}</small><b>${vn(x.c)}</b><span class="${cl(x.chp)}">${sg(x.chp)}</span></div>`).join('')+(note?`<div class="nt">${note}</div>`:'');
   drawTicker();
-  /* mở thẳng một mục theo địa chỉ, ví dụ /ung-dung/livestream/#tin-hieu */
+  /* mở thẳng một mục theo địa chỉ, ví dụ /ban-tin-thi-truong/#tin-hieu */
   if(!window.__hashDone){window.__hashDone=1;const H={'vi-mo':MAC,'lich-su-kien':EVT,'tin-hieu':SIG,'xuat-nhap-khau':XNK};const k=decodeURIComponent(location.hash.slice(1));const nm=H[k]||ORDER.find(n=>nk(n)===nk(k.replace(/-/g,' ')));if(nm&&ORDER.indexOf(nm)>=0){drawHome();drawDet(ORDER.indexOf(nm));return}}
   drawHome();if(CUR!=null){const k=CURN?ORDER.indexOf(CURN):CUR;if(k>=0){CUR=k;drawDet(k,true)}}});
 

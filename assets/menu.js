@@ -6,22 +6,22 @@
   // [đường dẫn, tên, mô tả ngắn, tên đếm lượt bấm, 1 = hiện thẳng trên thanh menu máy tính]
   var G = [
     ['Thị trường', [
-      ['/', 'Thị trường hôm nay', 'Bản tin cuối phiên, tin nổi bật', 'menu-thi-truong', 1],
+      ['/', 'Thị trường hôm nay', 'Chỉ số, tin nổi bật', 'menu-thi-truong', 1],
       ['/ban-tin/', 'Bản tin cuối phiên', 'Tổng kết từng phiên, xem lại các ngày', 'menu-ban-tin-cuoi-phien'],
-      ['/dong-tien/', 'Dòng tiền', 'Bản đồ ngành, khối ngoại', 'menu-dong-tien', 1],
-      ['/ung-dung/livestream/', 'Bản tin thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1]]],
-    ['Cổ phiếu và dữ liệu', [
+      ['/ban-tin-thi-truong/', 'Bản tin thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1],
+      ['/dong-tien/', 'Dòng tiền', 'So sánh các ngành, khối ngoại', 'menu-dong-tien', 1]]],
+    ['Cổ phiếu', [
       ['/tra-cuu/', 'Tra cứu & Bộ lọc', 'Đồ thị, định giá, tín hiệu', 'menu-tra-cuu', 1],
       ['/ngan-hang/', 'Ngành Ngân hàng', '27 ngân hàng, Q3/2026', 'menu-ngan-hang'],
       ['/chung-khoan/', 'Ngành Chứng khoán', '16 công ty, Q3/2026', 'menu-chung-khoan']]],
-    ['Học và công cụ', [
-      ['/kien-thuc/', 'Kiến thức', 'Video YouTube, TikTok', 'menu-kien-thuc', 1],
+    ['Học đầu tư', [
+      ['/kien-thuc/', 'Video kiến thức', 'YouTube, TikTok', 'menu-kien-thuc', 1],
       ['/cam-nang-nen-nhat/', 'Cẩm nang nến Nhật', '51 mẫu nến', 'menu-cam-nang-nen'],
       ['/ung-dung/luyen-nen-nhat/', 'Luyện nến Nhật', 'Nhận diện trên biểu đồ thật', 'menu-luyen-nen'],
-      ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh'],
-      ['/ung-dung/', 'Ứng dụng hỗ trợ', 'Máy quay nhắc chữ', 'menu-ung-dung']]],
+      ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh']]],
     ['Minh Trí', [
       ['/gioi-thieu/', 'Giới thiệu', 'Lê Minh Trí, hoạt động', 'menu-gioi-thieu'],
+      ['/mo-tai-khoan/', 'Mở tài khoản', 'Hướng dẫn 8 bước có hình', 'menu-mo-tai-khoan-2'],
       ['https://zalo.me/0833703936', 'Nhắn Zalo tư vấn', '0833.70.3936', 'zalo']]]
   ];
   var P = location.pathname.replace(/index\.html$/, '');
@@ -57,7 +57,7 @@
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); } });
   // Nút Zalo nổi ở góc phải dưới, có trên mọi trang dùng menu này.
   // Bỏ qua trang bảng tin livestream (có dòng chữ chạy ở đáy, hay được quay lên video).
-  if (P !== '/ung-dung/livestream/') {
+  if (P !== '/ban-tin-thi-truong/') {
     S.insertAdjacentHTML('beforebegin', '<style>' +
       '.mn-z{position:fixed;right:20px;bottom:20px;z-index:39;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:999px;background:#0068FF;color:#fff!important;font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.24)}' +
       '.mn-z:hover{background:#0054CC}.mn-z:focus-visible{outline:3px solid #22D3EE;outline-offset:3px}.mn-z svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}' +
