@@ -1,0 +1,25 @@
+name: So lieu phien du phong
+
+# Gọi khi Bản tin cuối phiên không lấy được số từ nguồn chính: node scripts/bao-cao/du-phong.mjs <ngày> <thư mục>
+# Chỉ đọc bảng giá + số liệu sẵn có của web rồi in ra nhật ký, không ghi gì vào kho.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phien:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: node scripts/bao-cao/phien-vps.mjs --log

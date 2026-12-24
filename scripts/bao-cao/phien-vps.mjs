@@ -3,6 +3,7 @@
 // Khoá giống data.json của lay-so-lieu.mjs (D, prev, idx, liq, fr, pe, sectors, chart, tom_tat) + "nen". Chỗ nào nguồn không có thì để null, KHÔNG đoán.
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, '..', '..', 'data');
 const rj = (f, d = null) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return d; } };
@@ -29,7 +30,7 @@ let chart = [], liq = {};
 try {
   const t0 = Date.parse(D) / 1000, k = await lay(`https://services.entrade.com.vn/chart-api/v2/ohlcs/index?from=${t0}&to=${t0 + 86400}&symbol=VNINDEX&resolution=1`), diem = {}, kl = {}; let lk = 0; const T = sum(k.v || []);
   (k.t || []).forEach((t, i) => { const h = new Date((t + 7 * 3600) * 1000).toISOString(); if (h.slice(0, 10) !== D) return; const m = h.slice(11, 14) + String(Math.floor(+h.slice(14, 16) / 5) * 5).padStart(2, '0'); lk += k.v[i]; diem[m] = r2(k.c[i]); kl[m] = Math.round(lk / T * idx.VNINDEX.val); });
-  if (k.h?.length) Object.assign(idx.VNINDEX, { high: r2(Math.max(...k.h)), low: r2(Math.min(...k.l)) });
+  if (k.h?.length) Object.assign(idx.VNINDEX, { high: r2(Math.max(...k.h, idx.VNINDEX.last)), low: r2(Math.min(...k.l, idx.VNINDEX.last)) });
   chart = Object.entries(diem); liq = kl;
 } catch (e) { canhBao.push('Không có đường VN-Index trong phiên (DNSE): ' + e.message); }
 
@@ -82,5 +83,7 @@ const tom_tat = { nguon: 'du-phong-web', phien: D, phien_truoc: prev, idx, lien_
   keo: td.slice(0, 5), ghi: td.slice(-5).reverse(), nganh: sectors, tang: noi.slice(0, 8).map(gon), giam: noi.slice(-8).reverse().map(gon), khop_lon: [...hose].sort((a, b) => b.gt - a.gt).slice(0, 5).map(gon), thoa_thuan: null,
   lich_quyen: (rj('lich-su-kien.json')?.items || []).filter((e) => e[1] > D && e[1] <= den).slice(0, 25).map((e) => [e[1], e[0], G[e[0]]?.f || '', String(e[3]).slice(0, 90)]),
   mau_nen: { ngay: D, ro: 'VN100 (danh sách trong script)', so_ma: ro.length - thieu.length, thieu, so_mau: tatCa.length, chu_y: chuY }, chua_chot: chuaChot, canh_bao: canhBao };
-fs.writeFileSync(path.join(DATA, 'phien.json'), JSON.stringify({ D, prev, luc: GIO, idx, liq: { today: liq, prev: {} }, fr, pe: null, sectors, chart, tom_tat, nen }));
+fs.writeFileSync(path.join(DATA, 'phien.json'), JSON.stringify({ D, prev, luc: GIO, idx, liq: { today: liq, prev: {} }, fr, pe: null, sectors, chart, tom_tat, nen,
+  he_so: r2(tong / idx.VNINDEX.prevClose, 4), so_cp: Object.fromEntries(hoseAll.sort((a, b) => von[b.s] - von[a.s]).slice(0, 40).map((x) => [x.s, Math.round(von[x.s] * 1e9 / x.r)])) }));
+if (process.argv.includes('--log')) console.log('PHIEN_B64 ' + zlib.gzipSync(fs.readFileSync(path.join(DATA, 'phien.json'))).toString('base64'));
 console.log('phien.json:', JSON.stringify(tom_tat));
