@@ -10,6 +10,110 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 24/12/2026
+Tiêu đề: Thị trường · VN-Index mất 14 điểm về 1.605,59, thanh khoản thấp
+Nội dung: Phiên 23/12 VN-Index giảm 14 điểm (−0,86%) xuống 1.605,59 điểm, 421 mã giảm so với 243 mã tăng; giá trị giao dịch HOSE khoảng 10.450 tỷ đồng, thấp nhất thời gian gần đây.
+- HNX-Index tăng 0,61% lên 245,72 điểm trong phiên cuối trước khi 299 mã chuyển sang HOSE.
+Mã: VHM, VIC
+---
+Ngày: 24/12/2026
+Tiêu đề: Khối ngoại · Bán ròng khoảng 230 tỷ đồng trên HOSE, xả mạnh HDB
+Nội dung: Phiên 23/12 khối ngoại bán ròng HDB 158,4 tỷ đồng, VCB 38,2 tỷ đồng, BSR 33,8 tỷ đồng, TCX 32,8 tỷ đồng.
+- Chiều mua ròng: MBB khoảng 41 tỷ đồng, SHB 37 tỷ đồng, VRE 33 tỷ đồng, NVL 26 tỷ đồng.
+Mã: HDB, VCB, BSR, TCX, MBB, SHB, VRE, NVL
+---
+Ngày: 24/12/2026
+Tiêu đề: Tự doanh · Mua ròng khoảng 597 tỷ đồng, gom GMD 382,7 tỷ
+Nội dung: Phiên 23/12 tự doanh công ty chứng khoán mua ròng trên HOSE, chủ yếu qua thỏa thuận: GMD 382,7 tỷ đồng, TCB 141,4 tỷ đồng, MWG 75,3 tỷ đồng; bán ròng VRE 15,8 tỷ đồng, VPB 7,5 tỷ đồng.
+Mã: GMD, TCB, MWG, VRE, VPB
+---
+Ngày: 24/12/2026
+Tiêu đề: Ngành · Bất động sản, ngân hàng, dầu khí kéo thị trường giảm
+Nội dung: Phiên 23/12 VHM −3,18%, BSR −3,42%, PVS −3,07%, HPG −2,82%, BID −2,11%, SSI −2,2%. Ngược chiều có TVS +5,38%, VPL +3,87%, VRE +3,62%, SAB +3,31%.
+Mã: VHM, BSR, PVS, HPG, BID, SSI, TVS, VPL, VRE, SAB
+---
+Ngày: 24/12/2026
+Tiêu đề: PNJ · Giảm sàn lần thứ hai trong tuần về 12.750 đồng
+Nội dung: Phiên 23/12 PNJ giảm 6,93%, mất gần 10% sau hai phiên; khối ngoại bán ròng hơn 2,2 triệu cổ phiếu.
+- Hàng đã bán theo chính sách mua lại lên gần 26.000 tỷ đồng tính đến cuối tháng 11.
+Mã: PNJ
+---
+Ngày: 24/12/2026
+Tiêu đề: BAB · Năm phiên tăng trần liên tiếp, lên 16.500 đồng
+Nội dung: Phiên 23/12 BAB tiếp tục tăng trần 10%, trong khi NVB giảm 4,22% về 15.900 đồng.
+Mã: BAB, NVB
+---
+Ngày: 24/12/2026
+Tiêu đề: NHNN · Chào hoán đổi ngoại tệ tối đa 1 tỷ USD, kỳ hạn 63 ngày
+Nội dung: Phiên 24/12 NHNN chào hoán đổi USD/VND tối đa 1 tỷ USD, lần thứ ba trong hơn một tháng nhằm bơm thêm thanh khoản tiền đồng.
+- Tỷ giá trung tâm sáng 24/12 giảm 6 đồng về 25.713 đồng/USD.
+Mã: Ngân hàng
+---
+Ngày: 24/12/2026
+Tiêu đề: Tín dụng · Tăng 15,5% so với cuối năm 2025
+Nội dung: Đến 21/12/2026 dư nợ tín dụng toàn hệ thống đạt khoảng 21,49 triệu tỷ đồng; cho vay nhà ở xã hội đã giải ngân hơn 23.000 tỷ đồng.
+Mã: Ngân hàng
+---
+Ngày: 24/12/2026
+Tiêu đề: BCE · Cắt 55% mục tiêu lợi nhuận 2026, hạ cổ tức xuống 7%
+Nội dung: HĐQT Becamex BCE ngày 22/12 giảm 55% kế hoạch lãi sau thuế năm 2026 và hạ cổ tức dự kiến từ tối thiểu 15% xuống 7%.
+Mã: BCE
+---
+Ngày: 24/12/2026
+Tiêu đề: MSN · Lãi sau thuế 11 tháng 13.306 tỷ đồng, gấp 2,1 lần
+Nội dung: Masan đạt doanh thu thuần 11 tháng 112.783 tỷ đồng (+54%), lợi nhuận sau thuế trước lợi ích cổ đông thiểu số 13.306 tỷ đồng.
+Mã: MSN
+---
+Ngày: 24/12/2026
+Tiêu đề: PAT · Tạm ứng cổ tức 60% bằng tiền, GDKHQ 30/12
+Nội dung: Mỗi cổ phiếu PAT nhận 6.000 đồng tạm ứng cổ tức đợt 1 năm 2026, dự kiến thanh toán 15/1/2027.
+Mã: PAT
+---
+Ngày: 24/12/2026
+Tiêu đề: NTP · Chi khoảng 1.025 tỷ đồng tạm ứng cổ tức
+Nội dung: Nhựa Tiền Phong chốt danh sách ngày 30/12/2026 cho hơn 205 triệu cổ phiếu, dự kiến trả khoảng 26/1/2027.
+Mã: NTP
+---
+Ngày: 24/12/2026
+Tiêu đề: NLG · Hai lãnh đạo đăng ký mua 100.000 cổ phiếu
+Nội dung: Hai lãnh đạo Nam Long đăng ký mua tổng 100.000 cổ phiếu NLG từ 30/12/2026 đến 28/1/2027.
+Mã: NLG
+---
+Ngày: 24/12/2026
+Tiêu đề: ACV · Bamboo Airways đề nghị xóa nợ tới 2.000 tỷ đồng
+Nội dung: Bamboo Airways kiến nghị Thủ tướng cho ACV quyết định xóa khoản nợ tới 2.000 tỷ đồng; ít nhất khoảng 717,7 tỷ đồng sẽ được trả theo lộ trình.
+Mã: ACV
+---
+Ngày: 24/12/2026
+Tiêu đề: DXS · Chuyển nhượng cổ phần hai công ty con, trị giá khoảng 276 tỷ đồng
+Nội dung: Đất Xanh Services dự kiến chuyển 23,69 triệu cổ phần tại hai công ty con cho Tiptek, đồng thời nâng vốn Tiptek từ 6 tỷ lên 282 tỷ đồng.
+Mã: DXS
+---
+Ngày: 24/12/2026
+Tiêu đề: RTB · Thưởng cổ phiếu hơn 34%, GDKHQ 05/01/2027
+Nội dung: Cao su Tân Biên dự kiến phát hành cổ phiếu thưởng tỷ lệ hơn 34%, tăng vốn thêm 300 tỷ đồng.
+Mã: RTB
+---
+Ngày: 24/12/2026
+Tiêu đề: TVN · VNSteel tạm ứng cổ tức 2026 khoảng 339 tỷ đồng
+Nội dung: VNSteel dự kiến chi 339 tỷ đồng tạm ứng cổ tức năm 2026, trong đó SCIC nhận hơn 318 tỷ đồng.
+Mã: TVN
+---
+Ngày: 24/12/2026
+Tiêu đề: Margin · 7 công ty chứng khoán Hàn Quốc cho vay khoảng 51.557 tỷ đồng
+Nội dung: Dư nợ ký quỹ của 7 công ty chứng khoán vốn Hàn Quốc tại Việt Nam chiếm khoảng 11–12% toàn thị trường.
+Mã: Chứng khoán
+---
+Ngày: 24/12/2026
+Tiêu đề: Quốc tế · Dow trở lại trên 50.000 điểm, lạm phát PCE lõi cao nhất 3 năm
+Nội dung: Phiên 23/12 S&P 500 tăng 0,82% lên 7.378 điểm, Nasdaq +1,14%, Dow +0,65% lên 50.106 điểm. PCE lõi tháng 11 tăng 3,4%, lợi suất TPCP Mỹ 10 năm khoảng 5,02%.
+Mã: Quốc tế
+---
+Ngày: 24/12/2026
+Tiêu đề: Hàng hóa · Brent giảm 3,46% về 90,65 USD, vàng SJC đứng giá
+Nội dung: Phiên 23/12 WTI giảm 3,62% về 81,29 USD/thùng; vàng thế giới khoảng 3.626 USD/ounce, vàng SJC sáng 24/12 ở mức 130,5–134,5 triệu đồng/lượng.
+Mã: Dầu khí, Vàng
+---
 Ngày: 23/12/2026
 Tiêu đề: Thị trường · VN-Index hồi phục phút chót, giữ mốc 1.619,5 điểm
 Nội dung: Phiên 22/12 VN-Index tăng nhẹ 0,93 điểm (+0,06%) lên 1.619,5 điểm, dứt chuỗi 5 phiên giảm sau khi có lúc lùi về 1.593,9 điểm; giá trị giao dịch HOSE khoảng 13.849 tỷ đồng.
