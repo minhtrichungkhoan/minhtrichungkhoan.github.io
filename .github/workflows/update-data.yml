@@ -135,6 +135,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: node scripts/live_dnse.mjs
+      # số liệu dự phòng cho Bản tin cuối phiên (khi nguồn chính không vào được): data/phien.json
+      - name: So lieu phien du phong
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/bao-cao/phien-vps.mjs
       - name: Tao trang con tu index.html
         run: node scripts/pages/build_pages.mjs --toi-uu
       - name: Lap danh muc theo doi
