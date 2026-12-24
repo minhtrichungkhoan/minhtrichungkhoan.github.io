@@ -116,7 +116,7 @@
 
   /* so P/E, P/B với lịch sử của chính mã: chỉ nêu cao/thấp, KHÔNG chấm tốt/xấu (P/E thấp có thể do lợi nhuận đột biến hoặc rủi ro cao) */
   function ls(g) {
-    var o = [], s = 0, f = function (t, v, h, d) { if (!v || !h) return; var r = v / h.tb; s += r < .8 ? -1 : r > 1.2 ? 1 : 0; o.push(t + ' hiện tại ' + nf(v, d) + ', trung bình ' + h.n + ' quý ' + nf(h.tb, d)); };
+    var o = [], s = 0, f = function (t, v, h, d) { if (!v || !h) return; var r = v / h.tb; s += r < .8 ? -1 : r > 1.2 ? 1 : 0; o.push(t + (g.q ? ' cuối ' + g.q + ' là ' : ' là ') + nf(v, d) + ', trung bình ' + h.n + ' quý ' + nf(h.tb, d)); };
     f('P/E', g.pe, g.hpe, 1); f('P/B', g.pb, g.hpb, 2); return { co: o.length, s: s, t: o.join('; ') };
   }
 
@@ -146,8 +146,8 @@
     var v = function (k) { return GT[k] == null ? '' : esc(GT[k]); };
     return '<h4 class="pt-h">Thử định giá theo giả định của bạn</h4><div class="pt-in">' +
       '<label>Tăng trưởng lợi nhuận năm tới (%)<input inputmode="decimal" data-g="g" value="' + v('g') + '" placeholder="Bạn tự nhập"><small>EPS 4 quý gần nhất: ' + nf(g.eps) + 'đ</small></label>' +
-      '<label>P/E áp dụng (lần)<input inputmode="decimal" data-g="pe" value="' + v('pe') + '" placeholder="Bạn tự nhập"><small>Hiện tại ' + nf(g.pe, 1) + (g.hpe ? ' · ' + g.hpe.n + ' quý: ' + nf(g.hpe.min, 1) + ' – ' + nf(g.hpe.max, 1) : '') + '</small></label>' +
-      '<label>P/B áp dụng (lần, có thể bỏ trống)<input inputmode="decimal" data-g="pb" value="' + v('pb') + '" placeholder="Bạn tự nhập"><small>Hiện tại ' + nf(g.pb, 2) + (g.hpb ? ' · ' + g.hpb.n + ' quý: ' + nf(g.hpb.min, 2) + ' – ' + nf(g.hpb.max, 2) : '') + '</small></label></div>' +
+      '<label>P/E áp dụng (lần)<input inputmode="decimal" data-g="pe" value="' + v('pe') + '" placeholder="Bạn tự nhập"><small>' + (g.q ? 'Cuối ' + g.q + ': ' : '') + nf(g.pe, 1) + (g.hpe ? ' · ' + g.hpe.n + ' quý: ' + nf(g.hpe.min, 1) + ' – ' + nf(g.hpe.max, 1) : '') + '</small></label>' +
+      '<label>P/B áp dụng (lần, có thể bỏ trống)<input inputmode="decimal" data-g="pb" value="' + v('pb') + '" placeholder="Bạn tự nhập"><small>' + (g.q ? 'Cuối ' + g.q + ': ' : '') + nf(g.pb, 2) + (g.hpb ? ' · ' + g.hpb.n + ' quý: ' + nf(g.hpb.min, 2) + ' – ' + nf(g.hpb.max, 2) : '') + '</small></label></div>' +
       '<div id="ptKQ" aria-live="polite">' + kqDG(g) + '</div>' +
       '<p class="pt-o">Theo P/E: EPS × (1 + tăng trưởng) × P/E. Theo P/B: giá trị sổ sách mỗi cổ phiếu (' + nf(g.bv) + 'đ) × P/B. Có cả hai thì lấy bình quân. Kết quả hoàn toàn phụ thuộc số bạn nhập, không phải giá mục tiêu hay khuyến nghị của Minh Trí.</p>';
   }

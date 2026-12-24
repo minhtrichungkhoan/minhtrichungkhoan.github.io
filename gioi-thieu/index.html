@@ -1268,7 +1268,7 @@ html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{padding:
       <div class="step"><b>01</b><h3>Bản tin cuối phiên</h3><p>Nhận bản tin tổng hợp thị trường mỗi ngày giao dịch qua Zalo.</p></div>
       <div class="step"><b>02</b><h3>Báo cáo lọc cổ phiếu</h3><p>Bản đầy đủ có giá mục tiêu, điểm cắt lỗ, gửi riêng qua Zalo.</p></div>
       <div class="step"><b>03</b><h3>Mở tài khoản online</h3><p>Hướng dẫn mở tài khoản FPTS trực tuyến, cài ứng dụng giao dịch.</p><p style="margin-top:8px"><a href="/mo-tai-khoan/" data-goatcounter-click="lien-he-mo-tai-khoan" style="color:var(--gold);font-weight:700">Xem hướng dẫn có hình →</a></p></div>
-      <div class="step"><b>04</b><h3>Phí giao dịch 0,1%</h3><p>Mức phí giao dịch tại FPTS, có người đồng hành khi đặt lệnh.</p></div>
+      <div class="step"><b>04</b><h3>Tổng phí 0,1% khi có tư vấn</h3><p>Tổng phí giao dịch tại FPTS khi được Minh Trí tư vấn, đồng hành.</p></div>
     </div>
   </div>
 </section>
@@ -1869,7 +1869,7 @@ drawHero();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(
 const countUp=el=>{const to=+el.dataset.count,from=+(el.dataset.from||0),suf=el.dataset.suffix||'';const t0=performance.now(),dur=1400;
   const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}}),{threshold:.15});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'}); /* không dùng tỷ lệ %: khối dài hơn nhiều màn hình sẽ không bao giờ đạt ngưỡng và bị trắng */
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   document.querySelectorAll('.badge-f [data-count]').forEach(countUp);
 }else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
@@ -2005,7 +2005,7 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
 <script src="/khoa.js?v=3" defer></script>
 <script src="/theo-doi.js?v=4" defer></script>
-<script src="/pttc.js?v=4" defer></script>
+<script src="/pttc.js?v=5" defer></script>
 <script src="/hs.js?v=5" defer></script>
 <script src="/ctck.js?v=3" defer></script>
 <script src="/assets/vps.js?v=1" defer></script>
