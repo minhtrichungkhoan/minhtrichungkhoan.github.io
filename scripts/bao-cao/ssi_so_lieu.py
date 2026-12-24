@@ -1,12 +1,15 @@
 """NGUỒN DỰ PHÒNG 3 cho Bản tin cuối phiên: ghép các tệp SSI (công cụ mcp__Ssi_MCP__, lưu bằng _save_result_to_file) thành data.json rút gọn.
 
-Dùng: python3 ssi_so_lieu.py <YYYY-MM-DD> <thư mục ra> <tệp SSI>...
+Dùng: python3 ssi_so_lieu.py <YYYY-MM-DD> <thư mục ra> [--vnindex=đóng,đóng_phiên_trước,ngày_phiên_trước(YYYY-MM-DD),cao,thấp,KL,KL_phiên_trước] <tệp SSI>...
+(kết quả chỉ số ngắn nên SSI trả thẳng vào chat, chép vào --vnindex; số thập phân dùng dấu chấm)
 Nhận mọi tệp của marketdata_list_index_daily_data và marketdata_list_daily_stock_infor (từng mã), thứ tự nào cũng được.
 Chỉ có 40 mã HOSE vốn hoá lớn nhất (so-cp-hose.json): KHÔNG có độ rộng, ngành, trần/sàn, tổng khối ngoại, thanh khoản tính bằng tiền → các khoá đó để null, bản tin bỏ khối tương ứng.
 Mã thoát: 0 xong, 3 SSI chưa có số phiên này.
 """
 import json, sys, os, pathlib
-D, OUT, files = sys.argv[1], sys.argv[2], sys.argv[3:]
+D, OUT = sys.argv[1], sys.argv[2]
+files = [a for a in sys.argv[3:] if not a.startswith('--')]
+chi_so = next((a[10:].split(',') for a in sys.argv[3:] if a.startswith('--vnindex=')), None)
 V = '/'.join(reversed(D.split('-')))
 S = json.load(open(pathlib.Path(__file__).with_name('so-cp-hose.json')))
 iso = lambda s: '-'.join(reversed(s.split('/')))
@@ -17,7 +20,9 @@ for p in files:
     for r in d.get('indices') or []: ix.setdefault(r['symbol'], {})[iso(r['trading_date'])] = r
     for r in d.get('stocks') or []:
         if r['trading_date'] == V: st[r['symbol']] = r
-TEN = {'VNINDEX': 'VNINDEX', 'HNXINDEX': 'HNX', 'HNXUPCOMINDEX': 'UPCOM', 'UPCOMINDEX': 'UPCOM', 'HNX': 'HNX', 'UPCOM': 'UPCOM'}
+# UPCoM của SSI lệch điểm chốt chính thức (23/12/2026: 120,10 so với 120,21) nên không dùng
+TEN = {'VNINDEX': 'VNINDEX'}
+if chi_so: ix['VNINDEX'] = {D: dict(close=chi_so[0], high=chi_so[3], low=chi_so[4], volume=chi_so[5]), chi_so[2]: dict(close=chi_so[1], volume=chi_so[6])}
 idx, prev = {}, None
 for k, days in ix.items():
     cu = sorted(x for x in days if x < D)

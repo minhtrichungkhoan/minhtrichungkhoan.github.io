@@ -12,3 +12,12 @@ Bộ mẫu chuyển từ thư mục bao-cao cũ ngày 18/12/2026, dùng cho tác
 - `vi-du/`: JSON mẫu nến cho scripts/tiktok/mau-nen.py và bản .md cuối phiên 17/12.
 - HNX: cổ phiếu niêm yết chuyển sang HOSE (phiên cuối trên HNX 23/12/2026, phiên đầu trên HOSE 28/12/2026). Từ 24/12/2026 lay-so-lieu.mjs không bắt buộc có số HNX; thiếu thì ghi trong canh_bao và bỏ dòng HNX-Index khỏi ảnh, bản tin.
 - Ảnh TikTok (điểm tin, bộ 3 trang, mẫu nến): lưu vào thư mục làm việc rồi gửi người dùng và chèn nhật ký; KHÔNG `git add` ảnh vào repo (thư mục /tiktok/ đã bị .gitignore bỏ qua). Trong repo chỉ commit ban-tin/<ngày>.json, ban-tin/<ngày>.png, ban-tin/danh-sach.txt và scripts/tiktok/du-lieu/<ngày>.json.
+
+## NGUỒN DỰ PHÒNG 3 (SSI)
+
+Chỉ dùng khi `lay-so-lieu.mjs` trả mã thoát 5 (VNDirect và nguồn dự phòng 2 đều lỗi).
+
+1. `mcp__Ssi_MCP__marketdata_list_index_daily_data` indexCode VNINDEX, range 1d, includeToday true, to = hôm nay (DD/MM/YYYY). Chưa có dòng hôm nay thì chờ 5 phút rồi gọi lại, tối đa 4 lần; vẫn chưa có thì dừng và báo người dùng, không bịa số.
+2. `mcp__Ssi_MCP__marketdata_list_daily_stock_infor` cho TỪNG mã trong `so-cp-hose.json` (khoá so_cp, 40 mã): symbol, range 1d, toDate = hôm nay, `_save_result_to_file` true; tối đa 2 lệnh mỗi lượt, bị RATE_LIMITED thì chờ vài giây gọi lại. Không dùng tham số exchange: phân trang cả sàn của SSI trả lặp trang.
+3. `python3 ssi_so_lieu.py <ngày> <thư mục> --vnindex=... <các tệp vừa lưu>` → data.json rút gọn và bản tóm tắt.
+4. Bản tin, ảnh chỉ dùng khoá có số; khoá null thì bỏ khối đó (độ rộng, ngành, thanh khoản tính bằng tiền, tổng khối ngoại, mẫu nến, UPCoM). Không chạy charts.py. Xếp hạng chỉ trong nhóm 40 mã nên phải ghi "trong nhóm vốn hoá lớn". Không ghi tên SSI trên web, ảnh, caption.

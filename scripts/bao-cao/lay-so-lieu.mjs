@@ -5,6 +5,7 @@
 // In ra bản tóm tắt gọn; không cần đọc data.json vào chat.
 import fs from 'fs';
 import path from 'path';
+import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 const [D, OUT] = process.argv.slice(2);
 if (!/^\d{4}-\d\d-\d\d$/.test(D || '') || !OUT) { console.error('Dùng: node lay-so-lieu.mjs YYYY-MM-DD thu_muc_ra'); process.exit(2); }
@@ -19,7 +20,11 @@ async function j(u) {
       return (await r.json()).data;
     } catch (e) { loi = e; await new Promise(s => setTimeout(s, 1500 * (k + 1))); }
   }
-  throw new Error(`Không đọc được ${u.slice(0, 90)}: ${loi.cause?.message || loi.message}`);
+  // VNDirect không vào được: tự chuyển sang nguồn dự phòng 2 (du-phong.mjs, cùng tệp ra, cùng mã thoát 0/3/4)
+  console.error(`VNDirect lỗi (${loi.cause?.message || loi.message}) → chuyển sang nguồn dự phòng 2`);
+  const r = spawnSync(process.execPath, [path.join(HERE, 'du-phong.mjs'), D, OUT], { stdio: 'inherit' });
+  if (r.status !== 0 && r.status !== 3 && r.status !== 4) { console.error('Nguồn dự phòng 2 cũng lỗi → làm theo "NGUỒN DỰ PHÒNG 3 (SSI)" trong scripts/bao-cao/README.md'); process.exit(5); }
+  process.exit(r.status);
 }
 const r2 = (x, n = 2) => +(+x).toFixed(n), ty = x => r2(x / 1e9, 1), sum = a => a.reduce((s, x) => s + x, 0);
 const canhBao = [], chuaChot = [];
