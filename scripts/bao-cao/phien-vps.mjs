@@ -72,10 +72,10 @@ for (const s of ro) {
   const k = x.r / b.at(-1)[4]; if (Math.abs(k - 1) > 0.002) b = b.map((q) => [q[0], q[1] * k, q[2] * k, q[3] * k, q[4] * k, q[5]]);
   b.push([D, x.o || x.p, x.h || x.p, x.l || x.p, x.p, x.kl]); N[s] = b; const i = b.length - 1;
   for (const m of nhanDienMauNen(b, i)) { const cy = dangChuY(m, b, i), vung = cy.vung.map((v) => VUNG[v]).join(', '), h = m.huong > 0 ? '++' : '--';
-    tatCa.push({ ma: s, mau: m.ten, huong: m.huong > 0 ? 'tăng' : 'giảm', vung, klLan: r2(cy.klLan), dong: b[i][4], chuY: cy.chuY, dong_ban_tin: [s, `${h}${m.ten}${h}${vung ? ' tại ' + vung : ''} · KL **${cy.klLan.toFixed(1).replace('.', ',')} lần** TB20 · chờ phiên sau xác nhận`] }); }
+    tatCa.push({ ma: s, mau: m.ten, huong: m.huong > 0 ? 'tăng' : 'giảm', vung, klLan: r2(cy.klLan), dong: r2(b[i][4] / 1000), chuY: cy.chuY, dong_ban_tin: [s, `${h}${m.ten}${h}${vung ? ' tại ' + vung : ''} · KL **${cy.klLan.toFixed(1).replace('.', ',')} lần** TB20 · chờ phiên sau xác nhận`] }); }
 }
 const chuY = tatCa.filter((x) => x.chuY).sort((a, b) => b.klLan - a.klLan).slice(0, 5); if (thieu.length > 5) canhBao.push(`Quét nến thiếu ${thieu.length} mã`);
-const nen = Object.fromEntries([...new Set(chuY.map((x) => x.ma))].map((s) => [s, N[s].slice(-260).map((b) => [b[0].slice(2), ...b.slice(1, 5).map(Math.round), Math.round(b[5] / 1000)])]));
+const nen = Object.fromEntries([...new Set(chuY.map((x) => x.ma))].map((s) => [s, N[s].slice(-260).map((b) => [b[0].slice(2), ...b.slice(1, 5).map((v) => r2(v / 1000)), Math.round(b[5] / 1000)])]));
 
 // 6. Tóm tắt cùng khoá với lay-so-lieu.mjs
 const ls = [...cu].reverse(); let lt = 0; { const d = Math.sign(idx.VNINDEX.chg); let c = idx.VNINDEX.last; for (const x of ls) { if (Math.sign(c - x[4]) !== d) break; lt++; c = x[4]; } }
