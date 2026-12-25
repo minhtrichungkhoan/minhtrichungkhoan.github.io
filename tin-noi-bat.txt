@@ -10,6 +10,104 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 25/12/2026
+Tiêu đề: Thị trường · VN-Index mất 34,48 điểm về 1.571,11, thủng mốc 1.600
+Nội dung: Phiên 24/12 VN-Index giảm 2,15%, có lúc mất gần 40 điểm; 443 mã giảm, 30 mã giảm sàn, chỉ 110 mã tăng. Giá trị giao dịch HOSE khoảng 13.100 tỷ đồng.
+- VIC (−1,75%) và VHM (−3,29%) lấy đi gần 9,6 điểm của chỉ số.
+Mã: VIC, VHM
+---
+Ngày: 25/12/2026
+Tiêu đề: Khối ngoại · Trở lại mua ròng khoảng 168 tỷ đồng trên HOSE, gom HPG
+Nội dung: Phiên 24/12 khối ngoại mua ròng HPG 60 tỷ đồng, FPT 43,6 tỷ đồng, MBB 32,7 tỷ đồng, MSN 31,3 tỷ đồng, VIC 28,9 tỷ đồng.
+- Chiều bán ròng: TCX 57,5 tỷ đồng, SHB 29,2 tỷ đồng, VPB 26,2 tỷ đồng, VIB 19,2 tỷ đồng.
+Mã: HPG, FPT, MBB, MSN, VIC, TCX, SHB, VPB, VIB
+---
+Ngày: 25/12/2026
+Tiêu đề: Tự doanh · Mua ròng gần 334 tỷ đồng, gom STB 430 tỷ qua thỏa thuận
+Nội dung: Phiên 24/12 tự doanh công ty chứng khoán mua ròng STB 430 tỷ đồng (thỏa thuận hơn 6,9 triệu cổ phiếu), VIB khoảng 41 tỷ đồng, VIC khoảng 37 tỷ đồng.
+- Bán ròng mạnh nhất GMD hơn 247 tỷ đồng, TPB khoảng 17 tỷ đồng.
+Mã: STB, VIB, VIC, GMD, TPB
+---
+Ngày: 25/12/2026
+Tiêu đề: Ngành · Chứng khoán, dầu khí, hóa chất giảm mạnh nhất
+Nội dung: Phiên 24/12 TCX −6,59%, BSR −5,57%, GAS −5,16%, GVR −5,09%, HPG −3,17%; nhóm ngân hàng có VPB −3,17%, CTG −2,46%, VCB −2,11%.
+Mã: TCX, BSR, GAS, GVR, HPG, VPB, CTG, VCB
+---
+Ngày: 25/12/2026
+Tiêu đề: NLG · Chủ tịch cùng 3 lãnh đạo đăng ký mua 1,35 triệu cổ phiếu
+Nội dung: Chủ tịch Nguyễn Xuân Quang đăng ký mua 1 triệu cổ phiếu từ 29/12/2026 đến 27/01/2027, Quyền Tổng giám đốc mua 250.000 cổ phiếu. NLG đóng cửa 24/12 ở 17.450 đồng, giảm hơn 29% từ giữa tháng 11.
+Mã: NLG
+---
+Ngày: 25/12/2026
+Tiêu đề: ABB · Chủ tịch và Tổng giám đốc mua gần 3,4 triệu cổ phiếu giá 10.000 đồng
+Nội dung: Ông Vũ Văn Tiền mua gần 2,18 triệu cổ phiếu và Tổng giám đốc Lê Mạnh Hùng mua hơn 1,21 triệu cổ phiếu trong đợt chào bán cho cổ đông hiện hữu tỷ lệ 50%, tổng khoảng 34 tỷ đồng.
+Mã: ABB
+---
+Ngày: 25/12/2026
+Tiêu đề: LPB · Bà Dương Hoài Liên làm Chủ tịch HĐQT LPBank
+Nội dung: HĐQT LPBank ngày 24/12 bầu bà Dương Hoài Liên (sinh năm 1981), trước đó là thành viên HĐQT, giữ chức Chủ tịch.
+Mã: LPB
+---
+Ngày: 25/12/2026
+Tiêu đề: VJC · VietJet Australia dự kiến cất cánh khoảng Lễ Phục sinh 2027
+Nội dung: Chiếc Boeing 737-8 đầu tiên đã hạ cánh tại Brisbane ngày 24/12; hãng đang chờ chứng chỉ khai thác, cần khoảng 150 triệu USD cho hai năm đầu.
+Mã: VJC
+---
+Ngày: 25/12/2026
+Tiêu đề: TNT · Thoái hết 19,87% vốn Tài nguyên và Bất động sản Quảng Ninh, thu 149 tỷ
+Nội dung: TNT chuyển nhượng 14,9 triệu cổ phần cho hai bên nhận chuyển nhượng, trong đó có bên liên quan em trai Chủ tịch.
+Mã: TNT
+---
+Ngày: 25/12/2026
+Tiêu đề: HAX · Mua xong 4,5 triệu cổ phiếu quỹ, giá bình quân 7.741 đồng
+Nội dung: Ô tô Hàng Xanh hoàn tất mua lại cổ phiếu từ 07/12 đến 21/12/2026.
+Mã: HAX
+---
+Ngày: 25/12/2026
+Tiêu đề: DAH · Cổ đông lớn bán toàn bộ 7,5 triệu cổ phiếu
+Nội dung: Ông Trần Minh Tuấn bán hết 7,5 triệu cổ phiếu DAH (8,91% vốn) trong phiên 18/12.
+Mã: DAH
+---
+Ngày: 25/12/2026
+Tiêu đề: BMS · Cổ đông lớn bán 12,3 triệu cổ phiếu, còn 8,52%
+Nội dung: Bà Trương Thị Thanh Trúc bán trong hai phiên 15/12 và 17/12, giảm sở hữu từ 14,24% xuống 8,52% vốn Chứng khoán Bảo Minh.
+Mã: BMS
+---
+Ngày: 25/12/2026
+Tiêu đề: DXS · New Co Investment trở thành cổ đông lớn với 5,26%
+Nội dung: Phiên 18/12 New Co Investment mua 4,05 triệu cổ phiếu DXS, nâng sở hữu lên 30,48 triệu cổ phiếu; giá đóng cửa 4.180 đồng.
+Mã: DXS
+---
+Ngày: 25/12/2026
+Tiêu đề: Cổ tức · GEE, HTC, MVB, ACL chốt quyền cổ tức tiền mặt
+Nội dung: GEE tạm ứng 5%, GDKHQ 29/12; HTC 3%, GDKHQ 30/12; MVB khoảng 3,4%, GDKHQ 31/12; ACL 5%, GDKHQ 11/01/2027.
+Mã: GEE, HTC, MVB, ACL
+---
+Ngày: 25/12/2026
+Tiêu đề: Margin · Dư nợ khoảng 460.000 tỷ đồng, thanh khoản giảm 60–70%
+Nội dung: Dư nợ cho vay ký quỹ được các chuyên gia nêu ở mức kỷ lục khoảng 460.000 tỷ đồng cuối quý III, trong khi thanh khoản chỉ còn quanh 15.000 tỷ đồng mỗi phiên, từ mức 30.000–40.000 tỷ đồng.
+Mã: Chứng khoán
+---
+Ngày: 25/12/2026
+Tiêu đề: Chính sách · Thủ tướng: ưu tiên kiểm soát lạm phát năm 2027
+Nội dung: Thủ tướng yêu cầu NHNN chủ động điều hành lãi suất, tỷ giá. Tăng trưởng tín dụng cả năm 2026 ước trên 17%; Chính phủ yêu cầu rà soát kỹ chất lượng tín dụng.
+Mã: Ngân hàng
+---
+Ngày: 25/12/2026
+Tiêu đề: Tỷ giá · Tỷ giá trung tâm giảm 6 đồng về 25.713 đồng/USD
+Nội dung: Sáng 24/12 Vietcombank niêm yết 25.780–26.190 đồng/USD, giảm 60 đồng mỗi chiều.
+Mã: Ngân hàng
+---
+Ngày: 25/12/2026
+Tiêu đề: Quốc tế · Phố Wall tăng phiên Giáng sinh, Dow +0,86% lên 50.539 điểm
+Nội dung: Phiên rút ngắn 24/12 S&P 500 +0,71%, Nasdaq +0,63%; thị trường Mỹ nghỉ ngày 25/12. Lợi suất TPCP Mỹ 10 năm khoảng 5,03%.
+Mã: Quốc tế
+---
+Ngày: 25/12/2026
+Tiêu đề: Hàng hóa · Brent 90,80 USD, vàng SJC lên 135,5 triệu đồng
+Nội dung: Phiên 24/12 Brent +0,2%, WTI −0,4% về 80,93 USD/thùng. Sáng 25/12 vàng SJC 131,5–135,5 triệu đồng/lượng, vàng thế giới khoảng 3.637 USD/ounce.
+Mã: Hàng hóa
+---
 Ngày: 24/12/2026
 Tiêu đề: Thị trường · VN-Index mất 14 điểm về 1.605,59, thanh khoản thấp
 Nội dung: Phiên 23/12 VN-Index giảm 14 điểm (−0,86%) xuống 1.605,59 điểm, 421 mã giảm so với 243 mã tăng; giá trị giao dịch HOSE khoảng 10.450 tỷ đồng, thấp nhất thời gian gần đây.
@@ -297,105 +395,4 @@ Ngày: 22/12/2026
 Tiêu đề: Tỷ giá · Tỷ giá trung tâm giảm 5 đồng về 25.720 đồng/USD
 Nội dung: Sáng 21/12 NHNN niêm yết tỷ giá trung tâm 25.720 đồng/USD; giá USD tại ngân hàng thương mại điều chỉnh 5–20 đồng.
 Mã: Ngân hàng
----
-Ngày: 21/12/2026
-Tiêu đề: Thị trường · VN-Index giảm 5,30 điểm về 1.643,33, giảm 4 phiên liên tiếp
-Nội dung: Phiên 18/12 VIC, MCH, MBB, VHM lấy đi 3,11 điểm, BSR góp 1,18 điểm; giá trị giao dịch HOSE 13.511 tỷ đồng, tăng 6,4%, riêng khớp lệnh khoảng 9.412 tỷ đồng.
-- HOSE có 127 mã tăng, 199 mã giảm; HNX-Index tăng 1,42% lên 239,75 điểm. Cả tuần VN-Index giảm 16,77 điểm (−1,01%).
-Mã: VIC, MCH, MBB, VHM, BSR
----
-Ngày: 21/12/2026
-Tiêu đề: Khối ngoại · Trở lại mua ròng khoảng 105 tỷ đồng trên HOSE
-Nội dung: Phiên 18/12 mua ròng ACB 92,6 tỷ, VHM 84,2 tỷ, HPG 76,0 tỷ, BID 75,0 tỷ, FPT 66,5 tỷ; bán ròng VIC 141,8 tỷ, MBB 83,2 tỷ, TCB 72,1 tỷ, SHB 51,6 tỷ.
-- Cả tuần 14–18/12 khối ngoại vẫn bán ròng khoảng 1.476 tỷ đồng toàn thị trường.
-Mã: ACB, VHM, HPG, BID, FPT, VIC, MBB, TCB, SHB
----
-Ngày: 21/12/2026
-Tiêu đề: Tự doanh · Mua ròng khoảng 946 tỷ đồng, gom mạnh STB và MCH
-Nội dung: Phiên 18/12 tự doanh công ty chứng khoán mua ròng STB 577 tỷ đồng, MCH 480 tỷ đồng, chủ yếu qua thỏa thuận; bán ròng mạnh nhất FRT 109 tỷ đồng.
-Mã: STB, MCH, FRT
----
-Ngày: 21/12/2026
-Tiêu đề: Dầu khí · Nhóm năng lượng tăng 3,77%, đi ngược thị trường
-Nội dung: Phiên 18/12 PVP tăng 6,94%, PVT 6,85%, BSR 5,52%, PVD 3,83%, PVS 2,26%.
-- Chiều giảm có VPI −4,46%, DXG −4,38%, PNJ −3,38%.
-Mã: PVP, PVT, BSR, PVD, PVS, VPI, DXG, PNJ
----
-Ngày: 21/12/2026
-Tiêu đề: Quốc tế · Phố Wall tăng phiên thứ ba, S&P 500 vượt 7.300 điểm
-Nội dung: Phiên 18/12 S&P 500 tăng 1,46% lên 7.301,33 điểm, Nasdaq tăng 1,92%, Dow Jones tăng 1,23%; cả tuần S&P 500 tăng 3,33%.
-- Lợi suất trái phiếu Mỹ 10 năm ở 4,98%. Ngân hàng Trung ương Nhật Bản tăng lãi suất lên 1,5%, cao nhất 31 năm.
-Mã: Quốc tế
----
-Ngày: 21/12/2026
-Tiêu đề: Hàng hóa · Brent vượt 90 USD, vàng SJC đứng giá
-Nội dung: Brent chốt phiên 18/12 ở 90,01 USD/thùng (+0,4%), cả tuần tăng hơn 6% do căng thẳng Trung Đông; WTI giảm 0,32% còn 81,25 USD/thùng.
-- Vàng thế giới sáng 21/12 khoảng 3.671 USD/ounce; SJC 131,5–135,5 triệu đồng/lượng.
-Mã: BSR, PVS, PVD, PNJ
----
-Ngày: 21/12/2026
-Tiêu đề: NHNN · Hút ròng 15.170 tỷ đồng, lãi suất qua đêm về 2,16%
-Nội dung: Tuần 14–18/12 là tuần hút ròng thứ ba liên tiếp trên thị trường mở, tổng khoảng 51.527 tỷ đồng. Lãi suất liên ngân hàng qua đêm giảm 2,95 điểm % còn 2,16%/năm (chốt 17/12), nhưng kỳ hạn 3 tháng tăng lên 8,17%.
-- Tỷ giá trung tâm 25.725 đồng/USD, tăng 36 đồng trong tuần.
-Mã: Ngân hàng
----
-Ngày: 21/12/2026
-Tiêu đề: CTG · Dự kiến dành hơn 14.100 tỷ đồng trả cổ tức bằng cổ phiếu
-Nội dung: VietinBank dự kiến dùng khoảng 14.119 tỷ đồng lợi nhuận năm 2024 và 2025 để trả cổ tức bằng cổ phiếu, còn chờ cơ quan có thẩm quyền phê duyệt.
-Mã: CTG
----
-Ngày: 21/12/2026
-Tiêu đề: SHB · Chốt quyền cổ tức tiền mặt 6%
-Nội dung: SHB trả cổ tức tiền mặt tỷ lệ 6%, giao dịch không hưởng quyền ngày 29/12.
-Mã: SHB
----
-Ngày: 21/12/2026
-Tiêu đề: VSC · Phát hành thêm gần 206 triệu cổ phiếu
-Nội dung: Viconship chốt danh sách ngày 06/01/2027 để trả cổ tức cổ phiếu tỷ lệ 20:1 và chào bán gần 187,2 triệu cổ phiếu giá 10.000 đồng, tỷ lệ 2:1, dự thu khoảng 1.872 tỷ đồng.
-Mã: VSC
----
-Ngày: 21/12/2026
-Tiêu đề: HSG · Lấy ý kiến cổ đông mua lại tối đa 100 triệu cổ phiếu
-Nội dung: Hoa Sen chốt danh sách ngày 22/12 để lấy ý kiến bằng văn bản về phương án mua lại tối đa 100 triệu cổ phiếu HSG.
-Mã: HSG
----
-Ngày: 21/12/2026
-Tiêu đề: BCM · Phát hành gần 145 triệu cổ phiếu trả cổ tức
-Nội dung: Becamex Group chốt danh sách cổ đông ngày 31/12/2026 để phát hành gần 145 triệu cổ phiếu trả cổ tức.
-Mã: BCM
----
-Ngày: 21/12/2026
-Tiêu đề: PDR · Dự chi 3.000 tỷ đồng thâu tóm dự án tại Hồ Tràm
-Nội dung: Phát Đạt dự kiến mua phần lớn vốn hai công ty với giá 1.200 tỷ và 1.800 tỷ đồng, qua đó kiểm soát 99,9% vốn CTCP Du lịch Biển Xanh, chủ đầu tư Edenia Resort Hồ Tràm.
-Mã: PDR
----
-Ngày: 21/12/2026
-Tiêu đề: OIL · PVOIL công bố doanh thu năm 2026 đạt 300.000 tỷ đồng
-Nội dung: Doanh thu hợp nhất tăng gần 100% so với năm 2025; sản lượng xăng dầu đạt 7 triệu m³, tăng 16%.
-Mã: OIL
----
-Ngày: 21/12/2026
-Tiêu đề: HUT · Tasco mua toàn bộ vốn Cốc Cốc
-Nội dung: Tasco mua trọn trình duyệt Cốc Cốc và doanh nghiệp đứng sau bản đồ số Goong.
-Mã: HUT
----
-Ngày: 21/12/2026
-Tiêu đề: POM · Tòa án thụ lý đơn yêu cầu mở thủ tục phá sản
-Nội dung: Tòa án tại TP.HCM đã thụ lý đơn yêu cầu mở thủ tục phá sản đối với Thép Pomina do chủ nợ Thép Nam Sơn nộp.
-Mã: POM
----
-Ngày: 21/12/2026
-Tiêu đề: Thép · EU nâng hạn ngạch thép Việt Nam thêm 11,55%
-Nội dung: Hạn ngạch thuế quan của EU dành cho thép Việt Nam tăng từ 276.006 tấn lên 307.889 tấn mỗi quý.
-Mã: Thép, HPG, HSG, NKG
----
-Ngày: 21/12/2026
-Tiêu đề: Long Thành · Đề xuất lùi khai thác sân bay đến tháng 10/2027
-Nội dung: Thời điểm đưa sân bay Long Thành vào khai thác được đề xuất lùi đến tháng 10/2027.
-Mã: ACV
----
-Ngày: 21/12/2026
-Tiêu đề: Cổ tức · 17 doanh nghiệp chốt quyền tuần 21–25/12, cao nhất hơn 241%
-Nội dung: Ngày giao dịch không hưởng quyền: TMB 22/12 (24.142 đồng/cp), DHG 24/12 (6.000 đồng/cp), DHC 24/12 (tiền mặt 10%, cổ phiếu thưởng 10%), VGT 25/12 (500 đồng/cp).
-Mã: TMB, DHG, DHC, VGT
 ---
