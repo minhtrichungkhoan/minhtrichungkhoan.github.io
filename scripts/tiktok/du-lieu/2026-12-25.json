@@ -1,0 +1,56 @@
+{
+ "ngay": "25/12/2026",
+ "thu": "Thứ Sáu",
+ "vnindex": {
+  "diem": "1.573,14",
+  "thay_doi": "+2,03 (+0,13%)",
+  "ghi_chu": "Ngoại bán ròng 473,5 tỷ"
+ },
+ "tam_diem": [
+  "Hồi **16,7 điểm** từ đáy 1.556,44",
+  "Ngoại bán ròng VIC **463,8 tỷ**",
+  "**9 mã** tăng trần"
+ ],
+ "tin": [
+  {
+   "ma": "NLG",
+   "noi_dung": "Lãnh đạo đăng ký mua **1,35 triệu** cp"
+  },
+  {
+   "ma": "ABB",
+   "noi_dung": "Chủ tịch, TGĐ mua gần **3,4 triệu** cp"
+  },
+  {
+   "ma": "LPB",
+   "noi_dung": "Bầu **Chủ tịch HĐQT** mới"
+  },
+  {
+   "ma": "HAX",
+   "noi_dung": "Mua xong **4,5 triệu** cp quỹ"
+  },
+  {
+   "ma": "TNT",
+   "noi_dung": "Thoái vốn, thu **149 tỷ**"
+  },
+  {
+   "ma": "DAH",
+   "noi_dung": "Trần; cổ đông lớn vừa bán **7,5 tr** cp"
+  },
+  {
+   "ma": "GEE",
+   "noi_dung": "29/12 GDKHQ tạm ứng cổ tức **5%**"
+  },
+  {
+   "ma": "SAB",
+   "noi_dung": "28/12 GDKHQ cổ tức **3.000đ**"
+  },
+  {
+   "ma": "FPT",
+   "noi_dung": "+3,52%, ngoại mua ròng **91,9 tỷ**"
+  },
+  {
+   "ma": "VIC",
+   "noi_dung": "Ngoại bán ròng **463,8 tỷ**"
+  }
+ ]
+}

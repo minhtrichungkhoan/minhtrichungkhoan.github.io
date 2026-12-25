@@ -1,0 +1,295 @@
+{
+ "ngay": "25/12/2026",
+ "thu": "Thứ Sáu",
+ "tieu_de": "VN-Index **hồi 16,7 điểm từ đáy**, đóng cửa tăng nhẹ lên 1.573,14",
+ "phu_de": "Rơi về 1.556,44 trong phiên sáng; VIC, CTG, VHM, STB góp 3,93 điểm; khớp lệnh HOSE 13.031 tỷ; khối ngoại bán ròng 488,9 tỷ, gần hết ở VIC",
+ "diem_nhan": [
+  "VN-Index tăng ++2,03 điểm (+0,13%)++ lên **1.573,14**, ngắt chuỗi 2 phiên giảm; thấp nhất 1.556,44 trong phiên sáng, cao nhất 1.583,95 phiên chiều",
+  "VIC, CTG, VHM, STB góp ++3,93 điểm++; VPL, TCB, MCH lấy đi --3,17 điểm--. HOSE ++177 mã tăng++, --144 mã giảm--, 9 mã tăng trần; 12/19 ngành tăng, công nghệ ++2,63%++, viễn thông --−1,80%--",
+  "Khối ngoại bán ròng --488,9 tỷ-- trên HOSE, riêng VIC --−463,8 tỷ--; mua ròng FPT (**+91,9 tỷ**), CTG (**+68,3 tỷ**), STB (**+61,6 tỷ**)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.573,14",
+   "+2,03 (+0,13%)",
+   "13.031 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,79",
+   "+0,30 (+0,25%)",
+   "597 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **700,4 triệu cp**. Cổ phiếu HNX giao dịch lại trên HOSE từ **28/12**",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 177,
+  "dung": 49,
+  "giam": 144,
+  "ghi_chu": "UPCoM 110 tăng · 97 đứng · 136 giảm · Trần: DAH, HID, LGL, NKG, SMA, SPM, SRF, TCR, VID"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 4.945 tỷ tới 11h25, cao hơn sáng phiên trước 16%; chỉ số trượt về 1.558,18",
+  "**Chiều:** từ 13h đến 13h55 khớp thêm 5.280 tỷ, chỉ số lên 1.582,58, rồi hạ nhiệt về 1.573,14",
+  "**Cả ngày:** khớp lệnh HOSE 13.031 tỷ, KL 700,4 triệu cp"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.349,8 tỷ**, bán **1.838,8 tỷ**, bán ròng --488,9 tỷ--. Toàn thị trường bán ròng --473,5 tỷ-- (UPCoM +15,5 tỷ). 13/20 phiên gần nhất bán ròng, tổng −6.946 tỷ.",
+  "mua": [
+   [
+    "FPT",
+    "+91,9 tỷ"
+   ],
+   [
+    "CTG",
+    "+68,3 tỷ"
+   ],
+   [
+    "STB",
+    "+61,6 tỷ"
+   ],
+   [
+    "HPG",
+    "+24,8 tỷ"
+   ],
+   [
+    "GEX",
+    "+23,7 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VIC",
+    "-463,8 tỷ"
+   ],
+   [
+    "MBB",
+    "-67,4 tỷ"
+   ],
+   [
+    "MSB",
+    "-57,0 tỷ"
+   ],
+   [
+    "TCB",
+    "-55,8 tỷ"
+   ],
+   [
+    "SHB",
+    "-55,0 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Công nghệ",
+    "+2,63%"
+   ],
+   [
+    "Hàng & DV CN",
+    "+1,46%"
+   ],
+   [
+    "Bán lẻ",
+    "+1,04%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Viễn thông",
+    "-1,80%"
+   ],
+   [
+    "Du lịch & GT",
+    "-1,74%"
+   ],
+   [
+    "Thực phẩm & ĐU",
+    "-0,85%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +1,30++ · ++CTG +0,98++ · ++VHM +0,86++ · ++STB +0,79++ điểm · NKG ++6,74%++ (trần), TCM ++6,56%++, NT2 ++5,57%++, CTD ++4,81%++, HDG ++4,56%++"
+  ],
+  [
+   "GHÌ",
+   "--VPL −1,35-- · --TCB −1,00-- · --MCH −0,82-- · --VPB −0,63-- điểm · CMG --−6,63%--, IJC --−5,65%--, VPL --−3,80%--, NVL --−3,48%--, PC1 --−2,65%--"
+  ],
+  [
+   "THANH KHOẢN",
+   "HPG ++0,27%++ khớp **397 tỷ** cao nhất sàn · FPT ++3,52%++ khớp 394 tỷ · VIX --−0,90%-- khớp 382 tỷ · TCB --−2,40%-- khớp 369 tỷ · SSI --−0,59%-- khớp 344 tỷ"
+  ]
+ ],
+ "su_kien": [
+  [
+   "GIẢM SÀN",
+   "4 mã giảm sàn: CIG, DCL, STG, YBM"
+  ],
+  [
+   "LỊCH",
+   "28/12 GDKHQ cổ tức SAB 3.000đ, HCM 400đ · 29/12 GEE tạm ứng 5% · 30/12 HTC 3% · 31/12 MVB · 11/01/2027 ACL 5%"
+  ],
+  [
+   "CHUYỂN SÀN",
+   "Cổ phiếu niêm yết HNX giao dịch lại trên HOSE từ 28/12/2026"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "Lãnh đạo NLG đăng ký mua 1,35 triệu cổ phiếu; Chủ tịch, Tổng giám đốc ABB mua gần 3,4 triệu cổ phiếu; LPB bầu bà Dương Hoài Liên làm Chủ tịch; HAX mua xong 4,5 triệu cổ phiếu quỹ; TNT thoái vốn, thu 149 tỷ"
+  ],
+  [
+   "QUỐC TẾ",
+   "Phố Wall phiên 24/12: Dow Jones +0,86% lên 50.539 điểm, S&P 500 +0,71%; thị trường Mỹ nghỉ Giáng sinh 25/12"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "EVF",
+   "++Bullish Engulfing++ tại vùng đáy 60 phiên · KL **2,2 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "SAB",
+   "--Shooting Star (sao băng)-- tại vùng đỉnh 60 phiên, đường MA50, đường MA200 · KL **2,2 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "NT2",
+   "++Bullish Engulfing++ tại đường MA50, đường MA200 · KL **2,1 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "CTG",
+   "++Bullish Engulfing++ tại vùng đáy 60 phiên · KL **1,8 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "DIG",
+   "++Piercing Pattern++ tại vùng đáy 60 phiên · KL **1,6 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "Vì sao VN-Index **xanh** dù ngoại xả **463,8 tỷ** VIC?",
+  "mo_ta": "Hồi **16,7 điểm** từ đáy 1.556,44; VIC, CTG, VHM, STB góp **3,93 điểm**; **177 mã** tăng",
+  "gt_ghi_chu": "Khớp lệnh HOSE, 700,4 triệu cp",
+  "kn_rong": "-488,9 tỷ",
+  "kn_ghi_chu": "Mua 1.349,8 · Bán 1.838,8 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+1,30"
+   ],
+   [
+    "CTG",
+    "+0,98"
+   ],
+   [
+    "VHM",
+    "+0,86"
+   ],
+   [
+    "STB",
+    "+0,79"
+   ]
+  ],
+  "de": [
+   [
+    "VPL",
+    "-1,35"
+   ],
+   [
+    "TCB",
+    "-1,00"
+   ],
+   [
+    "MCH",
+    "-0,82"
+   ],
+   [
+    "VPB",
+    "-0,63"
+   ]
+  ],
+  "tang": [
+   [
+    "NKG",
+    "+6,74%"
+   ],
+   [
+    "TCM",
+    "+6,56%"
+   ],
+   [
+    "NT2",
+    "+5,57%"
+   ],
+   [
+    "CTD",
+    "+4,81%"
+   ],
+   [
+    "HDG",
+    "+4,56%"
+   ],
+   [
+    "GEE",
+    "+3,85%"
+   ]
+  ],
+  "giam": [
+   [
+    "CMG",
+    "-6,63%"
+   ],
+   [
+    "IJC",
+    "-5,65%"
+   ],
+   [
+    "VPL",
+    "-3,80%"
+   ],
+   [
+    "NVL",
+    "-3,48%"
+   ],
+   [
+    "PC1",
+    "-2,65%"
+   ],
+   [
+    "MCH",
+    "-2,48%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "VIC",
+    "Ngoại bán ròng **463,8 tỷ**"
+   ],
+   [
+    "FPT",
+    "Tăng **3,52%**, ngoại mua **91,9 tỷ**"
+   ],
+   [
+    "HPG",
+    "Khớp **397 tỷ**, cao nhất sàn"
+   ],
+   [
+    "NKG",
+    "Tăng trần cùng **DAH, VID**"
+   ],
+   [
+    "SAB",
+    "28/12 GDKHQ **3.000đ**"
+   ],
+   [
+    "HNX",
+    "Lên HOSE từ **28/12**"
+   ]
+  ]
+ }
+}
