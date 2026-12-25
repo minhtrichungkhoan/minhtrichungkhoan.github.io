@@ -6,7 +6,8 @@ Bộ mẫu chuyển từ thư mục bao-cao cũ ngày 18/12/2026, dùng cho tác
 - Thứ tự nguồn (từ 24/12/2026): (1) `lay-so-lieu.mjs`; (2) `du-phong.mjs <ngày> <thư mục>` → GitHub chạy `phien-vps.mjs`, cùng khoá data.json, thiếu: thoả thuận, P/E, thanh khoản phiên trước, KL so TB20, cao/thấp HNX, UPCoM (để null, bản tin bỏ các ý đó); (3) SSI rút gọn: `ssi_so_lieu.py`, chỉ chỉ số + 40 mã vốn hoá lớn (`so-cp-hose.json`).
 - `vnd-fetch.js` (dự phòng): chạy trong trình duyệt trên trang VNDirect, thay `__DATE__` bằng ngày giao dịch → JSON chỉ số, thanh khoản, khối ngoại, P/E.
 - `charts.py data.json <thư mục>`: vẽ liq.svg, fr.svg, sec.svg (data.json = kết quả vnd-fetch.js + khoá "sectors").
-- `cuoi-phien-2026-12-17.html`: mẫu ảnh "Tổng hợp diễn biến thị trường" gần nhất (ảnh biểu đồ ở `ch-2026-12-17/`). Chép thành `<ngày>-cuoi-phien.html`, thay số liệu, trỏ ảnh tới thư mục biểu đồ mới, rồi `node shot.js <html tuyệt đối> <png>`.
+- `cuoi-phien-2026-12-25.html`: MẪU HIỆN DÙNG (từ 25/12/2026) cho ảnh "Tổng hợp diễn biến thị trường": nền sáng như ảnh bản tin web, khổ ngang 1680px, các khối xếp 2 cột (ảnh ngắn khoảng một nửa so với mẫu cũ). Ảnh biểu đồ ở `ch-2026-12-25/`. Chép thành `<ngày>-cuoi-phien.html`, thay số liệu, trỏ ảnh tới thư mục biểu đồ mới, rồi `node shot.js <html tuyệt đối> <png>`. `charts.py` không có chữ `sang` sẽ vẽ màu cho nền sáng.
+- `cuoi-phien-2026-12-17.html`: mẫu cũ nền đen, khổ dọc 1080px (không dùng nữa).
 - `zalo.py du-lieu.json out.png`: ảnh Zalo 1 trang; ví dụ JSON ở `vi-du/zalo-cuoi-phien-2026-12-17.json`.
 - `truoc-gio/`: mẫu ảnh Zalo trước giờ giao dịch; `phien-sang*.html`: mẫu phiên sáng.
 - `vi-du/`: JSON mẫu nến cho scripts/tiktok/mau-nen.py và bản .md cuối phiên 17/12.

@@ -1,11 +1,14 @@
 # Vẽ biểu đồ minh họa (SVG) cho bản tin theo nhận diện Minh Trí.
 # Dùng: python3 charts.py data.json outdir [sang]
 #   data.json: kết quả vnd-fetch.js + khóa "sectors": [[tên, %], ...] (đã sắp giảm dần)
-#   'sang' = bản phiên sáng (thanh khoản chỉ đến 11:30, không vẽ khối ngoại 20 phiên)
+#   Cuối phiên (không có 'sang'): màu cho nền sáng. 'sang' = bản phiên sáng, màu nền tối (thanh khoản chỉ đến 11:30, không vẽ khối ngoại 20 phiên)
 import json, sys, os
 d = json.load(open(sys.argv[1])); out = sys.argv[2]; sang = len(sys.argv) > 3
 os.makedirs(out, exist_ok=True)
-GOLD, GOLD2, INK, MUT, GRID, UP, DN, PREV = '#D4AE5E', '#F0D595', '#F3EFE8', '#A19AA3', '#2a262c', '#22C55E', '#F87171', '#5b5560'
+if sang:  # phiên sáng: nền tối
+    GOLD, GOLD2, INK, MUT, GRID, UP, DN, PREV = '#D4AE5E', '#F0D595', '#F3EFE8', '#A19AA3', '#2a262c', '#22C55E', '#F87171', '#5b5560'
+else:  # cuối phiên: nền sáng (từ 25/12/2026)
+    GOLD, GOLD2, INK, MUT, GRID, UP, DN, PREV = '#C9973A', '#A8781F', '#0F172A', '#64748B', '#E2E8F0', '#16A34A', '#DC2626', '#94A3B8'
 F = 'font-family="Inter" '
 
 def num(v, n=0):
