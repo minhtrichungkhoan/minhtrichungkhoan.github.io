@@ -19,7 +19,7 @@ body{width:1680px;background:var(--bg);color:var(--ink);font-family:I,sans-serif
 h1{font-weight:900;font-size:54px;line-height:1.1;letter-spacing:-1px;margin-bottom:8px}
 h1 em{font-style:normal;color:var(--gold2)}
 .sub{color:var(--mut);font-size:22px;margin-bottom:24px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin-bottom:22px}
 .cols>div>.card+.card,.cols>div>.grid+.card,.cols>div>.card+.grid{margin-top:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 30px;border-bottom:5px solid #D4AE5E;box-shadow:0 2px 10px rgba(15,23,42,.04)}
 .lb{color:var(--gold);font-weight:800;font-size:19px;letter-spacing:3px;margin-bottom:16px}
@@ -41,6 +41,7 @@ td.r,th.r{text-align:right}
 .row{font-size:21px;line-height:1.5;margin-bottom:8px}
 .row:last-child{margin-bottom:0}
 .tag{display:inline-block;background:#FDF3DC;color:var(--gold);font-weight:800;border-radius:7px;padding:2px 10px;font-size:17px;margin-right:8px;letter-spacing:1px}
+.nen{margin-bottom:22px}
 .ft{display:flex;justify-content:space-between;color:var(--mut);font-size:18px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
 .ft b{color:var(--gold2)!important}
 .small{font-size:19px;color:var(--mut);line-height:1.5;margin-top:10px}
@@ -56,26 +57,28 @@ td.r,th.r{text-align:right}
 </div>
 <h1>VN-Index <em>hồi 16,7 điểm từ đáy</em>, khối ngoại bán ròng <em>489 tỷ</em></h1>
 <div class="sub">Rơi về 1.556,44 trong phiên sáng rồi đóng cửa tăng 2,03 điểm; VIC, CTG, VHM, STB góp 3,93 điểm; ngoại bán ròng VIC 463,8 tỷ</div>
-<div class="cols"><div><div class="card"><div class="lb">ĐIỂM NHẤN</div><ul class="hl">
+<div class="cols"><div class="card"><div class="lb">ĐIỂM NHẤN</div><ul class="hl">
 <li>VN-Index tăng <span class="up">2,03 điểm (+0,13%)</span> lên <span class="n">1.573,14</span>, ngắt chuỗi 2 phiên giảm; thấp nhất <span class="n">1.556,44</span> phiên sáng, cao nhất <span class="n">1.583,95</span> phiên chiều. <b>VIC</b>, <b>CTG</b>, <b>VHM</b>, <b>STB</b> góp <span class="up">3,93 điểm</span>; <b>VPL</b>, <b>TCB</b>, <b>MCH</b> lấy đi <span class="dn">3,17 điểm</span>.</li>
 <li>HOSE <span class="up">177 mã tăng</span>, <span class="dn">144 mã giảm</span>; 12/19 ngành tăng, công nghệ <span class="up">+2,63%</span>, viễn thông <span class="dn">−1,80%</span>. Khớp lệnh HOSE <span class="n">13.031 tỷ</span>, thấp hơn phiên trước <span class="dn">0,4%</span>.</li>
 <li>Khối ngoại bán ròng <span class="dn">488,9 tỷ</span> trên HOSE, gần hết ở <b>VIC</b> <span class="dn">−463,8 tỷ</span>; mua ròng <b>FPT</b> <span class="up">+91,9 tỷ</span>, <b>CTG</b> <span class="up">+68,3 tỷ</span>, <b>STB</b> <span class="up">+61,6 tỷ</span>.</li>
-</ul></div><div class="card"><div class="lb">ĐỘ RỘNG THỊ TRƯỜNG</div>
-<div class="bl" style="color:var(--ink);font-weight:700">HOSE</div>
-<div class="br"><i style="width:47.8%;background:var(--up)"></i><i style="width:13.3%;background:var(--ref)"></i><i style="width:38.9%;background:#DC2626"></i></div>
-<div class="bl"><span class="up">177 tăng</span><span style="color:var(--gold)">49 đứng</span><span class="dn">144 giảm</span></div>
-<div class="small">UPCoM: 110 tăng · 97 đứng · 136 giảm<br>9 mã tăng trần · 4 mã giảm sàn</div></div></div><div><div class="card"><div class="lb">CHỈ SỐ & THANH KHOẢN</div>
+</ul></div><div class="card"><div class="lb">CHỈ SỐ & THANH KHOẢN</div>
 <table><tr><th>CHỈ SỐ</th><th class="r">ĐÓNG CỬA</th><th class="r">THAY ĐỔI</th><th class="r">KL KHỚP</th></tr>
 <tr><td class="big">VN-Index</td><td class="r big">1.573,14</td><td class="r up">+2,03 (+0,13%)</td><td class="r">700,4 tr cp</td></tr>
 <tr><td class="big">UPCoM-Index</td><td class="r big">119,79</td><td class="r up">+0,30 (+0,25%)</td><td class="r">50,2 tr cp</td></tr></table>
 <div class="res">Giá trị khớp lệnh HOSE <span class="n">13.031 tỷ đồng</span> (phiên trước 13.077 tỷ) · UPCoM <span class="n">597 tỷ đồng</span><br>Cổ phiếu HNX tạm ngừng giao dịch 24–25/12, giao dịch lại trên HOSE từ <span class="n">28/12</span></div>
-<div class="lg"><span><i style="background:#D4AE5E"></i>Khớp lệnh HOSE hôm nay (tỷ đồng, lũy kế)</span></div>
-<div class="chart"><img src="ch-2026-12-25/liq.svg"></div>
-</div><div class="card"><div class="lb">DÒNG TIỀN TRONG PHIÊN</div>
+
+
+</div></div>
+<div class="cols"><div class="card"><div class="lb">ĐỘ RỘNG THỊ TRƯỜNG</div>
+<div class="bl" style="color:var(--ink);font-weight:700">HOSE</div>
+<div class="br"><i style="width:47.8%;background:var(--up)"></i><i style="width:13.3%;background:var(--ref)"></i><i style="width:38.9%;background:#DC2626"></i></div>
+<div class="bl"><span class="up">177 tăng</span><span style="color:var(--gold)">49 đứng</span><span class="dn">144 giảm</span></div>
+<div class="small">UPCoM: 110 tăng · 97 đứng · 136 giảm<br>9 mã tăng trần · 4 mã giảm sàn</div></div><div class="card"><div class="lb">DÒNG TIỀN TRONG PHIÊN</div>
 <div class="row"><span class="tag">SÁNG</span>Khớp lệnh HOSE 4.945 tỷ tới 11h25, cao hơn sáng phiên trước 16%; chỉ số trượt về 1.558,18.</div>
 <div class="row"><span class="tag">CHIỀU</span>Từ 13h đến 13h55 khớp thêm 5.280 tỷ, chỉ số lên 1.582,58; cuối phiên hạ nhiệt về 1.573,14.</div>
-<div class="row"><span class="tag">CẢ NGÀY</span>Khớp lệnh HOSE 13.031 tỷ, KL 700,4 triệu cp.</div></div></div></div>
-<div class="cols"><div><div class="card"><div class="lb">KHỐI NGOẠI</div>
+<div class="row"><span class="tag">CẢ NGÀY</span>Khớp lệnh HOSE 13.031 tỷ, KL 700,4 triệu cp.</div></div></div>
+<div class="cols"><div class="card"><div class="lb">THANH KHOẢN TRONG PHIÊN</div><div class="small" style="margin-top:0">Khớp lệnh HOSE lũy kế, tỷ đồng</div><div class="chart"><img src="ch-2026-12-25/liq.svg"></div></div><div class="card"><div class="lb">KHỐI NGOẠI 20 PHIÊN</div><div class="small" style="margin-top:0">Giá trị ròng HOSE, tỷ đồng · 13/20 phiên bán ròng, tổng −6.946 tỷ</div><div class="chart"><img src="ch-2026-12-25/fr.svg"></div></div></div>
+<div class="cols"><div class="card"><div class="lb">KHỐI NGOẠI</div>
 <table><tr><th>SÀN</th><th class="r">MUA</th><th class="r">BÁN</th><th class="r">GT RÒNG</th></tr>
 <tr><td class="big">HOSE</td><td class="r">1.349,8 tỷ</td><td class="r">1.838,8 tỷ</td><td class="r dn">−488,9 tỷ</td></tr>
 <tr><td class="big">UPCoM</td><td class="r">18,0 tỷ</td><td class="r">2,5 tỷ</td><td class="r up">+15,5 tỷ</td></tr>
@@ -86,25 +89,17 @@ td.r,th.r{text-align:right}
 <div><div class="lb" style="color:var(--dn);margin-bottom:8px">BÁN RÒNG HOSE</div>
 <table><tr><td class="big">VIC</td><td class="r dn">−463,8 tỷ</td></tr><tr><td class="big">MBB</td><td class="r dn">−67,4 tỷ</td></tr><tr><td class="big">MSB</td><td class="r dn">−57,0 tỷ</td></tr><tr><td class="big">TCB</td><td class="r dn">−55,8 tỷ</td></tr><tr><td class="big">SHB</td><td class="r dn">−55,0 tỷ</td></tr></table></div>
 </div>
-<div class="lg">Giá trị ròng HOSE 20 phiên gần nhất (tỷ đồng) · 13/20 phiên bán ròng, tổng <span class="dn" style="margin-left:6px">−6.946 tỷ</span></div>
-<div class="chart"><img src="ch-2026-12-25/fr.svg"></div>
-</div></div><div><div class="card"><div class="lb">NHÓM NGÀNH · 12 tăng / 7 giảm</div>
-<div class="grid" style="gap:30px">
-<div><div class="lb" style="color:var(--up);margin-bottom:8px">3 NGÀNH MẠNH NHẤT</div>
-<table><tr><td>Công nghệ</td><td class="r up">+2,63%</td></tr><tr><td>Hàng &amp; DV CN</td><td class="r up">+1,46%</td></tr><tr><td>Bán lẻ</td><td class="r up">+1,04%</td></tr></table></div>
-<div><div class="lb" style="color:var(--dn);margin-bottom:8px">3 NGÀNH YẾU NHẤT</div>
-<table><tr><td>Viễn thông</td><td class="r dn">−1,80%</td></tr><tr><td>Du lịch &amp; GT</td><td class="r dn">−1,74%</td></tr><tr><td>Thực phẩm &amp; ĐU</td><td class="r dn">−0,85%</td></tr></table></div>
-</div>
-<div class="lg">Biến động toàn bộ ngành trong ngày</div>
-<div class="chart"><img src="ch-2026-12-25/sec.svg"></div></div></div></div>
-<div class="cols"><div><div class="card"><div class="lb">CỔ PHIẾU NỔI BẬT</div>
+
+
+</div><div class="card"><div class="lb">NHÓM NGÀNH · 12 tăng / 7 giảm</div><div class="chart"><img src="ch-2026-12-25/sec.svg"></div></div></div>
+<div class="cols"><div class="card"><div class="lb">CỔ PHIẾU NỔI BẬT</div>
 <div class="row"><span class="tag">KÉO</span><span class="up">VIC +1,30 · CTG +0,98 · VHM +0,86 · STB +0,79</span> điểm · NKG <span class="up">+6,74%</span> (trần), TCM <span class="up">+6,56%</span>, NT2 <span class="up">+5,57%</span>, CTD <span class="up">+4,81%</span>, HDG <span class="up">+4,56%</span></div>
 <div class="row"><span class="tag">GHÌ</span><b>VPL −1,35 · TCB −1,00 · MCH −0,82 · VPB −0,63</b> điểm · CMG <span class="dn">−6,63%</span>, IJC <span class="dn">−5,65%</span>, VPL <span class="dn">−3,80%</span>, NVL <span class="dn">−3,48%</span>, PC1 <span class="dn">−2,65%</span></div>
 <div class="row"><span class="tag">THANH KHOẢN</span>HPG <span class="up">+0,27%</span> khớp <span class="n">397 tỷ</span> cao nhất sàn · FPT <span class="up">+3,52%</span> khớp 394 tỷ · VIX <span class="dn">−0,90%</span> khớp 382 tỷ · TCB <span class="dn">−2,40%</span> khớp 369 tỷ · SSI <span class="dn">−0,59%</span> khớp 344 tỷ</div>
-<div class="row"><span class="tag">TRẦN · SÀN</span>Tăng trần: DAH, HID, LGL, NKG, SMA, SPM, SRF, TCR, VID · Giảm sàn: CIG, DCL, STG, YBM</div></div></div><div><div class="card"><div class="lb">SỰ KIỆN DOANH NGHIỆP</div>
+<div class="row"><span class="tag">TRẦN · SÀN</span>Tăng trần: DAH, HID, LGL, NKG, SMA, SPM, SRF, TCR, VID · Giảm sàn: CIG, DCL, STG, YBM</div></div><div class="card"><div class="lb">SỰ KIỆN DOANH NGHIỆP</div>
 <div class="row"><span class="tag">LỊCH</span>28/12: GDKHQ cổ tức SAB 3.000đ, HCM 400đ; cổ phiếu HNX giao dịch trên HOSE · 29/12: GEE GDKHQ tạm ứng 5% · 30/12: HTC 3% · 31/12: MVB</div>
 <div class="row"><span class="tag">DOANH NGHIỆP</span>Lãnh đạo NLG đăng ký mua 1,35 triệu cổ phiếu · Chủ tịch, TGĐ ABB mua gần 3,4 triệu cổ phiếu · LPB bầu bà Dương Hoài Liên làm Chủ tịch · HAX mua xong 4,5 triệu cổ phiếu quỹ · TNT thoái 19,87% vốn công ty liên kết, thu 149 tỷ</div>
-<div class="row"><span class="tag">VĨ MÔ</span>Phố Wall phiên 24/12: Dow Jones +0,86% lên 50.539 điểm, S&amp;P 500 +0,71% · Tỷ giá trung tâm 25.713 đồng/USD · Vàng SJC bán ra 135,5 triệu đồng/lượng</div></div></div></div>
+<div class="row"><span class="tag">VĨ MÔ</span>Phố Wall phiên 24/12: Dow Jones +0,86% lên 50.539 điểm, S&amp;P 500 +0,71% · Tỷ giá trung tâm 25.713 đồng/USD · Vàng SJC bán ra 135,5 triệu đồng/lượng</div></div></div>
 <div class="card nen"><div class="lb">MẪU NẾN ĐÁNG CHÚ Ý</div><div class="rows"><div class="row"><span class="tag">EVF</span><span class="up">Bullish Engulfing</span> tại vùng đáy 60 phiên · KL <b>2,2 lần</b> TB20</div><div class="row"><span class="tag">SAB</span><span class="dn">Shooting Star (sao băng)</span> tại vùng đỉnh 60 phiên, MA50, MA200 · KL <b>2,2 lần</b> TB20</div><div class="row"><span class="tag">NT2</span><span class="up">Bullish Engulfing</span> tại đường MA50, MA200 · KL <b>2,1 lần</b> TB20</div><div class="row"><span class="tag">CTG</span><span class="up">Bullish Engulfing</span> tại vùng đáy 60 phiên · KL <b>1,8 lần</b> TB20</div><div class="row"><span class="tag">DIG</span><span class="up">Piercing Pattern</span> tại vùng đáy 60 phiên · KL <b>1,6 lần</b> TB20</div></div><div class="small">Cần phiên sau xác nhận; không phải khuyến nghị mua bán.</div></div>
-<div style="height:22px"></div><div class="ft"><span>Minh Trí Chứng Khoán · <b style="color:var(--gold2)">0833 703 936</b></span><span>Thông tin tham khảo, không phải khuyến nghị đầu tư</span></div>
+<div class="ft"><span>Minh Trí Chứng Khoán · <b style="color:var(--gold2)">0833 703 936</b></span><span>Thông tin tham khảo, không phải khuyến nghị đầu tư</span></div>
 </body></html>
