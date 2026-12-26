@@ -21,7 +21,7 @@
   var T = [['gia', 'Định giá', [$('ratios') && $('ratios').parentElement, the('ptDG'), $('rank')]], ['pp', 'Phương pháp', [the('ptPP')]], ['tc', 'Tài chính', [tc]], ['ss', 'So sánh', [ss]], ['ctck', 'CTCK', [$('ctck')]], ['hs', 'Hồ sơ & tin', [$('hs')]]];
   var bar = D.createElement('div'), P = {}, cur = 'gia'; bar.className = 'mt'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Thông tin về mã');
   bar.innerHTML = T.map(function (t) { return '<button type="button" role="tab" id="mt-' + t[0] + '" aria-controls="mp-' + t[0] + '" data-mt="' + t[0] + '">' + t[1].replace('&', '&amp;') + '</button>'; }).join('');
-  mk.after(bar); var sau = bar;
+  mk.id = 'doThi'; mk.before(bar); /* đồ thị giá nằm dưới phần tab */ var sau = bar;
   T.forEach(function (t) { var p = D.createElement('div'); p.className = 'mp'; p.id = 'mp-' + t[0]; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'mt-' + t[0]); t[2].forEach(function (x) { if (x) p.appendChild(x); }); P[t[0]] = p; sau.after(p); sau = p; });
   var trong = D.createElement('p'); trong.className = 'mp-0'; trong.textContent = 'Chưa có báo cáo của công ty chứng khoán về mã này.'; P.ctck.appendChild(trong);
   function mo(k, luu) {

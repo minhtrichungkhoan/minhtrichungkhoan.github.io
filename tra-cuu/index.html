@@ -1033,6 +1033,7 @@ html[data-page="home"] #lien-he{display:none}
 .mp:has(>#ptPP:empty)::after{content:"Chưa đủ số liệu để xét mã này.";color:var(--muted)}
 @media(max-width:560px){.pt-2{grid-template-columns:1fr}}
 .bn .pt-h{margin-top:12px}
+html[data-page="tra-cuu"] .mt{margin-top:0}html[data-page="tra-cuu"] .mk{margin-top:22px;scroll-margin-top:76px}
 @media(max-width:560px){.mt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:0;overflow:visible}.mt button{border:1px solid #DCE3EE;border-radius:10px;background:#fff;padding:8px 4px!important;min-height:44px;font-size:14px}.mt button[aria-selected="true"]{background:#0E7490;border-color:#0E7490;color:#fff}}
 </style>
 </head>
@@ -1540,7 +1541,7 @@ const chart=sym=>{const code=(sym.split(':')[1]||sym).toUpperCase();if(window.__
     const hi=Math.max(...y.map(b=>b[2])),lo=Math.min(...y.map(b=>b[3])),chp=P?(L[4]/P[4]-1)*100:0;
     qi.innerHTML=`<div class="symw">${logo(code)}<div class="sym">${code}<small>${d.n?d.n+' · ':''}${d.ex||''} · ${L[0].split('-').reverse().join('/')}</small></div></div><div class="px">${fmtP(L[4])}${pctTxt(chp)}</div>
       <div class="kv"><small>Khối lượng</small><b>${fmtP(L[5])}</b></div><div class="kv"><small>Cao nhất 52 tuần</small><b>${fmtP(hi)}</b></div><div class="kv"><small>Thấp nhất 52 tuần</small><b>${fmtP(lo)}</b></div>
-      <div class="acts"><button type="button" class="star${wlHas(code)?' on':''}" data-goatcounter-click="theo-doi" title="Theo dõi mã ${code}" aria-label="Theo dõi mã ${code}" onclick="wlToggle('${code}',this)">${wlHas(code)?'★':'☆'}</button><button type="button" class="share" data-goatcounter-click="chia-se-ma" title="Chia sẻ mã ${code}" aria-label="Chia sẻ mã ${code}" onclick="shareCode('${code}',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><a class="ext" href="${extLink(code)}" target="_blank" rel="noopener">Xem chi tiết ↗</a></div>`;
+      <div class="acts"><a class="ext" href="#doThi" data-goatcounter-click="xuong-do-thi">Đồ thị ↓</a><button type="button" class="star${wlHas(code)?' on':''}" data-goatcounter-click="theo-doi" title="Theo dõi mã ${code}" aria-label="Theo dõi mã ${code}" onclick="wlToggle('${code}',this)">${wlHas(code)?'★':'☆'}</button><button type="button" class="share" data-goatcounter-click="chia-se-ma" title="Chia sẻ mã ${code}" aria-label="Chia sẻ mã ${code}" onclick="shareCode('${code}',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><a class="ext" href="${extLink(code)}" target="_blank" rel="noopener">Xem chi tiết ↗</a></div>`;
     drawChart();
     renderRatios(code,d.ratios||{},(d.ind&&SUM&&SUM.groups&&SUM.groups[d.ind])?d.ind:(d.g||'other'),L[4]);
     renderRank(code,d.ind||(d.g&&d.g!=='other'?d.g:null));
@@ -2057,7 +2058,7 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 </script>
 <script>/* trang con: luôn mở các mục của trang (không thu gọn) */
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
-<script src="/assets/tab-ma.js?v=4" defer></script>
+<script src="/assets/tab-ma.js?v=5" defer></script>
 <script src="/assets/phuong-phap.js?v=1" defer></script>
 <script src="/assets/so-sanh.js?v=1" defer></script>
 <script src="/khoa.js?v=5" defer></script>
