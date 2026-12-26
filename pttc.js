@@ -177,19 +177,36 @@
       '<tr><td>Trừ tổng nợ phải trả</td><td>' + nf(t.no) + '</td><td></td><td>−' + nf(t.no) + '</td></tr><tr class="s"><td>Còn lại cho cổ đông</td><td>' + nf(t.ta - t.no) + '</td><td></td><td data-th="con">' + nf(t.con) + '</td></tr></tbody></table></div><p class="pt-o">Sửa tỷ lệ thu hồi cho phù hợp từng ngành. Đây là kịch bản xấu nhất, thường thấp hơn nhiều so với giá trị khi doanh nghiệp vẫn hoạt động. Chưa tách phần của cổ đông thiểu số.</p>';
   }
 
+  /* phương pháp đầu tư: tính ở assets/phuong-phap.js; bấm vào thẻ mở bảng nổi ghi từng tiêu chí */
+  var VNI = null, PPX = [];
+  function mPP(d, g) {
+    if (!window.PHUONG_PHAP) return '<p class="pt-o">Chưa tải được phần này, bạn tải lại trang.</p>';
+    if (!VNI) { VNI = []; fetch('/data/px/VNINDEX.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.bars) { VNI = j.bars; if (TAB === 'pp') ve(); } }).catch(function () {}); }
+    PPX = window.PHUONG_PHAP(d, g, P, H, VNI);
+    return '<div class="pp">' + PPX.map(function (p, i) { var t = p[3].filter(function (x) { return x[1] === true; }).length, c = p[3].filter(function (x) { return x[1] != null; }).length;
+      return '<button type="button" data-pp="' + i + '"><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span><em>Đạt ' + t + '/' + c + ' tiêu chí</em><i aria-hidden="true">' + p[3].map(function (x) { return '<u class="' + (x[1] === true ? 'd' : x[1] === false ? 'k' : '') + '"></u>'; }).join('') + '</i><small>Xem từng tiêu chí</small></button>'; }).join('') + '</div>' +
+      (d.k !== 'dn' ? '<p class="pt-o">Graham, Buffett, Lynch và Piotroski không áp dụng cho ngân hàng, chứng khoán, bảo hiểm vì cấu trúc tài chính khác.</p>' : '') +
+      '<p class="pt-o">Mỗi phương pháp nhìn doanh nghiệp theo một cách, nên một mã có thể đạt nhiều ở cách này và ít ở cách khác. Đạt nhiều tiêu chí không có nghĩa là nên mua.</p>';
+  }
+  function moPP(p) {
+    var D0 = { 'true': ['d', 'Đạt'], 'false': ['k', 'Chưa đạt'], 'null': ['', 'Thiếu số liệu'] };
+    window.BANG_NOI(p[1] + ' · ' + CODE, '<ul class="pp-l">' + p[3].map(function (x) { var s = D0[String(x[1])]; return '<li><span class="' + s[0] + '">' + s[1] + '</span><div><b>' + esc(x[0]) + '</b><small>' + (x[1] == null ? 'Chưa chấm' : esc(x[2])) + '</small></div></li>'; }).join('') + '</ul><p class="pt-o">' + esc(p[4]) + '</p><p class="pt-o">Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p>');
+  }
+
   /* ---------- hiển thị ---------- */
   function ve() {
     if (!H) { box.innerHTML = ''; return; }
     var d = goc(); if (d.n < 2) { box.innerHTML = ''; return; }
-    var g = gia(), F = co(d, g), V = ls(g), T = [['dn', 'Điểm nhấn và rủi ro'], ['roe', 'Hiệu quả vốn'], ['no', d.k === 'dn' ? 'Nợ và vốn lưu động' : 'An toàn'], ['dg', 'Thử định giá']]; if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
+    var g = gia(), F = co(d, g), V = ls(g), T = [['dn', 'Điểm nhấn và rủi ro'], ['roe', 'Hiệu quả vốn'], ['no', d.k === 'dn' ? 'Nợ và vốn lưu động' : 'An toàn'], ['pp', 'Phương pháp đầu tư'], ['dg', 'Thử định giá']]; if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
     if (!T.some(function (t) { return t[0] === TAB; })) TAB = 'dn';
     var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
     box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + ', định giá theo giá hôm nay' + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + (V.co ? '<div><small>Định giá so với lịch sử</small><b>' + (V.s < 0 ? 'Thấp hơn' : V.s > 0 ? 'Cao hơn' : 'Quanh trung bình') + '</b></div>' : '') + '</div>' +
-      '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F, V)) + '</div>' +
+      '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'pp' ? mPP(d, g) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F, V)) + '</div>' +
       '<p class="pt-u">Cập nhật gần nhất: giá phiên ' + dmy(g.ngay) + (H.fy ? ', báo cáo tài chính ngày ' + dmy(H.fy) : '') + '. Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p></div>';
   }
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.pp && window.BANG_NOI) { moPP(PPX[+b.dataset.pp]); if (window.gc) window.gc('phuong-phap/' + PPX[+b.dataset.pp][0], 'Phương pháp: ' + PPX[+b.dataset.pp][1]); return; }
     if (b.dataset.t) { TAB = b.dataset.t; ve(); var n = box.querySelector('[data-t="' + TAB + '"]'); if (n) n.focus({ preventScroll: true }); if (window.gc) window.gc('phan-tich/' + TAB, 'Phân tích tài chính: ' + b.textContent); }
   });
   box.addEventListener('input', function (e) {

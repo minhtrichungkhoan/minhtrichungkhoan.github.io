@@ -1,4 +1,4 @@
-/* Trang Tra cứu: gom các khối của một mã thành 4 tab (Định giá, Tài chính, CTCK, Hồ sơ & tin) cho đỡ phải cuộn,
+/* Trang Tra cứu: gom các khối của một mã thành 5 tab (Định giá, Tài chính, So sánh, CTCK, Hồ sơ & tin) cho đỡ phải cuộn,
    và bảng nổi dùng chung window.BANG_NOI(tiêu đề, html): bấm ra ngoài hoặc phím Esc là đóng.
    Phải chạy TRƯỚC khoa.js, pttc.js, hs.js, ctck.js (các tệp đó chỉ tìm khối theo id nên không cần sửa khi đổi tab). */
 (function () {
@@ -12,14 +12,15 @@
     dlg.innerHTML = '<div class="bn-w"><header><h3></h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b" tabindex="0">' + html + '</div></div>';
     dlg.querySelector('h3').textContent = t; dlg.setAttribute('aria-label', t); D.documentElement.style.overflow = 'hidden'; dlg.showModal(); dlg.querySelector('.bn-b').scrollTop = 0;
   };
-  var T = [['gia', 'Định giá', [$('ratios') && $('ratios').parentElement, $('rank')]], ['tc', 'Tài chính', [$('qp'), $('pttc')]], ['ctck', 'CTCK', [$('ctck')]], ['hs', 'Hồ sơ & tin', [$('hs')]]];
+  var ss = D.createElement('div'); ss.id = 'soSanh';
+  var T = [['gia', 'Định giá', [$('ratios') && $('ratios').parentElement, $('rank')]], ['tc', 'Tài chính', [$('qp'), $('pttc')]], ['ss', 'So sánh', [ss]], ['ctck', 'CTCK', [$('ctck')]], ['hs', 'Hồ sơ & tin', [$('hs')]]];
   var bar = D.createElement('div'), P = {}, cur = 'gia'; bar.className = 'mt'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Thông tin về mã');
   bar.innerHTML = T.map(function (t) { return '<button type="button" role="tab" id="mt-' + t[0] + '" aria-controls="mp-' + t[0] + '" data-mt="' + t[0] + '">' + t[1].replace('&', '&amp;') + '</button>'; }).join('');
   mk.after(bar); var sau = bar;
   T.forEach(function (t) { var p = D.createElement('div'); p.className = 'mp'; p.id = 'mp-' + t[0]; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'mt-' + t[0]); t[2].forEach(function (x) { if (x) p.appendChild(x); }); P[t[0]] = p; sau.after(p); sau = p; });
   var trong = D.createElement('p'); trong.className = 'mp-0'; trong.textContent = 'Chưa có báo cáo của công ty chứng khoán về mã này.'; P.ctck.appendChild(trong);
   function mo(k, luu) {
-    cur = k; T.forEach(function (t) { var on = t[0] === k, b = $('mt-' + t[0]); P[t[0]].hidden = !on; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    cur = k; T.forEach(function (t) { var on = t[0] === k, b = $('mt-' + t[0]); P[t[0]].hidden = !on; if (on && luu && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     if (luu && window.gc) window.gc('tra-cuu/tab-' + k, 'Tra cứu: tab ' + k);
   }
   bar.addEventListener('click', function (e) { var b = e.target.closest('[data-mt]'); if (b) mo(b.dataset.mt, 1); });

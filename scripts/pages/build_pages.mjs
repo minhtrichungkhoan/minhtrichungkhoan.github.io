@@ -77,6 +77,8 @@ for (const [pg, meta] of Object.entries(PAGES)) {
   console.log('đã tạo', pg + '/index.html', (h.length / 1024).toFixed(0) + ' KB');
 }
 if (TOI_UU) {
+  // mẫu nến phiên gần nhất cho trang Tra cứu; lỗi ở đây không chặn việc đăng trang
+  try { await import('../mau_nen_web.mjs'); } catch (e) { console.log('mẫu nến: bỏ qua,', e.message); }
   const root = toiUu(SRC);
   fs.writeFileSync(path.join(ROOT, 'index.html'), root);
   console.log('đã tối ưu index.html', (root.length / 1024).toFixed(0) + ' KB');
