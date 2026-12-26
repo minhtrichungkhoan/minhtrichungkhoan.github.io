@@ -5,7 +5,7 @@
   'use strict';
   var D = document, box = D.getElementById('pttc');
   if (!box || (window.PG && window.PG !== 'tra-cuu')) return;
-  var NAY = {}, CODE = '', H = null, P = null, TAB = 'dn', GT = {}, TL0 = { tien: 100, dtnh: 90, pt: 70, htk: 50, tscd: 40, khac: 30 }, TL = Object.assign({}, TL0);
+  var NAY = {}, CODE = '', H = null, P = null, oPP = D.getElementById('ptPP'), oDG = D.getElementById('ptDG'), GT = {}, TL0 = { tien: 100, dtnh: 90, pt: 70, htk: 50, tscd: 40, khac: 30 }, TL = Object.assign({}, TL0);
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ok = function (x) { return typeof x === 'number' && isFinite(x); };
@@ -30,7 +30,7 @@
     '.pt-i{border-left:3px solid #10B981;background:#F0FDF8;border-radius:0 10px 10px 0;padding:9px 12px;margin-bottom:8px}.pt-i.b{border-color:#EF4444;background:#FEF4F4}.pt-i.n{border-color:#64748B;background:#F1F5FB;margin:6px 0 0}.pt-i b{display:block;font-size:14.5px;line-height:1.4}.pt-i span{color:#475569;font-size:13.5px}' +
     '.pt-d{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:6px;text-align:center;margin-bottom:14px}.pt-d.b2{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr)}.pt-d div{background:#F1F5FB;border-radius:12px;padding:10px 6px}.pt-d div.k{background:#E0F2F7}.pt-d small{display:block;font-size:12.5px;color:var(--muted)}.pt-d b{font-size:18px}.pt-d i{font-style:normal;color:var(--muted);font-weight:700}' +
     '.pt-w{overflow-x:auto;border:1px solid var(--line);border-radius:14px}.pt-w table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.pt-w th,.pt-w td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #EAF0F8}.pt-w th{color:var(--muted);font-weight:600;background:#F6F8FC}.pt-w td:first-child,.pt-w th:first-child{text-align:left;white-space:normal;min-width:140px}.pt-w tr:last-child td{border-bottom:0}.pt-w tr.s td{font-weight:700}' +
-    '.pt-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}.pt-in label{font-size:13.5px;font-weight:600}.pt-in small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:4px}.pt-c input{font:inherit;font-size:16px;width:100%;min-height:42px;border:1px solid #C7D2E2;border-radius:10px;padding:0 10px;background:#fff;color:var(--ink);margin-top:4px}.pt-w input{width:74px;min-height:34px;margin:0;text-align:right}.pt-c input:focus-visible,.pt-c button:focus-visible{outline:3px solid #0E7490;outline-offset:1px}' +
+    '.pt-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}.pt-in label{font-size:13.5px;font-weight:600}.pt-in small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:4px}.pt-c input,.kh-tt input{font:inherit;font-size:16px;width:100%;min-height:42px;border:1px solid #C7D2E2;border-radius:10px;padding:0 10px;background:#fff;color:var(--ink);margin-top:4px}.pt-w input{width:74px;min-height:34px;margin:0;text-align:right}.kh-tt input:focus-visible,.pt-c input:focus-visible,.pt-c button:focus-visible{outline:3px solid #0E7490;outline-offset:1px}' +
     '.pt-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}.pt-k div{background:#F1F5FB;border-radius:12px;padding:10px 12px}.pt-k small{display:block;color:var(--muted);font-size:12.5px}.pt-k b{font-size:19px}' +
     '.pt-o{color:var(--muted);font-size:13px;line-height:1.55;margin:10px 0 0}' +
     '.pt-u{color:var(--muted);font-size:12.5px;margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line)}' +
@@ -174,7 +174,7 @@
   var VNI = null, PPX = [];
   function mPP(d, g) {
     if (!window.PHUONG_PHAP) return '<p class="pt-o">Chưa tải được phần này, bạn tải lại trang.</p>';
-    if (!VNI) { VNI = []; fetch('/data/px/VNINDEX.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.bars) { VNI = j.bars; if (TAB === 'pp') ve(); } }).catch(function () {}); }
+    if (!VNI) { VNI = []; fetch('/data/px/VNINDEX.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.bars) { VNI = j.bars; vePP(); } }).catch(function () {}); }
     PPX = window.PHUONG_PHAP(d, g, P, H, VNI);
     return '<div class="pp">' + PPX.map(function (p, i) { var t = p[3].filter(function (x) { return x[1] === true; }).length, c = p[3].filter(function (x) { return x[1] != null; }).length;
       return '<button type="button" data-pp="' + i + '"><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span><em>Đạt ' + t + '/' + c + ' tiêu chí</em><i aria-hidden="true">' + p[3].map(function (x) { return '<u class="' + (x[1] === true ? 'd' : x[1] === false ? 'k' : '') + '"></u>'; }).join('') + '</i><small>Xem từng tiêu chí</small></button>'; }).join('') + '</div>' +
@@ -186,31 +186,47 @@
     window.BANG_NOI(p[1] + ' · ' + CODE, '<ul class="pp-l">' + p[3].map(function (x) { var s = D0[String(x[1])]; return '<li><span class="' + s[0] + '">' + s[1] + '</span><div><b>' + esc(x[0]) + '</b><small>' + (x[1] == null ? 'Chưa chấm' : esc(x[2])) + '</small></div></li>'; }).join('') + '</ul><p class="pt-o">' + esc(p[4]) + '</p><p class="pt-o">Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p>');
   }
 
-  /* ---------- hiển thị ---------- */
-  function ve() {
-    if (!H) { box.innerHTML = ''; return; }
-    var d = goc(); if (d.n < 2) { box.innerHTML = ''; return; }
-    var g = gia(), F = co(d, g), T = [['dn', 'Điểm nhấn và rủi ro'], ['roe', 'Hiệu quả vốn']].concat(d.k === 'nh' ? [] : [['no', d.k === 'dn' ? 'Vốn lưu động' : 'An toàn']], [['pp', 'Phương pháp đầu tư'], ['dg', 'Thử định giá']]); if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
-    if (!T.some(function (t) { return t[0] === TAB; })) TAB = 'dn';
-    var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
-    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + '</div>' +
-      '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'pp' ? mPP(d, g) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F)) + '</div>' +
-      '<p class="pt-u">Cập nhật gần nhất: giá phiên ' + dmy(g.ngay) + (H.fy ? ', báo cáo tài chính ngày ' + dmy(H.fy) : '') + '. Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p></div>';
+  /* ---------- hiển thị ----------
+     #pttc (tab Tài chính, phần Phân tích): điểm nhấn, hiệu quả vốn, vốn lưu động xếp thẳng xuống
+     #ptPP (tab Phương pháp); #ptDG (tab Định giá): hai nút mở bảng nổi Thử định giá, Giá trị thanh lý */
+  var DL = null; // { d, g } của lần vẽ gần nhất
+  function sach() { DL = null; box.innerHTML = ''; if (oPP) oPP.innerHTML = ''; if (oDG) oDG.innerHTML = ''; }
+  function vePP() { // chỉ tính khi tab đang mở (cần tải thêm giá VN-Index)
+    if (!oPP || !DL || oPP.parentElement.hidden) return;
+    oPP.innerHTML = '<div class="pt-c"><h3>' + esc(CODE) + ' theo từng phương pháp đầu tư</h3><p class="pt-s">Bấm vào từng thẻ để xem tiêu chí nào đạt, chưa đạt.</p>' + mPP(DL.d, DL.g) + '</div>';
   }
-  box.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.pp && window.BANG_NOI) { moPP(PPX[+b.dataset.pp]); if (window.gc) window.gc('phuong-phap/' + PPX[+b.dataset.pp][0], 'Phương pháp: ' + PPX[+b.dataset.pp][1]); return; }
-    if (b.dataset.t) { TAB = b.dataset.t; ve(); var n = box.querySelector('[data-t="' + TAB + '"]'); if (n) n.focus({ preventScroll: true }); if (window.gc) window.gc('phan-tich/' + TAB, 'Phân tích tài chính: ' + b.textContent); }
-  });
-  box.addEventListener('input', function (e) {
-    var t = e.target, g = gia();
+  function ve() {
+    if (!H) return sach();
+    var d = goc(); if (d.n < 2) return sach();
+    var g = gia(), F = co(d, g); DL = { d: d, g: g };
+    var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
+    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + '</div>' + mDN(F) +
+      '<div class="pf">' + mROE(d) + '</div>' + (d.k === 'nh' ? '' : '<div class="pf"><h4>' + (d.k === 'dn' ? 'Vốn lưu động và khả năng trả nợ' : 'An toàn tài chính') + '</h4>' + mNO(d) + '</div>') +
+      '<p class="pt-u">Cập nhật gần nhất: giá phiên ' + dmy(g.ngay) + (H.fy ? ', báo cáo tài chính ngày ' + dmy(H.fy) : '') + '. Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p></div>';
+    if (oDG) oDG.innerHTML = '<div class="pt-2"><button type="button" data-mo="dg"><b>Thử định giá</b><span>Tự nhập tăng trưởng, P/E, P/B để ra mức giá</span></button>' + (d.k === 'dn' ? '<button type="button" data-mo="tl"><b>Giá trị thanh lý</b><span>Bán hết tài sản, trả hết nợ thì còn bao nhiêu</span></button>' : '') + '</div>';
+    vePP();
+  }
+  if (oPP) {
+    new MutationObserver(vePP).observe(oPP.parentElement, { attributes: true, attributeFilter: ['hidden'] });
+    oPP.addEventListener('click', function (e) { var b = e.target.closest('[data-pp]'); if (!b || !window.BANG_NOI) return; var p = PPX[+b.dataset.pp]; moPP(p); if (window.gc) window.gc('phuong-phap/' + p[0], 'Phương pháp: ' + p[1]); });
+  }
+  function moDG(k) {
+    if (!DL) return;
+    // hai mục này thuộc phần cần mã: hết giờ xem thử thì khoa.js hỏi mã trước, nhập đúng mới mở
+    if (window.KHOA && window.KHOA.xin && !window.KHOA.xin(function () { moDG(k); })) return;
+    window.BANG_NOI((k === 'dg' ? 'Thử định giá · ' : 'Giá trị thanh lý · ') + CODE, '<div class="kh-tt">' + (k === 'dg' ? mDG(DL.d, DL.g) : mTL(DL.d, DL.g)) + '</div>');
+    if (window.gc) window.gc('phan-tich/' + k, 'Phân tích: ' + k);
+  }
+  if (oDG) oDG.addEventListener('click', function (e) { var b = e.target.closest('[data-mo]'); if (b) moDG(b.dataset.mo); });
+  D.addEventListener('input', function (e) {
+    var t = e.target, bn = t.closest && t.closest('.bn .kh-tt'); if (!bn || !DL) return; var g = DL.g;
     if (t.dataset.g) { GT[t.dataset.g] = t.value; D.getElementById('ptKQ').innerHTML = kqDG(g); }
-    if (t.dataset.tl) { TL[t.dataset.tl] = Math.min(100, Math.max(0, so(t.value) || 0)); var x = tlTinh(goc(), g); D.getElementById('ptTL').innerHTML = tlKQ(x, g); box.querySelectorAll('[data-th]').forEach(function (c) { var k = c.dataset.th; c.textContent = nf(k === 'con' ? x.con : x.x[k] * TL[k] / 100); }); }
+    if (t.dataset.tl) { TL[t.dataset.tl] = Math.min(100, Math.max(0, so(t.value) || 0)); var x = tlTinh(DL.d, g); D.getElementById('ptTL').innerHTML = tlKQ(x, g); bn.querySelectorAll('[data-th]').forEach(function (c) { var k = c.dataset.th; c.textContent = nf(k === 'con' ? x.con : x.x[k] * TL[k] / 100); }); }
   });
-  // giá trong phiên đổi: tính lại, trừ khi khách đang nhập số trong khung này
-  D.addEventListener('gia:moi', function (e) { NAY = e.detail; if (P && NAY.code === CODE && !(D.activeElement && D.activeElement.tagName === 'INPUT' && box.contains(D.activeElement))) ve(); });
+  // giá trong phiên đổi: tính lại (bảng nổi đang mở giữ nguyên số lúc mở)
+  D.addEventListener('gia:moi', function (e) { NAY = e.detail; if (P && NAY.code === CODE) ve(); });
   D.addEventListener('hs:load', function (e) {
-    var c = e.detail.code; CODE = c; H = e.detail.H; P = null; GT = {}; TL = Object.assign({}, TL0); if (!H) { box.innerHTML = ''; return; }
+    var c = e.detail.code; CODE = c; H = e.detail.H; P = null; GT = {}; TL = Object.assign({}, TL0); if (!H) return sach();
     fetch('/data/px/' + c + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { if (CODE !== c) return; P = j; ve(); });
   });
 })();

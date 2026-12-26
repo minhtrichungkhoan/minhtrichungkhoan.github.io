@@ -1,4 +1,4 @@
-/* Trang Tra cứu: gom các khối của một mã thành 5 tab (Định giá, Tài chính, So sánh, CTCK, Hồ sơ & tin) cho đỡ phải cuộn,
+/* Trang Tra cứu: gom các khối của một mã thành 6 tab (Định giá, Phương pháp, Tài chính, So sánh, CTCK, Hồ sơ & tin) cho đỡ phải cuộn,
    và bảng nổi dùng chung window.BANG_NOI(tiêu đề, html): bấm ra ngoài hoặc phím Esc là đóng.
    Phải chạy TRƯỚC khoa.js, pttc.js, hs.js, ctck.js (các tệp đó chỉ tìm khối theo id nên không cần sửa khi đổi tab). */
 (function () {
@@ -18,7 +18,7 @@
   tc.innerHTML = '<div class="sg3" role="group" aria-label="Phần tài chính">' + PH.map(function (p, i) { return '<button type="button" data-ph="' + p[0] + '" aria-pressed="' + !i + '">' + p[1] + '</button>'; }).join('') + '</div>';
   PH.forEach(function (p, i) { var x = D.createElement('div'); x.className = 'sg3-p'; x.dataset.p = p[0]; x.hidden = !!i; p[2].forEach(function (y) { if (y) x.appendChild(y); }); tc.appendChild(x); });
   tc.firstChild.addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (!b) return; tc.querySelectorAll('[data-ph]').forEach(function (y) { y.setAttribute('aria-pressed', y === b); }); tc.querySelectorAll('.sg3-p').forEach(function (y) { y.hidden = y.dataset.p !== b.dataset.ph; }); if (window.gc) window.gc('tra-cuu/tai-chinh-' + b.dataset.ph, 'Tài chính: ' + b.textContent); });
-  var T = [['gia', 'Định giá', [$('ratios') && $('ratios').parentElement, $('rank')]], ['tc', 'Tài chính', [tc]], ['ss', 'So sánh', [ss]], ['ctck', 'CTCK', [$('ctck')]], ['hs', 'Hồ sơ & tin', [$('hs')]]];
+  var T = [['gia', 'Định giá', [$('ratios') && $('ratios').parentElement, the('ptDG'), $('rank')]], ['pp', 'Phương pháp', [the('ptPP')]], ['tc', 'Tài chính', [tc]], ['ss', 'So sánh', [ss]], ['ctck', 'CTCK', [$('ctck')]], ['hs', 'Hồ sơ & tin', [$('hs')]]];
   var bar = D.createElement('div'), P = {}, cur = 'gia'; bar.className = 'mt'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Thông tin về mã');
   bar.innerHTML = T.map(function (t) { return '<button type="button" role="tab" id="mt-' + t[0] + '" aria-controls="mp-' + t[0] + '" data-mt="' + t[0] + '">' + t[1].replace('&', '&amp;') + '</button>'; }).join('');
   mk.after(bar); var sau = bar;
