@@ -37,7 +37,7 @@
   var chg = function (id, k) { var a = per().v[id] && per().v[id][k]; return a ? a[1] : null; };
   var mOf = function (k) { return J.metrics.filter(function (m) { return m.k === k; })[0]; };
   var gname = function (g) { var x = J.groups.filter(function (a) { return a[0] === g; })[0]; return x ? x[1] : g; };
-  var color = function (id) { return (J.color && J.color[id]) || '#22D3EE'; };
+  var color = function (id) { return (J.color && J.color[id]) || '#0E7490'; };
   function median(a) { a = a.filter(function (x) { return x != null && isFinite(x); }).sort(function (x, y) { return x - y; }); var n = a.length; if (!n) return null; return n % 2 ? a[n >> 1] : (a[n / 2 - 1] + a[n / 2]) / 2; }
   function stats(k, list) {
     var vs = (list || J.cos).map(function (c) { return { id: c.id, v: val(c.id, k) }; }).filter(function (x) { return x.v != null && isFinite(x.v); });
@@ -178,7 +178,7 @@
     var y0 = y(0);
     var bars = pts.map(function (p) {
       var x = 5 + p.i * bw + bw * .18, w = bw * .64, yy = y(p.v), last = p.i === arr.length - 1;
-      return '<rect x="' + x.toFixed(1) + '" y="' + Math.min(yy, y0).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - yy)).toFixed(1) + '" rx="3" fill="' + (p.v < 0 ? '#F87171' : last ? '#FBBF24' : 'rgba(34,211,238,.55)') + '"><title>' + labels[p.i] + ': ' + nf(p.v, 0) + ' tỷ</title></rect>' +
+      return '<rect x="' + x.toFixed(1) + '" y="' + Math.min(yy, y0).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - yy)).toFixed(1) + '" rx="3" fill="' + (p.v < 0 ? '#F87171' : last ? '#0E7490' : 'rgba(14,116,144,.4)') + '"><title>' + labels[p.i] + ': ' + nf(p.v, 0) + ' tỷ</title></rect>' +
         (last || p.i === 0 ? '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (Math.min(yy, y0) - 4).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#475569">' + nf(p.v, 0) + '</text>' : '');
     }).join('');
     var lab = labels.map(function (l, i) { return '<text x="' + (5 + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="10.5" fill="#64748B">' + l + '</text>'; }).join('');
@@ -217,7 +217,7 @@
             '<div class="rk">' + track + '<em>' + (r ? 'hạng ' + r + '/' + st.n : '') + (chs ? ' · ' + chs : '') + '</em></div></div>';
         }).join('') + '</div>';
       }).join('') + '</div>' +
-      '<div class="lg2"><span><i class="dot" style="background:#FBBF24"></i>' + CODE + '</span>' + (VS ? '<span><i class="dot" style="background:#2563EB"></i>' + VS + '</span>' : '<span><i style="display:inline-block;width:2px;height:10px;background:rgba(15,23,42,.5)"></i>Giữa thanh: trung vị ngành</span>') +
+      '<div class="lg2"><span><i class="dot" style="background:#0E7490"></i>' + CODE + '</span>' + (VS ? '<span><i class="dot" style="background:#2563EB"></i>' + VS + '</span>' : '<span><i style="display:inline-block;width:2px;height:10px;background:rgba(15,23,42,.5)"></i>Giữa thanh: trung vị ngành</span>') +
       '<span>Thanh màu: bên phải (xanh) là tốt hơn, bên trái (đỏ) là kém hơn; thanh xám là chỉ tiêu quy mô, không xếp tốt/xấu</span><span>Hạng: 1 là tốt nhất (hoặc lớn nhất với chỉ tiêu quy mô)</span><span>% sau hạng: thay đổi so với cùng kỳ năm trước</span></div>';
     el.innerHTML = html; el.hidden = false;
     D.getElementById('ovVs').onchange = function () { VS = this.value; profile(); };
@@ -286,7 +286,7 @@
     var out = '';
     rows.forEach(function (r, i) {
       var x = padL + i * cw, w = Math.max(6, cw * .62), bx = x + (cw - w) / 2, yy = y(r.v), sel = r.c.id === CODE;
-      var fill = sel ? '#FBBF24' : r.v < 0 ? '#F87171' : m.fmt === 'bn' || !m.dir ? 'url(#ovGr)' : good(r.v) === 'g' ? '#34D399' : '#F87171';
+      var fill = sel ? '#0E7490' : r.v < 0 ? '#F87171' : m.fmt === 'bn' || !m.dir ? 'url(#ovGr)' : good(r.v) === 'g' ? '#34D399' : '#F87171';
       var op = sel || m.fmt === 'bn' || !m.dir ? 1 : .8;
       var ty = r.v < 0 ? yy + 13 : yy - 6;
       out += '<g class="bcol' + (sel ? ' on' : '') + '" data-c="' + r.c.id + '"><rect class="hit" x="' + x.toFixed(1) + '" y="' + top + '" width="' + cw.toFixed(1) + '" height="' + (H - top).toFixed(1) + '" fill="transparent"/>' +
@@ -297,7 +297,7 @@
     });
     var medL = med == null ? '' : '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(med).toFixed(1) + '" y2="' + y(med).toFixed(1) + '" class="md"/>';
     var zero = mn < 0 ? '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '" class="z0"/>' : '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '" class="z0"/>';
-    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ cột ' + esc(m.label) + '"><defs><linearGradient id="ovGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>' + zero + out + medL + '</svg>';
+    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ cột ' + esc(m.label) + '"><defs><linearGradient id="ovGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBFCC"/><stop offset="1" stop-color="#8FBFCC"/></linearGradient></defs>' + zero + out + medL + '</svg>';
     var unitTxt = m.fmt === 'bn' ? ' (' + (BANK ? 'nghìn tỷ đồng' : 'tỷ đồng') + ')' : m.fmt === 'vnd' ? ' (đồng)' : '';
     var lg = '<div class="bc-h"><b>' + esc(m.label) + unitTxt + '</b><span>' + esc(per().label) + (GRP ? ' · ' + esc(gname(GRP)) : '') + '</span>' +
       '<span class="bc-s">' + (agg != null ? 'Toàn ngành: <b>' + fv(m, agg, true) + '</b> · ' : '') + (med != null ? '<i class="mdk"></i>Trung vị' + (GRP ? ' nhóm' : '') + ': <b>' + fv(m, med, true) + '</b>' : '') + '</span></div>';

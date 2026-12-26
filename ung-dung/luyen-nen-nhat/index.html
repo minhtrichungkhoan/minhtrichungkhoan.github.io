@@ -11,14 +11,14 @@
 <meta property="og:description" content="Học 22 mẫu nến bằng hình động, luyện nhận diện và thử sức với 140 tình huống thật trên cổ phiếu Việt Nam.">
 <meta property="og:url" content="https://minhtrichungkhoan.com.vn/ung-dung/luyen-nen-nhat/">
 <meta property="og:image" content="https://minhtrichungkhoan.com.vn/og.jpg?v=2">
-<meta name="theme-color" content="#1A2238">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F7FC;--card:#FFFFFF;--card2:#F1F5FB;--line:#DCE3EE;--ink:#0F172A;--mute:#55657D;--acc:#0E7490;--gold:#B45309;--up:#059669;--dn:#DC2626}
+:root{--bg:#F4F7FC;--card:#FFFFFF;--card2:#F1F5FB;--line:#DCE3EE;--ink:#0F172A;--mute:#55657D;--acc:#0E7490;--gold:#0B5A78;--up:#059669;--dn:#DC2626}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--acc)}button{font:inherit;color:inherit;cursor:pointer}
@@ -45,7 +45,7 @@ h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 6px}h2{font-size
 .li button[aria-current=true]{border-color:var(--acc);background:#E6F6FA}.li svg{width:44px;height:44px}
 dl{margin:12px 0 0;display:grid;gap:10px}dt{font-weight:800;font-size:15px}dd{margin:2px 0 0}
 .k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.k div{background:var(--card2);border-radius:12px;padding:10px}.k b{display:block;font-size:22px;font-weight:800}.k small{color:var(--mute);font-size:13px}
-.cta{margin-top:18px;padding:18px;border-radius:16px;background:#1A2238;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.cta p{flex:1 1 240px}.cta a{background:#0068FF;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 18px}
+.cta{margin-top:18px;padding:18px;border-radius:16px;background:#0B5A78;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.cta p{flex:1 1 240px}.cta a{background:#0068FF;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 18px}
 .note{font-size:13.5px;color:var(--mute);margin-top:16px}
 </style>
 </head>
@@ -141,7 +141,7 @@ var VD=null,hang=[];
 function that(){say('Đang tải tình huống…');$('op').innerHTML='';$('ch').innerHTML='';acts([]);bangT();
   if(VD)return tinh();fetch('vi-du.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){VD=d;if(S.t==='thuc-te')tinh()}).catch(function(){if(S.t==='thuc-te'){say('Chưa tải được dữ liệu. Kiểm tra mạng rồi thử lại','no');acts([['Thử lại',that,1]])}})}
 function veT(x,ho){cancelAnimationFrame(raf);var a=VD.truoc-40,n=VD.truoc+(ho?VD.sau:0),b=x.b.slice(a,n),N=40+VD.sau,st=350/N,Y=thang(ho?b:b,196,8),vm=Math.max.apply(null,b.map(function(c){return c[4]})),h='',i0=40-x.n;
-  h+='<rect x="'+(5+i0*st)+'" y="2" width="'+st*x.n+'" height="246" rx="4" fill="#CFF0F7"/>';if(ho)h+='<rect x="'+(5+40*st)+'" y="2" width="'+st*VD.sau+'" height="246" rx="4" fill="#FEF3DC"/>';
+  h+='<rect x="'+(5+i0*st)+'" y="2" width="'+st*x.n+'" height="246" rx="4" fill="#D5EAF0"/>';if(ho)h+='<rect x="'+(5+40*st)+'" y="2" width="'+st*VD.sau+'" height="246" rx="4" fill="#FEF3DC"/>';
   var ma='',mt=false;b.forEach(function(c,i){var X=5+st*(i+.5);h+=cay(X,st*.68,Y,c)+'<rect x="'+(X-st*.34)+'" y="'+(248-c[4]/vm*42)+'" width="'+st*.68+'" height="'+c[4]/vm*42+'" fill="'+(c[3]>=c[0]?UP:DN)+'" opacity=".45"/>';var s=0;for(var j=0;j<20;j++)s+=x.b[a+i-j][3];var my=Y(s/20),tr=my>=3&&my<=202;if(tr)ma+=(mt?'L':'M')+X.toFixed(1)+' '+my.toFixed(1);mt=tr});
   $('ch').innerHTML=h+'<path d="'+ma+'" fill="none" stroke="#B45309" stroke-width="1.6"/>'}
 function tinh(){if(!hang.length)hang=mix(VD.ds.slice());var x=hang.pop(),m=by[x.p];veT(x);say('Bước 1: vùng tô xanh là mẫu gì?');
