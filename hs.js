@@ -87,9 +87,9 @@
         var m = series.length, w = gw * .72 / m;
         series.forEach(function (s, j) { var x = s.v[k]; if (x == null) return; var bx2 = gx + gw * .14 + j * w;
           out += '<rect x="' + bx2.toFixed(1) + '" y="' + Math.min(y(0), y(x)).toFixed(1) + '" width="' + (w - 2).toFixed(1) + '" height="' + Math.max(1, Math.abs(y(0) - y(x))).toFixed(1) + '" rx="2" fill="' + (x < 0 ? '#F87171' : s.c) + '"><title>' + esc(labels[k] + ' · ' + s.n + ': ' + (opt.fmt ? opt.fmt(x) : ty(x))) + '</title></rect>';
-          if (opt.val && k === n - 1) out += '<text x="' + (bx2 + w / 2).toFixed(1) + '" y="' + (Math.min(y(0), y(x)) - 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="#C3CCDD">' + (opt.fmt ? opt.fmt(x) : ty(x)) + '</text>'; });
+          if (opt.val && k === n - 1) out += '<text x="' + (bx2 + w / 2).toFixed(1) + '" y="' + (Math.min(y(0), y(x)) - 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="#334155">' + (opt.fmt ? opt.fmt(x) : ty(x)) + '</text>'; });
       }
-      out += '<text x="' + (gx + gw / 2).toFixed(1) + '" y="' + (Hh - 5) + '" text-anchor="middle" font-size="11" fill="#8592AD">' + esc(labels[k]) + '</text>';
+      out += '<text x="' + (gx + gw / 2).toFixed(1) + '" y="' + (Hh - 5) + '" text-anchor="middle" font-size="11" fill="#55657D">' + esc(labels[k]) + '</text>';
     }
     return '<div class="hs-ch"><svg viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="xMidYMid meet">' + out + '</svg></div>';
   }
@@ -283,7 +283,7 @@
     box.querySelector('.hs-t').onclick = function (e) { var b = e.target.closest('button'); if (!b || !b.dataset.t) return; var t = b.dataset.t; TAB = MB && TAB === t ? '' : t; render(); if (MB && TAB) { var o = box.querySelector('[data-t="' + t + '"]'); if (o && o.getBoundingClientRect().top < 70) o.scrollIntoView({ block: 'start' }); } };
     var qb = D.getElementById('hsQ'); if (qb) qb.onclick = function () { QALL = true; render(); };
     var m = D.getElementById('hsMore');
-    if (m) m.onclick = function () { D.getElementById('hsTxt').textContent = (H.p && H.p.txt) || ''; m.remove(); };
+    if (m) m.onclick = function () { if (window.BANG_NOI) { window.BANG_NOI('Hoạt động kinh doanh ' + CODE, '<p>' + esc((H.p && H.p.txt) || '') + '</p>'); return; } D.getElementById('hsTxt').textContent = (H.p && H.p.txt) || ''; m.remove(); };
   }
 
   /* ---------- theo dõi mã đang xem ---------- */

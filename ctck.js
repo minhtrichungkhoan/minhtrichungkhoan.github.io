@@ -68,6 +68,12 @@
       (long ? '<button type="button" class="ck-more" data-k="' + esc(key) + '">' + (op ? 'Thu gọn ▴' : 'Xem thêm ▾') + '</button>' : '') + '</div>';
   }
 
+  // một báo cáo đầy đủ chữ, dùng trong bảng nổi
+  function dong(r) {
+    var bc = TAB === 'bc', t = bc ? r[4] : r[3];
+    return '<div class="ck-it"><div class="ck-m"><time>' + dmy(r[0]) + '</time><em>' + esc(r[1]) + '</em>' + (bc ? (r[2] ? '<strong>Giá mục tiêu <b>' + nf(r[2]) + '</b></strong>' : '') : '<strong>' + esc(r[2]) + '</strong>') + '</div><div class="ck-t">' + esc(t || '') + '</div></div>';
+  }
+
   function render() {
     var d = DATA; if (!d) { box.hidden = true; return; }
     var tabs = [['bc', 'Báo cáo doanh nghiệp', d.bc.length], ['nganh', 'Báo cáo ngành, vĩ mô có nhắc ' + CODE, d.nganh.length], ['nb', 'Giao dịch nội bộ', d.nb.length]].filter(function (t) { return t[2]; });
@@ -101,8 +107,9 @@
 
   box.addEventListener('click', function (e) {
     var t = e.target.closest('.ck-tabs button'); if (t) { TAB = t.dataset.t; ALL = false; render(); return; }
+    if (window.BANG_NOI && e.target.closest('.ck-all')) { window.BANG_NOI((TAB === 'bc' ? 'Báo cáo doanh nghiệp ' : 'Báo cáo ngành, vĩ mô có nhắc ') + CODE + ' (' + DATA[TAB].length + ')', DATA[TAB].map(function (r) { return dong(r); }).join('')); return; }
     if (e.target.closest('.ck-all')) { ALL = !ALL; render(); if (!ALL) box.scrollIntoView({ block: 'start' }); return; }
-    var m = e.target.closest('.ck-more'); if (m) { OPEN[m.dataset.k] = !OPEN[m.dataset.k]; render(); }
+    var m = e.target.closest('.ck-more'); if (m && window.BANG_NOI) { var r = DATA[TAB][+m.dataset.k.slice(2)]; window.BANG_NOI(r[1] + ' · ' + dmy(r[0]) + ' · ' + CODE, dong(r)); return; } if (m) { OPEN[m.dataset.k] = !OPEN[m.dataset.k]; render(); }
   });
 
   function load(code) {

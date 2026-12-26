@@ -958,6 +958,41 @@ html[data-page="dong-tien"] #bao-cao-nganh.band{padding:0 0 28px}.nganh-l{margin
   .lv-wrap{padding-top:18px!important}
   .nd-wrap{padding-top:20px}
 }
+/* ===== Trang Tra cứu: một màu chính (xanh đậm #0E7490), vàng chỉ ở logo, xanh lá/đỏ chỉ cho tăng giảm ===== */
+html[data-page="tra-cuu"]{--gold2:#0B5A78;--accbg:#0E7490;--g2bg:#0B5A78}
+html[data-page="tra-cuu"] .subtabs button.on,html[data-page="tra-cuu"] .rng button.on,html[data-page="tra-cuu"] .rk-tabs button.on,html[data-page="tra-cuu"] .ck-tabs button.on,html[data-page="tra-cuu"] .btn-gold,html[data-page="tra-cuu"] .btn-gold:hover,html[data-page="tra-cuu"] .qinfo .star.on,html[data-page="tra-cuu"] .hs-t:not(.hs-acc) button[aria-pressed="true"]{background:#0E7490;border-color:#0E7490;color:#fff}
+html[data-page="tra-cuu"] .subtabs button.on:hover{color:#fff}
+html[data-page="tra-cuu"] .btn-gold:hover{background:#0B5A78}
+html[data-page="tra-cuu"] .card,html[data-page="tra-cuu"] .qp,html[data-page="tra-cuu"] .wbox{background:var(--card)!important;border:1px solid #DCE3EE!important;box-shadow:none}
+html[data-page="tra-cuu"] .card:hover{transform:none;box-shadow:none}
+html[data-page="tra-cuu"] .kpi{background:#F1F5FB!important;border:1px solid #DCE3EE!important}
+html[data-page="tra-cuu"] .lg{background:#E0F2F7;color:#0B5A78}
+html[data-page="tra-cuu"] .br i,html[data-page="tra-cuu"] .sf-bar i,html[data-page="tra-cuu"] .rk-b u,html[data-page="tra-cuu"] .rk-r.me .rk-b u,html[data-page="tra-cuu"] .qbars .qb i,html[data-page="tra-cuu"] .qbars .qb:last-child i{background:#0E7490}
+html[data-page="tra-cuu"] .br i,html[data-page="tra-cuu"] .rk-b u,html[data-page="tra-cuu"] .qbars .qb i{opacity:.55}html[data-page="tra-cuu"] .br:last-child i,html[data-page="tra-cuu"] .rk-r.me .rk-b u,html[data-page="tra-cuu"] .qbars .qb:last-child i{opacity:1}
+html[data-page="tra-cuu"] .vb-t{background:#D5DEEA}html[data-page="tra-cuu"] .vb-t i{background:#0E7490}
+html[data-page="tra-cuu"] .ck-sum div,html[data-page="tra-cuu"] .rk-sum{background:#F1F5FB;border-color:#DCE3EE}html[data-page="tra-cuu"] .ck-sum b,html[data-page="tra-cuu"] .ck-m b,html[data-page="tra-cuu"] .hs-kv b{color:var(--ink)}
+html[data-page="tra-cuu"] .ck-m em{background:#E0F2F7;border-color:#B6DCE7;color:#0B5A78}
+html[data-page="tra-cuu"] .sc-pre button,html[data-page="tra-cuu"] .sc-pre button.t{background:#F1F5FB;border-color:#DCE3EE;color:#0B5A78}html[data-page="tra-cuu"] .sc-pre button:hover{background:#E0F2F7}html[data-page="tra-cuu"] .sc-tah b{color:#0B5A78}
+html[data-page="tra-cuu"] .ask,html[data-page="tra-cuu"] .cta-z{background:#F1F5FB;border-color:#DCE3EE}
+/* thu khoảng trống */
+html[data-page="tra-cuu"] #thi-truong{padding-top:26px!important;padding-bottom:20px}
+html[data-page="tra-cuu"] #thi-truong .sec-h{font-size:clamp(22px,2.6vw,30px);margin:0 0 4px;text-wrap:wrap}html[data-page="tra-cuu"] #thi-truong .sec-p{font-size:15px;margin:0 0 14px;max-width:none}
+html[data-page="tra-cuu"] .term-bar{display:none}html[data-page="tra-cuu"] .term{border:0;padding:0;background:none}
+html[data-page="tra-cuu"] .subtabs{margin:0 0 14px}html[data-page="tra-cuu"] .search{margin-bottom:10px}html[data-page="tra-cuu"] .search input,html[data-page="tra-cuu"] .search .btn{min-height:48px}html[data-page="tra-cuu"] .quick{margin-bottom:12px}
+html[data-page="tra-cuu"] .qinfo{padding:14px 18px;margin-bottom:14px;min-height:0;gap:10px 24px}html[data-page="tra-cuu"] .qinfo .lg{width:46px;height:46px}html[data-page="tra-cuu"] .qinfo .kv{padding-top:10px}
+html[data-page="tra-cuu"] .disc-b{margin-top:14px}
+@media(min-width:761px){html[data-page="tra-cuu"] .chartbox{height:360px!important}}@media(max-width:760px){html[data-page="tra-cuu"] .chartbox{height:300px!important}}
+/* tab thông tin về mã */
+.mt{display:flex;gap:4px;margin:18px 0 14px;border-bottom:1px solid #DCE3EE}.mt[hidden],.mp[hidden],.mp-0[hidden]{display:none}
+.mt button{font:inherit;font-size:15.5px;font-weight:600;color:#475569;background:none;border:0;border-bottom:3px solid transparent;padding:10px 18px;min-height:46px;cursor:pointer;white-space:nowrap}
+.mt button:hover{color:#0E7490}.mt button[aria-selected="true"]{color:#0E7490;border-bottom-color:#0E7490;font-weight:700}.mt button:focus-visible{outline:3px solid #0E7490;outline-offset:-3px;border-radius:8px}
+.mp>:first-child,.mp>:first-child>.pt-c{margin-top:0!important}.mp-0{color:var(--muted);padding:22px 0}
+@media(max-width:560px){.mt{gap:0}.mt button{flex:1 1 auto;padding:10px 4px;font-size:14px}}
+/* bảng nổi */
+.bn{border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 24px));max-height:min(84vh,760px);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(15,23,42,.35);overflow:hidden}.bn::backdrop{background:rgba(15,23,42,.5)}
+.bn-w{display:flex;flex-direction:column;max-height:min(84vh,760px)}.bn header{display:flex;align-items:center;gap:12px;padding:14px 12px 12px 20px;border-bottom:1px solid #DCE3EE}.bn h3{flex:1;font-size:18px;font-weight:700;line-height:1.35}
+.bn-x{width:44px;height:44px;border:0;border-radius:12px;background:#F1F5FB;color:#0F172A;font:inherit;font-size:24px;line-height:1;cursor:pointer}.bn-x:focus-visible{outline:3px solid #0E7490}
+.bn-b{overflow:auto;padding:6px 20px 20px;overscroll-behavior:contain;outline:0;font-size:15px;line-height:1.65}.bn-b>p{white-space:pre-line;margin-top:10px}.bn-b .ck-it:first-child{border-top:0}
 </style>
 </head>
 <body>
@@ -2012,11 +2047,12 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 </script>
 <script>/* trang con: luôn mở các mục của trang (không thu gọn) */
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
+<script src="/assets/tab-ma.js?v=1" defer></script>
 <script src="/khoa.js?v=4" defer></script>
 <script src="/theo-doi.js?v=4" defer></script>
 <script src="/pttc.js?v=6" defer></script>
-<script src="/hs.js?v=5" defer></script>
-<script src="/ctck.js?v=3" defer></script>
+<script src="/hs.js?v=6" defer></script>
+<script src="/ctck.js?v=4" defer></script>
 <script src="/assets/vps.js?v=1" defer></script>
 <script src="/live.js?v=7" defer></script>
 <script src="/dong-tien-live.js?v=3" defer></script>
