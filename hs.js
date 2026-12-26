@@ -5,7 +5,9 @@
   'use strict';
   var D = document, box = D.getElementById('hs');
   if (!box || (window.PG && window.PG !== 'tra-cuu')) return;
-  var CODE = '', H = null, TAB = 'tq', PXC = null;
+  var CODE = '', H = null, PXC = null;
+  /* hai khung: hồ sơ (#hs) và báo cáo 8 năm (#hsTC, ở tab Tài chính); mỗi khung nhớ mục đang mở riêng */
+  var K2 = [{ el: box, m: ['tq', 'sk', 'kn'], t: 'tq', h: 'Hồ sơ doanh nghiệp ' }, { el: D.getElementById('hsTC'), m: ['kq', 'cc', 'dt'], t: 'kq', h: 'Báo cáo tài chính 8 năm ' }].filter(function (k) { return k.el; }), RONG = D.querySelector('#thi-truong .term');
 
   /* ---------- tiện ích ---------- */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -38,7 +40,7 @@
     '.hs-t{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}',
     '.hs-t button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}',
     '.hs-t button:hover{border-color:#22D3EE}.hs-t button[aria-pressed="true"]{background:linear-gradient(120deg,#22D3EE,#A78BFA);border-color:transparent;color:#0B1220}',
-    '.hs-t.hs-acc{display:block;padding:0;border:0;margin:0}.hs-acc>button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 4px;font-size:15px;font-weight:700;text-align:left;scroll-margin-top:64px}.hs-acc>button i{font-style:normal;font-size:22px;font-weight:500;color:#0E7490;line-height:1}.hs-acc>button[aria-expanded="true"]{color:#0E7490}.hs-acc #hsBody{padding:2px 0 18px}',
+    '.hs-t.hs-acc{display:block;padding:0;border:0;margin:0}.hs-acc>button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 4px;font-size:15px;font-weight:700;text-align:left;scroll-margin-top:64px}.hs-acc>button i{font-style:normal;font-size:22px;font-weight:500;color:#0E7490;line-height:1}.hs-acc>button[aria-expanded="true"]{color:#0E7490}.hs-acc .hs-b{padding:2px 0 18px}',
     '.hs-g2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}',
     '.hs-sub{font-size:13px;font-weight:700;color:#0E7490;text-transform:uppercase;letter-spacing:.6px;margin:4px 0 8px}',
     '.hs-txt{font-size:14.5px;line-height:1.7;color:var(--ink);white-space:pre-line}',
@@ -68,7 +70,7 @@
   /* ---------- biểu đồ cột (SVG) ---------- */
   function bars(labels, series, opt) {
     opt = opt || {};
-    var W = Math.max(330, Math.min(1100, (box.clientWidth || 700) - 44)), Hh = Math.round((opt.h || 200) * (W < 500 ? 1.15 : .9)), pl = 8, pr = 8, pt = 18, pb = 22, n = labels.length;
+    var W = Math.max(330, Math.min(1100, (RONG && RONG.clientWidth || 700) - 44)), Hh = Math.round((opt.h || 200) * (W < 500 ? 1.15 : .9)), pl = 8, pr = 8, pt = 18, pb = 22, n = labels.length;
     var vals = []; series.forEach(function (s) { s.v.forEach(function (x) { if (x != null) vals.push(x); }); });
     if (opt.stack) { vals = []; for (var i = 0; i < n; i++) { var p = 0, m = 0; series.forEach(function (s) { var x = s.v[i] || 0; if (x > 0) p += x; else m += x; }); vals.push(p, m); } }
     if (!vals.length) return '';
@@ -104,13 +106,13 @@
   /* ---------- tải dữ liệu ---------- */
   function load(code) {
     if (!code || code === CODE) return;
-    CODE = code; H = null; QALL = false; if (NHO.matches) TAB = '';
-    box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp ' + esc(code) + '</h3><small>Đang tải…</small></div></div>';
+    CODE = code; H = null; QALL = false; K2.forEach(function (k) { k.t = k.m[0]; });
+    K2.forEach(function (k) { k.el.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>' + k.h + esc(code) + '</h3><small>Đang tải…</small></div></div>'; });
     fetch('/data/hs/' + code + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       if (CODE !== code) return; H = j; render(); bao();
     }).catch(function () {
       if (CODE !== code) return; H = null; bao();
-      box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp ' + esc(code) + '</h3></div><p class="hs-note">Chưa có hồ sơ mở rộng cho mã này. Hồ sơ hiện có cho khoảng 500 mã có thanh khoản cao nhất; với các mã khác, bạn vẫn xem được đồ thị giá, định giá và kết quả kinh doanh quý ở phía trên.</p></div>';
+      K2.forEach(function (k) { k.el.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>' + k.h + esc(code) + '</h3></div><p class="hs-note">Mã này chưa có số liệu ở mục này. Hiện có cho khoảng 500 mã thanh khoản cao nhất; bạn vẫn xem được đồ thị, định giá và kết quả kinh doanh theo quý.</p></div>'; });
     });
   }
 
@@ -154,22 +156,20 @@
 
   /* ---------- các tab ---------- */
   var TABS = function (k) {
-    return [['tq', 'Tổng quan doanh nghiệp'], ['kq', 'Kết quả kinh doanh 8 năm'], ['cc', k === 'dn' ? 'Lợi nhuận đến từ đâu' : 'Cơ cấu thu nhập'], ['dt', k === 'dn' ? 'Dòng tiền & nợ vay' : 'Quy mô & đòn bẩy'], ['sk', 'Sự kiện & tin tức'], ['kn', 'Khối ngoại']];
+    return [['tq', 'Tổng quan doanh nghiệp'], ['kq', 'Kết quả kinh doanh'], ['cc', k === 'dn' ? 'Lợi nhuận đến từ đâu' : 'Cơ cấu thu nhập'], ['dt', k === 'dn' ? 'Dòng tiền & nợ vay' : 'Quy mô & đòn bẩy'], ['sk', 'Sự kiện & tin tức'], ['kn', 'Khối ngoại']];
   };
   function tabTQ(d) {
     var p = H.p || {}, n = d.yrs.length, L = n - 1;
     var txt = p.txt || 'Chưa có mô tả hoạt động.';
     var short = txt.length > 700 ? txt.slice(0, 700).replace(/\s\S*$/, '') + '…' : null;
-    var cap = PXC && p.sh ? PXC * p.sh / 1e9 : null;
     var kv = '<div class="hs-kv">' +
       '<div><small>Ngành</small><b style="font-size:14px">' + esc(p.ind || '–') + (p.sub ? ' · ' + esc(p.sub) : '') + '</b></div>' +
-      '<div><small>Số cổ phiếu lưu hành</small><b>' + (p.sh ? nf(p.sh / 1e6, 1) + ' triệu' : '–') + '</b></div>' +
-      '<div><small>Vốn hoá theo giá gần nhất</small><b>' + (cap ? ty(cap) + ' tỷ' : '–') + '</b></div></div>';
+      '<div><small>Số cổ phiếu lưu hành</small><b>' + (p.sh ? nf(p.sh / 1e6, 1) + ' triệu' : '–') + '</b></div></div>';
     var own = (H.own || []).map(function (o) { var oldY = o[2] && +o[2].slice(0, 4) < new Date().getFullYear() - 1; return '<tr><td>' + esc(o[0]) + '</td><td>' + pc(o[1], 2) + '</td><td' + (oldY ? ' class="old"' : '') + '>' + dmy(o[2]) + '</td></tr>'; }).join('');
     var off = (H.off || []).map(function (o) { return '<tr><td>' + esc(o[0]) + '</td><td class="wrap">' + esc(o[1]) + '</td><td>' + (o[2] ? pc(o[2], 2) : '–') + '</td></tr>'; }).join('');
     return '<div class="hs-g2"><div><div class="hs-sub">Hoạt động kinh doanh & sản phẩm chính</div><div class="hs-txt" id="hsTxt">' + esc(short || txt) + '</div>' +
       (short ? '<button type="button" class="hs-more" id="hsMore">Xem đầy đủ ▾</button>' : '') + kv +
-      '<p class="hs-note">Cơ cấu doanh thu theo từng sản phẩm, mảng kinh doanh chưa có số liệu; với ngân hàng và công ty chứng khoán xem tab "Cơ cấu thu nhập".</p></div>' +
+      '<p class="hs-note">Cơ cấu doanh thu theo từng sản phẩm, mảng kinh doanh chưa có số liệu; với ngân hàng và công ty chứng khoán xem tab Tài chính, phần 8 năm, mục "Cơ cấu thu nhập".</p></div>' +
       '<div><div class="hs-sub">Cổ đông lớn</div>' + (own ? '<div class="hs-tw"><table class="hs-tb"><thead><tr><th>Cổ đông</th><th>Tỷ lệ</th><th>Cập nhật</th></tr></thead><tbody>' + own + '</tbody></table></div><p class="hs-note">Ngày cập nhật màu nhạt: số liệu đã cũ, tỷ lệ thực tế có thể đã thay đổi.</p>' : '<p class="hs-note">Chưa có dữ liệu.</p>') +
       '<div class="hs-sub" style="margin-top:14px">Ban lãnh đạo</div>' + (off ? '<div class="hs-tw"><table class="hs-tb"><thead><tr><th>Họ tên</th><th>Chức vụ</th><th>Sở hữu</th></tr></thead><tbody>' + off + '</tbody></table></div>' : '<p class="hs-note">Chưa có dữ liệu.</p>') + '</div></div>';
   }
@@ -192,8 +192,6 @@
         { n: 'Chi phí lãi vay', v: I.int }, { n: 'Lợi nhuận trước thuế', v: I.pbt, c: 'hsb' }, { n: 'LNST cổ đông mẹ', v: d.npat, c: 'hsb' }, { n: '  tăng trưởng', v: yoy(d.npat), f: sg, cls: cl, c: 'sm' },
         { n: 'Biên lợi nhuận ròng', v: (I.rev || []).map(function (r, i) { return div(at(d.npat, i), r); }), f: pc, c: 'sm' }, { n: 'EPS (đồng)', v: I.eps, f: function (x) { return x == null ? '–' : nf(x, 0); } }];
     }
-    var roe = d.npat && d.eq ? d.npat.map(function (x, i) { return i ? div(x, add(d.eq[i], d.eq[i - 1]) / 2) : div(x, d.eq[i]); }) : null;
-    if (roe) rows.push({ n: 'ROE', v: roe, f: pc, c: 'sm' });
     var n = y.length, c3 = cagr(d.top, Math.min(3, n - 1)), c5 = cagr(d.npat, Math.min(5, n - 1));
     return legend(ser) + bars(y, ser, { h: 210 }) +
       '<div class="hs-q" style="margin-top:0">' + (c3 != null ? '<span>' + (k === 'nh' ? 'TOI' : 'Doanh thu') + ' tăng bình quân <b>' + sg(c3) + '/năm</b> trong ' + Math.min(3, n - 1) + ' năm</span>' : '') + (c5 != null ? '<span>LNST tăng bình quân <b>' + sg(c5) + '/năm</b> trong ' + Math.min(5, n - 1) + ' năm</span>' : '') + '</div>' +
@@ -268,28 +266,27 @@
       '<p class="hs-note">Giá trị mua trừ bán của nhà đầu tư nước ngoài, 20 phiên gần nhất (đến ' + dmy(f.last) + '). Dữ liệu ghi nhận từ năm 2026' + (f.n < 60 ? ', nên số 60 phiên chỉ tính trên ' + f.n + ' phiên có dữ liệu' : '') + '.</p>';
   }
 
-  function render() {
-    if (!H) return;
-    var d = derive(), q = quick(d).filter(function (x) { return x[1] === 'n'; }) /* nhận xét số liệu đã chuyển sang pttc.js, ở đây chỉ giữ sự kiện sắp tới */, tabs = TABS(d.k);
-    var MB = NHO.matches;
-    if (!tabs.some(function (t) { return t[0] === TAB; })) TAB = MB ? '' : 'tq';
-    var body = !TAB ? '' : TAB === 'tq' ? tabTQ(d) : TAB === 'kq' ? tabKQ(d) : TAB === 'cc' ? tabCC(d) : TAB === 'dt' ? tabDT(d) : TAB === 'sk' ? tabSK() : tabKN();
-    box.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>Hồ sơ doanh nghiệp và báo cáo 8 năm ' + esc(CODE) + '</h3><small>BCTC năm hợp nhất · đơn vị tỷ đồng · cập nhật ' + dmy(H.upd) + '</small></div>' +
+  function render() { if (H) { var d = derive(); K2.forEach(function (k) { ve(k, d); }); } }
+  function ve(k, d) {
+    var hs = k.el === box, MB = NHO.matches, tabs = TABS(d.k).filter(function (t) { return k.m.indexOf(t[0]) >= 0; });
+    var q = hs ? quick(d).filter(function (x) { return x[1] === 'n'; }) : []; // ở đây chỉ giữ sự kiện sắp tới; nhận xét số liệu nằm ở pttc.js
+    if (!MB && !k.t) k.t = k.m[0];
+    var T = k.t, body = !T ? '' : '<div class="hs-b">' + (T === 'tq' ? tabTQ(d) : T === 'kq' ? tabKQ(d) : T === 'cc' ? tabCC(d) : T === 'dt' ? tabDT(d) : T === 'sk' ? tabSK() : tabKN()) + '</div>';
+    k.el.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>' + k.h + esc(CODE) + '</h3><small>' + (hs ? '' : 'BCTC năm hợp nhất · đơn vị tỷ đồng · ') + 'cập nhật ' + dmy(H.upd) + '</small></div>' +
       (q.length ? '<div class="hs-q">' + (MB && !QALL ? q.slice(0, 4) : q).map(function (x) { return '<span class="' + x[1] + '">' + esc(x[0]) + '</span>'; }).join('') + (MB && !QALL && q.length > 4 ? '<button type="button" class="hs-more" id="hsQ">Xem thêm ' + (q.length - 4) + ' nhận xét ▾</button>' : '') + '</div>' : '') +
       (MB
-        ? '<div class="hs-t hs-acc">' + tabs.map(function (t) { var on = TAB === t[0]; return '<button type="button" data-t="' + t[0] + '" aria-expanded="' + on + '">' + esc(t[1]) + '<i aria-hidden="true">' + (on ? '−' : '+') + '</i></button>' + (on ? '<div id="hsBody">' + body + '</div>' : ''); }).join('') + '</div>'
-        : '<div class="hs-t">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (TAB === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div><div id="hsBody">' + body + '</div>') +
-      '</div>';
-    box.querySelector('.hs-t').onclick = function (e) { var b = e.target.closest('button'); if (!b || !b.dataset.t) return; var t = b.dataset.t; TAB = MB && TAB === t ? '' : t; render(); if (MB && TAB) { var o = box.querySelector('[data-t="' + t + '"]'); if (o && o.getBoundingClientRect().top < 70) o.scrollIntoView({ block: 'start' }); } };
-    var qb = D.getElementById('hsQ'); if (qb) qb.onclick = function () { QALL = true; render(); };
-    var m = D.getElementById('hsMore');
+        ? '<div class="hs-t hs-acc">' + tabs.map(function (t) { var on = T === t[0]; return '<button type="button" data-t="' + t[0] + '" aria-expanded="' + on + '">' + esc(t[1]) + '<i aria-hidden="true">' + (on ? '−' : '+') + '</i></button>' + (on ? body : ''); }).join('') + '</div>'
+        : '<div class="hs-t">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (T === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' + body) + '</div>';
+    k.el.querySelector('.hs-t').onclick = function (e) { var b = e.target.closest('button'); if (!b || !b.dataset.t) return; var t = b.dataset.t; k.t = MB && T === t ? '' : t; ve(k, d); if (MB && k.t) { var o = k.el.querySelector('[data-t="' + t + '"]'); if (o && o.getBoundingClientRect().top < 70) o.scrollIntoView({ block: 'start' }); } };
+    var qb = hs && D.getElementById('hsQ'); if (qb) qb.onclick = function () { QALL = true; ve(k, d); };
+    var m = hs && D.getElementById('hsMore');
     if (m) m.onclick = function () { if (window.BANG_NOI) { window.BANG_NOI('Hoạt động kinh doanh ' + CODE, '<p>' + esc((H.p && H.p.txt) || '') + '</p>'); return; } D.getElementById('hsTxt').textContent = (H.p && H.p.txt) || ''; m.remove(); };
   }
 
   /* ---------- theo dõi mã đang xem ---------- */
   var ask = D.getElementById('askCode');
   var readPx = function () { var el = D.querySelector('#qinfo .px'); if (!el) return null; var m = el.textContent.match(/^[\d.]+/); return m ? +m[0].replace(/\./g, '') : null; };
-  var sync = function () { var c = ask && ask.textContent.trim(); if (c && /^[A-Z0-9]{3}$/.test(c)) load(c); var p = readPx(); if (p && p !== PXC) { PXC = p; if (H && TAB === 'tq') render(); } };
+  var sync = function () { var c = ask && ask.textContent.trim(); if (c && /^[A-Z0-9]{3}$/.test(c)) load(c); var p = readPx(); if (p && p !== PXC) { PXC = p; } };
   if (ask && window.MutationObserver) {
     new MutationObserver(sync).observe(ask, { childList: true, characterData: true, subtree: true });
     var qi = D.getElementById('qinfo'); if (qi) new MutationObserver(sync).observe(qi, { childList: true, subtree: true });

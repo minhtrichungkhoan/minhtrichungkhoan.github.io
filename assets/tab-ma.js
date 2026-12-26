@@ -13,7 +13,12 @@
     dlg.querySelector('h3').textContent = t; dlg.setAttribute('aria-label', t); D.documentElement.style.overflow = 'hidden'; dlg.showModal(); dlg.querySelector('.bn-b').scrollTop = 0;
   };
   var ss = D.createElement('div'); ss.id = 'soSanh';
-  var T = [['gia', 'Định giá', [$('ratios') && $('ratios').parentElement, $('rank')]], ['tc', 'Tài chính', [$('qp'), $('pttc')]], ['ss', 'So sánh', [ss]], ['ctck', 'CTCK', [$('ctck')]], ['hs', 'Hồ sơ & tin', [$('hs')]]];
+  /* Tài chính: 3 phần, mỗi lần hiện một phần. #hq do index.html (renderRatios) điền, #hsTC do hs.js điền */
+  var the = function (id) { var x = D.createElement('div'); x.id = id; return x; }, tc = D.createElement('div'), PH = [['quy', 'Theo quý', [$('qp'), $('hq')]], ['nam', '8 năm', [the('hsTC')]], ['pt', 'Phân tích', [$('pttc')]]];
+  tc.innerHTML = '<div class="sg3" role="group" aria-label="Phần tài chính">' + PH.map(function (p, i) { return '<button type="button" data-ph="' + p[0] + '" aria-pressed="' + !i + '">' + p[1] + '</button>'; }).join('') + '</div>';
+  PH.forEach(function (p, i) { var x = D.createElement('div'); x.className = 'sg3-p'; x.dataset.p = p[0]; x.hidden = !!i; p[2].forEach(function (y) { if (y) x.appendChild(y); }); tc.appendChild(x); });
+  tc.firstChild.addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (!b) return; tc.querySelectorAll('[data-ph]').forEach(function (y) { y.setAttribute('aria-pressed', y === b); }); tc.querySelectorAll('.sg3-p').forEach(function (y) { y.hidden = y.dataset.p !== b.dataset.ph; }); if (window.gc) window.gc('tra-cuu/tai-chinh-' + b.dataset.ph, 'Tài chính: ' + b.textContent); });
+  var T = [['gia', 'Định giá', [$('ratios') && $('ratios').parentElement, $('rank')]], ['tc', 'Tài chính', [tc]], ['ss', 'So sánh', [ss]], ['ctck', 'CTCK', [$('ctck')]], ['hs', 'Hồ sơ & tin', [$('hs')]]];
   var bar = D.createElement('div'), P = {}, cur = 'gia'; bar.className = 'mt'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Thông tin về mã');
   bar.innerHTML = T.map(function (t) { return '<button type="button" role="tab" id="mt-' + t[0] + '" aria-controls="mp-' + t[0] + '" data-mt="' + t[0] + '">' + t[1].replace('&', '&amp;') + '</button>'; }).join('');
   mk.after(bar); var sau = bar;

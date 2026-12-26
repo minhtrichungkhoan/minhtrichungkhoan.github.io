@@ -1007,6 +1007,12 @@ html[data-page="tra-cuu"] .disc-b{margin-top:14px}
 /* mẫu nến trong Tín hiệu cuối phiên */
 .mn-s{margin-top:22px;padding-top:18px;border-top:1px solid #DCE3EE}.mn-s h4{font-size:17px;font-weight:800}.mn-s>p{color:var(--muted);font-size:14px;line-height:1.55;margin:3px 0 12px}.mn-s>p a{color:#0E7490;font-weight:700}.mn-s .sg-l a.cy{border-color:#0E7490;background:#E0F2F7}.mn-s .sg-l a small{color:#0B5A78}
 html[data-page="tra-cuu"] .sg-l a small{color:#0B5A78}
+/* bớt trùng: trang Tra cứu và Dòng tiền đã có nút Zalo và chân trang, không lặp khối liên hệ lớn */
+html[data-page="tra-cuu"] #lien-he,html[data-page="dong-tien"] #lien-he{display:none}
+.sg3{display:inline-flex;gap:4px;margin:0 0 14px;padding:4px;border-radius:12px;background:#E2E8F0;max-width:100%}.sg3 button{font:inherit;font-size:14px;font-weight:600;min-height:40px;border:0;border-radius:9px;background:none;color:#334155;padding:6px 16px;cursor:pointer}.sg3 button[aria-pressed="true"]{background:#fff;color:#0E7490;font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.18)}.sg3 button:focus-visible{outline:3px solid #0E7490}
+.sg3-p[hidden]{display:none}.sg3-p>.qp,.sg3-p>#hsTC,.sg3-p>#pttc{margin-top:0!important}#hq{margin-top:14px;border-radius:20px;padding:20px 22px}#hq[hidden]{display:none}.sg3-p:has(>#pttc:empty)::after{content:"Chưa đủ số liệu để phân tích mã này.";color:var(--muted)}#hq h3{font-size:18px;margin-bottom:12px}#hq .rt-big{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pt-f>div:only-child{grid-column:1/-1}
+@media(max-width:760px){#hq .rt-big{grid-template-columns:repeat(2,minmax(0,1fr))}.sg3{display:flex}.sg3 button{flex:1;padding:6px 4px;font-size:13.5px;line-height:1.25}}
 </style>
 </head>
 <body>
@@ -1046,7 +1052,6 @@ html[data-page="tra-cuu"] .sg-l a small{color:#0B5A78}
 <section class="tim-ma" id="tim-ma" data-pg="home">
   <div class="wrap">
     <form class="hub-s" action="/tra-cuu/" method="get" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input name="ma" maxlength="3" placeholder="Nhập mã, VD: FPT" aria-label="Mã cổ phiếu" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button type="submit">Tra cứu</button></form>
-    <div class="tm-l"><a href="/tra-cuu/?tab=tin-hieu" data-goatcounter-click="home-tin-hieu">Tín hiệu cuối phiên</a><a href="/tra-cuu/?tab=bo-loc" data-goatcounter-click="home-bo-loc">Bộ lọc cổ phiếu</a><a href="/dong-tien/?tab=khoi-ngoai" data-goatcounter-click="home-khoi-ngoai">Khối ngoại</a></div>
   </div>
 </section>
 
@@ -1088,7 +1093,7 @@ html[data-page="tra-cuu"] .sg-l a small{color:#0B5A78}
     <div class="hub-h"><h2>Công cụ cho nhà đầu tư</h2></div>
     <div class="hub-g">
       <a class="hub-c c1" href="/tra-cuu/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Tra cứu cổ phiếu</b><small>Đồ thị giá, định giá, kết quả kinh doanh, khuyến nghị CTCK</small></a>
-      <a class="hub-c c6" href="/tra-cuu/?tab=bo-loc"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span><b>Bộ lọc cổ phiếu</b><small>Lọc theo ROE, P/E, P/B và tín hiệu kỹ thuật</small></a>
+      <a class="hub-c c6" href="/tra-cuu/?tab=bo-loc"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span><b>Bộ lọc &amp; tín hiệu</b><small>Lọc theo ROE, P/E, P/B; tín hiệu và mẫu nến cuối phiên</small></a>
       <a class="hub-c c2" href="/dong-tien/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Dòng tiền ngành</b><small>Bản đồ 20 ngành, khối ngoại, tiền đang chảy vào đâu</small></a>
       <a class="hub-c c3" href="/ngan-hang/"><span class="hub-i"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18M12 3l9 5H3z"/></svg></span><b>Dữ liệu ngành</b><small>27 ngân hàng, 16 công ty chứng khoán, Q3/2026</small></a>
       <a class="hub-c c7" href="/ung-dung/may-tinh-dau-tu/"><span class="hub-i"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 14h2M12 14h2M8 17h2M12 17h2"/></svg></span><b>Máy tính đầu tư</b><small>Lãi lỗ sau phí, giá vốn, cắt lỗ, ký quỹ, lãi kép</small></a>
@@ -1130,8 +1135,6 @@ html[data-page="tra-cuu"] .sg-l a small{color:#0B5A78}
         <div class="rv facts">
         <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><div><b>FPTS · Từ 2016</b><span>Công ty Cổ phần Chứng khoán FPT</span></div></div>
         <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div><div><b>CCHN Quản lý quỹ số 002059/QLQ</b><span>Cùng chứng chỉ hành nghề Môi giới chứng khoán, do UBCKNN cấp</span></div></div>
-        <a data-goatcounter-click="tiktok" class="fact" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-note"/></svg></div><div><b>TikTok @minhtrifpts</b><span data-i="f4s">Theo dõi video chia sẻ về thị trường chứng khoán</span></div></a>
-        <a class="fact" data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-yt"/></svg></div><div><b>YouTube Minh Trí Chứng Khoán</b><span>Livestream điểm tin, phân tích doanh nghiệp và kiến thức đầu tư</span></div></a>
       </div>
       </div>
     </div>
@@ -1226,11 +1229,11 @@ html[data-page="tra-cuu"] .sg-l a small{color:#0B5A78}
         <div class="wbox chartbox" data-ph="Đang tải đồ thị…" style="height:520px"><div id="pxChart" class="pxc"></div></div><p class="st-note" id="stNote" hidden></p>
       </div>
       <div>
-        <h3 class="wt" data-i="wFin">Chỉ số tài chính &amp; định giá</h3>
-        <div class="ratios card" id="ratios"></div>
+                <div class="ratios card" id="ratios"></div>
       </div>
     </div>
     <div class="qp" id="qp"></div>
+    <div class="card" id="hq" hidden></div>
     <div class="rk card" id="rank" hidden></div>
     <div class="card" id="ctck" hidden></div>
     <div id="pttc"></div>
@@ -1252,7 +1255,7 @@ html[data-page="tra-cuu"] .sg-l a small{color:#0B5A78}
     <div class="card" id="theoDoi"></div>
     <div class="sc card" id="screener">
       <div class="sc-h"><div><h3>Bộ lọc cổ phiếu</h3><p>Lọc toàn thị trường theo chỉ số tài chính quý gần nhất và tín hiệu phân tích kỹ thuật</p></div>
-        <div class="sc-pre" id="scPre"><button type="button" data-p="val">Giá trị: P/E &lt; 10, ROE &gt; 15%</button><button type="button" data-p="bank">Ngân hàng ROE cao</button><button type="button" data-p="big">Vốn hoá lớn, P/B thấp</button><button type="button" data-p="nm">Biên lợi nhuận cao</button><button type="button" data-p="up" class="t">Xu hướng tăng</button><button type="button" data-p="bo" class="t">Bứt phá khối lượng</button><button type="button" data-p="macd" class="t">MACD cắt lên</button><button type="button" data-p="os" class="t">RSI quá bán</button></div></div>
+        <div class="sc-pre" id="scPre"><button type="button" data-p="val">Giá trị: P/E &lt; 10, ROE &gt; 15%</button><button type="button" data-p="bank">Ngân hàng ROE cao</button><button type="button" data-p="big">Vốn hoá lớn, P/B thấp</button><button type="button" data-p="nm">Biên lợi nhuận cao</button><button type="button" data-p="up" class="t">Xu hướng tăng</button></div></div>
       <div class="sc-f" id="scF">
         <label>Ngành<select id="scInd"><option value="">Tất cả ngành</option></select></label>
         <label>ROE tối thiểu (%)<input id="scRoe" type="number" inputmode="decimal" placeholder="VD: 15"></label>
@@ -1319,12 +1322,6 @@ html[data-page="tra-cuu"] .sg-l a small{color:#0B5A78}
       <a data-goatcounter-click="zalo" class="btn btn-zalo" href="https://zalo.me/0833703936" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span data-i="zalo">Nhắn Zalo</span></a>
       <a data-goatcounter-click="tiktok" class="btn btn-tt" href="https://www.tiktok.com/@minhtrifpts" target="_blank" rel="noopener"><svg><use href="#i-note"/></svg>TikTok @minhtrifpts</a>
       <a class="btn btn-yt" data-goatcounter-click="youtube" href="https://www.youtube.com/@MinhTriChungKhoan" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Kênh YouTube</a>
-    </div>
-    <div class="rv steps ct-steps">
-      <div class="step"><b>01</b><h3>Bản tin mỗi phiên</h3><p>Tổng kết thị trường, khối ngoại, ngành và mã đáng chú ý, gửi qua Zalo.</p></div>
-      <div class="step"><b>02</b><h3>Báo cáo lọc cổ phiếu</h3><p>Bản đầy đủ có phân tích từng mã, giá mục tiêu, điểm cắt lỗ, gửi riêng qua Zalo.</p></div>
-      <div class="step"><b>03</b><h3>Mã truy cập công cụ</h3><p>Phân tích tài chính, bộ lọc, tín hiệu cuối phiên và Danh mục theo dõi, không giới hạn thời gian.</p></div>
-      <div class="step"><b>04</b><h3>Tổng phí 0,1% khi có tư vấn</h3><p>Minh Trí tư vấn, đồng hành trong quá trình giao dịch tại FPTS.</p></div>
     </div>
   </div>
 </section>
@@ -1457,7 +1454,6 @@ const rv=(k,v)=>{const u=RL[k][1];if(u==='%')return (Math.abs(v)<=1.5?v*100:v).t
 
 /* khung chỉ số tài chính & định giá */
 const GN=new Proxy({bank:'ngân hàng',sec:'chứng khoán',other:'doanh nghiệp cùng nhóm'},{get:(o,k)=>o[k]||String(k).toLowerCase()});
-let RT_TAB='val';
 const avgOf=a=>{const b=(a||[]).filter(v=>v!=null&&isFinite(v));return b.length?b.reduce((x,y)=>x+y,0)/b.length:null};
 const cmpB=(v,ref,label,lowGood)=>{if(v==null||ref==null||!ref)return'';const d=(v/ref-1)*100;if(Math.abs(d)<3)return `<span class="bdg bn">≈ ${label}</span>`;const lower=d<0;const good=lowGood?lower:!lower;return `<span class="bdg ${good?'bg':'br'}">${lower?'Thấp':'Cao'} hơn ${label} ${Math.abs(d).toFixed(0)}%</span>`};
 const pctv=v=>v==null?null:(Math.abs(v)<=1.5?v*100:v);
@@ -1484,33 +1480,22 @@ const valBand=(r,h,price)=>{const one=(lab,now,arr,fmt)=>{const a=(arr||[]).filt
       <div class="vb-t"><u style="left:${pos(md)}%" title="Trung vị"></u><i style="left:${pos(now)}%"></i></div><div class="vb-l"><span>Thấp nhất ${fmt(lo)}</span><span>Trung vị ${fmt(md)}</span><span>Cao nhất ${fmt(hi)}</span></div></div>`};
   return one('P/E',r.pe,h.pe0||h.pe,v=>v.toFixed(1).replace('.',',')+'x')+one('P/B',r.pb,h.pb0||h.pb,v=>v.toFixed(2).replace('.',',')+'x')};
 const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(SUM&&SUM.groups&&SUM.groups[g])||{};
-  const mk=document.querySelector('.mk');if(!Object.keys(r).some(k=>RL[k]&&r[k]!=null)){ra.parentElement.hidden=true;mk.classList.add('solo');return}ra.parentElement.hidden=false;mk.classList.remove('solo');
-  const peQ=h.pe0||h.pe,peAvg=avgOf(peQ),pbAvg=avgOf(h.pb0||h.pb),roeAvg=avgOf(h.roe);
-  const ins=[];
-  if(r.pe!=null&&peAvg)ins.push(`P/E theo giá hôm nay ${r.pe.toFixed(1).replace('.',',')}x, ${r.pe<peAvg?'thấp':'cao'} hơn trung bình ${peQ.filter(v=>v!=null).length} quý trước (${peAvg.toFixed(1).replace('.',',')}x).`);
-  if(r.pe!=null&&G.pe)ins.push(`So với trung vị nhóm ${GN[g]} (${G.pe.toFixed(1).replace('.',',')}x), P/E của ${code} ${r.pe<G.pe?'thấp':'cao'} hơn ${Math.abs((r.pe/G.pe-1)*100).toFixed(0)}%.`);
-  if(r.roe!=null&&roeAvg)ins.push(`ROE ${pctv(r.roe).toFixed(1).replace('.',',')}%, ${r.roe>=roeAvg?'cải thiện':'giảm'} so với trung bình các quý trước (${pctv(roeAvg).toFixed(1).replace('.',',')}%).`);
+  const mk=document.querySelector('.mk');if(!Object.keys(r).some(k=>RL[k]&&r[k]!=null)){ra.parentElement.hidden=true;mk.classList.add('solo');const q0=document.getElementById('hq');if(q0)q0.hidden=true;return}ra.parentElement.hidden=false;mk.classList.remove('solo');
+  const peQ=h.pe0||h.pe,peAvg=avgOf(peQ),pbAvg=avgOf(h.pb0||h.pb);
   const tabs={
    val:()=>`<div class="rt-big">
       <div class="rt-t"><small>P/E${r.sh?' · theo giá hôm nay':''}</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'TB quá khứ',true)}${cmpB(r.pe,G.pe,'TB ngành',true)}</div>
       <div class="rt-t"><small>P/B${r.sh?' · theo giá hôm nay':''}</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'TB quá khứ',true)}${cmpB(r.pb,G.pb,'TB ngành',true)}</div></div>
       ${valBand(r,h,price)}</div><div>${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung bình</span></div>${qBars(h.pe,h.qv||h.q,v=>v.toFixed(1).replace('.',',')+'x')}`:''}
       <div class="rt-row"><div><small>Vốn hoá</small><b>${fmtBig(r.cap)}</b></div><div><small>EPS</small><b>${r.eps!=null?fmtP(r.eps)+' đ':'–'}</b></div><div><small>BVPS</small><b>${r.bvps!=null?fmtP(r.bvps)+' đ':'–'}</b></div></div>`,
-   eff:()=>`<div class="rt-big">
-      <div class="rt-t"><small>ROE</small><b>${r.roe!=null?pctv(r.roe).toFixed(1).replace('.',',')+'%':'–'}</b>${cmpB(r.roe,G.roe,'TB ngành',false)}${sparkG(h.roe)}</div>
-      <div class="rt-t"><small>ROA</small><b>${r.roa!=null?pctv(r.roa).toFixed(1).replace('.',',')+'%':'–'}</b>${sparkG(h.roa)}</div>
-      <div class="rt-t"><small>Biên lợi nhuận ròng</small><b>${r.nm!=null?pctv(r.nm).toFixed(1).replace('.',',')+'%':'–'}</b>${cmpB(r.nm,G.nm,'TB ngành',false)}${sparkG(h.nm)}</div>
-      <div class="rt-t"><small>Biên lợi nhuận gộp</small><b>${r.gm!=null?pctv(r.gm).toFixed(1).replace('.',',')+'%':'–'}</b>${sparkG(h.gm)}</div></div>
-      </div><div>${h.roe?`<div class="rt-h">ROE theo quý<span>đường gạch: trung bình</span></div>${qBars(h.roe.map(pctv),h.q,v=>v.toFixed(1).replace('.',',')+'%')}`:''}`,
-   hlt:()=>{const f=(typeof FIN!=='undefined'&&FIN[code])||null;return `<div class="rt-big">
-      <div class="rt-t"><small>Nợ phải trả / Vốn chủ</small><b>${r.de!=null?r.de.toFixed(2).replace('.',',')+'x':(f&&f.eq?(f.liab/f.eq).toFixed(2).replace('.',',')+'x':'–')}</b>${sparkG(h.de)}</div>
-      <div class="rt-t"><small>EPS 4 quý</small><b>${r.eps!=null?fmtP(r.eps)+' đ':'–'}</b>${sparkG(h.eps)}</div>
-      <div class="rt-t"><small>Tổng nợ phải trả</small><b>${f&&f.liab!=null?fmtBig(f.liab*1e9):'–'}</b></div>
-      <div class="rt-t"><small>Vốn chủ sở hữu</small><b>${f&&f.eq!=null?fmtBig(f.eq*1e9):'–'}</b></div></div></div><div>`}};
-  const lbl={val:'Định giá',eff:'Hiệu quả',hlt:'Sức khoẻ'};
-  ra.innerHTML=`<div class="rt-tabs">${Object.keys(tabs).map(k=>`<button type="button" data-t="${k}" class="${k===RT_TAB?'on':''}">${lbl[k]}</button>`).join('')}</div>
-   <div class="rt-body"><div>${tabs[RT_TAB]()}${ins.length?`<div class="rt-ins">${ins.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<p class="rt-note">Giá hôm nay, lợi nhuận và vốn chủ theo báo cáo ${r.q||'gần nhất'}</p></div></div>`;
-  ra.querySelectorAll('.rt-tabs button').forEach(b=>b.onclick=()=>{RT_TAB=b.dataset.t;renderRatios(code,r,g,price)});
+  };
+  ra.innerHTML=`<div class="rt-body"><div>${tabs.val()}<p class="rt-note">Giá hôm nay, lợi nhuận và vốn chủ theo báo cáo ${r.q||'gần nhất'}</p></div></div>`;
+  const hq=document.getElementById('hq'),pv=v=>v!=null?pctv(v).toFixed(1).replace('.',',')+'%':'–';
+  if(hq){hq.hidden=r.roe==null&&r.roa==null&&r.nm==null&&r.gm==null;hq.innerHTML=`<h3>Hiệu quả, 4 quý gần nhất</h3><div class="rt-big">
+      <div class="rt-t"><small>ROE</small><b>${pv(r.roe)}</b>${cmpB(r.roe,G.roe,'TB ngành',false)}${sparkG(h.roe)}</div>
+      <div class="rt-t"><small>ROA</small><b>${pv(r.roa)}</b>${sparkG(h.roa)}</div>
+      <div class="rt-t"><small>Biên lợi nhuận ròng</small><b>${pv(r.nm)}</b>${cmpB(r.nm,G.nm,'TB ngành',false)}${sparkG(h.nm)}</div>
+      <div class="rt-t"><small>Biên lợi nhuận gộp</small><b>${pv(r.gm)}</b>${sparkG(h.gm)}</div></div>`}
   RT_LAST=[code,r,g];
 };
 /* giá trong phiên đổi (live.js báo) thì tính lại P/E, P/B, vốn hoá */
@@ -2070,13 +2055,13 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 </script>
 <script>/* trang con: luôn mở các mục của trang (không thu gọn) */
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
-<script src="/assets/tab-ma.js?v=2" defer></script>
+<script src="/assets/tab-ma.js?v=3" defer></script>
 <script src="/assets/phuong-phap.js?v=1" defer></script>
 <script src="/assets/so-sanh.js?v=1" defer></script>
 <script src="/khoa.js?v=4" defer></script>
 <script src="/theo-doi.js?v=4" defer></script>
-<script src="/pttc.js?v=7" defer></script>
-<script src="/hs.js?v=6" defer></script>
+<script src="/pttc.js?v=8" defer></script>
+<script src="/hs.js?v=7" defer></script>
 <script src="/ctck.js?v=4" defer></script>
 <script src="/assets/vps.js?v=1" defer></script>
 <script src="live.js?v=7" defer></script>

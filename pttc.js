@@ -117,32 +117,25 @@
     return out;
   }
 
-  /* so P/E, P/B với lịch sử của chính mã: chỉ nêu cao/thấp, KHÔNG chấm tốt/xấu (P/E thấp có thể do lợi nhuận đột biến hoặc rủi ro cao) */
-  function ls(g) {
-    var o = [], s = 0, f = function (t, v, h, d) { if (!v || !h) return; var r = v / h.tb; s += r < .8 ? -1 : r > 1.2 ? 1 : 0; o.push(t + ' theo giá hôm nay là ' + nf(v, d) + ', trung bình ' + h.n + ' quý ' + nf(h.tb, d)); };
-    f('P/E', g.pe, g.hpe, 1); f('P/B', g.pb, g.hpb, 2); return { co: o.length, s: s, t: o.join('; ') };
-  }
-
   /* ---------- các mục ---------- */
   var bang = function (Y, rows) { var r = rows.filter(function (x) { return x[1].some(ok); }); return r.length ? '<div class="pt-w"><table><thead><tr><th></th>' + Y.map(function (t) { return '<th>' + esc(t) + '</th>'; }).join('') + '</tr></thead><tbody>' + r.map(function (x) { return '<tr' + (x[3] ? ' class="s"' : '') + '><td>' + x[0] + '</td>' + x[1].map(function (v) { return '<td>' + x[2](v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : '<p class="pt-o">Chưa đủ số liệu.</p>'; };
-  function mDN(F, V) {
+  function mDN(F) {
     var cot = function (s, t) { var A = F.filter(function (x) { return x[0] === s; }); if (!A.length) return ''; /* không có thì không hiện */ return '<div><h4 class="' + (s > 0 ? 'gx' : 'bx') + '">' + t + ' (' + A.length + ')</h4>' + A.map(function (x) { return '<div class="pt-i' + (s < 0 ? ' b' : '') + '"><b>' + esc(x[2]) + '</b><span>' + esc(x[3]) + '</span></div>'; }).join('') + '</div>'; };
-    return '<div class="pt-f">' + cot(1, 'Điểm tích cực') + cot(-1, 'Điểm rủi ro cần kiểm tra') + '</div>' + (V.co ? '<div class="pt-i n"><b>Định giá so với lịch sử của chính mã này</b><span>' + V.t + '. P/E hoặc P/B thấp chưa chắc là rẻ: cần xem lợi nhuận có đột biến không và rủi ro của doanh nghiệp.</span></div>' : '') + '<p class="pt-o">Điểm rủi ro là chỗ cần đọc kỹ thêm, chưa phải kết luận xấu.</p>';
+    return '<div class="pt-f">' + cot(1, 'Điểm tích cực') + cot(-1, 'Điểm rủi ro cần kiểm tra') + '</div>' + '<p class="pt-o">Điểm rủi ro là chỗ cần đọc kỹ thêm, chưa phải kết luận xấu.</p>';
   }
   function mROE(d) {
     var a = d.r[d.L], f = function (k) { return d.r.map(function (r) { return r[k]; }); }, o = function (t, v, k) { return '<div' + (k ? ' class="k"' : '') + '><small>' + t + '</small><b>' + v + '</b></div>'; };
     var dn = d.k === 'dn', top = dn ? '<div class="pt-d">' + o('Biên lợi nhuận ròng', pc(a.br)) + '<i>×</i>' + o('Vòng quay tài sản', lan(a.vq)) + '<i>×</i>' + o('Đòn bẩy tài chính', lan(a.dbay)) + '<i>=</i>' + o('ROE ' + esc(d.Y[d.L]), pc(a.roe), 1) + '</div>'
       : '<div class="pt-d b2">' + o('Lợi nhuận / tổng tài sản (ROA)', pc(a.roa, 2)) + '<i>×</i>' + o('Đòn bẩy tài chính', lan(a.dbay, 1)) + '<i>=</i>' + o('ROE ' + esc(d.Y[d.L]), pc(a.roe), 1) + '</div>';
-    var rows = dn ? [['ROE', f('roe'), pc, 1], ['Biên lợi nhuận ròng', f('br'), pc], ['Vòng quay tài sản', f('vq'), function (v) { return nf(v, 2); }], ['Đòn bẩy tài chính', f('dbay'), function (v) { return nf(v, 2); }], ['Biên lợi nhuận gộp', f('bg'), pc], ['ROA', f('roa'), pc]]
-      : [['ROE', f('roe'), pc, 1], ['ROA', f('roa'), function (v) { return pc(v, 2); }], ['Đòn bẩy tài chính', f('dbay'), function (v) { return nf(v, 1); }], ['Chi phí / thu nhập (CIR)', f('cir'), pc], ['Dự phòng / dư nợ bình quân', f('dp'), function (v) { return pc(v, 2); }]];
-    return '<h4 class="pt-h">ROE đến từ đâu?</h4>' + top + bang(d.Y, rows) + '<p class="pt-o">' + (dn ? 'ROE tăng nhờ biên lợi nhuận hoặc vòng quay tài sản thường bền hơn ROE tăng nhờ vay nợ.' : 'ROE tăng nhờ ROA thường bền hơn ROE tăng nhờ đòn bẩy.') + ' ROE, ROA tính trên số dư bình quân đầu và cuối năm; năm đầu dùng số cuối năm.</p>';
+    var rows = dn ? [['ROE', f('roe'), pc, 1], ['Biên lợi nhuận ròng', f('br'), pc], ['Vòng quay tài sản', f('vq'), function (v) { return nf(v, 2); }], ['Đòn bẩy tài chính', f('dbay'), function (v) { return nf(v, 2); }], ['ROA', f('roa'), pc]]
+      : [['ROE', f('roe'), pc, 1], ['ROA', f('roa'), function (v) { return pc(v, 2); }], ['Đòn bẩy tài chính', f('dbay'), function (v) { return nf(v, 1); }], ['Dự phòng / dư nợ bình quân', f('dp'), function (v) { return pc(v, 2); }]];
+    return '<h4 class="pt-h">ROE đến từ đâu?</h4>' + top + bang(d.Y, rows) + '<p class="pt-o">' + (dn ? 'ROE tăng nhờ biên lợi nhuận hoặc vòng quay tài sản thường bền hơn ROE tăng nhờ vay nợ.' : 'ROE tăng nhờ ROA thường bền hơn ROE tăng nhờ đòn bẩy.') + ' ROE, ROA tính trên số dư bình quân đầu và cuối năm; năm đầu dùng số cuối năm.' + (d.k === 'nh' ? ' Nợ xấu, NIM, CASA theo quý có ở trang <a href="/ngan-hang/">Dữ liệu ngành Ngân hàng</a>.' : '') + '</p>';
   }
   function mNO(d) {
     var f = function (k) { return d.r.map(function (r) { return r[k]; }); }, n0 = function (v) { return nf(v); }, l = function (v) { return nf(v, 2); };
-    if (d.k === 'nh') return bang(d.Y, [['Cho vay / tiền gửi', f('ldr'), pc, 1], ['Dự phòng / dư nợ bình quân', f('dp'), function (v) { return pc(v, 2); }], ['Đòn bẩy (lần)', f('dbay'), function (v) { return nf(v, 1); }]]) + '<p class="pt-o">Nợ xấu, NIM, CASA theo quý của 27 ngân hàng có ở trang <a href="/ngan-hang/">Dữ liệu ngành Ngân hàng</a>.</p>';
-    if (d.k === 'ck') return bang(d.Y, [['Dư nợ cho vay / vốn chủ', f('mg'), pc, 1], ['Tài sản FVTPL / tổng tài sản', f('fv'), pc], ['Đòn bẩy (lần)', f('dbay'), l]]) + '<p class="pt-o">Quy định giới hạn dư nợ cho vay ký quỹ ở mức 200% vốn chủ. Thị phần, cơ cấu lợi nhuận theo quý có ở trang <a href="/chung-khoan/">Dữ liệu ngành Chứng khoán</a>.</p>';
-    return bang(d.Y, [['Số ngày thu tiền', f('dso'), n0, 1], ['Số ngày tồn kho', f('dio'), n0, 1], ['Nợ vay / vốn chủ (lần)', f('de'), l], ['Khả năng trả lãi vay (lần)', f('lai'), function (v) { return nf(v, 1); }], ['Thanh toán hiện hành (lần)', f('hh'), l], ['Tiền ròng (tỷ đồng)', f('rong'), n0], ['Dòng tiền tự do (tỷ đồng)', f('fcf'), n0]]) +
-      '<p class="pt-o">Số ngày thu tiền và tồn kho kéo dài qua các năm nghĩa là vốn bị giữ ở khách hàng và trong kho lâu hơn. Số ngày thu tiền ở đây tính trên toàn bộ phải thu ngắn hạn. Tiền ròng là tiền và đầu tư ngắn hạn trừ nợ vay.</p>';
+    if (d.k === 'ck') return bang(d.Y, [['Dư nợ cho vay / vốn chủ', f('mg'), pc, 1], ['Tài sản FVTPL / tổng tài sản', f('fv'), pc]]) + '<p class="pt-o">Quy định giới hạn dư nợ cho vay ký quỹ ở mức 200% vốn chủ. Thị phần, cơ cấu lợi nhuận theo quý có ở trang <a href="/chung-khoan/">Dữ liệu ngành Chứng khoán</a>.</p>';
+    return bang(d.Y, [['Số ngày thu tiền', f('dso'), n0, 1], ['Số ngày tồn kho', f('dio'), n0, 1], ['Khả năng trả lãi vay (lần)', f('lai'), function (v) { return nf(v, 1); }], ['Thanh toán hiện hành (lần)', f('hh'), l]]) +
+      '<p class="pt-o">Số ngày thu tiền và tồn kho kéo dài qua các năm nghĩa là vốn bị giữ ở khách hàng và trong kho lâu hơn. Số ngày thu tiền ở đây tính trên toàn bộ phải thu ngắn hạn.</p>';
   }
   function mDG(d, g) {
     if (!g.px || (!g.eps && !g.bv)) return '<p class="pt-o">Chưa đủ số liệu để tính cho mã này.</p>';
@@ -197,11 +190,11 @@
   function ve() {
     if (!H) { box.innerHTML = ''; return; }
     var d = goc(); if (d.n < 2) { box.innerHTML = ''; return; }
-    var g = gia(), F = co(d, g), V = ls(g), T = [['dn', 'Điểm nhấn và rủi ro'], ['roe', 'Hiệu quả vốn'], ['no', d.k === 'dn' ? 'Nợ và vốn lưu động' : 'An toàn'], ['pp', 'Phương pháp đầu tư'], ['dg', 'Thử định giá']]; if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
+    var g = gia(), F = co(d, g), T = [['dn', 'Điểm nhấn và rủi ro'], ['roe', 'Hiệu quả vốn']].concat(d.k === 'nh' ? [] : [['no', d.k === 'dn' ? 'Vốn lưu động' : 'An toàn']], [['pp', 'Phương pháp đầu tư'], ['dg', 'Thử định giá']]); if (d.k === 'dn') T.push(['tl', 'Giá trị thanh lý']);
     if (!T.some(function (t) { return t[0] === TAB; })) TAB = 'dn';
     var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
-    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + ', định giá theo giá hôm nay' + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + (V.co ? '<div><small>Định giá so với lịch sử</small><b>' + (V.s < 0 ? 'Thấp hơn' : V.s > 0 ? 'Cao hơn' : 'Quanh trung bình') + '</b></div>' : '') + '</div>' +
-      '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'pp' ? mPP(d, g) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F, V)) + '</div>' +
+    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + '</div>' +
+      '<div class="pt-t">' + T.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === TAB) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + (TAB === 'roe' ? mROE(d) : TAB === 'no' ? mNO(d) : TAB === 'pp' ? mPP(d, g) : TAB === 'dg' ? mDG(d, g) : TAB === 'tl' ? mTL(d, g) : mDN(F)) + '</div>' +
       '<p class="pt-u">Cập nhật gần nhất: giá phiên ' + dmy(g.ngay) + (H.fy ? ', báo cáo tài chính ngày ' + dmy(H.fy) : '') + '. Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p></div>';
   }
   box.addEventListener('click', function (e) {
