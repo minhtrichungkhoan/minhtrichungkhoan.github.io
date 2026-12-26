@@ -11,25 +11,25 @@
 # Nguồn: Tên nguồn hoặc đường link
 # ---
 Ngày: 25/12/2026
-Tiêu đề: Thị trường · VN-Index mất 34,48 điểm về 1.571,11, thủng mốc 1.600
+Tiêu đề: Thị trường · Phiên 24/12: VN-Index mất 34,48 điểm về 1.571,11, thủng mốc 1.600
 Nội dung: Phiên 24/12 VN-Index giảm 2,15%, có lúc mất gần 40 điểm; 443 mã giảm, 30 mã giảm sàn, chỉ 110 mã tăng. Giá trị giao dịch HOSE khoảng 13.100 tỷ đồng.
 - VIC (−1,75%) và VHM (−3,29%) lấy đi gần 9,6 điểm của chỉ số.
 Mã: VIC, VHM
 ---
 Ngày: 25/12/2026
-Tiêu đề: Khối ngoại · Trở lại mua ròng khoảng 168 tỷ đồng trên HOSE, gom HPG
+Tiêu đề: Khối ngoại · Phiên 24/12: trở lại mua ròng khoảng 168 tỷ đồng trên HOSE, gom HPG
 Nội dung: Phiên 24/12 khối ngoại mua ròng HPG 60 tỷ đồng, FPT 43,6 tỷ đồng, MBB 32,7 tỷ đồng, MSN 31,3 tỷ đồng, VIC 28,9 tỷ đồng.
 - Chiều bán ròng: TCX 57,5 tỷ đồng, SHB 29,2 tỷ đồng, VPB 26,2 tỷ đồng, VIB 19,2 tỷ đồng.
 Mã: HPG, FPT, MBB, MSN, VIC, TCX, SHB, VPB, VIB
 ---
 Ngày: 25/12/2026
-Tiêu đề: Tự doanh · Mua ròng gần 334 tỷ đồng, gom STB 430 tỷ qua thỏa thuận
+Tiêu đề: Tự doanh · Phiên 24/12: mua ròng gần 334 tỷ đồng, gom STB 430 tỷ qua thỏa thuận
 Nội dung: Phiên 24/12 tự doanh công ty chứng khoán mua ròng STB 430 tỷ đồng (thỏa thuận hơn 6,9 triệu cổ phiếu), VIB khoảng 41 tỷ đồng, VIC khoảng 37 tỷ đồng.
 - Bán ròng mạnh nhất GMD hơn 247 tỷ đồng, TPB khoảng 17 tỷ đồng.
 Mã: STB, VIB, VIC, GMD, TPB
 ---
 Ngày: 25/12/2026
-Tiêu đề: Ngành · Chứng khoán, dầu khí, hóa chất giảm mạnh nhất
+Tiêu đề: Ngành · Phiên 24/12: chứng khoán, dầu khí, hóa chất giảm mạnh nhất
 Nội dung: Phiên 24/12 TCX −6,59%, BSR −5,57%, GAS −5,16%, GVR −5,09%, HPG −3,17%; nhóm ngân hàng có VPB −3,17%, CTG −2,46%, VCB −2,11%.
 Mã: TCX, BSR, GAS, GVR, HPG, VPB, CTG, VCB
 ---
