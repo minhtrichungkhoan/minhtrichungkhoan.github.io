@@ -2,7 +2,7 @@
  "ngay": "25/12/2026",
  "thu": "Thứ Sáu",
  "tieu_de": "VN-Index **hồi 16,7 điểm từ đáy**, đóng cửa tăng nhẹ lên 1.573,14",
- "phu_de": "Rơi về 1.556,44 trong phiên sáng; VIC, CTG, VHM, STB góp 3,93 điểm; khớp lệnh HOSE 13.031 tỷ; khối ngoại bán ròng 488,9 tỷ, gần hết ở VIC",
+ "phu_de": "Rơi về 1.556,44 trong phiên sáng; VIC, CTG, VHM, STB góp 3,93 điểm; giá trị giao dịch HOSE 13.031 tỷ; khối ngoại bán ròng 488,9 tỷ, gần hết ở VIC",
  "diem_nhan": [
   "VN-Index tăng ++2,03 điểm (+0,13%)++ lên **1.573,14**, ngắt chuỗi 2 phiên giảm; thấp nhất 1.556,44 trong phiên sáng, cao nhất 1.583,95 phiên chiều",
   "VIC, CTG, VHM, STB góp ++3,93 điểm++; VPL, TCB, MCH lấy đi --3,17 điểm--. HOSE ++177 mã tăng++, --144 mã giảm--, 9 mã tăng trần; 12/19 ngành tăng, công nghệ ++2,63%++, viễn thông --−1,80%--",
@@ -19,11 +19,11 @@
    "UPCoM-Index",
    "119,79",
    "+0,30 (+0,25%)",
-   "597 tỷ"
+   "597 tỷ (khớp)"
   ]
  ],
- "chi_so_cot4": "GT KHỚP LỆNH",
- "chi_so_ghi_chu": "KL khớp HOSE **700,4 triệu cp**. Cổ phiếu HNX giao dịch lại trên HOSE từ **28/12**",
+ "chi_so_cot4": "GT GIAO DỊCH",
+ "chi_so_ghi_chu": "KLGD HOSE **700,4 triệu cp**. Cổ phiếu HNX giao dịch lại trên HOSE từ **28/12**",
  "do_rong": {
   "san": "HOSE",
   "tang": 177,
@@ -32,9 +32,9 @@
   "ghi_chu": "UPCoM 110 tăng · 97 đứng · 136 giảm · Trần: DAH, HID, LGL, NKG, SMA, SPM, SRF, TCR, VID"
  },
  "dong_tien": [
-  "**Sáng:** khớp lệnh HOSE 4.945 tỷ tới 11h25, cao hơn sáng phiên trước 16%; chỉ số trượt về 1.558,18",
-  "**Chiều:** từ 13h đến 13h55 khớp thêm 5.280 tỷ, chỉ số lên 1.582,58, rồi hạ nhiệt về 1.573,14",
-  "**Cả ngày:** khớp lệnh HOSE 13.031 tỷ, KL 700,4 triệu cp"
+  "**Sáng:** giao dịch HOSE 4.945 tỷ tới 11h25, cao hơn sáng phiên trước 16%; chỉ số trượt về 1.558,18",
+  "**Chiều:** từ 13h đến 13h55 giao dịch thêm 5.280 tỷ, chỉ số lên 1.582,58, rồi hạ nhiệt về 1.573,14",
+  "**Cả ngày:** giá trị giao dịch HOSE 13.031 tỷ, khối lượng 700,4 triệu cp"
  ],
  "khoi_ngoai": {
   "tom_tat": "HOSE: mua **1.349,8 tỷ**, bán **1.838,8 tỷ**, bán ròng --488,9 tỷ--. Toàn thị trường bán ròng --473,5 tỷ-- (UPCoM +15,5 tỷ). 13/20 phiên gần nhất bán ròng, tổng −6.946 tỷ.",
@@ -174,7 +174,7 @@
  "carousel": {
   "tieu_de": "Vì sao VN-Index **xanh** dù ngoại xả **463,8 tỷ** VIC?",
   "mo_ta": "Hồi **16,7 điểm** từ đáy 1.556,44; VIC, CTG, VHM, STB góp **3,93 điểm**; **177 mã** tăng",
-  "gt_ghi_chu": "Khớp lệnh HOSE, 700,4 triệu cp",
+  "gt_ghi_chu": "Giao dịch HOSE, 700,4 triệu cp",
   "kn_rong": "-488,9 tỷ",
   "kn_ghi_chu": "Mua 1.349,8 · Bán 1.838,8 tỷ",
   "keo": [

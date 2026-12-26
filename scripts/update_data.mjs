@@ -353,7 +353,12 @@ async function deepBack(get, bars, debug, tag) {
 }
 const mergeBars = (oldB, newB) => { const m = new Map(oldB.map((b) => [b[0], b])); for (const b of newB) m.set(b[0], b); return [...m.values()].sort((x, y) => (x[0] < y[0] ? -1 : 1)); };
 
-// Danh sách mã của 3 sàn + tên + ngành
+// Giá cũ và giá mới của cùng ngày lệch quá 1% ở phần lớn các phiên chung (bỏ 2 phiên cuối): nguồn đã điều chỉnh giá
+export const lechGia = (oldB, newB) => { const m = new Map((oldB || []).slice(0, -2).map((b) => [b[0], b[4]])); let n = 0, k = 0; for (const b of newB || []) { const o = m.get(b[0]); if (!(o > 0) || !(b[4] > 0)) continue; n++; if (Math.abs(b[4] / o - 1) > 0.01) k++; } return n >= 3 && k > n / 3; };
+// Trong 250 phiên gần nhất có phiên giảm quá 17% (vượt biên độ cả 2 sàn): nhiều khả năng giá chưa điều chỉnh đều
+export const nhayGia = (bars) => { const b = (bars || []).slice(-250); for (let i = 1; i < b.length; i++) if (b[i - 1][4] > 0 && b[i][4] / b[i - 1][4] < 0.83) return true; return false; };
+
+// Danh sách mã của các sàn + tên + ngành
 async function universe(vn, debug) {
   const out = {};
   for (const ex of ['HOSE', 'HNX', 'UPCOM']) {
@@ -371,7 +376,7 @@ async function universe(vn, debug) {
         const c = String(r[codeK] || '').toUpperCase();
         if (!/^[A-Z0-9]{3}$/.test(c)) continue;
         if (typeK && r[typeK] && /(cw|warrant|bond|fund|etf|chung quyen|trai phieu)/i.test(norm(r[typeK])) && !/stock|co phieu/i.test(norm(r[typeK]))) continue;
-        out[c] = { n: nameK ? r[nameK] : undefined, ex, ind: indK ? r[indK] : undefined };
+        out[c] = { n: nameK ? r[nameK] : undefined, ex: ex === 'HNX' ? 'HOSE' : ex, ind: indK ? r[indK] : undefined }; // từ 28/12/2026 cổ phiếu HNX giao dịch trên HOSE
       }
     } catch (e) { debug['symbolsErr_' + ex] = String(e.message || e); }
   }
@@ -444,7 +449,7 @@ async function main() {
   fs.mkdirSync(pxDir, { recursive: true });
   const debug = { node: process.version, time: new Date().toISOString(), mode: MODE };
   const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
-  let summary = readJ(path.join(root, 'summary.json'), {}); summary.items ||= {}; summary.idx ||= {};
+  let summary = readJ(path.join(root, 'summary.json'), {}); summary.items ||= {}; summary.idx ||= {}; delete summary.idx.HNXINDEX;
   let symbols = readJ(path.join(root, 'symbols.json'), {});
   const errors = {};
   let knSym = null;
@@ -462,7 +467,7 @@ async function main() {
     debug.universe = codes.length;
 
     // 2) chỉ số thị trường
-    for (const ix of MODE === 'ratio' ? [] : ['VNINDEX', 'VN30', 'HNXINDEX', 'UPCOMINDEX']) {
+    for (const ix of MODE === 'ratio' ? [] : ['VNINDEX', 'VN30', 'UPCOMINDEX']) {
       try {
         const f = path.join(pxDir, ix + '.json'); const old = readJ(f, null);
         const fresh = old?.bars?.length > 50;
@@ -490,13 +495,18 @@ async function main() {
     await pool(codes, WORKERS, async (t, k) => {
       if (Date.now() - T0 > TIME_BUDGET_MS) { errors[t] = 'hết thời gian, để lần sau'; return; }
       const f = path.join(pxDir, t + '.json'); const old = readJ(f, {}) || {};
-      const rec = { ...old, s: t, n: symbols[t]?.n || old.n, ex: symbols[t]?.ex || old.ex, ind: symbols[t]?.ind || old.ind, g: GROUP[t] || old.g || 'other' };
+      const rec = { ...old, s: t, n: symbols[t]?.n || old.n, ex: symbols[t]?.ex || (old.ex === 'HNX' ? 'HOSE' : old.ex), ind: symbols[t]?.ind || old.ind, g: GROUP[t] || old.g || 'other' };
       const st = vn.stock(t);
       if (MODE !== 'ratio') try {
-        const fresh = old.bars?.length > 50 && (Date.now() - new Date(old.bars.at(-1)[0]).getTime()) < 25 * 86400e3;
+        // nguồn điều chỉnh lại giá quá khứ sau chia tách, cổ tức: nếu số cũ lệch số mới, hoặc có cú nhảy quá biên độ, thì lấy lại toàn bộ thay vì ghép
+        const nhay = nhayGia(old.bars) && !(old.sua && Date.now() - Date.parse(old.sua) < 30 * 864e5);
+        let fresh = !nhay && old.bars?.length > 50 && (Date.now() - new Date(old.bars.at(-1)[0]).getTime()) < 25 * 86400e3;
         let raw; try { raw = await retry(() => st.history(fresh ? '1mo' : 'max')); } catch { raw = await retry(() => st.history('5y')); }
         if (k < 2) debug[t + '_hist'] = clip(Array.isArray(raw) ? raw.slice(-2) : raw);
-        let bars = toBars(raw); if (fresh) bars = mergeBars(old.bars, bars);
+        let bars = toBars(raw), moi = nhay;
+        if (fresh && lechGia(old.bars, bars)) { moi = true; fresh = false; raw = await retry(() => st.history('max')); bars = toBars(raw); }
+        if (moi) { if (bars.length < 50) throw new Error('lấy lại giá sau điều chỉnh không đủ số phiên, giữ số cũ'); rec.sua = new Date().toISOString().slice(0, 10); old.deep = 0; delete rec.deep; debug.suaGia = (debug.suaGia || 0) + 1; }
+        if (fresh) bars = mergeBars(old.bars, bars);
         if (bars.length && !old.deep && (DEEP_LEFT-- > 0) && Date.now() - T0 < TIME_BUDGET_MS) { const n0 = bars.length; bars = await deepBack((o) => st.history(o), bars, debug, t); if (!bars.err) rec.deep = 1; if (k < 3) debug[t + '_deep'] = { before: n0, after: bars.length, first: bars[0]?.[0] }; }
         if (bars.length) { rec.bars = compactBars(bars); pxCount++; }
       } catch (e) { errors[t] = 'giá: ' + String(e.message || e).slice(0, 150); }

@@ -112,7 +112,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
           <div><label for="fee-b">Phí mua (%)</label><input id="fee-b" class="fee" inputmode="decimal" value="0,1"></div>
           <div><label for="fee-s">Phí bán (%)</label><input id="fee-s" class="fee" inputmode="decimal" value="0,1"></div>
           <div><label for="tax-s">Thuế bán (%)</label><input id="tax-s" class="fee" inputmode="decimal" value="0,1"></div>
-          <div><label for="ll-ex">Sàn</label><select id="ll-ex" class="ex"><option value="HOSE">HOSE</option><option value="HNX">HNX</option><option value="UPCOM">UPCoM</option></select></div>
+          <div><label for="ll-ex">Sàn</label><select id="ll-ex" class="ex"><option value="HOSE">HOSE</option><option value="UPCOM">UPCoM</option></select></div>
         </div>
         <p class="note">Phí mua, bán mặc định 0,1% là tổng phí tại FPTS khi có Minh Trí tư vấn; dùng công ty khác thì sửa theo biểu phí của bạn (máy lưu lại cho lần sau). Thuế bán 0,1% trên giá trị bán theo Luật Thuế TNCN.</p>
       </div>
@@ -180,13 +180,13 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
     <div class="grid">
       <div class="card">
         <h2>Giá trần, giá sàn</h2>
-        <p class="hint">Cổ phiếu giao dịch bình thường: HOSE ±7%, HNX ±10%, UPCoM ±15% so với giá tham chiếu. Ngày đầu niêm yết, ngày giao dịch lại sau tạm ngừng có biên độ riêng.</p>
+        <p class="hint">Cổ phiếu giao dịch bình thường: HOSE ±7%, UPCoM ±15% so với giá tham chiếu. Từ 28/12/2026, cổ phiếu HNX giao dịch trên HOSE. Ngày đầu niêm yết, ngày giao dịch lại sau tạm ngừng có biên độ riêng.</p>
         <div class="f">
           <div class="w"><label for="ts-code">Mã cổ phiếu (không bắt buộc)</label>
             <div class="row"><input id="ts-code" maxlength="5" placeholder="VD: HPG" style="text-transform:uppercase"><button class="btn a" id="ts-get" type="button">Lấy giá</button></div>
             <div class="msg" id="ts-msg"></div></div>
           <div><label for="ts-ref">Giá tham chiếu (đ)</label><input id="ts-ref" class="px" inputmode="decimal" value="26.350"></div>
-          <div><label for="ts-ex">Sàn</label><select id="ts-ex" class="ex"><option value="HOSE">HOSE</option><option value="HNX">HNX</option><option value="UPCOM">UPCoM</option></select></div>
+          <div><label for="ts-ex">Sàn</label><select id="ts-ex" class="ex"><option value="HOSE">HOSE</option><option value="UPCOM">UPCoM</option></select></div>
         </div>
       </div>
       <div>
@@ -328,7 +328,7 @@ function money(x){if(!isFinite(x))return '–';var a=Math.abs(x);if(a>=1e9)retur
 function K(label,val,sub,c,big){return '<div class="k'+(big?' big':'')+'"><small>'+label+'</small><b class="'+(c||'')+'">'+val+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>'}
 
 /* ---- bước giá, biên độ ---- */
-var BAND={HOSE:.07,HNX:.10,UPCOM:.15};
+var BAND={HOSE:.07,UPCOM:.15};
 function tick(p,ex){if(ex==='HOSE')return p<10000?10:p<50000?50:100;return 100}
 function floorT(p,ex){var t=tick(p,ex);var r=Math.floor(p/t+1e-9)*t;var t2=tick(r,ex);return Math.floor(r/t2+1e-9)*t2}
 function ceilT(p,ex){var t=tick(p,ex);var r=Math.ceil(p/t-1e-9)*t;var t2=tick(r,ex);return Math.ceil(r/t2-1e-9)*t2}
@@ -343,7 +343,7 @@ document.querySelectorAll('input.px,input.nm').forEach(function(el){
 /* ---- phí dùng chung, lưu máy ---- */
 ['fee-b','fee-s','tax-s'].forEach(function(id){var s=LS.get('mt2-'+id);if(s!=null&&s!=='')$(id).value=s;$(id).addEventListener('input',function(){LS.set('mt2-'+id,$(id).value)})});
 function fees(){return {b:pc('fee-b'),s:pc('fee-s'),t:pc('tax-s')}}
-var exS=LS.get('mt-ex');document.querySelectorAll('select.ex').forEach(function(s){if(exS)s.value=exS;s.addEventListener('change',function(){LS.set('mt-ex',s.value);document.querySelectorAll('select.ex').forEach(function(o){o.value=s.value});calcAll()})});
+var exS=LS.get('mt-ex');if(!BAND[exS])exS='';document.querySelectorAll('select.ex').forEach(function(s){if(exS)s.value=exS;s.addEventListener('change',function(){LS.set('mt-ex',s.value);document.querySelectorAll('select.ex').forEach(function(o){o.value=s.value});calcAll()})});
 
 /* ---- lấy giá gần nhất từ dữ liệu trên web ---- */
 var liveP=null;
@@ -445,7 +445,7 @@ function calcTS(){
   var r=px('ts-ref'),ex=$('ts-ex').value,o=$('ts-out');
   if(!(r>0)){o.innerHTML=K('Kết quả','Nhập giá tham chiếu','','',1);$('ts-tbl').innerHTML='';return}
   var c=ceilP(r,ex),f=floorP(r,ex);
-  o.innerHTML=K('Giá trần',f0(c)+' đ','+'+fp(c/r-1),'up')+K('Giá sàn',f0(f)+' đ',fp(f/r-1),'cy')+K('Bước giá tại tham chiếu',f0(tick(r,ex))+' đ',ex==='HOSE'?'HOSE: dưới 10.000 đ là 10 đ; 10.000–49.950 đ là 50 đ; từ 50.000 đ là 100 đ':'HNX, UPCoM: 100 đ')+K('Biên độ '+ex,'±'+fp(BAND[ex],0),'Cổ phiếu giao dịch bình thường');
+  o.innerHTML=K('Giá trần',f0(c)+' đ','+'+fp(c/r-1),'up')+K('Giá sàn',f0(f)+' đ',fp(f/r-1),'cy')+K('Bước giá tại tham chiếu',f0(tick(r,ex))+' đ',ex==='HOSE'?'HOSE: dưới 10.000 đ là 10 đ; 10.000–49.950 đ là 50 đ; từ 50.000 đ là 100 đ':'UPCoM: 100 đ')+K('Biên độ '+ex,'±'+fp(BAND[ex],0),'Cổ phiếu giao dịch bình thường');
   var a=r,b=r,rows='<thead><tr><th>Phiên</th><th>Trần liên tiếp</th><th>Cộng dồn</th><th>Sàn liên tiếp</th><th>Cộng dồn</th></tr></thead><tbody>';
   for(var i=1;i<=7;i++){a=ceilP(a,ex);b=floorP(b,ex);rows+='<tr><td>'+i+'</td><td class="up">'+f0(a)+'</td><td class="up">+'+fp(a/r-1,1)+'</td><td class="dn">'+f0(b)+'</td><td class="dn">'+fp(b/r-1,1)+'</td></tr>'}
   $('ts-tbl').innerHTML=rows+'</tbody>';

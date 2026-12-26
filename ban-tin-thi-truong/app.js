@@ -159,7 +159,7 @@ const tile=(n,i)=>{
   if(n===SIG){const c=sigCount();return `<button type="button" class="tl sig" data-i="${i}"><span class="bar" style="background:var(--acc)"></span><b>${SIG}</b><span class="ct">${c==null?'Chưa có số liệu':`<em>${c}</em> mã có tín hiệu tích cực`}</span></button>`}
   const list=NEWS.filter(x=>x.s===n),ch=CH[n],isM=n===MAC,rp=RP.filter(x=>x.s===n).length;
   const col=ch==null?'transparent':ch>0?'var(--up)':ch<0?'var(--dn)':'var(--ref)';
-  return `<button type="button" class="tl${isM?' mac':''}${list.length||rp?'':' zero'}" data-i="${i}"><span class="bar" style="background:${isM?'var(--yel)':col}"></span>${rp?'<span class="rp">Báo cáo</span>':''}<b>${esc(n)}</b>${!isM&&ch!=null?`<span class="ch ${cl(ch)}">${sg(ch)}</span>`:''}${EVA[n]?`<span class="lvt ${EVA[n].lv[1]}">${EVA[n].lv[0]}</span>`:''}<span class="ct">${list.length?`<em>${list.length}</em> tin nổi bật`:'Chưa có tin'}</span></button>`};
+  return `<button type="button" class="tl${isM?' mac':''}${list.length||rp?'':' zero'}" data-i="${i}"><span class="bar" style="background:${isM?'var(--yel)':col}"></span>${rp?'<span class="rp">Báo cáo</span>':''}<b>${esc(n)}</b>${!isM&&ch!=null?`<span class="ch ${cl(ch)}">${sg(ch)}<i class="phn">phiên gần nhất</i></span>`:''}${EVA[n]?`<span class="lvt ${EVA[n].lv[1]}">Xu hướng: ${EVA[n].lv[0].toLowerCase()}</span>`:''}<span class="ct">${list.length?`<em>${list.length}</em> tin nổi bật`:'Chưa có tin'}</span></button>`};
 const drawHome=()=>{$('grid').innerHTML=ORDER.map(tile).join('')};
 
 const head=(i,title,extra='')=>`<div class="dx"><button type="button" id="bk" aria-label="Đóng, về lưới">✕</button></div><div class="dh"><h2>${esc(title)}</h2>${extra}<span class="sp"></span><div class="nv"><button type="button" id="pv">← Trước</button><button type="button" id="nx">Sau →</button></div></div>`;
@@ -353,11 +353,12 @@ const loadRp=async()=>{RP=[];RPU='';const j=await getJ('bao-cao.json');if(!j)ret
   const names=SECT.map(x=>x[0]);const cnt=n=>NEWS.filter(x=>x.s===n).length+RP.filter(x=>x.s===n).length*2;
   const has=names.filter(n=>cnt(n)).sort((a,b)=>cnt(b)-cnt(a));
   ORDER=[MAC,EVT,SIG,XNK,...has];if(NEWS.some(x=>x.s===OTH))ORDER.push(OTH);ORDER.push(...names.filter(n=>!cnt(n)));
-  const LB={VNINDEX:'VN-Index',VN30:'VN30',HNXINDEX:'HNX-Index',HNX:'HNX-Index',HNXIndex:'HNX-Index',UPCOM:'UPCoM',VN30F1M:'VN30F1M'};
+  const LB={VNINDEX:'VN-Index',VN30:'VN30',UPCOM:'UPCoM',VN30F1M:'VN30F1M'};
   let note='';
-  if(lv&&lv.idx&&Object.keys(lv.idx).length){IXR=Object.entries(lv.idx).filter(([k,x])=>x&&x.c&&!(lv.idx.VNINDEX&&x.d<lv.idx.VNINDEX.d)).map(([k,x])=>[LB[k]||k,{c:x.c,chp:x.p?(x.c/x.p-1)*100:null,t:x.d}]);
-    const t=new Date((lv.updated+7*3600)*1000);note=`Cập nhật ${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')} ${dmy(IXR[0][1].t)}`}
-  else{IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];const dd=IXR.length&&IXR[0][1].t;note=dd?`Đóng cửa ${dmy(dd)}`:''}
+  if(lv&&lv.idx&&Object.keys(lv.idx).length){IXR=Object.entries(lv.idx).filter(([k,x])=>LB[k]&&x&&x.c&&!(lv.idx.VNINDEX&&x.d<lv.idx.VNINDEX.d)).map(([k,x])=>[LB[k]||k,{c:x.c,chp:x.p?(x.c/x.p-1)*100:null,t:x.d}]);
+    const t=new Date((lv.updated+7*3600)*1000);const pd=IXR[0]&&IXR[0][1].t,nw=nowVN(),nay=nw.toISOString().slice(0,10),mo=pd===nay&&nw.toISOString().slice(11,16)<'15:00';
+    note=mo?`Cập nhật ${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')} ${dmy(pd)}`:pd?`Đóng cửa phiên ${dmy(pd)}`:'';if(pd)$('today').textContent=(mo?'Phiên hôm nay ':'Phiên gần nhất ')+dmy(pd)}
+  else{IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>LB[k]&&x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];const dd=IXR.length&&IXR[0][1].t;note=dd?`Đóng cửa ${dmy(dd)}`:''}
   $('ix').innerHTML=IXR.map(([k,x])=>`<div><small>${k}</small><b>${vn(x.c)}</b><span class="${cl(x.chp)}">${sg(x.chp)}</span></div>`).join('')+(note?`<div class="nt">${note}</div>`:'');
   drawTicker();
   /* mở thẳng một mục theo địa chỉ, ví dụ /ban-tin-thi-truong/#tin-hieu */

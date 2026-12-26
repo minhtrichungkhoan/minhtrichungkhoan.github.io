@@ -79,6 +79,11 @@ for (const [pg, meta] of Object.entries(PAGES)) {
 if (TOI_UU) {
   // mẫu nến phiên gần nhất cho trang Tra cứu; lỗi ở đây không chặn việc đăng trang
   try { await import('../mau_nen_web.mjs'); } catch (e) { console.log('mẫu nến: bỏ qua,', e.message); }
+  try { globalThis.__LOC_WEB = 1; await import('../loc_web.mjs'); } catch (e) { console.log('bộ lọc: bỏ qua,', e.message); }
+  // trang Ngân hàng: bản chi tiết (2,6 MB) tách ra tệp riêng, chỉ tải khi bấm "Chi tiết"
+  { const f = path.join(ROOT, 'ngan-hang', 'index.html'); let h = fs.readFileSync(f, 'utf8'), n = 0;
+    h = h.replace(/(<script type="application\/json" id="d-bank")>([\s\S]*?)<\/script>/, (m, a, j) => { JSON.parse(j); const t = `chi-tiet-${hash(j)}.json`; fs.writeFileSync(path.join(ROOT, 'assets', t), j); n++; return `${a} data-src="/assets/${t}"></script>`; });
+    if (n) fs.writeFileSync(f, h); else console.log('CẢNH BÁO: không tách được bản chi tiết trang Ngân hàng'); }
   const root = toiUu(SRC);
   fs.writeFileSync(path.join(ROOT, 'index.html'), root);
   console.log('đã tối ưu index.html', (root.length / 1024).toFixed(0) + ' KB');

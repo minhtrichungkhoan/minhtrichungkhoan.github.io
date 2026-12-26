@@ -73,7 +73,9 @@ const kindOf = (inc) => { const f = new Set((inc?.fields || []).map((x) => x.fie
 async function one(t) {
   const st = vn.stock(t), rec = { s: t, upd: new Date().toISOString().slice(0, 10) };
   let old = null; try { old = JSON.parse(fs.readFileSync(path.join(OUT, t + '.json'), 'utf8')); } catch {}
-  const finFresh = old?.fy && old.y?.is && (Date.now() - new Date(old.fy).getTime()) < FIN_DAYS * 864e5;
+  // doanh nghiệp thiếu tài sản / nợ ngắn hạn (số lấy trước 22/12/2026): lấy lại sớm, nhưng không quá 3 ngày một lần
+  const tuoi = old?.fy ? Date.now() - new Date(old.fy).getTime() : Infinity, thieu = old?.k === 'dn' && !(old.y?.bs?.ca && old.y?.bs?.cl);
+  const finFresh = old?.y?.is && tuoi < (thieu ? 3 : FIN_DAYS) * 864e5;
   const errs = [];
   const g = async (k, f) => { try { return await retry(f); } catch (e) { errs.push(k + ': ' + String(e.message || e).slice(0, 80)); return null; } };
   const c = await g('company', () => st.company());

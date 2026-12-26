@@ -9,7 +9,7 @@ import { TICKERS } from './update_data.mjs';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://services.entrade.com.vn/chart-api/v2/ohlcs/';
 const VN30 = ['ACB', 'BCM', 'BID', 'BVH', 'CTG', 'FPT', 'GAS', 'GVR', 'HDB', 'HPG', 'KDH', 'LPB', 'MBB', 'MSN', 'MWG', 'NVL', 'PDR', 'PLX', 'PNJ', 'POW', 'SAB', 'SHB', 'SSB', 'SSI', 'STB', 'TCB', 'TPB', 'VCB', 'VHM', 'VIB', 'VIC', 'VJC', 'VNM', 'VPB', 'VRE'];
-const IDX = [['VNINDEX', 'index'], ['VN30', 'index'], ['HNX', 'index'], ['UPCOM', 'index'], ['VN30F1M', 'derivative']];
+const IDX = [['VNINDEX', 'index'], ['VN30', 'index'], ['UPCOM', 'index'], ['VN30F1M', 'derivative']];
 
 let extra = [];
 try { extra = fs.readdirSync(path.join(ROOT, 'data/px')).map((f) => f.replace(/\.json$/, '')).filter((s) => /^[A-Z0-9]{3}$/.test(s)); } catch {}

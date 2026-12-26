@@ -2,6 +2,8 @@
 
 Cách dùng:  python3 scripts/ban-tin/render.py du-lieu.json ban-tin/2026-11-20.png
 
+LƯU Ý: số tổng của HOSE (gồm thoả thuận) thì ghi "giá trị giao dịch" và chi_so_cot4 = "GT GIAO DỊCH"; chỉ ghi "khớp lệnh" khi số KHÔNG gồm thoả thuận.
+
 Khoá JSON (khối nào không có số liệu xác thực thì bỏ khoá đó):
   ngay, thu, tieu_de, phu_de,
   diem_nhan: [câu],                               ** ** = cam đậm, ++ ++ = xanh, -- -- = đỏ

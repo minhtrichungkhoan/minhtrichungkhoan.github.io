@@ -1,5 +1,5 @@
 /* Giá trong phiên: nền là data/live.json (GitHub Actions lấy từ DNSE), trong phiên ghép giá mới nhất từ bảng giá VPS (assets/vps.js)
-   1) Dải "Thị trường trực tiếp": VN-Index, VN30, HNX-Index, UPCoM-Index, HĐTL VN30F1M
+   1) Dải "Thị trường trực tiếp": VN-Index, VN30, UPCoM-Index, HĐTL VN30F1M
    2) Mục tra cứu mã: cập nhật nến phiên hôm nay, giá, % thay đổi, khối lượng
    3) Danh mục theo dõi (ngôi sao): giá + % trực tiếp
    Trong giờ giao dịch trang tự lấy lại mỗi 60 giây.
@@ -10,7 +10,6 @@
   var IDX = [
     ['VNINDEX', 'VN-Index', 'index'],
     ['VN30', 'VN30', 'index'],
-    ['HNX', 'HNX-Index', 'index'],
     ['UPCOM', 'UPCoM-Index', 'index'],
     ['VN30F1M', 'HĐTL VN30F1M', 'derivative']
   ];
@@ -91,7 +90,7 @@
   box.className = 'lv-wrap';
   box.id = 'truc-tiep';
   box.hidden = true;
-  box.innerHTML = '<div class="wrap"><div class="lv-h"><h2>Thị trường trong phiên</h2><span class="lv-st" id="lvSt"><i class="lv-dot"></i><span id="lvStT">Đang tải…</span></span></div>' +
+  box.innerHTML = '<div class="wrap"><div class="lv-h"><h2 id="lvH">Thị trường</h2><span class="lv-st" id="lvSt"><i class="lv-dot"></i><span id="lvStT">Đang tải…</span></span></div>' +
     '<div class="lv-g" id="lvG">' + IDX.map(function (x) {
       return '<div class="lv-c card" id="lv-' + x[0] + '" hidden><small>' + x[1] + '</small><b>–</b><span class="lv-ch"></span><svg viewBox="0 0 200 38" preserveAspectRatio="none"></svg></div>';
     }).join('') + '</div></div>';
@@ -133,7 +132,9 @@
       box.hidden = false;
       var on = inSession() && Object.keys(j.idx).some(function (k) { return j.idx[k].d === vnDate(nowS()); });
       D.getElementById('lvSt').className = 'lv-st' + (on ? ' on' : '');
-      D.getElementById('lvStT').textContent = (on ? 'Trong phiên · cập nhật lúc ' : 'Cập nhật lúc ') + vnHM(j.updated) + ' ' + dmy(vnDate(j.updated));
+      var vd = j.idx.VNINDEX && j.idx.VNINDEX.d;
+      D.getElementById('lvH').textContent = on || !vd ? 'Thị trường trong phiên' : 'Thị trường phiên ' + dmy(vd);
+      D.getElementById('lvStT').textContent = !on && vd ? (vd === vnDate(nowS()) && vnHM(nowS()) < '15:00' ? 'Đang nghỉ giữa phiên' : 'Đã đóng cửa') : (on ? 'Trong phiên · cập nhật lúc ' : 'Cập nhật lúc ') + vnHM(j.updated) + ' ' + dmy(vnDate(j.updated));
     });
   }
 

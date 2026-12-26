@@ -9,3 +9,4 @@ __pycache__/
 # ảnh và số liệu báo cáo cuối phiên làm trong thư mục làm việc, không lưu trên web
 /bao-cao/
 /data/mau-nen.json
+/data/loc.json

@@ -5,8 +5,8 @@
 (function (W) {
   'use strict';
   var API = 'https://bgapidatafeed.vps.com.vn/', B = 1e3, DUONG = {}, NHO = {};
-  // 02 = HNX-Index: cổ phiếu HNX ngừng giao dịch trên HNX sau 23/12/2026, từ đó bảng giá giữ số cũ nên không lấy nữa
-  var IDX = { '10': 'VNINDEX', '11': 'VN30', '02': 'HNX', '03': 'UPCOM' }, HET_HNX = '2026-12-24';
+  // không lấy HNX-Index (02): từ 28/12/2026 cổ phiếu HNX giao dịch trên HOSE
+  var IDX = { '10': 'VNINDEX', '11': 'VN30', '03': 'UPCOM' };
   var vn = function () { return new Date(Date.now() + 7 * 3600e3); };
   var ngay = function () { return vn().toISOString().slice(0, 10); };
   var gio = function () { return vn().toISOString().slice(11, 19); };
@@ -31,7 +31,7 @@
       if (!m['10'] || !homNay(m['10'], o.VNINDEX)) return j;
       var idx = Object.assign({}, o);
       Object.keys(IDX).forEach(function (k) {
-        var x = m[k], n = IDX[k]; if (!x || !(+x.cIndex > 0) || !(+x.value > 0) || (n === 'HNX' && d >= HET_HNX)) return;
+        var x = m[k], n = IDX[k]; if (!x || !(+x.cIndex > 0) || !(+x.value > 0)) return;
         var c = r2(+x.cIndex), p = r2(+x.oIndex), a = DUONG[n] = DUONG[n] && DUONG[n].d === d ? DUONG[n] : { d: d, s: o[n] && o[n].d === d && o[n].sp && o[n].sp.length ? o[n].sp.slice() : [p] };
         if (a.s[a.s.length - 1] !== c) a.s.push(c);
         idx[n] = { d: d, t: Math.floor(Date.now() / 1000), c: c, p: p, sp: a.s.slice() };
