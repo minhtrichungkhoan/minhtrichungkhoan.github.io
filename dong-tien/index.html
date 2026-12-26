@@ -1583,7 +1583,7 @@ const logo=c=>`<span class="lg">${c.slice(0,3)}<img src="${LOGO_SRC[0](c)}" data
  document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))close()});
  document.getElementById('sForm').addEventListener('submit',close);}
 
-/* khi nhận định chỉ là tóm tắt tự động từ bản tin cuối phiên: ẩn khung đó, đưa mã chú ý vào khung Bản tin thị trường để khỏi lặp */
+/* khi nhận định chỉ là tóm tắt tự động từ bản tin cuối phiên: ẩn khung đó, đưa mã chú ý vào khung Tổng quan thị trường để khỏi lặp */
 window.ndMerge=function(){const nd=document.querySelector('#nhan-dinh .nd'),bt=document.getElementById('banTin');if(!window.ndAuto||!bt||bt.hidden||!nd)return;
   const host=bt.querySelector('.bt-a');if(host&&!bt.querySelector('.nd-f')){const f=nd.querySelector('.nd-f');if(f&&document.getElementById('ndCodes').innerHTML){f.classList.add('bt-codes');host.parentNode.insertBefore(f,host)}}nd.hidden=true};
 /* nhận định hôm nay: đọc file nhan-dinh.txt */
@@ -1756,8 +1756,8 @@ fetch('/tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
   document.getElementById('tnList').innerHTML=items.map(it=>`<article class="tn${it.age===0?' new':''}" tabindex="0" role="button" aria-expanded="false"><div class="tn-m">${it.age===0?'<b>MỚI</b>':''}<span>${esc(it.d)}</span><em class="tn-x">Xem chi tiết ▾</em></div>${it.t?`<h3>${esc(it.t).replace(/([+\-−]\s?\d+(?:[.,]\d+)?%)/g,m=>`<span class="${/^[-−]/.test(m)?'dn':'up'}">${m}</span>`)}</h3>`:''}<div class="tn-b">${it.body.length?`<p>${it.body.map(esc).join('<br>')}</p>`:''}${it.li.length?`<ul>${it.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
     ${it.zalo?`<a class="tn-z" data-goatcounter-click="zalo-tin-noi-bat" href="https://zalo.me/0833703936" target="_blank" rel="noopener">${esc(it.zalo)} ↗</a>`:''}${(it.codes&&it.codes.length)||it.src?`<div class="tn-f">${(it.codes||[]).slice(0,3).map(c=>`<a class="c" href="/tra-cuu/?ma=${c}" data-s="${c}">${logo(c)}${c}</a>`).join('')}${(it.codes||[]).length>3?`<span class="them">+${it.codes.length-3} mã</span>`:''}${it.src?`<p class="src">Nguồn: ${srcH(it.src)}</p>`:''}</div>`:''}</article>`).join('');
   document.getElementById('tnCnt').textContent=`${items.length} tin trong 4 ngày gần nhất`;
-  {const N=6,L=document.getElementById('tnList'),mb=document.getElementById('tnMore');[...L.children].slice(N).forEach(c=>c.remove()); /* tin còn lại xem ở Bản tin thị trường */
-   mb.hidden=items.length<=N;mb.textContent=`Xem thêm ${items.length-N} tin ở Bản tin thị trường →`;
+  {const N=6,L=document.getElementById('tnList'),mb=document.getElementById('tnMore');[...L.children].slice(N).forEach(c=>c.remove()); /* tin còn lại xem ở Tổng quan thị trường */
+   mb.hidden=items.length<=N;mb.textContent=`Xem thêm ${items.length-N} tin ở Tổng quan thị trường →`;
    const tg=document.getElementById('tnTg'),bd=document.getElementById('tnBody');
    const setC=(c,p)=>{bd.hidden=c;tg.innerHTML=c?'Mở rộng <span>▾</span>':'Thu gọn <span>▴</span>';tg.setAttribute('aria-expanded',!c);if(p)try{localStorage.setItem('tnCol',c?'1':'')}catch(e){}};
    let c0=false;try{c0=localStorage.getItem('tnCol')==='1'}catch(e){}setC(c0,false);tg.onclick=()=>setC(!bd.hidden,true)}

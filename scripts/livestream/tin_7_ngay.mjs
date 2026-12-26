@@ -1,4 +1,4 @@
-// Gom "Thông tin nổi bật" của 7 ngày gần nhất cho trang Bản tin thị trường -> data/tin-7-ngay.txt
+// Gom "Thông tin nổi bật" của 7 ngày gần nhất cho trang Tổng quan thị trường -> data/tin-7-ngay.txt
 // tin-noi-bat.txt chỉ giữ tối đa 4 ngày (theo quy tắc của trang chủ), nên tin cũ hơn được đọc lại từ lịch sử git.
 // Mỗi ngày lấy bản MỚI NHẤT còn chứa ngày đó, vì vậy tin đã sửa hoặc gỡ trong ngày không hiện lại.
 // GitHub Actions chạy khi đăng trang. Chạy thử: node scripts/livestream/tin_7_ngay.mjs

@@ -1,4 +1,4 @@
-/* Bản tin thị trường (bản tin livestream) — Minh Trí Chứng Khoán
+/* Tổng quan thị trường (trang livestream) — Minh Trí Chứng Khoán
    Nguồn: /data/tin-7-ngay.txt (tin nổi bật 7 ngày, tạo bằng scripts/livestream/tin_7_ngay.mjs; dự phòng /tin-noi-bat.txt), /data/sector-map.json (giá ngành), /data/summary.json (chỉ số),
           /data/ta.json (tín hiệu kỹ thuật), /data/lich-su-kien.json (lịch sự kiện),
           bao-cao.json (báo cáo ngành — tạo bằng scripts/livestream/bao_cao.mjs) */

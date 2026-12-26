@@ -1,4 +1,4 @@
-/* Khối "Toàn cảnh thị trường" trên trang chủ: bản rút gọn của Bản tin thị trường (/ban-tin-thi-truong/)
+/* Khối "Toàn cảnh thị trường" trên trang chủ: bản rút gọn của Tổng quan thị trường (/ban-tin-thi-truong/)
    Dữ liệu: /data/ta.json, /data/lich-su-kien.json, /ban-tin-thi-truong/xnk.json */
 (function () {
   'use strict';

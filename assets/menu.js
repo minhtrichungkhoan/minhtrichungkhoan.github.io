@@ -8,7 +8,7 @@
     ['Thị trường', [
       ['/', 'Thị trường hôm nay', 'Chỉ số, tin nổi bật', 'menu-thi-truong', 1],
       ['/ban-tin/', 'Bản tin cuối phiên', 'Tổng kết từng phiên, xem lại các ngày', 'menu-ban-tin-cuoi-phien'],
-      ['/ban-tin-thi-truong/', 'Bản tin thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1],
+      ['/ban-tin-thi-truong/', 'Tổng quan thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1],
       ['/dong-tien/', 'Dòng tiền', 'So sánh các ngành, khối ngoại', 'menu-dong-tien', 1]]],
     ['Cổ phiếu', [
       ['/tra-cuu/', 'Tra cứu & Bộ lọc', 'Đồ thị, định giá, tín hiệu', 'menu-tra-cuu', 1],
