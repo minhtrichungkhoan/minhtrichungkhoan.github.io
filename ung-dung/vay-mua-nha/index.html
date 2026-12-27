@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Máy tính vay mua nhà | Minh Trí Chứng Khoán</title>
+<link rel="canonical" href="https://minhtrichungkhoan.com.vn/ung-dung/vay-mua-nha/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Máy tính vay mua nhà">
+<meta property="og:description" content="Tính khoản trả hằng tháng khi vay mua nhà, trước và sau khi hết ưu đãi lãi suất, tổng tiền lãi và tỷ lệ trên thu nhập.">
+<meta property="og:url" content="https://minhtrichungkhoan.com.vn/ung-dung/vay-mua-nha/">
+<meta property="og:image" content="https://minhtrichungkhoan.com.vn/og.jpg?v=2">
+<meta name="description" content="Tính khoản trả hằng tháng khi vay mua nhà, trước và sau khi hết ưu đãi lãi suất, tổng tiền lãi và tỷ lệ trên thu nhập.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F7FC;--card:#fff;--soft:#F1F5FB;--line:#DCE3EE;--ink:#0F172A;--mute:#55657D;--acc:#0B5A78;--hot:#C2410C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:24px max(4vw,16px) 40px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 6px;font-weight:800}
+h2{font-size:18px;line-height:1.35;margin:0 0 12px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/assets/menu.js"></script>
+<main>
+<h1>Máy tính vay mua nhà</h1>
+<p class="mute" style="margin:0 0 20px;max-width:66ch">Hết thời gian ưu đãi, khoản trả mỗi tháng tăng bao nhiêu? Sửa số bên dưới, kết quả tự tính.</p>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:end}.w{grid-column:1/-1}
+label,legend{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;padding:0}
+input[inputmode]{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid #B8C4D6;background:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:#DC2626}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+fieldset{border:0;margin:0;padding:0}.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;position:relative;color:var(--ink)}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border:1px solid #B8C4D6;border-radius:10px;text-align:center;font-size:14px;padding:4px 8px;line-height:1.3}
+.seg input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+#err{color:#B91C1C;font-size:14px;margin:12px 0 0}#err:empty{display:none}
+#reset{min-height:44px;margin-top:14px;padding:0 14px;border:1px solid #B8C4D6;border-radius:10px;background:var(--soft);cursor:pointer;font-size:14px;font-weight:600}
+.big{background:var(--acc);color:#fff;border-radius:16px;padding:20px}
+.big p{margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair small{display:block;font-size:14px;opacity:.9}.pair b{display:block;font-size:clamp(23px,4vw,36px);line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+#jump{margin-top:12px!important;padding-top:12px;border-top:1px solid #ffffff40;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0}
+@media(max-width:560px){.facts{grid-template-columns:1fr;gap:10px}}
+.facts div{border-top:2px solid var(--acc);padding-top:8px}.facts dt{font-size:14px;color:var(--mute)}.facts dd{margin:0;font-size:20px;font-weight:800}
+</style>
+<div class="grid">
+<section class="card" aria-label="Thông tin khoản vay">
+<div class="f">
+<div class="w"><label for="loan">Số tiền vay (đồng)</label><input id="loan" inputmode="numeric" value="2.000.000.000"></div>
+<div><label for="years">Thời hạn vay (năm)</label><input id="years" inputmode="numeric" value="20"></div>
+<div><label for="pm">Ưu đãi trong (tháng)</label><input id="pm" inputmode="numeric" value="12"></div>
+<div><label for="r1">Lãi suất ưu đãi (%/năm)</label><input id="r1" inputmode="decimal" value="9"></div>
+<div><label for="r2">Lãi suất thả nổi (%/năm)</label><input id="r2" inputmode="decimal" value="13"></div>
+<div class="w"><label for="slide">Kéo để thử lãi suất thả nổi</label><input type="range" id="slide" min="5" max="20" step="0.1" value="13"></div>
+<div class="w"><label for="inc">Thu nhập gia đình mỗi tháng (không bắt buộc)</label><input id="inc" inputmode="numeric" value="50.000.000"></div>
+<fieldset class="w"><legend>Cách trả nợ (xem trong hợp đồng)</legend><div class="seg">
+<label><input type="radio" name="m" id="m-deu" checked><span>Trả đều mỗi tháng</span></label>
+<label><input type="radio" name="m" id="m-goc"><span>Gốc đều, lãi giảm dần</span></label></div></fieldset>
+</div>
+<p id="err" role="alert"></p>
+<button id="reset" type="button">Về số ví dụ</button>
+</section>
+<section>
+<div class="big" aria-live="polite">
+<div class="pair"><p><small id="l1"></small><b id="p1"></b></p><p><small id="l2"></small><b id="p2"></b></p></div>
+<p id="jump"></p>
+</div>
+<dl class="facts"><div><dt>Tổng tiền lãi cả kỳ vay</dt><dd id="ti"></dd></div><div><dt>Khoản trả sau ưu đãi so với thu nhập</dt><dd id="dti"></dd></div><div><dt>Số tiền vay được nếu chỉ trả như ban đầu</dt><dd id="cap"></dd></div></dl>
+<style>#ch{display:block;width:100%;height:230px}#ch text{font-size:13px;fill:var(--mute)}</style>
+<div class="card" style="margin-top:18px"><h2>Khoản trả mỗi tháng qua từng năm</h2><svg id="ch" role="img" aria-label="Biểu đồ khoản trả hằng tháng theo thời gian vay"></svg></div>
+</section>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th{font-size:14px;font-weight:500;color:var(--mute)}
+td{white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.on td{background:#E0F2F7;font-weight:600}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}}
+.notes{max-width:75ch;font-size:15px}.notes li{margin-bottom:6px}
+</style>
+<section class="card" style="margin-top:18px"><h2>Nếu lãi suất thả nổi ở mức khác</h2>
+<table><thead><tr><th>Lãi suất</th><th>Trả tháng đầu sau ưu đãi</th><th>So với ban đầu</th><th>Tổng lãi</th></tr></thead><tbody id="tb"></tbody></table></section>
+<section class="notes"><h2 style="margin-top:28px">Cách hiểu kết quả</h2><ul>
+<li>Lãi suất thả nổi thường bằng lãi suất cơ sở của ngân hàng cộng một biên độ. Hãy hỏi rõ cả hai con số và kỳ điều chỉnh trước khi ký.</li>
+<li>Máy tính giữ nguyên lãi suất thả nổi đến hết kỳ vay. Thực tế ngân hàng điều chỉnh định kỳ, nên tổng tiền lãi chỉ là ước tính.</li>
+<li>Kết quả chưa gồm bảo hiểm, phí trả nợ trước hạn và các phí khác. Lãi tính theo tháng, có thể chênh nhỏ so với cách tính theo ngày của ngân hàng.</li>
+<li>Số điền sẵn là ví dụ giả định, không phải mức chào của ngân hàng nào.</li></ul>
+<p>Đọc thêm: <a href="/kien-thuc/tin-dung-bat-dong-san-tang-vi-sao-nha-kho-ban/" style="color:var(--acc)" data-goatcounter-click="vay-bai-viet">Tín dụng bất động sản tăng, vì sao nhà vẫn khó bán?</a></p>
+<p class="mute" style="font-size:14px">Minh Trí Chứng Khoán. Công cụ để tham khảo, không phải tư vấn vay vốn hay khuyến nghị đầu tư.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Đọc số kiểu Việt Nam: 2.000.000.000 hoặc 9,5 (cũng nhận 9.5)
+const num=s=>{s=String(s).replace(/[\s%đ]/g,'');if(!s)return NaN;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return /^\d*\.?\d+$/.test(s)?+s:NaN};
+const vn=(x,d=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const tr=x=>vn(x/1e6,1)+' triệu';
+const ty=x=>x>=1e9?vn(x/1e9,2)+' tỷ':tr(x);
+const ann=(P,i,n)=>i?P*i/(1-Math.pow(1+i,-n)):P/n;
+
+function run(P,n,pm,r1,r2,even){
+  const pay=[];let B=P,total=0,a=0;
+  for(let k=0;k<n;k++){
+    const i=(k<pm?r1:r2)/1200;
+    if(even&&(k===0||k===pm))a=ann(B,i,n-k);
+    const it=B*i,pr=even?a-it:P/n;
+    pay.push(it+pr);total+=it;B-=pr;
+  }
+  return {pay,total};
+}
+function capFor(p,r,n,even){const i=r/1200;return even?p/ann(1,i,n):p/(1/n+i)}
+
+let last=null;
+function draw(){
+  if(!last)return;
+  const {pay}=last,s=$('ch'),W=s.clientWidth,H=230,L=42,R=8,T=16,Bt=30,n=pay.length;
+  const mx=Math.max(...pay)*1.1,x=k=>L+k/n*(W-L-R),y=v=>H-Bt-v/mx*(H-T-Bt);
+  const raw=mx/4e6,m=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(q=>q*m).find(q=>q>=raw)*1e6;
+  let g='';
+  for(let v=0;v<=mx;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#DCE3EE"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${vn(v/1e6,st<1e6?1:0)}</text>`;
+  const seg=(a,b,c)=>{if(b<=a)return'';let d=`M${x(a)} ${y(0)}`;for(let k=a;k<b;k++)d+=`L${x(k)} ${y(pay[k])}L${x(k+1)} ${y(pay[k])}`;return `<path d="${d}L${x(b)} ${y(0)}Z" fill="${c}"/>`};
+  g+=seg(0,last.pm,'#7FB3C6')+seg(last.pm,n,'#0B5A78');
+  const yr=n/12,sy=[1,2,5,10,20].find(q=>(W-L-R)*q/yr>=70)||20;
+  for(let k=sy;k<=yr;k+=sy)g+=`<text x="${x(k*12)}" y="${H-10}" text-anchor="${k*12>n-3?'end':'middle'}">Năm ${k}</text>`;
+  g+=`<text x="${L-6}" y="${H-10}" text-anchor="end">triệu</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;
+}
+function calc(){
+  const P=num($('loan').value),Y=num($('years').value),pm=num($('pm').value),r1=num($('r1').value),r2=num($('r2').value);
+  const incRaw=$('inc').value.trim(),inc=num(incRaw),n=Math.round(Y*12);
+  const bad={loan:!(P>=1e6&&P<=1e12)&&'Số tiền vay cần từ 1 triệu đồng trở lên.',years:!(Y>=1&&Y<=50)&&'Thời hạn vay từ 1 đến 50 năm.',
+    pm:!(Number.isInteger(pm)&&pm>=1&&pm<n)&&'Số tháng ưu đãi là số nguyên, từ 1 và ngắn hơn thời hạn vay.',r1:!(r1>=0&&r1<=40)&&'Lãi suất ưu đãi từ 0 đến 40%/năm.',
+    r2:!(r2>=0&&r2<=40)&&'Lãi suất thả nổi từ 0 đến 40%/năm.',inc:incRaw!==''&&!(inc>0)&&'Thu nhập chưa đúng, có thể để trống.'};
+  for(const k in bad)$(k).setAttribute('aria-invalid',!!bad[k]);
+  const e=Object.values(bad).find(Boolean);
+  $('err').textContent=e?e+' Kết quả đang hiện theo số hợp lệ gần nhất.':'';
+  if(e)return;
+  const even=$('m-deu').checked,q=run(P,n,pm,r1,r2,even),a=q.pay[0],b=q.pay[pm],d=b-a;
+  $('l1').textContent=even?`${pm} tháng ưu đãi (${vn(r1,1)}%)`:`Tháng đầu tiên (${vn(r1,1)}%)`;
+  $('l2').textContent=`Từ tháng ${pm+1} (${vn(r2,1)}%)`;
+  $('p1').textContent=tr(a);$('p2').textContent=tr(b);
+  $('jump').textContent=Math.abs(d)<5e4?'Khoản trả gần như không đổi.':`Mỗi tháng ${d>0?'trả thêm':'trả bớt'} ${tr(Math.abs(d))} đồng, ${d>0?'tăng':'giảm'} ${vn(Math.abs(d/a)*100)}%.`;
+  $('ti').textContent=ty(q.total);
+  $('dti').textContent=incRaw?vn(b/inc*100)+'%':'Chưa nhập thu nhập';
+  $('cap').textContent=ty(capFor(a,r2,n,even));
+  const rs=[...new Set([-4,-2,0,2,4].map(x=>Math.round((r2+x)*100)/100).filter(x=>x>=0&&x<=40))];
+  $('tb').innerHTML=rs.map(r=>{const z=run(P,n,pm,r1,r,even),c=(z.pay[pm]/a-1)*100;
+    return `<tr${r===r2?' class="on"':''}><td>${vn(r,1)}%</td><td>${tr(z.pay[pm])}</td><td>${c>0.5?'+':c<-0.5?'−':''}${vn(Math.abs(c))}%</td><td>${ty(z.total)}</td></tr>`}).join('');
+  last={pay:q.pay,pm};draw();
+}
+const fmt=id=>{const v=num($(id).value);if(v>0)$(id).value=vn(v)};
+const ids=['loan','years','pm','r1','r2','inc'],def=Object.fromEntries(ids.map(i=>[i,$(i).value]));
+for(const i of ids)$(i).addEventListener('input',()=>{if(i==='r2'){const v=num($('r2').value);if(v>=0)$('slide').value=v}calc()});
+for(const i of ['loan','inc'])$(i).addEventListener('change',()=>fmt(i));
+$('slide').addEventListener('input',()=>{$('r2').value=String($('slide').value).replace('.',',');calc()});
+for(const i of ['m-deu','m-goc'])$(i).addEventListener('change',calc);
+$('reset').addEventListener('click',()=>{for(const i of ids)$(i).value=def[i];$('slide').value=13;$('m-deu').checked=true;calc()});
+const ro=new ResizeObserver(draw);ro.observe($('ch'));
+calc();
+}
+</script>
+<script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
