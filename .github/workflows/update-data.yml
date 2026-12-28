@@ -157,6 +157,11 @@ jobs:
         run: |
           git fetch -q --shallow-since="13 days ago" --filter=blob:none origin main || true
           node scripts/livestream/tin_7_ngay.mjs
+      # bản dự phòng của Google Trang tính nơi Minh Trí tự đăng tin: data/bang-tinh.json
+      - name: Luu du phong bang tinh
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/pages/bang_tinh.mjs
       # trang chữ cho từng Bản tin cuối phiên + sitemap (lỗi ở đây không chặn việc đăng web)
       - name: Tao trang ban tin tung ngay
         continue-on-error: true

@@ -1078,6 +1078,7 @@ html[data-page="home"] :is(#kien-thuc-moi .kt-g a,#nhan-dinh .bt,#loi-tat .hub-c
 </defs></svg>
 
 <script src="/assets/menu.js"></script>
+<script src="/assets/bang-tin.js?v=1"></script>
 
 <header class="hero" id="top" data-pg="home">
   <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div><svg id="heroChart" preserveAspectRatio="none"></svg></div>
@@ -1641,7 +1642,7 @@ const logo=c=>`<span class="lg">${c.slice(0,3)}<img src="${LOGO_SRC[0](c)}" data
 window.ndMerge=function(){const nd=document.querySelector('#nhan-dinh .nd'),bt=document.getElementById('banTin');if(!window.ndAuto||!bt||bt.hidden||!nd)return;
   const host=bt.querySelector('.bt-a');if(host&&!bt.querySelector('.nd-f')){const f=nd.querySelector('.nd-f');if(f&&document.getElementById('ndCodes').innerHTML){f.classList.add('bt-codes');host.parentNode.insertBefore(f,host)}}nd.hidden=true};
 /* nhận định hôm nay: đọc file nhan-dinh.txt */
-Promise.all([fetch('nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')]).then(([t,bt])=>{
+Promise.all([fetch('nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'').then(t=>window.BANG?BANG.goc(t):t),fetch('ban-tin/danh-sach.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')]).then(([t,bt])=>{
   let title='',date='',codes=[],li=[],auto=false;const esc=x=>x.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
   for(let line of t.split(/\r?\n/)){line=line.trim();if(!line||line.startsWith('#'))continue;
     const m=line.match(/^([^:]{2,12}):\s*(.*)$/);const key=m?m[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').trim():'';
@@ -1703,7 +1704,7 @@ wlRender();
 
 
 /* ===== nhận định các ngày trước ===== */
-Promise.all([fetch('data/nhan-dinh-cu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null),fetch('nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')]).then(([j,t])=>{const mm=String(t).match(/^\s*Ng[àa]y\s*:\s*(.+)$/mi);const cur=mm?mm[1].trim():'';
+Promise.all([fetch('data/nhan-dinh-cu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>window.BANG?BANG.cu(j):j),fetch('nhan-dinh.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'').then(t=>window.BANG?BANG.goc(t):t)]).then(([j,t])=>{const mm=String(t).match(/^\s*Ng[àa]y\s*:\s*(.+)$/mi);const cur=mm?mm[1].trim():'';
   const it=(j&&j.items||[]).filter(x=>x.d!==cur);if(!it.length)return;const box=document.getElementById('ndOld'),ol=document.getElementById('ndOl'),ob=document.getElementById('ndOb');
   const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));let n=5;
   const draw=()=>{ol.innerHTML=it.slice(0,n).map(x=>`<details class="nd-it"><summary><small>${esc(x.d)}</small><b>${esc(x.t||'Nhận định')}</b></summary>${x.li&&x.li.length?`<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${x.codes&&x.codes.length?`<p class="cs">Mã chú ý: ${x.codes.map(esc).join(', ')}</p>`:''}</details>`).join('')+(it.length>n?`<button type="button" class="nd-ob" id="ndMore">Xem thêm ${it.length-n} nhận định ▾</button>`:'');
@@ -1822,7 +1823,7 @@ Promise.all([fetch('data/nhan-dinh-cu.json',{cache:'no-cache'}).then(r=>r.ok?r.j
  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();ensure().then(run)}},{rootMargin:'400px'});io.observe(IN('screener'));}
 
 /* thông tin nổi bật: đọc tin-noi-bat.txt, tự ẩn tin quá 4 ngày */
-Promise.all([fetch('tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():''),fetch('/data/live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([t,lv])=>{
+Promise.all([fetch('tin-noi-bat.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>window.BANG?BANG.tin(t):t),fetch('/data/live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([t,lv])=>{
   /* phiên gần nhất có số liệu: tin tổng kết phiên cũ hơn (tiêu đề có "Phiên dd/mm") thì ẩn khỏi trang chủ */
   const PG=lv&&lv.idx&&lv.idx.VNINDEX&&Date.parse(lv.idx.VNINDEX.d)||0;
   const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
