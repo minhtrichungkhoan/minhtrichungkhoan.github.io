@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 28/12/2026
+Ảnh: 2026-12-28.png
+Tiêu đề: VN-Index giảm 16,20 điểm về 1.556,94; khối ngoại mua ròng 103,8 tỷ
+- VN-Index giảm 16,20 điểm (−1,03%) về 1.556,94, thấp nhất kể từ 05/08/2025, dù VIC góp 11,07 điểm; VHM, VCB, BID, CTG, TCB lấy đi 8,83 điểm
+- Khớp lệnh HOSE 13.802 tỷ trong phiên đầu 299 cổ phiếu HNX giao dịch trên HOSE; HOSE 107 mã tăng, 394 mã giảm, 70 mã giảm sàn; bất động sản +1,15%, công nghệ −4,73%
+- Khối ngoại mua ròng 103,8 tỷ toàn thị trường (HOSE 111,5 tỷ), mạnh nhất VIC (88,7 tỷ), HPG (49,2 tỷ); bán ròng MSB (93,0 tỷ), SHB (88,5 tỷ), FPT (82,4 tỷ)
+---
 Ngày: 25/12/2026
 Ảnh: 2026-12-25.png
 Tiêu đề: VN-Index tăng 2,03 điểm lên 1.573,14; khối ngoại bán ròng 473,5 tỷ

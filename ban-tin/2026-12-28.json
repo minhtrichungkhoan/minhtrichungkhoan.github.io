@@ -1,0 +1,283 @@
+{
+ "ngay": "28/12/2026",
+ "thu": "Thứ Hai",
+ "tieu_de": "VN-Index **giảm 16,20 điểm** về 1.556,94 dù VIC góp 11 điểm",
+ "phu_de": "Thấp nhất kể từ 05/08/2025; HOSE 394 mã giảm, 70 mã giảm sàn trong phiên đầu 299 cổ phiếu HNX giao dịch trên HOSE; khớp lệnh HOSE 13.802 tỷ; khối ngoại mua ròng 111,5 tỷ",
+ "diem_nhan": [
+  "VN-Index giảm --16,20 điểm (−1,03%)-- về **1.556,94**, thấp nhất kể từ 05/08/2025; cao nhất 1.584,48 đầu phiên sáng, thấp nhất 1.553,80",
+  "VIC góp ++11,07 điểm++; VHM, VCB, BID, CTG, TCB lấy đi --8,83 điểm--. HOSE ++107 mã tăng++, --394 mã giảm--, 70 mã giảm sàn; 3/19 ngành tăng, bất động sản ++1,15%++, công nghệ --−4,73%--",
+  "Khối ngoại mua ròng ++111,5 tỷ++ trên HOSE, mạnh nhất VIC (**+88,7 tỷ**), HPG (**+49,2 tỷ**); bán ròng MSB (--−93,0 tỷ--), SHB (--−88,5 tỷ--), FPT (--−82,4 tỷ--)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.556,94",
+   "−16,20 (−1,03%)",
+   "13.802 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,63",
+   "−0,16 (−0,13%)",
+   "585 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "KL khớp HOSE **731,8 triệu cp**. Phiên đầu **299 cổ phiếu HNX** giao dịch trên HOSE",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 107,
+  "dung": 57,
+  "giam": 394,
+  "ghi_chu": "UPCoM 85 tăng · 78 đứng · 122 giảm · 12 mã tăng trần, 70 mã giảm sàn"
+ },
+ "dong_tien": [
+  "**Sáng:** khớp lệnh HOSE 4.102 tỷ tới 11h25; chỉ số lên 1.583,65 lúc 9h35 rồi hạ về 1.574,16",
+  "**Chiều:** từ 13h đến 14h25 khớp thêm 7.303 tỷ, chỉ số trượt về 1.555,21 lúc 14h15, đóng cửa 1.556,94",
+  "**Cả ngày:** khớp lệnh HOSE 13.802 tỷ, khối lượng 731,8 triệu cp"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.620,7 tỷ**, bán **1.509,2 tỷ**, mua ròng ++111,5 tỷ++. Toàn thị trường mua ròng ++103,8 tỷ++ (UPCoM −7,6 tỷ). 12/20 phiên gần nhất bán ròng, tổng −6.655 tỷ.",
+  "mua": [
+   [
+    "VIC",
+    "+88,7 tỷ"
+   ],
+   [
+    "HPG",
+    "+49,2 tỷ"
+   ],
+   [
+    "TCB",
+    "+45,3 tỷ"
+   ],
+   [
+    "VNM",
+    "+34,6 tỷ"
+   ],
+   [
+    "CTG",
+    "+32,3 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "MSB",
+    "-93,0 tỷ"
+   ],
+   [
+    "SHB",
+    "-88,5 tỷ"
+   ],
+   [
+    "FPT",
+    "-82,4 tỷ"
+   ],
+   [
+    "GMD",
+    "-23,9 tỷ"
+   ],
+   [
+    "FRT",
+    "-17,9 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Bất động sản",
+    "+1,15%"
+   ],
+   [
+    "Du lịch & GT",
+    "+0,22%"
+   ],
+   [
+    "Truyền thông",
+    "+0,15%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Công nghệ",
+    "-4,73%"
+   ],
+   [
+    "Dầu khí",
+    "-4,71%"
+   ],
+   [
+    "Hóa chất",
+    "-4,53%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +11,07++ · ++VPL +0,68++ · ++VJC +0,37++ · ++HCM +0,29++ điểm · CAR ++6,92%++ (trần), HCM ++4,87%++, VIC ++3,04%++, KLB ++2,62%++, DHC ++2,33%++"
+  ],
+  [
+   "GHÌ",
+   "--VHM −2,36-- · --VCB −1,82-- · --BID −1,64-- · --CTG −1,54-- · --TCB −1,47-- điểm · FPT --−4,88%--, SSI --−4,44%--, VIX --−5,02%--; DXG, DIG, CEO, SHS, NVB giảm sàn"
+  ],
+  [
+   "THANH KHOẢN",
+   "VIC ++3,04%++ khớp **817 tỷ** cao nhất sàn · SSI --−4,44%-- khớp 392 tỷ · FPT --−4,88%-- khớp 356 tỷ · SHB --−1,47%-- khớp 344 tỷ · VIX --−5,02%-- khớp 339 tỷ"
+  ]
+ ],
+ "su_kien": [
+  [
+   "GIẢM SÀN",
+   "70 mã giảm sàn, nhiều bất động sản, chứng khoán: DIG, DXG, NVL, NLG, PNJ, VCG, SHS, MBS"
+  ],
+  [
+   "LỊCH",
+   "28/12 SAB GDKHQ cổ tức 3.000đ · 29/12 GDKHQ SHB 600đ, NTP 5.000đ, GEE 500đ · 30/12 PAT 6.000đ"
+  ],
+  [
+   "CHUYỂN SÀN",
+   "299 cổ phiếu HNX giao dịch trên HOSE từ 28/12/2026, tổng vốn hóa 8,11 triệu tỷ đồng"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "FPT ký ghi nhớ với SBI Holdings, GELEX, VIXEX về tài chính số, blockchain; Thủ tướng yêu cầu nghiên cứu lại giai đoạn 2 sân bay Long Thành, không nhất thiết giao ACV làm chủ đầu tư; Tổng giám đốc PVC đăng ký mua 100.000 cổ phiếu"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "HCM",
+   "++Bullish Engulfing++ tại vùng đáy 60 phiên, đường MA50 · KL **3,7 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "VIC",
+   "++Bullish Engulfing++ tại đường MA50 · KL **2,2 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "FTS",
+   "--Bearish Engulfing-- tại đường MA50 · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "VIC góp **11 điểm**, sao VN-Index vẫn **mất 16 điểm**?",
+  "mo_ta": "**394 mã** giảm, **70 mã** giảm sàn; VHM, VCB, BID, CTG, TCB lấy đi **8,83 điểm**",
+  "gt_ghi_chu": "Khớp lệnh HOSE, 731,8 triệu cp",
+  "kn_rong": "+111,5 tỷ",
+  "kn_ghi_chu": "Mua 1.620,7 · Bán 1.509,2 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+11,07"
+   ],
+   [
+    "VPL",
+    "+0,68"
+   ],
+   [
+    "VJC",
+    "+0,37"
+   ],
+   [
+    "HCM",
+    "+0,29"
+   ]
+  ],
+  "de": [
+   [
+    "VHM",
+    "-2,36"
+   ],
+   [
+    "VCB",
+    "-1,82"
+   ],
+   [
+    "BID",
+    "-1,64"
+   ],
+   [
+    "CTG",
+    "-1,54"
+   ]
+  ],
+  "tang": [
+   [
+    "CAR",
+    "+6,92%"
+   ],
+   [
+    "HCM",
+    "+4,87%"
+   ],
+   [
+    "VIC",
+    "+3,04%"
+   ],
+   [
+    "KLB",
+    "+2,62%"
+   ],
+   [
+    "DHC",
+    "+2,33%"
+   ],
+   [
+    "VPL",
+    "+2,09%"
+   ]
+  ],
+  "giam": [
+   [
+    "DXG",
+    "-6,96%"
+   ],
+   [
+    "SHS",
+    "-6,96%"
+   ],
+   [
+    "CEO",
+    "-6,94%"
+   ],
+   [
+    "NVB",
+    "-6,92%"
+   ],
+   [
+    "DIG",
+    "-6,91%"
+   ],
+   [
+    "FPT",
+    "-4,88%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "VIC",
+    "Khớp **817 tỷ**, ngoại mua **88,7 tỷ**"
+   ],
+   [
+    "FPT",
+    "Giảm **4,88%**, ngoại bán **82,4 tỷ**"
+   ],
+   [
+    "SÀN",
+    "**70 mã** giảm sàn"
+   ],
+   [
+    "HNX",
+    "**299 mã** lên HOSE"
+   ],
+   [
+    "SHB",
+    "29/12 GDKHQ **600đ**"
+   ],
+   [
+    "NTP",
+    "29/12 GDKHQ **5.000đ**"
+   ]
+  ]
+ }
+}

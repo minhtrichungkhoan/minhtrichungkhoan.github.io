@@ -1,0 +1,52 @@
+{
+ "ngay": "28/12/2026",
+ "thu": "Thứ Hai",
+ "vnindex": {
+  "diem": "1.556,94",
+  "thay_doi": "-16,20 (-1,03%)",
+  "ghi_chu": "Ngoại mua ròng 103,8 tỷ"
+ },
+ "tam_diem": [
+  "**299 mã** HNX lên HOSE",
+  "VIC góp **11,07 điểm**",
+  "**70 mã** giảm sàn"
+ ],
+ "tin": [
+  {
+   "ma": "FPT",
+   "noi_dung": "Ký ghi nhớ với SBI, GELEX về **blockchain**"
+  },
+  {
+   "ma": "ACV",
+   "noi_dung": "Có thể không làm chủ đầu tư **Long Thành 2**"
+  },
+  {
+   "ma": "SAB",
+   "noi_dung": "GDKHQ cổ tức **3.000đ** hôm nay"
+  },
+  {
+   "ma": "SHB",
+   "noi_dung": "29/12 GDKHQ cổ tức **600đ**, chi ~3.200 tỷ"
+  },
+  {
+   "ma": "NTP",
+   "noi_dung": "29/12 GDKHQ cổ tức **5.000đ**"
+  },
+  {
+   "ma": "PAT",
+   "noi_dung": "30/12 GDKHQ cổ tức **6.000đ**"
+  },
+  {
+   "ma": "PVC",
+   "noi_dung": "TGĐ đăng ký mua **100.000** cp"
+  },
+  {
+   "ma": "SAM",
+   "noi_dung": "Cổ đông lớn đăng ký bán **3 triệu** cp"
+  },
+  {
+   "ma": "DHT",
+   "noi_dung": "Thành viên HĐQT đăng ký mua **500.000** cp"
+  }
+ ]
+}
