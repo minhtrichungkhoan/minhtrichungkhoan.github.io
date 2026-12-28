@@ -361,7 +361,7 @@ const loadRp=async()=>{RP=[];RPU='';const j=await getJ('bao-cao.json');if(!j)ret
   else{IXR=su&&su.idx?Object.entries(su.idx).filter(([k,x])=>LB[k]&&x&&x.c).map(([k,x])=>[LB[k]||k,x]):[];const dd=IXR.length&&IXR[0][1].t;note=dd?`Đóng cửa ${dmy(dd)}`:''}
   $('ix').innerHTML=IXR.map(([k,x])=>`<div><small>${k}</small><b>${vn(x.c)}</b><span class="${cl(x.chp)}">${sg(x.chp)}</span></div>`).join('')+(note?`<div class="nt">${note}</div>`:'');
   drawTicker();
-  /* mở thẳng một mục theo địa chỉ, ví dụ /ban-tin-thi-truong/#tin-hieu */
+  /* mở thẳng một mục theo địa chỉ, ví dụ /tin-tuc-thi-truong/#tin-hieu */
   if(!window.__hashDone){window.__hashDone=1;const H={'vi-mo':MAC,'lich-su-kien':EVT,'tin-hieu':SIG,'xuat-nhap-khau':XNK};const k=decodeURIComponent(location.hash.slice(1));const nm=H[k]||ORDER.find(n=>nk(n)===nk(k.replace(/-/g,' ')));if(nm&&ORDER.indexOf(nm)>=0){drawHome();drawDet(ORDER.indexOf(nm));return}}
   drawHome();if(CUR!=null){const k=CURN?ORDER.indexOf(CURN):CUR;if(k>=0){CUR=k;drawDet(k,true)}}});
 

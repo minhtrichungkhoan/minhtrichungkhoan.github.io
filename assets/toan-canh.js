@@ -1,5 +1,5 @@
-/* Khối "Toàn cảnh thị trường" trên trang chủ: bản rút gọn của Tin tức thị trường (/ban-tin-thi-truong/)
-   Dữ liệu: /data/ta.json, /data/lich-su-kien.json, /ban-tin-thi-truong/xnk.json */
+/* Khối "Toàn cảnh thị trường" trên trang chủ: bản rút gọn của Tin tức thị trường (/tin-tuc-thi-truong/)
+   Dữ liệu: /data/ta.json, /data/lich-su-kien.json, /tin-tuc-thi-truong/xnk.json */
 (function () {
   'use strict';
   var box = document.getElementById('toanCanh'); if (!box) return;
@@ -9,7 +9,7 @@
   var cl = function (v) { return v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : ''; };
   var dmy = function (s) { return String(s || '').slice(0, 10).split('-').reverse().join('/'); };
   var esc = function (x) { return String(x).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
-  var B = '/ban-tin-thi-truong/';
+  var B = '/tin-tuc-thi-truong/';
   var card = function (id, t, body, link) { return '<div class="tc-c card"><div class="tc-h"><b>' + t + '</b></div>' + body + '<a class="tc-a" data-goatcounter-click="toan-canh-' + id + '" href="' + (link || B + '#' + id) + '">' + (link ? 'Xem danh sách mã →' : 'Xem đầy đủ →') + '</a></div>'; };
   var go = function () {
     Promise.all([get('/data/ta.json'), get('/data/lich-su-kien.json'), get(B + 'xnk.json')]).then(function (r) {

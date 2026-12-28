@@ -8,7 +8,7 @@
     ['Thị trường', [
       ['/', 'Thị trường hôm nay', 'Chỉ số, tin nổi bật', 'menu-thi-truong', 1],
       ['/ban-tin/', 'Bản tin cuối phiên', 'Tổng kết từng phiên, xem lại các ngày', 'menu-ban-tin-cuoi-phien'],
-      ['/ban-tin-thi-truong/', 'Tin tức thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1],
+      ['/tin-tuc-thi-truong/', 'Tin tức thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1],
       ['/dong-tien/', 'Dòng tiền', 'So sánh các ngành, khối ngoại', 'menu-dong-tien', 1]]],
     ['Cổ phiếu', [
       ['/tra-cuu/', 'Tra cứu & Bộ lọc', 'Đồ thị, định giá, tín hiệu', 'menu-tra-cuu', 1],
@@ -57,7 +57,7 @@
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); } });
   // Nút Zalo nổi ở góc phải dưới, có trên mọi trang dùng menu này.
   // Bỏ qua trang bảng tin livestream (có dòng chữ chạy ở đáy, hay được quay lên video).
-  if (P !== '/ban-tin-thi-truong/') {
+  if (P !== '/tin-tuc-thi-truong/') {
     S.insertAdjacentHTML('beforebegin', '<style>' +
       '.mn-z{position:fixed;right:20px;bottom:20px;z-index:39;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:999px;background:#0068FF;color:#fff!important;font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.24)}' +
       '.mn-z:hover{background:#0054CC}.mn-z:focus-visible{outline:3px solid #22D3EE;outline-offset:3px}.mn-z svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}' +
