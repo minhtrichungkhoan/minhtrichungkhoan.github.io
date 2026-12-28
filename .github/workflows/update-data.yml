@@ -140,6 +140,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: node scripts/bao-cao/phien-vps.mjs
+      # ngày video mới nhất của từng danh sách phát YouTube (trang Kiến thức ẩn danh sách quá 6 tháng); lỗi thì giữ ngày cũ
+      - name: Ngay video moi nhat
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/pages/kenh_moi_nhat.mjs
       - name: Tao trang con tu index.html
         run: node scripts/pages/build_pages.mjs --toi-uu
       - name: Lap danh muc theo doi

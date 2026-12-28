@@ -15,7 +15,7 @@
       ['/ngan-hang/', 'Ngành Ngân hàng', '27 ngân hàng, Q3/2026', 'menu-ngan-hang'],
       ['/chung-khoan/', 'Ngành Chứng khoán', '16 công ty, Q3/2026', 'menu-chung-khoan']]],
     ['Học đầu tư', [
-      ['/kien-thuc/', 'Video kiến thức', 'YouTube, TikTok', 'menu-kien-thuc', 1],
+      ['/kien-thuc/', 'Kiến thức', 'Bài viết, video', 'menu-kien-thuc', 1],
       ['/cam-nang-nen-nhat/', 'Cẩm nang nến Nhật', '51 mẫu nến', 'menu-cam-nang-nen'],
       ['/ung-dung/luyen-nen-nhat/', 'Luyện nến Nhật', 'Nhận diện trên biểu đồ thật', 'menu-luyen-nen'],
       ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh']]],
