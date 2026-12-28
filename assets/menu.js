@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   var D = document, S = D.currentScript;
+  // chống sao chép nội dung
+  var bv = D.createElement('script'); bv.src = '/assets/bao-ve.js?v=1'; D.head.appendChild(bv);
   // [đường dẫn, tên, mô tả ngắn, tên đếm lượt bấm, 1 = hiện thẳng trên thanh menu máy tính]
   var G = [
     ['Thị trường', [
