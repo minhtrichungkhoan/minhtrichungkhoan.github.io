@@ -166,6 +166,10 @@ jobs:
       - name: Tao trang ban tin tung ngay
         continue-on-error: true
         run: node scripts/pages/build_ban_tin.mjs
+      # bài viết mục Kiến thức: nhãn chủ đề, bài cùng chủ đề, khai báo cho Google, sitemap (chạy sau bản tin)
+      - name: Hoan thien bai viet
+        continue-on-error: true
+        run: node scripts/pages/build_bai_viet.mjs
       - name: Dong goi trang
         run: |
           mkdir -p _site

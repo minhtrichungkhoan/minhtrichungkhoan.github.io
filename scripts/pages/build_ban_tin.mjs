@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { docBai, chonBai } from './bai_viet_chung.mjs';
+
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = process.argv[2] ? path.resolve(process.argv[2]) : ROOT;
 const SITE = 'https://minhtrichungkhoan.com.vn';
@@ -35,6 +37,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 dl{margin:0}dl div{padding:8px 0;border-top:1px solid var(--line)}dl div:first-child{border:0;padding-top:0}dt{font-size:13px;font-weight:700;color:var(--acc)}dd{margin:0}
 .im{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}details summary{cursor:pointer;font-weight:700;color:var(--acc);padding:4px 0 10px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:#E8F3F7}.cta p{flex:1 1 260px;margin:0}.cta a{background:#0068FF;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
+.dt{margin:22px 0}.dt h2{margin:0 0 10px}.dt .ls{margin:0}.dt .ls a{grid-template-columns:1fr}.dt em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--acc)}
 .pn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:18px 0}.pn a{font-weight:600;text-decoration:none}
 .n{color:var(--mute);font-size:13.5px;margin:6px 0}
 .ls{list-style:none;margin:0 0 26px;padding:0}.ls li{margin:0 0 10px}.ls a{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}.ls a:hover{border-color:var(--acc)}.ls time{color:var(--mute);font-size:14.5px}.ls b{display:block;line-height:1.4}.ls small{font-size:14.5px;color:var(--mute)}
@@ -73,6 +76,11 @@ ${body}
 </html>
 `;
 
+// "Đọc thêm": 2 bài ở mục Kiến thức hợp nội dung bản tin nhất (kien-thuc/bai-viet.json)
+const BAI = docBai(ROOT);
+const docThem = (d) => { const c = chonBai(BAI, JSON.stringify(d), 2); return c.length ? `<section class="dt"><h2>Đọc thêm</h2>
+<ul class="ls">${c.map((b) => `<li><a href="${e(b.url)}" data-goatcounter-click="ban-tin-${e(b.dem)}"><span>${b.chu_de ? `<em>${e(b.chu_de)}</em>` : ''}<b>${e(b.ten)}</b><small>${e(b.mo_ta)}</small></span></a></li>`).join('')}</ul></section>
+` : ''; };
 const the = (t, b) => `<section class="c"><h2>${t}</h2>${b}</section>`;
 const cap = (L) => `<table>${L.map((x) => `<tr><td>${ma(x[0])}</td><td class="${mau(x[1])}">${e(tru(x[1]))}</td></tr>`).join('')}</table>`;
 const nhan = (L) => `<dl>${L.map((x) => `<div><dt>${ma(x[0])}</dt><dd>${hl(x[1])}</dd></div>`).join('')}</dl>`;
@@ -102,7 +110,7 @@ ${B.join('\n')}
 ${coAnh ? `<details><summary>Xem bản tin dạng ảnh</summary><a href="/ban-tin/${iso}.png"><img class="im" src="/ban-tin/${iso}.png" alt="Bản tin cuối phiên ${e(d.ngay)}: ${e(td)}" loading="lazy"></a></details>` : ''}
 <p class="n">Số liệu phiên ${e(d.ngay)}.</p>
 </article>
-<div class="cta"><p>Cần trao đổi thêm về một mã hoặc danh mục đang giữ? Nhắn trực tiếp cho Minh Trí.</p><a data-goatcounter-click="zalo-ban-tin" href="https://zalo.me/0833703936" target="_blank" rel="noopener">Nhắn Zalo</a></div>
+${docThem(d)}<div class="cta"><p>Cần trao đổi thêm về một mã hoặc danh mục đang giữ? Nhắn trực tiếp cho Minh Trí.</p><a data-goatcounter-click="zalo-ban-tin" href="https://zalo.me/0833703936" target="_blank" rel="noopener">Nhắn Zalo</a></div>
 <nav class="pn" aria-label="Bản tin khác">${truoc ? `<a href="/ban-tin/${truoc.iso}/">← Phiên ${e(truoc.d.ngay)}</a>` : '<span></span>'}${sau ? `<a href="/ban-tin/${sau.iso}/">Phiên ${e(sau.d.ngay)} →</a>` : '<a href="/ban-tin/">Tất cả bản tin</a>'}</nav>
 <p class="n">Thông tin tham khảo, thể hiện quan điểm cá nhân, không phải khuyến nghị mua/bán chứng khoán.</p>`;
   const head = ld({ '@context': 'https://schema.org', '@graph': [

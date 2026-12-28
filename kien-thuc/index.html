@@ -36,6 +36,8 @@ h2{font-size:clamp(21px,2.4vw,27px);margin:40px 0 14px}
 .bv a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}.bv a:hover{border-color:var(--acc)}
 .bv .m{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute)}.bv .m i{font-style:normal;font-weight:700;font-size:12px;background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px}
 .bv b{font-size:19px;line-height:1.35}.bv p{margin:0;color:var(--mute)}.bv .go{margin-top:auto;padding-top:4px;font-weight:700;color:var(--acc)}
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.loc[hidden],.bv a[hidden]{display:none}.loc button{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}.loc button:hover{border-color:var(--acc)}.loc button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}.loc button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bv .m em{font-style:normal;font-weight:700;color:var(--acc)}
 .pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:860px){.pls{grid-template-columns:minmax(0,1fr);gap:8px}}
 .pls button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:44px;cursor:pointer}.pls button:hover,.pls button[aria-expanded="true"]{border-color:var(--acc)}.pls button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pls button svg{flex:none;width:30px;height:30px}.pls b{display:block;font-size:16px;line-height:1.35}.pls small{color:var(--mute);font-size:13.5px}
@@ -58,6 +60,7 @@ h2{font-size:clamp(21px,2.4vw,27px);margin:40px 0 14px}
   <p class="lead">Bài viết phân tích kinh tế, tài chính, chứng khoán dựa trên số liệu chính thức, cùng video kiến thức nền tảng trên YouTube và TikTok.</p>
 
   <h2 class="h1st">Bài viết</h2>
+  <div class="loc" id="loc" role="group" aria-label="Lọc bài viết theo chủ đề" hidden></div>
   <div class="bv" id="bv"></div>
 
   <h2>Video</h2>
@@ -90,8 +93,18 @@ h2{font-size:clamp(21px,2.4vw,27px);margin:40px 0 14px}
   var ngay=function(d){return String(d).split('-').reverse().join('/')};
   fetch('bai-viet.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
     var nay=Date.now();
-    document.getElementById('bv').innerHTML=(j.bai||[]).slice().sort(function(a,b){return a.ngay<b.ngay?1:a.ngay>b.ngay?-1:0}).map(function(b){
-      return '<a href="'+esc(b.url)+'" data-goatcounter-click="'+esc(b.dem)+'"><span class="m">'+(nay-Date.parse(b.ngay+'T00:00:00+07:00')<7*864e5?'<i>Mới</i>':'')+ngay(b.ngay)+'</span><b>'+esc(b.ten)+'</b><p>'+esc(b.mo_ta)+'</p><span class="go">Đọc bài →</span></a>'}).join('');
+    var bv=document.getElementById('bv'),loc=document.getElementById('loc');
+    var ds=(j.bai||[]).slice().sort(function(a,b){return a.ngay<b.ngay?1:a.ngay>b.ngay?-1:0});
+    bv.innerHTML=ds.map(function(b){
+      return '<a href="'+esc(b.url)+'" data-cd="'+esc(b.chu_de||'')+'" data-goatcounter-click="'+esc(b.dem)+'"><span class="m">'+(nay-Date.parse(b.ngay+'T00:00:00+07:00')<7*864e5?'<i>Mới</i>':'')+(b.chu_de?'<em>'+esc(b.chu_de)+'</em>':'')+'<span>'+ngay(b.ngay)+'</span></span><b>'+esc(b.ten)+'</b><p>'+esc(b.mo_ta)+'</p><span class="go">Đọc bài →</span></a>'}).join('');
+    // nút lọc: chỉ hiện chủ đề đã có bài; địa chỉ ?chu-de=... mở sẵn đúng chủ đề
+    var ma=function(x){return String(x).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')};
+    var cd=['Kinh tế vĩ mô','Ngành','Cổ phiếu','Kiến thức cơ bản'].filter(function(c){return ds.some(function(b){return b.chu_de===c})});
+    if(cd.length<2)return;
+    loc.innerHTML=['Tất cả'].concat(cd).map(function(c,i){return '<button type="button" data-c="'+(i?esc(c):'')+'" data-goatcounter-click="kien-thuc-loc-'+ma(c)+'">'+esc(c)+' ('+(i?ds.filter(function(b){return b.chu_de===c}).length:ds.length)+')</button>'}).join('');
+    var chon=function(c){loc.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});bv.querySelectorAll('a').forEach(function(x){x.hidden=!!c&&x.dataset.cd!==c})};
+    loc.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;chon(t.dataset.c);try{history.replaceState(null,'',t.dataset.c?'?chu-de='+ma(t.dataset.c):location.pathname)}catch(x){}});
+    var q=new URLSearchParams(location.search).get('chu-de');chon(cd.filter(function(c){return ma(c)===q})[0]||'');loc.hidden=false;
   });
   fetch('kenh.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(k){
     document.getElementById('btns').innerHTML=(k.youtube?'<a class="btn yt" data-goatcounter-click="kien-thuc-youtube" href="'+esc(k.youtube)+'" target="_blank" rel="noopener">'+YT+'Kênh YouTube Minh Trí Chứng Khoán</a>':'<span class="btn yt off">'+YT+'Kênh YouTube: đang cập nhật đường dẫn</span>')+

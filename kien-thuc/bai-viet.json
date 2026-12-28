@@ -1,19 +1,25 @@
 {
- "_huong_dan": "Danh sách bài viết DUY NHẤT của web: thêm bài mới vào đây là trang Kiến thức và trang chủ cùng hiện. ngay: ngày đăng dạng 2026-12-28. Trang chủ hiện 4 bài gần nhất ở mục đầu tiên, nhãn Mới giữ 7 ngày.",
+ "_huong_dan": "Danh sách bài viết DUY NHẤT của web: thêm bài mới vào đây là trang Kiến thức và trang chủ cùng hiện. ngay: ngày đăng dạng 2026-12-28. Trang chủ hiện 4 bài gần nhất ở mục đầu tiên, nhãn Mới giữ 7 ngày. chu_de: chọn đúng 1 trong 4: Kinh tế vĩ mô, Ngành, Cổ phiếu, Kiến thức cơ bản. ma: các mã cổ phiếu bài phân tích (để [] nếu không có). tu_khoa: vài cụm từ hay gặp trong bản tin, dùng để chọn bài 'Đọc thêm' cuối bản tin và 'Bài cùng chủ đề'. cap_nhat: ngày sửa nội dung gần nhất (bỏ trống nếu chưa sửa); mỗi chủ đề giữ một bài chính, có số liệu mới thì sửa bài cũ và ghi cap_nhat, không đổi đường dẫn. Đường dẫn vị trí, nhãn chủ đề, bài liên quan, khai báo cho Google và sitemap do scripts/pages/build_bai_viet.mjs tự thêm khi đăng web, không viết tay trong bài.",
  "bai": [
   {
    "ngay": "2026-12-28",
    "url": "/kien-thuc/lai-suat-tang-co-phieu-ra-sao/",
    "ten": "Lãi suất tăng, vì sao lợi nhuận tăng mà cổ phiếu vẫn giảm?",
    "mo_ta": "Lãi suất tác động đến định giá ra sao và 4 chỉ báo cần theo dõi.",
-   "dem": "kien-thuc-bai-lai-suat"
+   "dem": "kien-thuc-bai-lai-suat",
+   "chu_de": "Kinh tế vĩ mô",
+   "ma": [],
+   "tu_khoa": ["lãi suất", "định giá", "P/E", "Fed", "Ngân hàng Nhà nước", "tỷ giá"]
   },
   {
    "ngay": "2026-12-27",
    "url": "/kien-thuc/tin-dung-bat-dong-san-tang-vi-sao-nha-kho-ban/",
    "ten": "Tín dụng bất động sản tăng, vì sao nhà vẫn khó bán?",
    "mo_ta": "Dòng vốn, lãi suất thả nổi và 4 chỉ số cần theo dõi.",
-   "dem": "kien-thuc-bai-tin-dung-bds"
+   "dem": "kien-thuc-bai-tin-dung-bds",
+   "chu_de": "Ngành",
+   "ma": [],
+   "tu_khoa": ["bất động sản", "tín dụng", "vay mua nhà", "lãi suất", "VHM", "NVL", "KDH", "DXG"]
   }
  ]
 }
