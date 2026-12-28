@@ -102,7 +102,7 @@ h2{font-size:clamp(21px,2.4vw,27px);margin:40px 0 14px}
     var pl=document.getElementById('pl');
     if(k.youtube)document.getElementById('plAll').href=k.youtube+'/playlists';
     document.getElementById('plBox').hidden=!ds.length;
-    pl.innerHTML=ds.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-expanded="false" data-goatcounter-click="kien-thuc-ds-'+esc(p.ten)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="#FF0033"/><path d="M10 9v6l5-3z" fill="#fff"/></svg><span><b>'+esc(p.ten)+'</b><small>Video mới nhất: '+ngay(p.moi_nhat)+'</small></span></button>'}).join('');
+    pl.innerHTML=ds.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-expanded="false" data-goatcounter-click="kien-thuc-ds-'+esc(p.ten)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="#FF0033"/><path d="M10 9v6l5-3z" fill="#fff"/></svg><span><b>'+esc(p.ten)+'</b><small>Video mới nhất: tháng '+ngay(p.moi_nhat).slice(3)+'</small></span></button>'}).join('');
     pl.addEventListener('click',function(e){var t=e.target.closest('button[data-i]');if(!t)return;
       var mo=t.getAttribute('aria-expanded')!=='true',cu=pl.querySelector('.pl-x');if(cu)cu.remove();
       pl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-expanded','false')});if(!mo)return;
