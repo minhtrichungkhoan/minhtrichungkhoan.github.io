@@ -179,7 +179,7 @@
   fetch('/data/toan-cau.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.cs || !j.dt) return; j.tg = j.tg || {}; TC = j; oTC(); if (!daMo) moLink(); }).catch(function () {});
 
   /* ---------- bảng nổi ---------- */
-  var CO = ['thuan-nghich', 'thanh-khoan', 'khoi-ngoai', 'nganh', 'lai-suat', 'ty-gia', 'toan-cau'];
+  var CO = ['trang-thai', 'thanh-khoan', 'khoi-ngoai', 'nganh', 'lai-suat', 'ty-gia', 'toan-cau'];
   function mo(k, demLuot) {
     var d = $('dtd-' + k); if (!d || d.open) return; d.showModal(); d.querySelector('.bn-b').scrollTop = 0;
     if (k !== 'ma') { try { history.replaceState(null, '', location.pathname + '#' + k); } catch (e) {} }
@@ -198,7 +198,7 @@
       else { try { history.replaceState(null, '', location.pathname); } catch (x) {} }
     });
   });
-  $('dtTN').addEventListener('click', function () { mo('thuan-nghich', true); });
+  $('dtTN').addEventListener('click', function () { mo('trang-thai', true); });
   $('dtK').addEventListener('click', function (e) { var b = e.target.closest('[data-mo]'); if (b) mo(b.dataset.mo, true); });
   // chi tiết một ngành: index.html điền vào #smDet, ở đây mở/đóng bảng nổi theo
   new MutationObserver(function () { var h = $('smDet').hidden, d = $('dtd-ma'); if (!h) mo('ma'); else if (d.open) d.close(); }).observe($('smDet'), { attributes: true, attributeFilter: ['hidden'] });
