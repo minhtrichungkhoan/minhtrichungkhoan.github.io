@@ -17,69 +17,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css?v=1">
 <style>
-:root{--bg:#F4F7FC;--card:#FFFFFF;--card2:#F1F5FB;--line:#DCE3EE;--ink:#0F172A;--mute:#55657D;--acc:#0E7490;--vio:#0B5A78;--gold:#0B5A78;--up:#059669;--dn:#DC2626}
+:root{--bg:var(--mt-nen);--card:var(--mt-the);--card2:#F1F5FB;--line:var(--mt-vien);--ink:var(--mt-chu);--mute:var(--mt-phu);--acc:var(--mt-nhan);--vio:var(--mt-nhan2);--gold:var(--mt-nhan2);--up:var(--mt-tang);--dn:var(--mt-giam)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-16)/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--acc)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
-.top a{text-decoration:none;font-size:14px}.top b{font-size:15px}
-main{max-width:1080px;margin:auto;padding:20px max(4vw,14px) 48px}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 6px}
-.lead{color:var(--mute);margin:0 0 18px;font-size:15px;max-width:70ch}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
-.tabs button{flex:none;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:500;font-size:14.5px;white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-12);padding:var(--s-12) max(4vw,var(--s-16));border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;font-size:var(--fs-14)}.top b{font-size:var(--fs-16)}
+main{max-width:var(--khung);margin:auto;padding:var(--s-24) var(--le) var(--s-48)}
+h1{font-size:clamp(var(--fs-24),3.4vw,var(--fs-32));line-height:1.15;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 var(--s-16);font-size:var(--fs-16);max-width:70ch}
+@media(min-width:841px){.tabs{flex-wrap:wrap}}
+.tabs{display:flex;gap:var(--s-8);overflow-x:auto;padding-bottom:6px;margin-bottom:var(--s-16);scrollbar-width:thin}
+.tabs button{flex:none;min-height:42px;padding:0 var(--s-16);border-radius:var(--r-tron);border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:500;font-size:var(--fs-14);white-space:nowrap}
 .tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 .pane{display:none}.pane.on{display:block}
-.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.card h2{font-size:17px;margin:0 0 4px}.card h3{font-size:15px;margin:18px 0 8px;color:var(--vio)}
-.hint{color:var(--mute);font-size:13px;margin:0 0 12px}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:var(--s-16);align-items:start}
+@media(max-width:840px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-16);padding:var(--s-16)}
+.card h2{font-size:var(--fs-18);margin:0 0 4px}.card h3{font-size:var(--fs-16);margin:var(--s-16) 0 8px;color:var(--vio)}
+.hint{color:var(--mute);font-size:var(--fs-14);margin:0 0 var(--s-12)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-12) var(--s-12)}
 .f .w{grid-column:1/-1}
-label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-input,select{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#EEF2F8;font-variant-numeric:tabular-nums;font-size:16px}
+label{display:block;font-size:var(--fs-14);color:var(--mute);margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px var(--s-12);border-radius:var(--r-12);border:1px solid var(--line);background:#EEF2F8;font-variant-numeric:tabular-nums;font-size:var(--fs-16)}
 input:focus{border-color:var(--acc)}
-.row{display:flex;gap:8px;align-items:flex-end}
-.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
-.btn.a{background:rgba(14,116,144,.15);border-color:var(--acc);color:var(--acc)}
+.row{display:flex;gap:var(--s-8);align-items:flex-end}
+.btn{min-height:44px;padding:0 var(--s-16);border-radius:var(--r-12);border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;font-size:var(--fs-14);white-space:nowrap}
+.btn.a{background:rgba(14,116,144,.10);border-color:var(--acc);color:var(--mt-nhan2)}
 .btn.x{min-height:40px;padding:0 10px;color:var(--dn)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.k{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
-.k small{display:block;color:var(--mute);font-size:12.5px}
-.k b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-word}
-.k i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:2px}
-.k.big{grid-column:1/-1}.k.big b{font-size:26px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s-12)}
+.k{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-12);padding:var(--s-12)}
+.k small{display:block;color:var(--mute);font-size:var(--fs-12)}
+.k b{display:block;font-size:var(--fs-20);font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-word}
+.k i{display:block;font-style:normal;font-size:var(--fs-12);color:var(--mute);margin-top:2px}
+.k.big{grid-column:1/-1}.k.big b{font-size:var(--fs-28)}
 .up{color:var(--up)!important}.dn{color:var(--dn)!important}.gd{color:var(--gold)!important}.cy{color:var(--acc)!important}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-14);font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
-th{color:var(--mute);font-weight:500;font-size:12.5px}
+th{color:var(--mute);font-weight:500;font-size:var(--fs-12)}
 th:first-child,td:first-child{text-align:left}
 tr.hl td{background:#E0F2F7}
 .tw{overflow-x:auto}
-.note{font-size:13px;color:var(--mute);margin:12px 0 0}
-.msg{font-size:13px;margin-top:6px;color:var(--mute)}
-.box{border-left:3px solid var(--gold);background:#F1F5FB;padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;margin-top:12px}
+.note{font-size:var(--fs-14);color:var(--mute);margin:var(--s-12) 0 0}
+.msg{font-size:var(--fs-14);margin-top:6px;color:var(--mute)}
+.box{border-left:3px solid var(--gold);background:#F1F5FB;padding:10px var(--s-12);border-radius:0 var(--r-12) var(--r-12) 0;font-size:var(--fs-14);margin-top:var(--s-12)}
 .lots td input{min-height:40px;padding:6px 8px}
-.seg{display:flex;gap:6px}.seg button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#EEF2F8;cursor:pointer;font-size:14px}
+.seg{display:flex;gap:var(--s-8)}.seg button{flex:1;min-height:40px;border-radius:var(--r-12);border:1px solid var(--line);background:#EEF2F8;cursor:pointer;font-size:var(--fs-14)}
 .seg button[aria-pressed=true]{border-color:var(--vio);background:rgba(14,116,144,.18);color:#0B5A78;font-weight:700}
-.bar{height:10px;border-radius:6px;background:#EEF2F8;overflow:hidden;margin-top:8px;display:flex}
+.bar{height:10px;border-radius:var(--r-8);background:#EEF2F8;overflow:hidden;margin-top:8px;display:flex}
 .bar span{display:block;height:100%}
-.ct{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);background:rgba(14,116,144,.05)}
+.ct{display:flex;align-items:center;gap:var(--s-12);flex-wrap:wrap;margin-top:var(--s-16);padding:var(--s-12) var(--s-16);border-radius:var(--r-16);border:1px dashed var(--line);background:rgba(14,116,144,.05)}
 .ct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0B1220;background:radial-gradient(circle,#FDE68A,#FBBF24 70%)}
-.ct .tx{flex:1 1 220px;font-size:13.5px;line-height:1.45}.ct .tx b{font-size:14px}.ct .tx small{display:block;color:var(--mute);font-size:12.5px}
-.ct .ac{display:flex;gap:8px}.ct .ac a{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.ct .tx{flex:1 1 220px;font-size:var(--fs-14);line-height:1.45}.ct .tx b{font-size:var(--fs-14)}.ct .tx small{display:block;color:var(--mute);font-size:var(--fs-12)}
+.ct .ac{display:flex;gap:var(--s-8)}.ct .ac a{min-height:40px;display:inline-flex;align-items:center;padding:0 var(--s-12);border-radius:var(--r-12);font-size:var(--fs-14);font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
 .ct .ac a.z{background:#0068FF;border-color:#0068FF;color:#fff}
-footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
-@media(max-width:520px){.f{grid-template-columns:1fr 1fr}.k b{font-size:18px}.k.big b{font-size:22px}th,td{padding:7px 4px;font-size:13px}}
+footer{color:var(--mute);font-size:var(--fs-12);margin-top:var(--s-32);border-top:1px solid var(--line);padding-top:var(--s-16)}
+@media(max-width:600px){.f{grid-template-columns:1fr 1fr}.k b{font-size:var(--fs-18)}.k.big b{font-size:var(--fs-24)}th,td{padding:7px 4px;font-size:var(--fs-14)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<script src="/assets/menu.js"></script>
+<script src="/assets/menu.js?v=2"></script>
 <main>
   <h1>Máy tính đầu tư</h1>
   <p class="lead">Nhập số, kết quả tự tính ngay. Giá nhập theo đồng (25.500) hoặc nghìn đồng (25,5) đều được. Phí giao dịch sửa một lần ở thẻ Lãi lỗ, các thẻ khác dùng chung.</p>
@@ -118,7 +120,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       </div>
       <div>
         <div class="kpis" id="ll-out"></div>
-        <div class="card" style="margin-top:14px">
+        <div class="card" style="margin-top:var(--s-16)">
           <h2>Lỗ bao nhiêu thì cần tăng bao nhiêu để về vốn</h2>
           <p class="hint">Chưa tính phí. Lỗ càng sâu, mức tăng cần để gỡ lại càng lớn. Số phiên trần tính theo biên độ của sàn đã chọn.</p>
           <div class="tw"><table id="ll-tbl"></table></div>
@@ -191,7 +193,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       </div>
       <div>
         <div class="kpis" id="ts-out"></div>
-        <div class="card" style="margin-top:14px"><h2>Nhiều phiên liên tiếp</h2><p class="hint">Giá nếu tăng trần hoặc giảm sàn liên tục (đã làm tròn theo bước giá).</p><div class="tw"><table id="ts-tbl"></table></div></div>
+        <div class="card" style="margin-top:var(--s-16)"><h2>Nhiều phiên liên tiếp</h2><p class="hint">Giá nếu tăng trần hoặc giảm sàn liên tục (đã làm tròn theo bước giá).</p><div class="tw"><table id="ts-tbl"></table></div></div>
         <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Muốn nhận bản tin thị trường và mã đáng chú ý mỗi ngày? Kết nối Zalo với Minh Trí.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-ts">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-ts">Gọi</a></span></div>
       </div>
     </div>
@@ -217,7 +219,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       </div>
       <div>
         <div class="kpis" id="mg-out"></div>
-        <div class="card" style="margin-top:14px"><h2>Giá biến động thì tài khoản ra sao</h2><p class="hint">Đã trừ lãi vay theo số ngày, chưa tính phí, thuế.</p><div class="tw"><table id="mg-tbl"></table></div></div>
+        <div class="card" style="margin-top:var(--s-16)"><h2>Giá biến động thì tài khoản ra sao</h2><p class="hint">Đã trừ lãi vay theo số ngày, chưa tính phí, thuế.</p><div class="tw"><table id="mg-tbl"></table></div></div>
         <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Hỏi lãi suất ký quỹ, danh mục cho vay tại FPTS: nhắn Minh Trí để được báo mức mới nhất.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-mg">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-mg">Gọi</a></span></div>
       </div>
     </div>
@@ -266,7 +268,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       </div>
       <div>
         <div class="kpis" id="lk-out"></div>
-        <div class="card" style="margin-top:14px"><h2>Theo từng năm</h2><div class="tw"><table id="lk-tbl"></table></div></div>
+        <div class="card" style="margin-top:var(--s-16)"><h2>Theo từng năm</h2><div class="tw"><table id="lk-tbl"></table></div></div>
         <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Muốn lập kế hoạch tích sản cổ phiếu theo mục tiêu riêng? Trò chuyện với Minh Trí.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-lk">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-lk">Gọi</a></span></div>
       </div>
     </div>
@@ -291,7 +293,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid v
       </div>
       <div>
         <div class="kpis" id="ph-out"></div>
-        <div class="card" style="margin-top:14px"><h2>Chênh lệch theo tần suất giao dịch</h2><p class="hint">Phí tiết kiệm mỗi năm so với mức phí khác 1, cùng số vốn.</p><div class="tw"><table id="ph-tbl"></table></div></div>
+        <div class="card" style="margin-top:var(--s-16)"><h2>Chênh lệch theo tần suất giao dịch</h2><p class="hint">Phí tiết kiệm mỗi năm so với mức phí khác 1, cùng số vốn.</p><div class="tw"><table id="ph-tbl"></table></div></div>
         <div class="ct"><span class="av" aria-hidden="true">T</span><span class="tx"><b>Lê Minh Trí</b> · Tư vấn đầu tư FPTS<small>Chứng chỉ Quản lý quỹ 002059/QLQ</small>Mở tài khoản FPTS, tổng phí 0,1% khi có Minh Trí tư vấn.</span><span class="ac"><a class="z" href="https://zalo.me/0833703936" target="_blank" rel="noopener" data-goatcounter-click="mt-zalo-ph">Zalo</a><a href="tel:0833703936" data-goatcounter-click="mt-goi-ph">Gọi</a></span></div>
       </div>
     </div>

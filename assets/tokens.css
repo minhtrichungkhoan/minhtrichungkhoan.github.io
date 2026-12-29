@@ -1,0 +1,25 @@
+/* DESIGN TOKENS của web Minh Trí Chứng Khoán. Nguồn duy nhất cho cỡ chữ, khoảng cách, bo góc, đổ bóng, màu.
+   Giải thích và cách dùng: DESIGN.md. Đổi số ở đây là đổi trên mọi trang; nhớ tăng ?v= ở thẻ <link>. */
+:root{
+  /* màu */
+  --mt-nen:#F4F7FC;--mt-nen2:#EAF1F8;--mt-the:#FFFFFF;--mt-the2:#F6F9FC;--mt-vien:#DCE3EE;
+  --mt-chu:#0F172A;--mt-chu2:#334155;--mt-phu:#475569;
+  --mt-nhan:#0E7490;--mt-nhan2:#0B5A78;
+  --mt-tang:#047857;--mt-giam:#C81E1E;--mt-dung:#B45309;
+  --mt-zalo:#0068FF;--mt-yt:#CC0029;
+  /* cỡ chữ */
+  --fs-12:12px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-20:20px;--fs-24:24px;--fs-28:28px;--fs-32:32px;--fs-40:40px;--fs-48:48px;
+  /* khoảng cách */
+  --s-2:2px;--s-4:4px;--s-8:8px;--s-12:12px;--s-16:16px;--s-24:24px;--s-32:32px;--s-40:40px;--s-48:48px;--s-64:64px;
+  /* bo góc */
+  --r-4:4px;--r-8:8px;--r-12:12px;--r-16:16px;--r-24:24px;--r-tron:999px;
+  /* đổ bóng: thẻ, khối nổi, bảng nổi */
+  --bong-1:0 1px 2px rgba(15,23,42,.06),0 4px 12px -4px rgba(15,23,42,.10);
+  --bong-2:0 8px 24px -8px rgba(15,23,42,.20);
+  --bong-3:0 24px 64px -12px rgba(15,23,42,.30);
+  /* khung trang, lề, ô bấm */
+  --khung:1180px;--khung-doc:760px;--le:24px;--nut:44px;
+}
+@media(max-width:600px){:root{--le:16px}}
+/* chữ không để rớt một từ xuống dòng cuối */
+:where(h1,h2,h3){text-wrap:balance}:where(p,li,small){text-wrap:pretty}

@@ -16,70 +16,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css?v=1">
 <style>
-:root{--bg:#F4F7FC;--card:#fff;--line:#DCE3EE;--ink:#0F172A;--mute:#55657D;--acc:#0E7490;--gold:#0B5A78;--up:#047857}
+:root{--bg:var(--mt-nen);--card:#fff;--line:var(--mt-vien);--ink:var(--mt-chu);--mute:var(--mt-phu);--acc:var(--mt-nhan);--gold:var(--mt-nhan2);--up:var(--mt-tang)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-16)/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--acc)}h1,h2,h3,p,ol,ul{margin:0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-12);padding:var(--s-16) max(5vw,var(--s-16));border-bottom:1px solid var(--line);background:#fff}
 .top a{text-decoration:none}.top .br{color:var(--ink);font-weight:500}.top .br b{color:var(--acc)}
-.w{max-width:1120px;margin:auto;padding:0 max(3vw,16px)}
-section{padding:clamp(28px,4vw,48px) 0}
-h1{font-size:clamp(29px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(23px,2.8vw,31px);line-height:1.2;letter-spacing:-.01em;font-weight:800;text-wrap:balance}
+.w{max-width:1120px;margin:auto;padding:0 max(3vw,var(--s-16))}
+section{padding:clamp(var(--s-32),4vw,var(--s-48)) 0}
+h1{font-size:clamp(var(--fs-28),4.4vw,var(--fs-48));line-height:1.12;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(var(--fs-24),2.8vw,var(--fs-32));line-height:1.2;letter-spacing:-.01em;font-weight:800;text-wrap:balance}
 .lead{color:var(--mute);margin-top:8px;max-width:64ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 var(--s-24);border-radius:var(--r-16);font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.p:hover{background:#0B5A78}.btn.z{background:#0061EE;border-color:#0061EE;color:#fff}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:48px;align-items:center}
-.hero .lead{font-size:17.5px;margin-top:14px}
-.need{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:500}
-.need li{display:flex;align-items:center;gap:8px}.need svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.qc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;box-shadow:0 24px 50px -30px rgba(15,23,42,.35)}
+.btns{display:flex;gap:var(--s-12);flex-wrap:wrap;margin-top:var(--s-24)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:var(--s-48);align-items:center}
+.hero .lead{font-size:var(--fs-18);margin-top:var(--s-16)}
+.need{list-style:none;padding:0;margin-top:var(--s-24);display:flex;flex-wrap:wrap;gap:var(--s-8) var(--s-24);font-size:var(--fs-16);font-weight:500}
+.need li{display:flex;align-items:center;gap:var(--s-8)}.need svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qc{background:#fff;border:1px solid var(--line);border-radius:var(--r-24);padding:var(--s-16);text-align:center;box-shadow:var(--bong-3)}
 .qc .qr,.qc img{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 10px}
-.qc b{display:block;font-size:16px}.qc small{color:var(--mute);font-size:13.5px}
+.qc b{display:block;font-size:var(--fs-16)}.qc small{color:var(--mute);font-size:var(--fs-14)}
 .alt{background:#fff;border-block:1px solid var(--line)}
 /* phí */
-.tv{margin:16px 0 0;padding:16px 18px;border:1px solid #A5DDE9;border-left:4px solid #0E7490;border-radius:14px;background:#E6F6FA;font-size:15.5px}.tv b{display:block;font-size:18px}
-.fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;margin-top:22px}
-.fc{position:relative;border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg)}
+.tv{margin:var(--s-16) 0 0;padding:var(--s-16) var(--s-16);border:1px solid #A5DDE9;border-left:4px solid #0E7490;border-radius:var(--r-16);background:#E6F6FA;font-size:var(--fs-16)}.tv b{display:block;font-size:var(--fs-18)}
+.fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--s-16);margin-top:var(--s-24)}
+.fc{position:relative;border:1px solid var(--line);border-radius:var(--r-24);padding:var(--s-24);background:var(--bg)}
 .fc.a{background:#0B5A78;border-color:#0B5A78;color:#fff}
-.fc h3{font-size:18px;font-weight:700}.fc>p{color:var(--mute);font-size:14.5px;margin-top:4px}.fc.a>p{color:#D5EEF5}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
-th[scope=row]{text-align:left;font-weight:500;font-size:14.5px;width:42%;padding:7px 10px 7px 0}
-td{padding:7px 0;white-space:nowrap}td b{position:relative;font-size:16px;margin-left:10px}
-.b{display:inline-block;vertical-align:middle;width:calc(var(--w)*.68);height:22px;border-radius:0 6px 6px 0;background:#8FBFCC}
+.fc h3{font-size:var(--fs-18);font-weight:700}.fc>p{color:var(--mute);font-size:var(--fs-14);margin-top:4px}.fc.a>p{color:#D5EEF5}
+table{width:100%;border-collapse:collapse;margin-top:var(--s-16);font-variant-numeric:tabular-nums}
+th[scope=row]{text-align:left;font-weight:500;font-size:var(--fs-14);width:42%;padding:7px 10px 7px 0}
+td{padding:7px 0;white-space:nowrap}td b{position:relative;font-size:var(--fs-16);margin-left:10px}
+.b{display:inline-block;vertical-align:middle;width:calc(var(--w)*.68);height:22px;border-radius:0 var(--r-8) var(--r-8) 0;background:#8FBFCC}
 tr.on th{font-weight:700}tr.on .b{background:#0E7490}
 .wm::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20560%20120%22%3E%3Cg%20transform%3D%22translate%288%2C12%29%20scale%28.1875%29%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22236%22%20fill%3D%22%23D4AE5E%22/%3E%3Crect%20x%3D%22138%22%20y%3D%22150%22%20width%3D%22236%22%20height%3D%2262%22%20rx%3D%2216%22%20fill%3D%22%230A090B%22/%3E%3Crect%20x%3D%22225%22%20y%3D%22150%22%20width%3D%2262%22%20height%3D%22220%22%20rx%3D%2216%22%20fill%3D%22%230A090B%22/%3E%3C/g%3E%3Ctext%20x%3D%22122%22%20y%3D%2264%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%23D4AE5E%22%20letter-spacing%3D%221%22%3EMINH%20TR%C3%8D%3C/text%3E%3Ctext%20x%3D%22124%22%20y%3D%22100%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%23D4AE5E%22%20letter-spacing%3D%226%22%3ECH%E1%BB%A8NG%20KHO%C3%81N%3C/text%3E%3C/svg%3E") center/min(60%,320px) no-repeat;opacity:.14}
-.fc label{display:block;font-size:14.5px;color:#D5EEF5;margin:14px 0 8px}
-.fc input{width:100%;min-height:52px;font:700 21px "Be Vietnam Pro",sans-serif;padding:0 14px;border:1.5px solid #B9C4D6;border-radius:12px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
-.ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ch button{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer}.ch button:hover{border-color:var(--acc)}
-.rs{margin-top:20px}.rs small{display:block;color:#D5EEF5;font-size:14.5px}.rs b{display:block;font-size:clamp(32px,4.4vw,46px);line-height:1.15;font-weight:800;color:#FFFFFF;font-variant-numeric:tabular-nums}
-.src{font-size:13px;color:var(--mute);margin-top:14px}
+.fc label{display:block;font-size:var(--fs-14);color:#D5EEF5;margin:var(--s-16) 0 8px}
+.fc input{width:100%;min-height:52px;font:700 var(--fs-20) "Be Vietnam Pro",sans-serif;padding:0 var(--s-16);border:1.5px solid #B9C4D6;border-radius:var(--r-12);background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.ch{display:flex;gap:var(--s-8);flex-wrap:wrap;margin-top:10px}.ch button{min-height:40px;padding:0 var(--s-12);border-radius:var(--r-tron);border:1px solid var(--line);background:#fff;font:500 var(--fs-14) "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer}.ch button:hover{border-color:var(--acc)}
+.rs{margin-top:var(--s-24)}.rs small{display:block;color:#D5EEF5;font-size:var(--fs-14)}.rs b{display:block;font-size:clamp(var(--fs-32),4.4vw,var(--fs-48));line-height:1.15;font-weight:800;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.src{font-size:var(--fs-14);color:var(--mute);margin-top:var(--s-16)}
 /* bước */
-.sts{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
-.st>svg{display:block;width:100%;height:auto;border-radius:18px;font-family:"Be Vietnam Pro",sans-serif}
-.sx{padding-top:12px}.st h3{font-size:16.5px;line-height:1.3;font-weight:700;display:flex;gap:9px;align-items:flex-start}
-.st h3 i{flex:none;width:25px;height:25px;border-radius:50%;background:var(--acc);color:#fff;font:700 13.5px/25px "Be Vietnam Pro",sans-serif;text-align:center;margin-top:-1px}
-.st p{font-size:14.5px;color:var(--mute);margin-top:6px}.st p b{color:var(--ink);font-weight:600}
-.safe{margin-top:26px;padding:16px 18px;border-radius:14px;background:#FEF6DC;border:1px solid #F3D88A;font-size:15px}
+.sts{list-style:none;padding:0;margin-top:var(--s-24);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-24) var(--s-16)}
+.st>svg{display:block;width:100%;height:auto;border-radius:var(--r-16);font-family:"Be Vietnam Pro",sans-serif}
+.sx{padding-top:var(--s-12)}.st h3{font-size:var(--fs-16);line-height:1.3;font-weight:700;display:flex;gap:var(--s-8);align-items:flex-start}
+.st h3 i{flex:none;width:25px;height:25px;border-radius:50%;background:var(--acc);color:#fff;font:700 var(--fs-14)/25px "Be Vietnam Pro",sans-serif;text-align:center;margin-top:-1px}
+.st p{font-size:var(--fs-14);color:var(--mute);margin-top:6px}.st p b{color:var(--ink);font-weight:600}
+.safe{margin-top:var(--s-24);padding:var(--s-16) var(--s-16);border-radius:var(--r-16);background:#FEF6DC;border:1px solid #F3D88A;font-size:var(--fs-16)}
 /* hỏi đáp, liên hệ */
-.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
-details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}details p{color:var(--mute);font-size:15px;padding-bottom:14px}
-.me h2{font-size:22px}.me .qc{margin-top:16px}.me .btns{margin-top:14px}.me .btn{flex:1}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:20px 0 28px}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s-40);align-items:start}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;padding:var(--s-12) 0;min-height:44px}details p{color:var(--mute);font-size:var(--fs-16);padding-bottom:var(--s-16)}
+.me h2{font-size:var(--fs-24)}.me .qc{margin-top:var(--s-16)}.me .btns{margin-top:var(--s-16)}.me .btn{flex:1}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:var(--fs-14);padding:var(--s-24) 0 var(--s-32)}
 .bar{display:none}
-@media(max-width:960px){.sts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .w{gap:28px;grid-template-columns:minmax(0,1fr) 220px}}
-@media(max-width:760px){.hero .w,.fee,.duo{grid-template-columns:minmax(0,1fr)}.hero .qc{display:none}.duo{gap:32px}
-.bar{display:flex;gap:8px;position:fixed;inset:auto 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:9}.bar .btn{flex:1;padding:0 12px}.bar .btn.p{flex:1.7}footer{padding-bottom:100px}}
-@media(max-width:560px){.sts{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}th[scope=row]{font-size:13.5px}.b{width:calc(var(--w)*.58)}td b{font-size:15px;margin-left:8px}.fc{padding:18px}}
+@media(max-width:840px){.sts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .w{gap:var(--s-32);grid-template-columns:minmax(0,1fr) 220px}}
+@media(max-width:600px){.hero .w,.fee,.duo{grid-template-columns:minmax(0,1fr)}.hero .qc{display:none}.duo{gap:var(--s-32)}
+.bar{display:flex;gap:var(--s-8);position:fixed;inset:auto 0 0;padding:10px var(--s-16) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:9}.bar .btn{flex:1;padding:0 var(--s-12)}.bar .btn.p{flex:1.7}footer{padding-bottom:100px}}
+@media(max-width:600px){.sts{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}th[scope=row]{font-size:var(--fs-14)}.b{width:calc(var(--w)*.58)}td b{font-size:var(--fs-16);margin-left:8px}.fc{padding:var(--s-16)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<script src="/assets/menu.js"></script>
+<script src="/assets/menu.js?v=2"></script>
 <main>
 <section class="hero"><div class="w">
   <div>
@@ -104,7 +105,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
       <div class="ch"><button type="button" data-v="50000000">50 triệu</button><button type="button" data-v="500000000">500 triệu</button><button type="button" data-v="1000000000">1 tỷ</button><button type="button" data-v="5000000000">5 tỷ</button></div>
       <div class="rs" aria-live="polite"><small>Phí tạm tính, mức <span id="p2">0,085%</span></small><b id="r2">85.000 đ</b></div></div>
     <div class="fc wm"><h3>Biểu phí khi tự giao dịch</h3><p>Giao dịch càng nhiều, phí càng thấp</p>
-      <table id="tb"><caption style="text-align:left;font-size:13px;color:var(--mute);padding-bottom:4px">Tổng giá trị giao dịch trong ngày và mức phí</caption><tbody><tr data-i="0"><th scope="row">Dưới 1 tỷ</th><td><span class="b" style="--w:100.0%"></span><b>0,085%</b></td></tr><tr data-i="1"><th scope="row">Từ 1 đến dưới 2 tỷ</th><td><span class="b" style="--w:88.2%"></span><b>0,075%</b></td></tr><tr data-i="2"><th scope="row">Từ 2 đến dưới 5 tỷ</th><td><span class="b" style="--w:70.6%"></span><b>0,060%</b></td></tr><tr data-i="3"><th scope="row">Từ 5 đến dưới 10 tỷ</th><td><span class="b" style="--w:52.9%"></span><b>0,045%</b></td></tr><tr data-i="4"><th scope="row">Từ 10 tỷ trở lên</th><td><span class="b" style="--w:35.3%"></span><b>0,030%</b></td></tr></tbody></table></div>
+      <table id="tb"><caption style="text-align:left;font-size:var(--fs-14);color:var(--mute);padding-bottom:4px">Tổng giá trị giao dịch trong ngày và mức phí</caption><tbody><tr data-i="0"><th scope="row">Dưới 1 tỷ</th><td><span class="b" style="--w:100.0%"></span><b>0,085%</b></td></tr><tr data-i="1"><th scope="row">Từ 1 đến dưới 2 tỷ</th><td><span class="b" style="--w:88.2%"></span><b>0,075%</b></td></tr><tr data-i="2"><th scope="row">Từ 2 đến dưới 5 tỷ</th><td><span class="b" style="--w:70.6%"></span><b>0,060%</b></td></tr><tr data-i="3"><th scope="row">Từ 5 đến dưới 10 tỷ</th><td><span class="b" style="--w:52.9%"></span><b>0,045%</b></td></tr><tr data-i="4"><th scope="row">Từ 10 tỷ trở lên</th><td><span class="b" style="--w:35.3%"></span><b>0,030%</b></td></tr></tbody></table></div>
   </div>
   <p class="tv"><b>Có Minh Trí tư vấn: tổng phí 0,1%</b>Minh Trí đồng hành trong quá trình giao dịch.</p>
   <p class="src">Phí tạm tính, chưa gồm thuế khi bán. Nguồn: <a href="https://www.fpts.com.vn/ho-tro-khach-hang/dich-vu-tai-chinh/bieu-phi-dich-vu/giao-dich-chung-khoan-co-so/" target="_blank" rel="noopener">biểu phí</a> của FPTS. Cập nhật 22/12/2026; FPTS có thể thay đổi biểu phí.</p>
@@ -119,7 +120,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 </div></section>
 
 <section class="alt"><div class="w duo">
-  <div><h2>Vướng ở đâu, xem ở đây</h2><div style="margin-top:12px">
+  <div><h2>Vướng ở đâu, xem ở đây</h2><div style="margin-top:var(--s-12)">
     <details><summary>Báo “không hỗ trợ Camera” thì làm sao?</summary><p>Trình duyệt chưa được cấp quyền camera. Nếu đang mở từ Zalo, Facebook hoặc TikTok, hãy sao chép liên kết sang Chrome hoặc Safari, mở lại và chọn Cho phép.</p></details>
     <details><summary>Ảnh căn cước bị từ chối?</summary><p>Chụp lại thẻ thật trên nền tối, đủ 4 góc, không bị loá hay quá tối. Hệ thống không nhận ảnh photo và ảnh chụp từ màn hình.</p></details>
     <details><summary>Không mở online được?</summary><p>Mang bản gốc căn cước, hộ chiếu hoặc VNeID mức 2 đến điểm giao dịch FPTS để ký hợp đồng. eKYC chỉ dành cho khách hàng cá nhân trong nước. Tổng đài FPTS: <a href="tel:19006446">1900 6446</a>.</p></details>
