@@ -7,7 +7,7 @@
    Lãi suất qua đêm và bơm/hút tiền nhập tay; quá 30 ngày không có số mới thì tự ẩn. */
 (function () {
   'use strict';
-  if (window.PG !== 'dong-tien') return;
+  var DT = window.PG === 'dong-tien'; if (!DT && window.PG !== 'home') return; // trang chủ chỉ dùng phần nhịp khớp lệnh (DT_NHIP)
   var D = document, $ = function (i) { return D.getElementById(i); };
   var nf = function (v, d) { return Math.abs(v).toLocaleString('vi-VN', { maximumFractionDigits: d || 0 }); };
   var sg = function (v, d) { return (v > 0 ? '+' : v < 0 ? '−' : '') + nf(v, d); }, cl = function (v) { return v > 0 ? 'up' : v < 0 ? 'dn' : ''; };
@@ -15,7 +15,7 @@
   var vn = function (ms) { return new Date(ms + 7 * 3600e3).toISOString(); };
 
   /* ---------- nhịp khớp lệnh ---------- */
-  var N = window.DT_NHIP = { r: null, ng: null, nhan: [], nay: [], truoc: [], tb: [], so: 0, lay: lay }, luc = 0, dang = null;
+  var N = window.DT_NHIP = { r: null, rT: null, ng: null, nhan: [], nay: [], truoc: [], tb: [], so: 0, lay: lay }, luc = 0, dang = null;
   function lay() {
     if (dang) return dang; if (Date.now() - luc < 55000) return Promise.resolve(N);
     var t = Math.floor(Date.now() / 1000);
@@ -40,6 +40,7 @@
     N.nhan = L.map(function (h) { var m = +h.slice(0, 2) * 60 + +h.slice(3) + 5; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); });
     N.den = N.nhan[k]; N.het = k === L.length - 1 && het >= '14:20';
     N.r = nay === vn(Date.now()).slice(0, 10) && N.tb.length && N.tb[k] > 0 ? N.nay[k] / N.tb[k] : null;
+    var tr = N.truoc.length && N.truoc[k] > 0 ? N.nay[k] / N.truoc[k] : null; N.rT = N.r == null && nay !== vn(Date.now()).slice(0, 10) ? null : tr; N.rTP = tr;
     N.rP = N.tb.length && N.tb[k] > 0 ? N.nay[k] / N.tb[k] : null;
   }
 
@@ -59,10 +60,11 @@
   };
   function o(k, html) { var b = D.querySelector('.dt-c[data-mo="' + k + '"]'); if (!b) return; if (b._h !== html) { b._h = html; b.innerHTML = html + '<em>Xem chi tiết →</em>'; } b.hidden = false; }
   function ve() {
+    if (!DT) return;
     var s = window.sfApi && window.sfApi.get(), k = window.knApi && window.knApi.get();
     if (s) {
-      var r = s.cung ? s.nhip : s.avg ? s.total / s.avg : null, p = r == null ? null : Math.round((r - 1) * 100);
-      o('thanh-khoan', '<small>Thanh khoản</small><b>' + nf(s.total) + '<i>tỷ đồng</i></b><span>' + (p == null ? 'Phiên ' + dmy(s.date) : '<b class="' + cl(p) + '">' + sg(p) + '%</b> so với ' + (s.cung ? 'cùng thời điểm các phiên trước' : 'trung bình 20 phiên')) + '</span>' +
+      var tk = window.TK_SO ? window.TK_SO(s) : {}, pc = function (r) { return r == null ? null : Math.round((r - 1) * 100); }, p = pc(tk.tb), q = pc(tk.truoc), phan = function (v, chu) { return '<b class="' + cl(v) + '">' + sg(v) + '%</b> so với ' + chu; };
+      o('thanh-khoan', '<small>Thanh khoản</small><b>' + nf(s.total) + '<i>tỷ đồng</i></b><span>' + ([q == null ? '' : phan(q, 'phiên trước'), p == null ? '' : phan(p, s.cung ? 'TB ' + N.so + ' phiên' : 'TB 20 phiên')].filter(Boolean).join('<br>') + (s.cung && (p != null || q != null) ? '<br>(cùng thời điểm)' : '') || 'Phiên ' + dmy(s.date)) + '</span>' +
         (N.ng === s.date ? duong([{ v: N.tb, c: '#94A3B8', w: 1.8, g: 1 }, { v: N.nay, c: '#0E7490', w: 2.4 }].filter(function (x) { return x.v.length; })) : ''));
       var L = s.sectors.filter(function (x) { return x.ratio != null && x.share >= 1; }).sort(function (a, b) { return b.ratio - a.ratio; });
       if (L.length >= 4) {
@@ -80,13 +82,14 @@
     if (!N.nhan.length) { $('dtNn').textContent = 'Chưa lấy được số khớp lệnh từng phút. Bạn mở lại sau ít phút.'; return; }
     var S = [{ n: 'Phiên ' + dmy(N.ng), c: '#0E7490', w: 2.8, v: N.nay }];
     if (N.truoc.length) S.push({ n: 'Phiên ' + dmy(N.ngT), c: '#D97706', w: 1.8, v: N.truoc });
-    if (N.tb.length) S.push({ n: 'Bình quân ' + N.so + ' phiên trước', c: '#64748B', w: 1.8, dash: true, v: N.tb });
-    $('dtNn').innerHTML = 'Khối lượng khớp lệnh lũy kế trên HOSE đến ' + N.den.replace(':', 'h') + (N.rP != null ? ': <b class="' + cl(N.rP - 1) + '">' + sg(Math.round((N.rP - 1) * 100)) + '%</b> so với bình quân ' + N.so + ' phiên trước ở cùng thời điểm.' : '.');
+    if (N.tb.length) S.push({ n: 'TB ' + N.so + ' phiên trước', c: '#64748B', w: 1.8, dash: true, v: N.tb });
+    $('dtNn').innerHTML = 'Khối lượng khớp lệnh lũy kế trên HOSE đến ' + N.den.replace(':', 'h') + (N.rP != null ? ': ' + (N.rTP != null ? '<b class="' + cl(N.rTP - 1) + '">' + sg(Math.round((N.rTP - 1) * 100)) + '%</b> so với phiên trước và ' : '') + '<b class="' + cl(N.rP - 1) + '">' + sg(Math.round((N.rP - 1) * 100)) + '%</b> so với TB ' + N.so + ' phiên, tính ở cùng thời điểm.' : '.');
     $('dtNl').innerHTML = S.map(function (s) { return '<span><i style="background:' + s.c + '"></i>' + s.n + '</span>'; }).join('');
     window.LC($('dtNc'), { labels: N.nhan, series: S, zero: true, h: 300, aria: 'Biểu đồ khối lượng khớp lệnh lũy kế trong phiên so với các phiên trước', fmt: function (v, ax) { return nf(v) + (ax ? '' : ' triệu cp'); } });
-    $('dtNg').textContent = 'Đơn vị: triệu cổ phiếu. Tính phần khớp lệnh đến 14h30, chưa gồm đợt đóng cửa (ATC) và thỏa thuận. Đường của phiên này nằm trên đường bình quân nghĩa là tiền vào nhanh hơn thường ngày.';
+    $('dtNg').textContent = 'Đơn vị: triệu cổ phiếu. Tính phần khớp lệnh đến 14h30, chưa gồm đợt đóng cửa (ATC) và thỏa thuận. Đường của phiên này nằm trên đường TB nghĩa là tiền vào nhanh hơn thường ngày.';
   }
 
+  if (!DT) { lay(); return; }
   /* ---------- lãi suất, tỷ giá ---------- */
   var LS = null, CX = '#0E7490', CM = '#D97706';
   var pt = function (v, d) { return v.toLocaleString('vi-VN', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: 2 }) + '%'; };
@@ -176,7 +179,7 @@
   fetch('/data/toan-cau.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.cs || !j.dt) return; j.tg = j.tg || {}; TC = j; oTC(); if (!daMo) moLink(); }).catch(function () {});
 
   /* ---------- bảng nổi ---------- */
-  var CO = ['thanh-khoan', 'khoi-ngoai', 'nganh', 'lai-suat', 'ty-gia', 'toan-cau'];
+  var CO = ['thuan-nghich', 'thanh-khoan', 'khoi-ngoai', 'nganh', 'lai-suat', 'ty-gia', 'toan-cau'];
   function mo(k, demLuot) {
     var d = $('dtd-' + k); if (!d || d.open) return; d.showModal(); d.querySelector('.bn-b').scrollTop = 0;
     if (k !== 'ma') { try { history.replaceState(null, '', location.pathname + '#' + k); } catch (e) {} }
@@ -195,6 +198,7 @@
       else { try { history.replaceState(null, '', location.pathname); } catch (x) {} }
     });
   });
+  $('dtTN').addEventListener('click', function () { mo('thuan-nghich', true); });
   $('dtK').addEventListener('click', function (e) { var b = e.target.closest('[data-mo]'); if (b) mo(b.dataset.mo, true); });
   // chi tiết một ngành: index.html điền vào #smDet, ở đây mở/đóng bảng nổi theo
   new MutationObserver(function () { var h = $('smDet').hidden, d = $('dtd-ma'); if (!h) mo('ma'); else if (d.open) d.close(); }).observe($('smDet'), { attributes: true, attributeFilter: ['hidden'] });

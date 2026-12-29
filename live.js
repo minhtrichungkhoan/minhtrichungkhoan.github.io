@@ -94,7 +94,7 @@
     '<div class="lv-g" id="lvG">' + IDX.map(function (x) {
       return '<div class="lv-c card" id="lv-' + x[0] + '" hidden><small>' + x[1] + '</small><b>–</b><span class="lv-ch"></span><svg viewBox="0 0 200 38" preserveAspectRatio="none"></svg></div>';
     }).join('') + '</div></div>';
-  var anchor = D.getElementById('nhan-dinh') || D.getElementById('tin-noi-bat');
+  var anchor = D.getElementById('tong-quan') || D.getElementById('nhan-dinh') || D.getElementById('tin-noi-bat');
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
 
   function sparkSvg(svg, pts, ref, up) {

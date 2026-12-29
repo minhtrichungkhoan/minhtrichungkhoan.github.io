@@ -32,7 +32,7 @@ async function layFed(o) {
   if (!trong(t[1] - d[1], 0, 0.5)) throw new Error('khoảng lãi suất Fed bất thường');
   o.fed = { thang: cuoiThang(T), khoang: `${f(d[1])} – ${f(t[1])}%`, ngay: doi ? dmy(doi[0]) : null };
 }
-async function layMy(o) { const L = await fred('DGS10', `${+nay.slice(0, 4) - 1}-${nay.slice(5, 7)}-01`); o.my = { thang: cuoiThang(L), ngay: dmy(L.at(-1)[0]) }; }
+async function layMy(o) { const L = await fred('DGS10', `${+nay.slice(0, 4) - 1}-${nay.slice(5, 7)}-01`); o.my = { thang: cuoiThang(L), ngay: dmy(L.at(-1)[0]), phien: L.slice(-40) }; }
 async function layVN(o) {
   const h = await tai('https://hnx.vn/ModuleReportBonds/Bond_DauThau/Bond_KetQua_DauThau');
   const chu = (x) => x.replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -66,7 +66,7 @@ if (process.argv.includes('--gop')) {
     x.dieu_hanh = { ...x.dieu_hanh, thang: T, fed: T.map((t) => A.fed.thang[t]), vn: T.map((t) => (v = V[t] ?? v)), fed_khoang: A.fed.khoang, fed_ngay: A.fed.ngay || x.dieu_hanh.fed_ngay }; co++;
   }
   const my = Object.fromEntries(x.tp10.thang.map((t, i) => [t, x.tp10.my[i]])), vn = Object.fromEntries(x.tp10.thang.map((t, i) => [t, x.tp10.vn[i]]));
-  if (A.my) { Object.assign(my, A.my.thang); x.tp10.my_ngay = A.my.ngay; co++; }
+  if (A.my) { Object.assign(my, A.my.thang); x.tp10.my_ngay = A.my.ngay; if (A.my.phien) x.my10 = A.my.phien; co++; }
   if (A.vn && Object.keys(A.vn).length) { let d = ''; for (const [t, [v, n]] of Object.entries(A.vn)) { vn[t] = v; if (n > d) d = n; } if (d >= x.tp10.vn_ngay.split('/').reverse().join('-')) x.tp10.vn_ngay = dmy(d); co++; }
   const T = [...new Set([...Object.keys(my), ...Object.keys(vn)])].sort((a, b) => (iso(a) < iso(b) ? -1 : 1)).slice(-13);
   x.tp10 = { ...x.tp10, thang: T, my: T.map((t) => my[t] ?? null), vn: T.map((t) => vn[t] ?? null) };

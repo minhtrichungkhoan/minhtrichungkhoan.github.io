@@ -4,14 +4,14 @@
    1) Bản đồ 20 ngành: thêm/thay phiên hôm nay bằng giá khớp gần nhất
    2) Dòng tiền ngành: giá trị giao dịch, so với TB 20 phiên, % giá, top mã của phiên hôm nay
    3) Khối ngoại: phiên hôm nay tạm tính (mua, bán, ròng, theo sàn, top mua/bán ròng)
-   Trong giờ giao dịch (9h00–15h00, thứ 2–6): các mã thuộc 20 ngành lấy lại mỗi 15 giây, toàn bộ các mã mỗi 2 phút (đỡ tốn dữ liệu di động).
+   Trong giờ giao dịch (9h00–15h00, thứ 2–6): các mã thuộc 20 ngành lấy lại mỗi 15 giây (trang chủ 60 giây), toàn bộ các mã mỗi 2 phút (đỡ tốn dữ liệu di động).
    Trước 14h46 so sánh với mức thường có ở CÙNG THỜI ĐIỂM (nhịp lấy từ assets/dong-tien.js), không so phiên dở dang với cả ngày.
    Khi số liệu cuối phiên trên máy chủ (data/*.json) đã chốt phiên hôm nay thì trang dùng số máy chủ. */
 (function () {
   'use strict';
-  if (!document.getElementById('dong-tien')) return;
+  var DT = window.PG === 'dong-tien'; if (!DT && window.PG !== 'home') return; // trang khác không cần, đỡ tốn dữ liệu của khách
   var API = 'https://bgapidatafeed.vps.com.vn/';
-  var REFRESH = 15000, FULL = 120000, BATCH = 150, B = 1e9;
+  var REFRESH = DT ? 15000 : 60000, FULL = 120000, BATCH = 150, B = 1e9;
   var EX = { STO: 'HOSE', STX: 'HNX', UPX: 'UPCOM' };
 
   var vnNow = function () { return new Date(Date.now() + 7 * 3600e3); };
@@ -139,7 +139,7 @@
       };
     }).filter(Boolean).sort(function (x, y) { return y.v - x.v; });
     if (!out.length) return null;
-    return { updated: b.updated, live: true, date: d, dates: dates, total: total / B, avg: avgAll, cung: !tron, nhip: nh, sys: b.sys, hasForeign: true, mkt: b.mkt, sectors: out };
+    return { updated: b.updated, live: true, date: d, dates: dates, total: total / B, avg: avgAll, truoc: tots && tots.length ? tots[tots.length - 1] : null, cung: !tron, nhip: nh, sys: b.sys, hasForeign: true, mkt: b.mkt, sectors: out };
   }
 
   /* 3) khối ngoại phiên hôm nay (tạm tính) */
