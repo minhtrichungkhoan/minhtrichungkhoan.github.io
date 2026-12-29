@@ -4,13 +4,14 @@
    1) Bản đồ 20 ngành: thêm/thay phiên hôm nay bằng giá khớp gần nhất
    2) Dòng tiền ngành: giá trị giao dịch, so với TB 20 phiên, % giá, top mã của phiên hôm nay
    3) Khối ngoại: phiên hôm nay tạm tính (mua, bán, ròng, theo sàn, top mua/bán ròng)
-   Trong giờ giao dịch (9h00–15h00, thứ 2–6) trang tự lấy lại mỗi 60 giây.
+   Trong giờ giao dịch (9h00–15h00, thứ 2–6): các mã thuộc 20 ngành lấy lại mỗi 15 giây, toàn bộ các mã mỗi 2 phút (đỡ tốn dữ liệu di động).
+   Trước 14h46 so sánh với mức thường có ở CÙNG THỜI ĐIỂM (nhịp lấy từ assets/dong-tien.js), không so phiên dở dang với cả ngày.
    Khi số liệu cuối phiên trên máy chủ (data/*.json) đã chốt phiên hôm nay thì trang dùng số máy chủ. */
 (function () {
   'use strict';
   if (!document.getElementById('dong-tien')) return;
   var API = 'https://bgapidatafeed.vps.com.vn/';
-  var REFRESH = 60000, BATCH = 150, B = 1e9;
+  var REFRESH = 15000, FULL = 120000, BATCH = 150, B = 1e9;
   var EX = { STO: 'HOSE', STX: 'HNX', UPX: 'UPCOM' };
 
   var vnNow = function () { return new Date(Date.now() + 7 * 3600e3); };
@@ -24,7 +25,7 @@
   // số liệu máy chủ đã chốt phiên d chưa: tệp tạo sau 15h00 của ngày d (hoặc ngày sau)
   var final = function (upd, d) { upd = String(upd || ''); return upd.slice(0, 10) > d || (upd.slice(0, 10) === d && upd.slice(11, 16) >= '15:00'); };
 
-  var BASE = { sf: null, sm: null, kn: null, codes: null }, timer = null, busy = false;
+  var BASE = { sf: null, sm: null, kn: null, codes: null, nganh: null }, NHO = {}, fullAt = 0, timer = null, busy = false;
 
   function setNote(on, html) {
     var el = document.getElementById('dtLive'); if (!el) return;
@@ -43,15 +44,17 @@
       if (BASE.sf && BASE.sf.mem) Object.keys(BASE.sf.mem).forEach(function (s) { set[s] = 1; });
       if (BASE.sm && BASE.sm.sectors) BASE.sm.sectors.forEach(function (x) { x.s.forEach(function (r) { set[r[0]] = 1; }); });
       BASE.codes = Object.keys(set).sort();
+      var ng = {}; if (BASE.sm && BASE.sm.sectors) BASE.sm.sectors.forEach(function (x) { x.s.forEach(function (r) { ng[r[0]] = 1; }); }); BASE.nganh = Object.keys(ng).sort();
     });
   }
 
-  function fetchVps() {
-    var C = BASE.codes || [], jobs = [];
+  function fetchVps(chiNganh) {
+    var full = !chiNganh && Date.now() - fullAt > FULL, C = (full ? BASE.codes : BASE.nganh) || [], jobs = [];
     for (var i = 0; i < C.length; i += BATCH) jobs.push(fetch(API + 'getliststockdata/' + C.slice(i, i + BATCH).join(','), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }));
     jobs.push(fetch(API + 'getlistindexdetail/10,02,03', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }));
     return Promise.all(jobs).then(function (a) {
-      var idx = a.pop(), st = {};
+      var idx = a.pop(), st = NHO;
+      if (full && a.every(function (L) { return L && L.length; })) fullAt = Date.now();
       a.forEach(function (L) { (L || []).forEach(function (x) {
         if (!x || !x.sym) return;
         var lot = +x.lot || 0, ref = +x.r || 0, last = +x.lastPrice || 0, avg = +x.avePrice || 0;
@@ -101,6 +104,7 @@
     var smSame = sm.days.at(-1) === d, LL = sm.days.length - 1;
     var back = function (cl, k) { var i = smSame ? LL - k : LL + 1 - k; return i >= 0 ? cl[i] : null; };
     var mem = b.mem || {};
+    var tron = mins() >= 886, nh = !tron && window.DT_NHIP ? window.DT_NHIP.r : null; // sau 14h46 mới so được với cả phiên
     var total = 0; for (var c in L.st) total += L.st[c].val;
     var tots = b.tots ? (same ? b.tots.slice(0, -1) : b.tots.slice()) : null;
     var avgAll = tots && tots.length >= 20 ? tots.slice(-20).reduce(function (x, y) { return x + y; }, 0) / 20 : b.avg;
@@ -127,7 +131,7 @@
       // từ đầu năm: dùng giá cuối năm trước của từng mã nếu máy chủ có; nếu chưa có thì nối % phiên hôm nay vào số của phiên trước
       var cY = S.wY ? S.rY / S.wY * 100 : (!same && o.cY != null && c1 != null ? ((1 + o.cY / 100) * (1 + c1 / 100) - 1) * 100 : null);
       return {
-        name: sec.n, n: S.n, v: S.v / B, avg: avg, ratio: avg ? (S.v / B) / avg : null, share: total ? S.v / total * 100 : 0,
+        name: sec.n, n: S.n, v: S.v / B, avg: avg, ratio: !avg ? null : tron ? (S.v / B) / avg : (nh != null && total && avgAll ? (S.v / total) / (avg / avgAll) * nh : null), share: total ? S.v / total * 100 : 0,
         c1: c1, c5: S.w5 ? S.r5 / S.w5 * 100 : null, c20: S.w20 ? S.r20 / S.w20 * 100 : null, cY: cY,
         f1: S.f / B, f5: o.f5, f20: o.f20, fY: o.fY,
         spark: hs.slice(-20).concat([Math.round(S.v / B)]),
@@ -135,7 +139,7 @@
       };
     }).filter(Boolean).sort(function (x, y) { return y.v - x.v; });
     if (!out.length) return null;
-    return { updated: b.updated, live: true, date: d, dates: dates, total: total / B, avg: avgAll, sys: b.sys, hasForeign: true, mkt: b.mkt, sectors: out };
+    return { updated: b.updated, live: true, date: d, dates: dates, total: total / B, avg: avgAll, cung: !tron, nhip: nh, sys: b.sys, hasForeign: true, mkt: b.mkt, sectors: out };
   }
 
   /* 3) khối ngoại phiên hôm nay (tạm tính) */
@@ -169,7 +173,8 @@
     var need = function (x, dd) { return !x || dd < d || !final(x.updated, d); };
     var want = (BASE.sf && need(BASE.sf, BASE.sf.date)) || (BASE.sm && need(BASE.sm, BASE.sm.days.at(-1))) || (BASE.kn && need(BASE.kn, BASE.kn.date));
     if (!want || !weekday() || mins() < 540) { busy = false; baseNote(); return; }
-    fetchVps().then(function (L) {
+    Promise.all([fetchVps(), window.DT_NHIP ? window.DT_NHIP.lay() : null]).then(function (r) {
+      var L = r[0];
       if (!isToday(L)) { baseNote(); return; }
       var t = (L.ix['10'] && L.ix['10'].t) || '';
       var sm = BASE.sm && need(BASE.sm, BASE.sm.days.at(-1)) ? liveSM(L, d) : null;
@@ -179,10 +184,21 @@
       if (sf && window.sfApi && window.sfApi.set) window.sfApi.set(sf);
       var kn = BASE.kn && need(BASE.kn, BASE.kn.date) ? liveKN(L, d) : null;
       if (kn && window.knApi && window.knApi.set) window.knApi.set(kn);
+      if (sf && window.knApi && window.knApi.nganh) window.knApi.nganh(sf);
       var at = vnNow().toISOString().slice(11, 16);
       setNote(inSession(), 'Cập nhật gần nhất: <b>' + at + ' ' + dmy(d) + '</b>');
     }).catch(function () { baseNote(); }).then(function () { busy = false; });
   }
+
+  /* Khối ngoại theo ngành sau phiên: bảng giá còn giữ số của phiên vừa đóng; chỉ dùng khi điểm VN-Index khớp phiên đó */
+  window.DT_KN_NGANH = function () {
+    var b = BASE.sf, sm = BASE.sm; if (!b || !sm || b.hasForeign && b.sectors.some(function (x) { return x.f1; }) || b.date !== sm.days.at(-1) || inSession()) return;
+    fetchVps(true).then(function (L) {
+      var v = L.ix['10'] && L.ix['10'].c; if (!v || Math.abs(v - sm.vni.at(-1)) > 0.006) return;
+      var f = {}; sm.sectors.forEach(function (x) { f[x.n] = x.s.reduce(function (a, r) { var q = L.st[r[0]]; return a + (q ? q.fb - q.fs : 0); }, 0) / B; });
+      if (window.knApi && window.knApi.nganh) window.knApi.nganh(Object.assign({}, b, { hasForeign: true, sectors: b.sectors.map(function (x) { return Object.assign({}, x, { f1: f[x.name] }); }) }));
+    });
+  };
 
   function start() {
     loadBase().then(function () {

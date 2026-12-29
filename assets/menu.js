@@ -5,36 +5,43 @@
   var D = document, S = D.currentScript;
   // chống sao chép nội dung
   var bv = D.createElement('script'); bv.src = '/assets/bao-ve.js?v=1'; D.head.appendChild(bv);
-  // [đường dẫn, tên, mô tả ngắn, tên đếm lượt bấm, 1 = hiện thẳng trên thanh menu máy tính]
+  // [tên nhóm trên thanh menu, đường dẫn, tên đếm lượt bấm, các mục con: [đường dẫn, tên, mô tả ngắn, tên đếm]]
   var G = [
-    ['Thị trường', [
-      ['/', 'Thị trường hôm nay', 'Chỉ số, tin nổi bật', 'menu-thi-truong', 1],
-      ['/ban-tin/', 'Bản tin cuối phiên', 'Tổng kết từng phiên, xem lại các ngày', 'menu-ban-tin-cuoi-phien'],
-      ['/tin-tuc-thi-truong/', 'Tin tức thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin', 1],
-      ['/dong-tien/', 'Dòng tiền', 'So sánh các ngành, khối ngoại', 'menu-dong-tien', 1]]],
-    ['Cổ phiếu', [
-      ['/tra-cuu/', 'Tra cứu & Bộ lọc', 'Đồ thị, định giá, tín hiệu', 'menu-tra-cuu', 1],
+    ['Trang chủ', '/', 'menu-trang-chu', []],
+    ['Thị trường', '/tin-tuc-thi-truong/', 'menu-thi-truong', [
+      ['/tin-tuc-thi-truong/', 'Tin tức thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin'],
+      ['/ban-tin/', 'Bản tin cuối phiên', 'Tổng kết từng phiên', 'menu-ban-tin-cuoi-phien'],
       ['/ngan-hang/', 'Ngành Ngân hàng', '27 ngân hàng, Q3/2026', 'menu-ngan-hang'],
       ['/chung-khoan/', 'Ngành Chứng khoán', '16 công ty, Q3/2026', 'menu-chung-khoan']]],
-    ['Học đầu tư', [
-      ['/kien-thuc/', 'Kiến thức', 'Bài viết, video', 'menu-kien-thuc', 1],
-      ['/cam-nang-nen-nhat/', 'Cẩm nang nến Nhật', '51 mẫu nến', 'menu-cam-nang-nen'],
-      ['/ung-dung/luyen-nen-nhat/', 'Luyện nến Nhật', 'Nhận diện trên biểu đồ thật', 'menu-luyen-nen'],
-      ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh']]],
-    ['Minh Trí', [
-      ['/gioi-thieu/', 'Giới thiệu', 'Lê Minh Trí, hoạt động', 'menu-gioi-thieu'],
+    ['Dòng tiền', '/dong-tien/', 'menu-dong-tien', [
+      ['/dong-tien/', 'Tổng quan dòng tiền', 'Bản đồ 20 ngành', 'menu-dong-tien-2'],
+      ['/dong-tien/#khoi-ngoai', 'Khối ngoại', 'Mua, bán ròng từng phiên', 'menu-khoi-ngoai']]],
+    ['Bài viết', '/kien-thuc/', 'menu-kien-thuc', [
+      ['/kien-thuc/', 'Bài viết và video', 'Kinh tế, ngành, cổ phiếu', 'menu-kien-thuc-2']]],
+    ['Người mới', '/nguoi-moi/', 'menu-nguoi-moi', [
+      ['/nguoi-moi/', 'Bắt đầu từ đâu?', '5 bước cho người mới', 'menu-nguoi-moi-2'],
       ['/mo-tai-khoan/', 'Mở tài khoản', 'Hướng dẫn 8 bước có hình', 'menu-mo-tai-khoan-2'],
+      ['/cam-nang-nen-nhat/', 'Cẩm nang nến Nhật', '51 mẫu nến', 'menu-cam-nang-nen']]],
+    ['Công cụ', '/ung-dung/', 'menu-cong-cu', [
+      ['/tra-cuu/', 'Tra cứu và Bộ lọc', 'Đồ thị, định giá, tín hiệu', 'menu-tra-cuu'],
+      ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh'],
+      ['/ung-dung/vay-mua-nha/', 'Máy tính vay mua nhà', 'Khoản trả mỗi tháng', 'menu-vay-mua-nha'],
+      ['/ung-dung/luyen-nen-nhat/', 'Luyện nến Nhật', 'Nhận diện trên biểu đồ thật', 'menu-luyen-nen']]],
+    ['Minh Trí', '', '', [
+      ['/gioi-thieu/', 'Giới thiệu', 'Lê Minh Trí, hoạt động', 'menu-gioi-thieu'],
       ['https://zalo.me/0833703936', 'Nhắn Zalo tư vấn', '0833.70.3936', 'zalo']]]
   ];
   var P = location.pathname.replace(/index\.html$/, '');
-  var a = function (x, small) {
+  var trong = function (u) { return u !== '/' && u.indexOf('#') < 0 && P.indexOf(u) === 0; };
+  var a = function (x) {
     return '<a href="' + x[0] + '" data-goatcounter-click="' + x[3] + '"' + (x[0] === P ? ' aria-current="page"' : '') +
-      (x[0].charAt(0) !== '/' ? ' target="_blank" rel="noopener"' : '') + '>' + (small ? '<b>' + x[1].replace('&', '&amp;') + '</b><small>' + x[2] + '</small>' : x[1].replace('&', '&amp;').replace(' hôm nay', '')) + '</a>';
+      (x[0].charAt(0) !== '/' ? ' target="_blank" rel="noopener"' : '') + '><b>' + x[1] + '</b><small>' + x[2] + '</small></a>';
   };
   var bar = '', panel = '';
   G.forEach(function (g) {
-    g[1].forEach(function (x) { if (x[4]) bar += a(x); });
-    panel += '<div class="mn-g' + (g[1].every(function (x) { return x[4]; }) ? ' mn-m' : '') + '"><p>' + g[0] + '</p><div>' + g[1].map(function (x) { return a(x, 1).replace('<a ', '<a ' + (x[4] ? 'class="mn-m" ' : '')); }).join('') + '</div></div>';
+    var on = g[1] === P || trong(g[1]) || g[3].some(function (x) { return trong(x[0]); });
+    if (g[1]) bar += '<a href="' + g[1] + '" data-goatcounter-click="' + g[2] + '"' + (on ? ' aria-current="' + (g[1] === P ? 'page' : 'true') + '"' : '') + '>' + g[0] + '</a>';
+    if (g[3].length) panel += '<div class="mn-g"><p>' + g[0] + '</p><div>' + g[3].map(a).join('') + '</div></div>';
   });
   var css = '.mn{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #DCE3EE;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}' +
     '.mn *{box-sizing:border-box}.mn a{text-decoration:none;color:#334155}' +
@@ -44,10 +51,9 @@
     '.mn .mn-mo{background:#0E7490;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px;white-space:nowrap}.mn .mn-mo:hover{background:#0B5A78}' +
     '.mn-b{display:flex;align-items:center;gap:7px;font:inherit;font-size:14.5px;font-weight:600;color:#0F172A;background:#F1F5FB;border:1px solid #DCE3EE;border-radius:12px;height:42px;padding:0 13px;cursor:pointer}.mn-b svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}' +
     '.mn a:focus-visible,.mn-b:focus-visible{outline:3px solid #22D3EE;outline-offset:2px}' +
-    '.mn-p{position:absolute;right:20px;top:calc(100% + 6px);width:560px;background:#fff;border:1px solid #DCE3EE;border-radius:18px;box-shadow:0 24px 50px rgba(15,23,42,.16);padding:16px;display:grid;gap:14px}.mn-p[hidden]{display:none}' +
+    '.mn-p{position:absolute;right:20px;top:calc(100% + 6px);width:560px;max-height:calc(100vh - 84px);overflow:auto;background:#fff;border:1px solid #DCE3EE;border-radius:18px;box-shadow:0 24px 50px rgba(15,23,42,.16);padding:16px;display:grid;gap:14px}.mn-p[hidden]{display:none}' +
     '.mn-g p{margin:0 0 6px 10px;font-size:12.5px;font-weight:700;color:#B45309}.mn-g>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}' +
     '.mn-g a{display:block;padding:9px 10px;border-radius:12px}.mn-g a:hover,.mn-g a[aria-current]{background:#E6F6FA}.mn-g b{display:block;font-size:15px;color:#0F172A}.mn-g small{display:block;font-size:12.5px;color:#55657D}' +
-    '@media(min-width:961px){.mn-p .mn-m{display:none}}' +
     '@media(max-width:960px){.mn-l{display:none}.mn-w{height:58px;padding:0 16px;gap:10px}.mn-p{left:0;right:0;top:100%;width:auto;border-radius:0 0 18px 18px;border-width:0 0 1px;padding:14px 10px 18px;max-height:calc(100vh - 58px);max-height:calc(100dvh - 58px);overflow:auto}}' +
     '@media(max-width:380px){.mn .mn-br{font-size:15px;gap:7px}.mn-br svg{width:36px;height:36px}.mn-br i{font-size:11.5px}.mn .mn-mo{padding:8px 12px;font-size:13px}.mn-b span{display:none}}@media print{.mn{display:none}}';
   S.insertAdjacentHTML('beforebegin', '<style>' + css + '</style><div class="mn" role="navigation" aria-label="Menu chính"><div class="mn-w"><a class="mn-br" href="/" aria-label="Minh Trí Chứng Khoán, trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0A090B" stroke="#D4AE5E" stroke-width="3"/><path d="M13.5 14h21v5.6h-7.4V35h-6.2V19.6h-7.4z" fill="#F0D595"/></svg><span>Minh Trí<i>Chứng Khoán</i></span></a><div class="mn-l">' + bar +

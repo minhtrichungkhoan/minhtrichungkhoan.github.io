@@ -18,10 +18,10 @@ const PAGES = {
       "<h1 class=\"sec-h rv\" data-i=\"mH\">Tra cứu cổ phiếu: nhập mã, xem ngay giá và định giá</h1>"],
   },
   'dong-tien': {
-    title: 'Dòng tiền ngành: bản đồ 20 ngành, khối ngoại | Lê Minh Trí',
-    desc: 'Giá trị giao dịch và biến động giá theo nhóm ngành, khối ngoại, báo cáo dữ liệu ngành Ngân hàng và Chứng khoán.',
+    title: 'Dòng tiền chứng khoán hôm nay: thanh khoản, khối ngoại, 20 ngành | Lê Minh Trí',
+    desc: 'Dòng tiền chứng khoán Việt Nam trong phiên: thanh khoản so với cùng thời điểm, khối ngoại mua bán ròng, ngành hút tiền và bản đồ 20 ngành.',
     h1: ["<h2 class=\"sec-h rv\">Dòng tiền đang chảy vào đâu?</h2>",
-      "<h1 class=\"sec-h rv\">Dòng tiền ngành: tiền đang chảy vào đâu?</h1>"],
+      "<h1 class=\"sec-h rv\">Dòng tiền hôm nay đang chảy vào đâu?</h1>"],
   },
   'gioi-thieu': {
     title: 'Giới thiệu Lê Minh Trí – Tư vấn đầu tư chứng khoán FPTS',
