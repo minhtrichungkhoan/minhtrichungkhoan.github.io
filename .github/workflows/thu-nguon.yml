@@ -1,0 +1,25 @@
+name: Thu nguon
+on:
+  push:
+    branches: [thu-nguon]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - run: |
+          g(){ echo "##### $1"; curl -sSL -m 40 -o o.txt -w '%{http_code} %{size_download} %{content_type}\n' "$2" 2>&1 || true; ( [ "${3:-h}" = t ] && tail -c 250 o.txt || head -c "${4:-500}" o.txt ) | tr -d '\r' ; echo; }
+          for s in DFEDTARU DFEDTARL DGS10; do g fred-$s "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$s&cosd=2026-12-01" t; done
+          g treasury "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&_format=csv"
+          g vcb "https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-29"
+          g sbv-home "https://www.sbv.gov.vn/" h 200
+          grep -oiE '.{0,80}(qua đêm|tái cấp vốn|liên ngân hàng).{0,200}' o.txt | head -12 || true
+          g sbv-ls "https://sbv.gov.vn/vi/l%C3%A3i-su%E1%BA%A5t1" h 200
+          grep -oiE '.{0,80}(qua đêm|tái cấp vốn|liên ngân hàng).{0,200}' o.txt | head -12 || true
+          g hnx "https://hnx.vn/vi-vn/trai-phieu/duong-cong-loi-suat.html" h 200
+          grep -oiE '.{0,120}(10 năm|ajax|url:).{0,160}' o.txt | head -20 || true
+          g hnx-dt "https://hnx.vn/vi-vn/trai-phieu/ket-qua-dau-thau.html" h 200
+          g adb "https://asianbondsonline.adb.org/economy/?economy=VN" h 200
+          grep -oiE '.{0,100}10-year.{0,160}' o.txt | head -6 || true
