@@ -75,6 +75,11 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts vnstock-js
           node scripts/khoi_ngoai_run.mjs
+      # lãi suất Fed, lợi suất Mỹ, đấu thầu trái phiếu HNX, tỷ giá Vietcombank -> data/lai-suat-tu-dong.json (nguồn lỗi thì giữ số cũ)
+      - name: Lay lai suat ty gia
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node scripts/lai_suat.mjs
       - name: Luu so lieu cho lan sau
         if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5'
         uses: actions/cache/save@v4
@@ -145,6 +150,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: node scripts/pages/kenh_moi_nhat.mjs
+      - name: Ghep lai suat ty gia
+        continue-on-error: true
+        run: node scripts/lai_suat.mjs --gop
       - name: Tao trang con tu index.html
         run: node scripts/pages/build_pages.mjs --toi-uu
       - name: Lap danh muc theo doi

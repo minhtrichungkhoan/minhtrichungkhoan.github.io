@@ -3,7 +3,8 @@
    window.DT_NHIP: nhịp khớp lệnh HOSE từng 5 phút (bảng giá VPS, cho phép trình duyệt gọi).
      r = khối lượng khớp lũy kế hôm nay ÷ bình quân các phiên trước ở CÙNG THỜI ĐIỂM; chưa đủ số thì null, không ước đoán.
      Chỉ dùng phần khớp lệnh liên tục 9h15–14h30 vì nguồn hay thiếu nến ATC. */
-/* Lãi suất, tỷ giá: số nhập tay ở /dong-tien/lai-suat.json (nhớ sửa cap_nhat khi thêm số). Thiếu tệp thì hai ô này tự ẩn. */
+/* Lãi suất, tỷ giá: /dong-tien/lai-suat.json, scripts/lai_suat.mjs ghép số mới trước khi đăng. Thiếu tệp thì hai ô này tự ẩn.
+   Lãi suất qua đêm và bơm/hút tiền nhập tay; quá 30 ngày không có số mới thì tự ẩn. */
 (function () {
   'use strict';
   if (window.PG !== 'dong-tien') return;
@@ -86,20 +87,21 @@
     $('dtNg').textContent = 'Đơn vị: triệu cổ phiếu. Tính phần khớp lệnh đến 14h30, chưa gồm đợt đóng cửa (ATC) và thỏa thuận. Đường của phiên này nằm trên đường bình quân nghĩa là tiền vào nhanh hơn thường ngày.';
   }
 
-  /* ---------- lãi suất, tỷ giá (số nhập tay) ---------- */
+  /* ---------- lãi suất, tỷ giá ---------- */
   var LS = null, CX = '#0E7490', CM = '#D97706';
   var pt = function (v, d) { return v.toLocaleString('vi-VN', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: 2 }) + '%'; };
-  var cuoi = function (a) { return a[a.length - 1]; };
+  var cuoi = function (a) { for (var i = a.length - 1; i > 0 && a[i] == null; i--); return a[i]; };
+  var goc = function (u) { var y = cuoi(u)[0].slice(0, 4), g = u.filter(function (x) { return x[0].slice(0, 4) < y; }); return g.length ? cuoi(g) : u[0]; }; // giá cuối năm trước
   var chu = function (S) { return '<div class="dt-lg">' + S.map(function (s) { return '<span><i style="background:' + s.c + '"></i>' + s.n + '</span>'; }).join('') + '</div>'; };
   var khoi = function (id, t, p, S) { return '<section class="dt-s wmk"><h4>' + t + '</h4><p>' + p + '</p>' + (S ? chu(S) : '') + '<div class="lc-c" id="' + id + '"></div></section>'; };
   function oLS() {
-    var h = LS.dieu_hanh, t = LS.tp10, u = LS.usd, a = cuoi(u), b = u[0], p = (a[1] / b[1] - 1) * 100;
-    o('lai-suat', '<small>Lãi suất Mỹ và Việt Nam</small><div class="dt-ls"><span>Fed<b>' + h.fed_khoang + '</b></span><span>Ngân hàng Nhà nước<b>' + pt(cuoi(h.vn)) + '</b></span><span>Trái phiếu Mỹ 10 năm<b>' + pt(cuoi(t.my)) + '</b></span><span>Trái phiếu Việt Nam 10 năm<b>' + pt(cuoi(t.vn)) + '</b></span></div><span>Cập nhật ' + LS.cap_nhat + '</span>');
+    var h = LS.dieu_hanh, t = LS.tp10, u = LS.usd, a = cuoi(u), b = goc(u), p = (a[1] / b[1] - 1) * 100;
+    o('lai-suat', '<small>Lãi suất Mỹ và Việt Nam</small><div class="dt-ls"><span>Fed<b>' + h.fed_khoang + '</b></span><span>Ngân hàng Nhà nước<b>' + pt(cuoi(h.vn)) + '</b></span><span>Trái phiếu Mỹ 10 năm<b>' + pt(cuoi(t.my)) + '</b></span><span>Trái phiếu Việt Nam 10 năm<b>' + pt(cuoi(t.vn)) + '</b></span></div><span>Cập nhật gần nhất: ' + LS.cap_nhat + '</span>');
     var v = u.map(function (x) { return x[1]; }), mn = Math.min.apply(null, v) - 50;
     o('ty-gia', '<small>Tỷ giá USD/VND</small><b>' + nf(a[1]) + '<i>đồng</i></b><span>' + (p > 0 ? 'Tăng ' : 'Giảm ') + nf(p, 2) + '% so với cuối năm ' + b[0].slice(0, 4) + '. Giá bán ngày ' + dmy(a[0]) + '</span>' + duong([{ v: v.map(function (x) { return x - mn; }), c: CX, w: 2.2 }]));
   }
   function veLS() {
-    if (!LS) return; var h = LS.dieu_hanh, t = LS.tp10, q = LS.qua_dem, m = LS.omo, cl10 = cuoi(t.vn) - cuoi(t.my), box = $('dtb-lai-suat');
+    if (!LS) return; var h = LS.dieu_hanh, t = LS.tp10, q = LS.qua_dem, m = LS.omo, moi = Date.now() - Date.parse(cuoi(q)[0]) < 30 * 864e5, cl10 = cuoi(t.vn) - cuoi(t.my), box = $('dtb-lai-suat');
     var S1 = [{ n: 'Fed (mức trần)', c: CM, w: 2.6, v: h.fed }, { n: 'Ngân hàng Nhà nước (tái cấp vốn)', c: CX, w: 2.6, v: h.vn }];
     var S2 = [{ n: 'Mỹ', c: CM, w: 2.6, v: t.my }, { n: 'Việt Nam', c: CX, w: 2.6, v: t.vn }];
     var S3 = [{ n: 'Lãi suất qua đêm', c: CX, w: 2.6, v: q.map(function (x) { return x[1]; }) }, { n: 'Lãi suất tái cấp vốn', c: '#64748B', w: 1.8, dash: true, v: q.map(function () { return cuoi(h.vn); }) }];
@@ -107,24 +109,24 @@
       box._x = 1; var mx = Math.max.apply(null, m.map(function (x) { return Math.abs(x[1]); }));
       box.innerHTML = khoi('dtL1', 'Lãi suất điều hành', 'Fed đang ở ' + h.fed_khoang + ' (từ ' + h.fed_ngay + '). Ngân hàng Nhà nước giữ ' + pt(cuoi(h.vn)) + ' từ ' + h.vn_ngay + '. Fed tăng lãi suất thường làm USD mạnh lên và tạo áp lực lên tỷ giá.', S1) +
         khoi('dtL2', 'Lợi suất trái phiếu chính phủ 10 năm', 'Việt Nam ' + (cl10 < 0 ? 'thấp hơn' : 'cao hơn') + ' Mỹ ' + nf(cl10, 2) + ' điểm phần trăm. Lợi suất Mỹ càng cao hơn, dòng vốn ngoại càng có lý do ở lại Mỹ.', S2) +
-        khoi('dtL3', 'Lãi suất ngân hàng vay nhau qua đêm', 'Phiên ' + dmy(cuoi(q)[0]) + ': ' + pt(cuoi(q)[1]) + '. Lãi suất này tăng nhanh cho thấy ngân hàng đang cần tiền gấp, thường gặp vào cuối tháng, cuối năm.', S3) +
-        '<section class="dt-s wmk"><h4>Ngân hàng Nhà nước bơm, hút tiền theo tuần (tỷ đồng)</h4><p>Bơm ròng là thêm tiền vào hệ thống ngân hàng, hút ròng là rút bớt về.</p>' + m.map(function (x) { var w = Math.abs(x[1]) / mx * 50; return '<div class="kn-s"><span>' + x[0] + '</span><div class="dv"><i style="' + (x[1] >= 0 ? 'left' : 'right') + ':50%;width:' + w + '%;background:' + (x[1] >= 0 ? '#10B981' : '#EF4444') + '"></i></div><span class="v ' + cl(x[1]) + '">' + sg(x[1]) + '</span></div>'; }).join('') + '</section>' +
-        '<p class="sf-note">Lợi suất Mỹ là số cuối tháng, riêng tháng 12 là tuần đến ' + t.my_ngay + '. Lợi suất Việt Nam là lãi suất trúng thầu phiên cuối mỗi tháng, gần nhất ' + t.vn_ngay + '. Nguồn: Cục Dự trữ Liên bang Mỹ, Ngân hàng Nhà nước Việt Nam, Sở Giao dịch Chứng khoán Hà Nội. Cập nhật ' + LS.cap_nhat + '.</p>';
+        (moi ? khoi('dtL3', 'Lãi suất ngân hàng vay nhau qua đêm', 'Phiên ' + dmy(cuoi(q)[0]) + ': ' + pt(cuoi(q)[1]) + '. Lãi suất này tăng nhanh cho thấy ngân hàng đang cần tiền gấp, thường gặp vào cuối tháng, cuối năm.', S3) +
+        '<section class="dt-s wmk"><h4>Ngân hàng Nhà nước bơm, hút tiền theo tuần (tỷ đồng)</h4><p>Bơm ròng là thêm tiền vào hệ thống ngân hàng, hút ròng là rút bớt về.</p>' + m.map(function (x) { var w = Math.abs(x[1]) / mx * 50; return '<div class="kn-s"><span>' + x[0] + '</span><div class="dv"><i style="' + (x[1] >= 0 ? 'left' : 'right') + ':50%;width:' + w + '%;background:' + (x[1] >= 0 ? '#10B981' : '#EF4444') + '"></i></div><span class="v ' + cl(x[1]) + '">' + sg(x[1]) + '</span></div>'; }).join('') + '</section>' : '') +
+        '<p class="sf-note">Lợi suất Mỹ là số cuối tháng, tháng gần nhất tính đến ' + t.my_ngay + '. Lợi suất Việt Nam là lãi suất trúng thầu phiên cuối mỗi tháng, gần nhất ' + t.vn_ngay + '. Nguồn: Cục Dự trữ Liên bang Mỹ, Ngân hàng Nhà nước Việt Nam, Sở Giao dịch Chứng khoán Hà Nội. Cập nhật gần nhất: ' + LS.cap_nhat + '.</p>';
     }
     var f = function (v, ax) { return pt(v, ax ? 1 : 2); };
     window.LC($('dtL1'), { labels: h.thang, series: S1, fmt: f, zero: true, h: 230, aria: 'Biểu đồ lãi suất điều hành của Fed và Ngân hàng Nhà nước' });
     window.LC($('dtL2'), { labels: t.thang, series: S2, fmt: f, h: 230, aria: 'Biểu đồ lợi suất trái phiếu chính phủ 10 năm Mỹ và Việt Nam' });
-    window.LC($('dtL3'), { labels: q.map(function (x) { return x[0]; }), series: S3, fmt: f, zero: true, h: 220, aria: 'Biểu đồ lãi suất liên ngân hàng qua đêm' });
+    if (moi) window.LC($('dtL3'), { labels: q.map(function (x) { return x[0]; }), series: S3, fmt: f, zero: true, h: 220, aria: 'Biểu đồ lãi suất liên ngân hàng qua đêm' });
   }
   function veTG() {
-    if (!LS) return; var u = LS.usd, a = cuoi(u), b = u[0], v = u.map(function (x) { return x[1]; }), hi = Math.max.apply(null, v), ng = u[v.indexOf(hi)][0], k = window.knApi && window.knApi.get(), box = $('dtb-ty-gia');
+    if (!LS) return; var u = LS.usd, a = cuoi(u), v = u.map(function (x) { return x[1]; }), hi = Math.max.apply(null, v), ng = u[v.indexOf(hi)][0], k = window.knApi && window.knApi.get(), box = $('dtb-ty-gia');
     var K = k && k.days ? k.days.filter(function (d) { return d[3] != null; }) : [], c = 0, S = K.map(function (d) { c += d[3]; return c; }), M = {}; u.forEach(function (x) { M[x[0]] = x[1]; });
     var U = K.map(function (d) { return M[d[0]] == null ? null : M[d[0]]; }), co = K.length > 5 && U.filter(function (x) { return x != null; }).length > 5;
-    box.innerHTML = khoi('dtT1', 'Giá bán USD từ đầu năm', 'Ngày ' + dmy(a[0]) + ': ' + nf(a[1]) + ' đồng. Cao nhất từ đầu năm là ' + nf(hi) + ' đồng (' + dmy(ng) + '). USD tăng giá làm giảm lợi nhuận quy đổi của nhà đầu tư nước ngoài.') +
+    box.innerHTML = khoi('dtT1', 'Giá bán USD trong một năm', 'Ngày ' + dmy(a[0]) + ': ' + nf(a[1]) + ' đồng. Cao nhất trong một năm là ' + nf(hi) + ' đồng (' + dmy(ng) + '). USD tăng giá làm giảm lợi nhuận quy đổi của nhà đầu tư nước ngoài.') +
       (co ? khoi('dtT2', 'Cùng giai đoạn: tỷ giá', 'So biểu đồ này với biểu đồ khối ngoại bên dưới, hai biểu đồ cùng khoảng thời gian.') + khoi('dtT3', 'Cùng giai đoạn: khối ngoại mua, bán ròng cộng dồn', 'Từ ' + dmy(K[0][0]) + ' đến ' + dmy(cuoi(K)[0]) + ': ' + (c >= 0 ? 'mua ròng ' : 'bán ròng ') + nf(c) + ' tỷ đồng. Tỷ giá chỉ là một trong nhiều yếu tố ảnh hưởng đến khối ngoại.') : '') +
-      '<p class="sf-note">Tỷ giá là giá bán ra niêm yết tại Vietcombank. Cập nhật ' + LS.cap_nhat + '.</p>';
+      '<p class="sf-note">Tỷ giá là giá bán ra niêm yết tại Vietcombank. Cập nhật gần nhất: ' + LS.cap_nhat + '.</p>';
     var d = function (x, ax) { return nf(x) + (ax ? '' : ' đồng'); };
-    window.LC($('dtT1'), { labels: u.map(function (x) { return x[0]; }), series: [{ n: 'Giá bán USD', c: CX, w: 2.4, v: v }], fmt: d, h: 240, aria: 'Biểu đồ tỷ giá USD/VND từ đầu năm' });
+    window.LC($('dtT1'), { labels: u.map(function (x) { return x[0]; }), series: [{ n: 'Giá bán USD', c: CX, w: 2.4, v: v }], fmt: d, h: 240, aria: 'Biểu đồ tỷ giá USD/VND trong một năm' });
     if (co) {
       var L = K.map(function (x) { return x[0]; });
       window.LC($('dtT2'), { labels: L, series: [{ n: 'Giá bán USD', c: CX, w: 2.4, v: U }], fmt: d, h: 180, aria: 'Biểu đồ tỷ giá USD/VND cùng giai đoạn' });
