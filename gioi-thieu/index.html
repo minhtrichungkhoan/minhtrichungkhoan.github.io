@@ -1052,8 +1052,10 @@ html[data-page="home"] :is(#kien-thuc-moi .kt-g a,#nhan-dinh .bt,#loi-tat .hub-c
 .kt-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.kt-g a{display:flex;flex-direction:column;gap:6px;border:1px solid;border-radius:16px;padding:16px 18px;color:var(--ink);text-decoration:none}.kt-g a:hover{border-color:#0E7490!important}.kt-g small{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.kt-g b{font-size:17px;font-weight:800;line-height:1.4}.kt-g p{margin:0;color:#334155;font-size:14px;line-height:1.55}
 @media(max-width:560px){html[data-page="home"] :is(#kien-thuc-moi,#truc-tiep,#nhan-dinh,#tin-noi-bat,#loi-tat,#quyen-loi){padding:26px 0 28px}html[data-page="home"] :is(.hub-h,.tn-h,.lv-h){margin-bottom:14px}html[data-page="home"] :is(.hub-h,.tn-h,.lv-h,.ql-b) h2{font-size:21px;padding-left:11px}html[data-page="home"] .hub-h{flex-wrap:nowrap}.kt-g{gap:10px}.kt-g a{padding:13px 15px}.kt-g p{display:none}.kt-g b{font-size:16px}}
 /* trang Dòng tiền: ô tổng quan + bảng nổi */
-.dt-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.dt-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0 0 18px}
 .dt-c{position:relative;display:flex;flex-direction:column;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid #DCE3EE;border-radius:18px;padding:16px 18px 14px;cursor:pointer;min-height:44px}.dt-c[hidden]{display:none}
+.dt-c{grid-column:span 2}.dt-r{grid-column:span 3}.dt-ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:8px 0 10px}.dt-ls span{font-size:14px;color:#475569;line-height:1.35}.dt-ls b{display:block;font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.dt-s{position:relative;padding:0 0 22px;margin:0 0 20px;border-bottom:1px solid #DCE3EE}.dt-s:last-of-type{border:0;margin:0;padding-bottom:6px}.dt-s h4{font-size:16.5px;font-weight:700;line-height:1.4;margin:0 0 4px}.dt-s>p{font-size:15px;color:#334155;margin:0 0 6px;max-width:80ch}.dt-s .kn-s{grid-template-columns:110px minmax(0,1fr) 96px;font-size:14px;padding:6px 0}
 .dt-c:hover{border-color:#0E7490}.dt-c:focus-visible,.sm-t:focus-visible{outline:3px solid #0E7490;outline-offset:2px}
 .dt-c>small{font-size:14.5px;font-weight:700;color:#334155}.dt-c>b{font-size:27px;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}.dt-c>b i{font-style:normal;font-size:15px;font-weight:600;margin-left:5px}
 .dt-c>span{font-size:14px;color:#475569;line-height:1.45}.dt-c>span b{font-weight:700}
@@ -1064,7 +1066,7 @@ html[data-page="home"] :is(#kien-thuc-moi .kt-g a,#nhan-dinh .bt,#loi-tat .hub-c
 .dtd .sf-chip b{white-space:normal}.dtd .sm-det{border:0;margin:0;padding:0}.dtd .sm-dh button{display:none}
 .dtd .wmk,.sf-tbl.card,.kn.card,.dtd .lc-card{position:relative}.dt-lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 10px}.dt-lg span{display:inline-flex;align-items:center;gap:7px}.dt-lg i{width:20px;height:3px;border-radius:2px}
 html:has(.dtd[open]){overflow:hidden}
-@media(max-width:760px){.dt-k{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dt-c{padding:13px 13px 12px;border-radius:15px}.dt-c>b{font-size:22px}.dt-c>b i{font-size:13px;margin-left:3px}.dt-c>span{font-size:13px}.dt-c[data-mo="nganh"]{grid-column:1/-1}.dtd .bn-b{padding:12px 12px 20px}.sm-dl{grid-template-columns:1fr}}
+@media(max-width:760px){.dt-k{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dt-c{grid-column:auto}.dt-r{grid-column:1/-1}.dt-s .kn-s{grid-template-columns:92px minmax(0,1fr) 84px}.dt-c{padding:13px 13px 12px;border-radius:15px}.dt-c>b{font-size:22px}.dt-c>b i{font-size:13px;margin-left:3px}.dt-c>span{font-size:13px}.dt-c[data-mo="nganh"]{grid-column:1/-1}.dtd .bn-b{padding:12px 12px 20px}.sm-dl{grid-template-columns:1fr}}
 /* bộ lọc cổ phiếu: thẻ theo nhóm, ghép nhiều bộ lọc */
 .lc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}.lc-n h4{font-size:14px;font-weight:700;margin:0 0 8px;color:#0B5A78}
 .lc-n>div{display:grid;gap:8px}.lc-b{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
@@ -1251,6 +1253,8 @@ if(window.PG==='home')fetch('/kien-thuc/bai-viet.json',{cache:'no-cache'}).then(
       <button type="button" class="dt-c" data-mo="thanh-khoan" hidden></button>
       <button type="button" class="dt-c" data-mo="khoi-ngoai" hidden></button>
       <button type="button" class="dt-c" data-mo="nganh" hidden></button>
+      <button type="button" class="dt-c dt-r" data-mo="lai-suat" hidden></button>
+      <button type="button" class="dt-c dt-r" data-mo="ty-gia" hidden></button>
     </div>
     <div class="smap" id="smap" hidden>
       <div class="sm-card card">
@@ -1284,6 +1288,8 @@ if(window.PG==='home')fetch('/kien-thuc/bai-viet.json',{cache:'no-cache'}).then(
     <dialog class="bn dtd" id="dtd-thanh-khoan" aria-label="Thanh khoản thị trường"><div class="bn-w"><header><h3>Thanh khoản thị trường</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b">
 <div class="wmk"><p class="lc-note" id="dtNn"></p><div class="lc-ks dt-lg" id="dtNl"></div><div class="lc-c" id="dtNc"></div></div><p class="sf-note" id="dtNg"></p>
 </div></div></dialog>
+    <dialog class="bn dtd" id="dtd-lai-suat" aria-label="Lãi suất: Mỹ và Việt Nam"><div class="bn-w"><header><h3>Lãi suất: Mỹ và Việt Nam</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b" id="dtb-lai-suat"></div></div></dialog>
+    <dialog class="bn dtd" id="dtd-ty-gia" aria-label="Tỷ giá USD/VND và khối ngoại"><div class="bn-w"><header><h3>Tỷ giá USD/VND và khối ngoại</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b" id="dtb-ty-gia"></div></div></dialog>
     <dialog class="bn dtd" id="dtd-khoi-ngoai" aria-label="Khối ngoại mua, bán ròng"><div class="bn-w"><header><h3>Khối ngoại mua, bán ròng</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b">
 <div class="kn card" id="knBox" hidden>
       <div class="lc-h"><h3>Thống kê khối ngoại</h3><div class="ix-seg" id="knSeg"><button type="button" data-n="1" class="on">1 phiên</button><button type="button" data-n="5">5 phiên</button><button type="button" data-n="20">20 phiên</button></div></div>
@@ -2182,7 +2188,7 @@ if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+w
 <script src="/ctck.js?v=4" defer></script>
 <script src="/assets/vps.js?v=2" defer></script>
 <script src="/live.js?v=8" defer></script>
-<script src="/assets/dong-tien.js?v=1" defer></script>
+<script src="/assets/dong-tien.js?v=2" defer></script>
 <script src="/dong-tien-live.js?v=4" defer></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
