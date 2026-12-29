@@ -80,6 +80,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: node scripts/lai_suat.mjs
+      # chỉ số và dòng tiền Mỹ, Nhật, Hàn Quốc, Trung Quốc -> data/toan-cau.json (nguồn lỗi thì giữ số cũ)
+      - name: Lay so toan cau
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node scripts/toan_cau.mjs
       - name: Luu so lieu cho lan sau
         if: github.event_name != 'push' && github.event.schedule != '*/15 2-7 * * 1-5'
         uses: actions/cache/save@v4

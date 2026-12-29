@@ -19,7 +19,7 @@ const PAGES = {
   },
   'dong-tien': {
     title: 'Dòng tiền chứng khoán hôm nay: thanh khoản, khối ngoại, 20 ngành | Lê Minh Trí',
-    desc: 'Dòng tiền chứng khoán Việt Nam trong phiên: thanh khoản so với cùng thời điểm, khối ngoại mua bán ròng, bản đồ 20 ngành, lãi suất Fed, Ngân hàng Nhà nước, lợi suất trái phiếu và tỷ giá USD/VND.',
+    desc: 'Dòng tiền chứng khoán Việt Nam trong phiên: thanh khoản so với cùng thời điểm, khối ngoại mua bán ròng, bản đồ 20 ngành, lãi suất Fed, Ngân hàng Nhà nước, lợi suất trái phiếu, tỷ giá USD/VND và dòng tiền toàn cầu.',
     h1: ["<h2 class=\"sec-h rv\">Dòng tiền đang chảy vào đâu?</h2>",
       "<h1 class=\"sec-h rv\">Dòng tiền hôm nay đang chảy vào đâu?</h1>"],
   },

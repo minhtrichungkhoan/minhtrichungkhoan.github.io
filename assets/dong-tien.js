@@ -1,5 +1,5 @@
 /* Trang Dòng tiền: 3 ô tổng quan + bảng nổi chi tiết.
-   Đường dẫn riêng từng bảng: /dong-tien/#thanh-khoan, #khoi-ngoai, #nganh, #lai-suat, #ty-gia (link cũ ?tab=khoi-ngoai, ?tab=dong-tien-nganh vẫn mở đúng).
+   Đường dẫn riêng từng bảng: /dong-tien/#thanh-khoan, #khoi-ngoai, #nganh, #lai-suat, #ty-gia, #toan-cau (link cũ ?tab=khoi-ngoai, ?tab=dong-tien-nganh vẫn mở đúng).
    window.DT_NHIP: nhịp khớp lệnh HOSE từng 5 phút (bảng giá VPS, cho phép trình duyệt gọi).
      r = khối lượng khớp lũy kế hôm nay ÷ bình quân các phiên trước ở CÙNG THỜI ĐIỂM; chưa đủ số thì null, không ước đoán.
      Chỉ dùng phần khớp lệnh liên tục 9h15–14h30 vì nguồn hay thiếu nến ATC. */
@@ -135,13 +135,53 @@
   }
   fetch('/dong-tien/lai-suat.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; LS = j; oLS(); if (!daMo) moLink(); }).catch(function () {});
 
+  /* ---------- toàn cầu: data/toan-cau.json do scripts/toan_cau.mjs lấy ---------- */
+  var TC = null, NC = [['my', 'Mỹ', 'S&P 500', '#D97706'], ['nhat', 'Nhật Bản', 'Nikkei 225', '#7C3AED'], ['han', 'Hàn Quốc', 'KOSPI', '#DB2777'], ['trung', 'Trung Quốc', 'Thượng Hải', '#64748B'], ['vn', 'Việt Nam', 'VN-Index', CX]];
+  var doi = function (L, n) { return L && L.length > n ? (cuoi(L)[1] / L[L.length - 1 - n][1] - 1) * 100 : null; };
+  var tongC = function (L, n) { return L && L.length >= n ? L.slice(-n).reduce(function (a, x) { return a + x[1]; }, 0) : null; };
+  var ph = function (v) { return v == null ? '–' : '<b class="' + cl(+v.toFixed(1)) + '">' + (Math.abs(v) < 0.05 ? '0,0' : (v > 0 ? '+' : '−') + Math.abs(v).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })) + '%</b>'; };
+  function oTC() {
+    var L = NC.slice(0, 4).filter(function (x) { return TC.cs[x[0]] && TC.cs[x[0]].length > 5; }); if (L.length < 2) return;
+    o('toan-cau', '<small>Chứng khoán toàn cầu</small><div class="dt-n">' + L.map(function (x) { return '<span><span>' + x[1] + ' (' + x[2].replace('&', '&amp;') + ')</span>' + ph(doi(TC.cs[x[0]], 5)) + '</span>'; }).join('') + '</div><span>Thay đổi trong 5 phiên gần nhất</span>');
+  }
+  function veTC() {
+    if (!TC) return; var box = $('dtb-toan-cau'), C = TC.cs, D = TC.dt, T = TC.tg, h = '';
+    var N = NC.filter(function (x) { return C[x[0]] && C[x[0]].length > 21; });
+    h += '<section class="dt-s wmk"><h4>So sánh các thị trường</h4><div class="dt-w"><table><thead><tr><th>Thị trường</th><th>Điểm số</th><th>5 phiên</th><th>20 phiên</th><th>Từ đầu năm</th></tr></thead><tbody>' + N.map(function (x) {
+      var L = C[x[0]], g = goc(L); return '<tr><td>' + x[1] + '<small>' + x[2].replace('&', '&amp;') + ', ' + dmy(cuoi(L)[0]).slice(0, 5) + '</small></td><td>' + nf(cuoi(L)[1]) + '</td><td>' + ph(doi(L, 5)) + '</td><td>' + ph(doi(L, 20)) + '</td><td>' + ph((cuoi(L)[1] / g[1] - 1) * 100) + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>';
+    // quy ra tỷ USD để so được với nhau
+    var R = [], k = window.knApi && window.knApi.get(), v20 = k && k.per && k.per[20], v;
+    if (T.jpy && (v = tongC(D.nhat, 4)) != null) R.push(['Nhật Bản', '4 tuần đến ' + dmy(cuoi(D.nhat)[0]).slice(0, 5), v / 10 / T.jpy[1]]);
+    if (T.krw && (v = tongC(D.han, 20)) != null) R.push(['Hàn Quốc', '20 phiên đến ' + dmy(cuoi(D.han)[0]).slice(0, 5), v / 10 / T.krw[1]]);
+    if (v20 && v20.net != null && LS) R.push(['Việt Nam', '20 phiên đến ' + dmy(v20.to).slice(0, 5), v20.net / cuoi(LS.usd)[1]]);
+    if (R.length > 1) { var mx = Math.max.apply(null, R.map(function (x) { return Math.abs(x[2]); })) || 1; h += '<section class="dt-s wmk"><h4>Khối ngoại mua, bán ròng cổ phiếu trong khoảng 4 tuần (tỷ USD)</h4><p>Đã đổi ra USD để so sánh. Quy mô mỗi thị trường khác nhau, nên xem chiều vào hay ra là chính.</p>' + R.map(function (x) { var w = Math.abs(x[2]) / mx * 50; return '<div class="kn-s dt-f"><span>' + x[0] + '<small>' + x[1] + '</small></span><div class="dv"><i style="' + (x[2] >= 0 ? 'left' : 'right') + ':50%;width:' + Math.max(w, .6) + '%;background:' + (x[2] >= 0 ? '#10B981' : '#EF4444') + '"></i></div><span class="v ' + cl(x[2]) + '">' + sg(x[2], 2) + '</span></div>'; }).join('') + '</section>'; }
+    var S = N.map(function (x) { return { n: x[1], c: x[3], w: x[0] === 'vn' ? 3 : 1.9, L: C[x[0]] }; }), ng = {}, tu = N.length ? cuoi(C[N[0][0]].slice(0, -125)) : null;
+    S.forEach(function (s) { s.L.forEach(function (d) { if (tu && d[0] >= tu[0]) ng[d[0]] = 1; }); });
+    var nh = Object.keys(ng).sort();
+    S.forEach(function (s) { var M = {}, g = null, tr = null; s.L.forEach(function (d) { M[d[0]] = d[1]; if (tu && d[0] <= nh[0]) g = d[1]; }); g = g || s.L[0][1]; tr = g; var het = cuoi(s.L)[0]; s.v = nh.map(function (d) { if (d > het) return null; if (M[d] != null) tr = M[d]; return (tr / g - 1) * 100; }); });
+    if (nh.length > 20) h += khoi('dtC1', 'Diễn biến 6 tháng gần nhất', 'Các chỉ số cùng xuất phát từ 0%, đường nào cao hơn là tăng mạnh hơn.', S);
+    var B = [];
+    var o4 = function (t, p, L, n, th) { if (!L || L.length < 5) return; L = L.slice(-n); B.push('<div><h5>' + t + '</h5><p>' + p + '</p>' + cot(L.map(function (x) { return x[1]; })) + '<div><span>' + th(L[0][0]) + '</span><span>' + th(cuoi(L)[0]) + '</span></div></div>'); };
+    var thg = function (d) { return d.slice(5) + '/' + d.slice(0, 4); }, chieu = function (x) { return x >= 0 ? 'mua ròng ' : 'bán ròng '; };
+    if (D.my) o4('Mỹ: nước ngoài mua, bán cổ phiếu Mỹ', 'Tháng ' + thg(cuoi(D.my)[0]) + ': ' + chieu(cuoi(D.my)[1]) + nf(cuoi(D.my)[1] / 1000, 1) + ' tỷ USD.', D.my, 13, thg);
+    if (D.nhat) o4('Nhật Bản: khối ngoại theo tuần', 'Tuần đến ' + dmy(cuoi(D.nhat)[0]) + ': ' + chieu(cuoi(D.nhat)[1]) + nf(cuoi(D.nhat)[1] / 10, 0) + ' tỷ yên.', D.nhat, 26, dmy);
+    if (D.han) o4('Hàn Quốc: khối ngoại theo phiên', 'Phiên ' + dmy(cuoi(D.han)[0]) + ': ' + chieu(cuoi(D.han)[1]) + nf(cuoi(D.han)[1] / 10, 0) + ' tỷ won.', D.han, 60, dmy);
+    if (D.hk) o4('Trung Quốc: tiền từ đại lục vào cổ phiếu Hồng Kông', 'Phiên ' + dmy(cuoi(D.hk)[0]) + ': ' + chieu(cuoi(D.hk)[1]) + nf(cuoi(D.hk)[1] / 1000, 2) + ' tỷ HKD.', D.hk, 60, dmy);
+    if (B.length) h += '<section class="dt-s wmk"><h4>Dòng tiền từng thị trường</h4><p>Cột xanh là mua ròng, cột đỏ là bán ròng.</p><div class="dt-4">' + B.join('') + '</div></section>';
+    h += '<p class="sf-note">Mỗi nước công bố theo nhịp riêng: Mỹ theo tháng và chậm khoảng 6 tuần, Nhật Bản theo tuần, Hàn Quốc và Hồng Kông theo phiên. Trung Quốc không còn công bố số mua, bán ròng của khối ngoại hằng ngày, nên dùng chiều tiền từ đại lục sang Hồng Kông. Nguồn: Bộ Tài chính Mỹ, Bộ Tài chính Nhật Bản, Ngân hàng Trung ương Hàn Quốc, Sở giao dịch Hồng Kông và Thượng Hải, FRED. Cập nhật gần nhất: ' + dmy(TC.luc) + '.</p>';
+    box.innerHTML = h;
+    if ($('dtC1')) window.LC($('dtC1'), { labels: nh, series: S, zero: true, h: 270, aria: 'Biểu đồ so sánh diễn biến các chỉ số chứng khoán', fmt: function (x, ax) { return (Math.abs(x) < 0.05 ? '0' : sg(x, ax ? 0 : 1)) + '%'; } });
+  }
+  fetch('/data/toan-cau.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j || !j.cs || !j.dt) return; j.tg = j.tg || {}; TC = j; oTC(); if (!daMo) moLink(); }).catch(function () {});
+
   /* ---------- bảng nổi ---------- */
-  var CO = ['thanh-khoan', 'khoi-ngoai', 'nganh', 'lai-suat', 'ty-gia'];
+  var CO = ['thanh-khoan', 'khoi-ngoai', 'nganh', 'lai-suat', 'ty-gia', 'toan-cau'];
   function mo(k, demLuot) {
     var d = $('dtd-' + k); if (!d || d.open) return; d.showModal(); d.querySelector('.bn-b').scrollTop = 0;
     if (k !== 'ma') { try { history.replaceState(null, '', location.pathname + '#' + k); } catch (e) {} }
     if (k === 'thanh-khoan') { veNhip(); lay(); }
-    if (k === 'lai-suat') veLS(); if (k === 'ty-gia') veTG();
+    if (k === 'lai-suat') veLS(); if (k === 'ty-gia') veTG(); if (k === 'toan-cau') veTC();
     if (k === 'khoi-ngoai' && window.DT_KN_NGANH) window.DT_KN_NGANH();
     if (demLuot && window.gc) window.gc('dong-tien/' + k, 'Dòng tiền: mở ' + k);
   }
@@ -162,7 +202,7 @@
 
   var daMo = false, moLink = function () {
     var q = new URLSearchParams(location.search).get('tab'), k = location.hash.slice(1); if (CO.indexOf(k) < 0) k = q === 'dong-tien-nganh' ? 'nganh' : q;
-    if (CO.indexOf(k) < 0 || $('dong-tien').hidden) return; if ($('smap').hidden && k === 'nganh' || !LS && (k === 'lai-suat' || k === 'ty-gia')) return; daMo = true; mo(k);
+    if (CO.indexOf(k) < 0 || $('dong-tien').hidden) return; if ($('smap').hidden && k === 'nganh' || !LS && (k === 'lai-suat' || k === 'ty-gia') || !TC && k === 'toan-cau') return; daMo = true; mo(k);
   };
   var san = function () { ve(); if (!daMo) moLink(); };
   ['sf-ready', 'kn-ready', 'dt-moi'].forEach(function (e) { D.addEventListener(e, san); });
