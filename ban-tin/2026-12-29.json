@@ -1,0 +1,288 @@
+{
+ "ngay": "29/12/2026",
+ "thu": "Thứ Ba",
+ "tieu_de": "VN-Index **tăng 14,72 điểm** lên 1.571,66, hồi 27,8 điểm từ đáy",
+ "phu_de": "Thủng 1.544 lúc 11h rồi đóng cửa cao nhất phiên; ngân hàng dẫn dắt, VCB, BID, TCB góp 5,62 điểm; giá trị giao dịch HOSE 14.232 tỷ; khối ngoại mua ròng 549,2 tỷ",
+ "diem_nhan": [
+  "VN-Index tăng ++14,72 điểm (+0,95%)++ lên **1.571,66**, đóng cửa ở mức cao nhất phiên; thấp nhất 1.543,85 phiên sáng, ATC kéo thêm 11,08 điểm",
+  "VCB, BID, TCB, MCH, GAS góp ++7,64 điểm++; VHM lấy đi --1,71 điểm--. HOSE ++280 mã tăng++, --211 mã giảm--; 15/19 ngành tăng, bảo hiểm ++2,05%++, ngân hàng ++1,98%++, ôtô & phụ tùng --−1,15%--",
+  "Khối ngoại mua ròng ++553,2 tỷ++ trên HOSE, mạnh nhất TCB (**+112,0 tỷ**), VCB (**+104,1 tỷ**); bán ròng VIC (--−324,0 tỷ--), HDB (--−50,5 tỷ--)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.571,66",
+   "+14,72 (+0,95%)",
+   "14.232 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "119,45",
+   "−0,18 (−0,15%)",
+   "936 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT GIAO DỊCH",
+ "chi_so_ghi_chu": "Giá trị giao dịch HOSE gồm thoả thuận, cao hơn phiên trước **3,1%**; KL **821,4 triệu cp**",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 280,
+  "dung": 68,
+  "giam": 211,
+  "ghi_chu": "UPCoM 91 tăng · 76 đứng · 97 giảm · 15 mã tăng trần, 28 mã giảm sàn"
+ },
+ "dong_tien": [
+  "**Sáng:** giá trị giao dịch HOSE 6.520 tỷ tới 11h25; chỉ số rơi về 1.544,32 lúc 11h rồi hồi lên 1.557,04",
+  "**Chiều:** từ 13h đến 14h25 giao dịch thêm 5.203 tỷ, chỉ số quanh 1.557–1.562; ATC đẩy lên 1.571,66",
+  "**Cả ngày:** giá trị giao dịch HOSE 14.232 tỷ (gồm thoả thuận), khối lượng 821,4 triệu cp"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **2.290,2 tỷ**, bán **1.737,1 tỷ**, mua ròng ++553,2 tỷ++. Toàn thị trường mua ròng ++549,2 tỷ++ (UPCoM −4,0 tỷ). 11/20 phiên gần nhất bán ròng, tổng −5.394 tỷ.",
+  "mua": [
+   [
+    "TCB",
+    "+112,0 tỷ"
+   ],
+   [
+    "VCB",
+    "+104,1 tỷ"
+   ],
+   [
+    "SSI",
+    "+70,8 tỷ"
+   ],
+   [
+    "VHM",
+    "+60,4 tỷ"
+   ],
+   [
+    "HPG",
+    "+59,9 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VIC",
+    "-324,0 tỷ"
+   ],
+   [
+    "HDB",
+    "-50,5 tỷ"
+   ],
+   [
+    "STB",
+    "-27,5 tỷ"
+   ],
+   [
+    "SHB",
+    "-23,0 tỷ"
+   ],
+   [
+    "OCB",
+    "-22,6 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Bảo hiểm",
+    "+2,05%"
+   ],
+   [
+    "Dịch vụ TC",
+    "+2,03%"
+   ],
+   [
+    "Ngân hàng",
+    "+1,98%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Ôtô & phụ tùng",
+    "-1,15%"
+   ],
+   [
+    "Y tế",
+    "-0,58%"
+   ],
+   [
+    "Bất động sản",
+    "-0,28%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VCB +2,73++ · ++BID +1,73++ · ++TCB +1,16++ · ++MCH +1,06++ điểm · FTS ++6,97%++ (trần), VBB ++6,79%++, BSI ++6,73%++, HSG ++6,63%++, NKG ++6,53%++"
+  ],
+  [
+   "GHÌ",
+   "--VHM −1,71-- · --THD −0,40-- · --BAB −0,24-- · --KSV −0,20-- điểm · DCL --−6,90%-- (sàn), AGG --−4,37%--, VPI --−2,99%--, HUT --−2,52%--"
+  ],
+  [
+   "THANH KHOẢN",
+   "VIC đứng giá khớp **676 tỷ** cao nhất sàn · TCB ++3,13%++ khớp 555 tỷ · VHM --−2,14%-- khớp 374 tỷ · SSI ++3,10%++ khớp 357 tỷ · VIX ++2,88%++ khớp 356 tỷ"
+  ]
+ ],
+ "su_kien": [
+  [
+   "LỊCH",
+   "29/12 GDKHQ SHB 600đ, NTP 5.000đ; SAB chốt quyền 3.000đ · 30/12 PAT 6.000đ, BCM cổ phiếu 14% · 05/01 IDC 2.000đ, VSC quyền mua 50%"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "Chủ tịch HAG đăng ký mua 50 triệu cổ phiếu; BSR ước lãi trước thuế 2026 gần 28.500 tỷ, kế hoạch 2027 giảm 82%; Sacombank có Tổng Giám đốc mới; VinRobotics bán lô robot đầu tiên cho VinFast, 52 tỷ đồng"
+  ],
+  [
+   "VĨ MÔ",
+   "VAT dự kiến trở lại 10% từ 01/01/2027; NHNN bơm ròng 36.553 tỷ đồng tuần 21–25/12"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "TCB",
+   "++Piercing Pattern++ tại vùng đáy 60 phiên · KL **2,5 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "HHV",
+   "++Piercing Pattern++ tại vùng đáy 60 phiên · KL **2,2 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "DBC",
+   "++Piercing Pattern++ tại vùng đáy 60 phiên · KL **1,9 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "DXG",
+   "++Piercing Pattern++ tại vùng đáy 60 phiên · KL **1,9 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "VCB",
+   "++Bullish Engulfing++ tại vùng đáy 60 phiên · KL **1,6 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "Thủng **1.544 điểm**, vì sao VN-Index vẫn đóng cửa **cao nhất phiên**?",
+  "mo_ta": "Ngân hàng dẫn dắt: VCB, BID, TCB góp **5,62 điểm**; ngoại mua ròng **553 tỷ**, ATC kéo **11 điểm**",
+  "gt_ghi_chu": "+3,1% so phiên trước",
+  "kn_rong": "+553,2 tỷ",
+  "kn_ghi_chu": "Mua 2.290,2 · Bán 1.737,1 tỷ",
+  "keo": [
+   [
+    "VCB",
+    "+2,73"
+   ],
+   [
+    "BID",
+    "+1,73"
+   ],
+   [
+    "TCB",
+    "+1,16"
+   ],
+   [
+    "MCH",
+    "+1,06"
+   ]
+  ],
+  "de": [
+   [
+    "VHM",
+    "-1,71"
+   ],
+   [
+    "THD",
+    "-0,40"
+   ],
+   [
+    "BAB",
+    "-0,24"
+   ],
+   [
+    "KSV",
+    "-0,20"
+   ]
+  ],
+  "tang": [
+   [
+    "FTS",
+    "+6,97%"
+   ],
+   [
+    "VBB",
+    "+6,79%"
+   ],
+   [
+    "BSI",
+    "+6,73%"
+   ],
+   [
+    "HSG",
+    "+6,63%"
+   ],
+   [
+    "NKG",
+    "+6,53%"
+   ],
+   [
+    "DXG",
+    "+6,31%"
+   ]
+  ],
+  "giam": [
+   [
+    "DCL",
+    "-6,90%"
+   ],
+   [
+    "AGG",
+    "-4,37%"
+   ],
+   [
+    "VPI",
+    "-2,99%"
+   ],
+   [
+    "HUT",
+    "-2,52%"
+   ],
+   [
+    "NT2",
+    "-2,42%"
+   ],
+   [
+    "VHM",
+    "-2,14%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "TCB",
+    "Ngoại mua ròng **112,0 tỷ**"
+   ],
+   [
+    "VIC",
+    "Ngoại bán ròng **324,0 tỷ**"
+   ],
+   [
+    "HAG",
+    "Chủ tịch mua **50 triệu** cp"
+   ],
+   [
+    "BSR",
+    "Lãi 2026 gần **28.500 tỷ**"
+   ],
+   [
+    "PAT",
+    "30/12 GDKHQ **6.000đ**"
+   ],
+   [
+    "BCM",
+    "30/12 cổ tức CP **14%**"
+   ]
+  ],
+  "gt_nhan": "GT GIAO DỊCH HOSE"
+ }
+}

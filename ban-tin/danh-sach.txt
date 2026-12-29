@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 29/12/2026
+Ảnh: 2026-12-29.png
+Tiêu đề: VN-Index tăng 14,72 điểm lên 1.571,66; khối ngoại mua ròng 549,2 tỷ
+- VN-Index tăng 14,72 điểm (+0,95%) lên 1.571,66, đóng cửa ở mức cao nhất phiên sau khi rơi về 1.543,85 trong phiên sáng; VCB, BID, TCB, MCH, GAS góp 7,64 điểm, VHM lấy đi 1,71 điểm
+- Giá trị giao dịch HOSE 14.232 tỷ (gồm thoả thuận), cao hơn phiên trước 3,1%; HOSE 280 mã tăng, 211 mã giảm; 15/19 ngành tăng, bảo hiểm +2,05%, ngân hàng +1,98%, ôtô & phụ tùng −1,15%
+- Khối ngoại mua ròng 549,2 tỷ toàn thị trường (HOSE 553,2 tỷ), mạnh nhất TCB (112,0 tỷ), VCB (104,1 tỷ), SSI (70,8 tỷ); bán ròng VIC (324,0 tỷ)
+---
 Ngày: 28/12/2026
 Ảnh: 2026-12-28.png
 Tiêu đề: VN-Index giảm 16,20 điểm về 1.556,94; khối ngoại mua ròng 103,8 tỷ

@@ -7,6 +7,7 @@ Dùng lại JSON của scripts/ban-tin/render.py (chi_so, do_rong, khoi_ngoai, n
 và thêm khoá "carousel":
   tieu_de   : tiêu đề trang 1 (ngắn, bọc từ khoá trong **...**)
   mo_ta     : 1 câu dưới số VN-Index
+  gt_nhan   : nhãn ô giá trị (mặc định "GT KHỚP LỆNH HOSE"; số gồm thoả thuận thì ghi "GT GIAO DỊCH HOSE")
   gt_ghi_chu: vd "+6% so phiên trước"
   kn_rong   : vd "-842,6 tỷ";  kn_ghi_chu: vd "Mua 1.406,5 · Bán 2.249,0 tỷ"
   keo / de  : [[mã, "+3,04"]] tối đa 4 mã mỗi bên (trang 2)

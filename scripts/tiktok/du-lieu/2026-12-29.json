@@ -1,0 +1,52 @@
+{
+ "ngay": "29/12/2026",
+ "thu": "Thứ Ba",
+ "vnindex": {
+  "diem": "1.571,66",
+  "thay_doi": "+14,72 (+0,95%)",
+  "ghi_chu": "Ngoại mua ròng 549,2 tỷ"
+ },
+ "tam_diem": [
+  "Hồi **27,8 điểm** từ đáy",
+  "Ngân hàng góp **5,62 điểm**",
+  "Ngoại mua ròng **553 tỷ**"
+ ],
+ "tin": [
+  {
+   "ma": "HAG",
+   "noi_dung": "Chủ tịch đăng ký mua **50 triệu** cp"
+  },
+  {
+   "ma": "SAB",
+   "noi_dung": "Chốt quyền cổ tức **3.000đ**"
+  },
+  {
+   "ma": "NTP",
+   "noi_dung": "GDKHQ cổ tức **5.000đ**"
+  },
+  {
+   "ma": "PAT",
+   "noi_dung": "30/12 GDKHQ cổ tức **6.000đ**"
+  },
+  {
+   "ma": "BSR",
+   "noi_dung": "Lãi trước thuế 2026 gần **28.500 tỷ**"
+  },
+  {
+   "ma": "POW",
+   "noi_dung": "Mục tiêu doanh thu 2027 gần **59.000 tỷ**"
+  },
+  {
+   "ma": "STB",
+   "noi_dung": "Có **Tổng Giám đốc** mới"
+  },
+  {
+   "ma": "VIC",
+   "noi_dung": "Bán robot cho VinFast **52 tỷ**"
+  },
+  {
+   "ma": "NLG",
+   "noi_dung": "6 lãnh đạo đăng ký mua **~1,5 triệu** cp"
+  }
+ ]
+}
