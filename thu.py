@@ -9,11 +9,15 @@ def tb(t,n=16,k=3):
         for r in re.findall(r'<tr.*?</tr>',x,re.S)[:n]:
             c=[re.sub(r'(<[^>]+>|&nbsp;|\s)+',' ',c).strip() for c in re.findall(r'<t[hd].*?</t[hd]>',r,re.S)]
             if any(c): print('  ',c[:13])
-for s in('SP500','NIKKEI225'): print(g(s,f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=2026-12-18'))
-M='https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities'
-t=g('mof',M+'/week.csv','cp932'); print('\n'.join(t.split('\n')[:16])); print('...'); print('\n'.join(t.strip().split('\n')[-8:]))
-t=g('ici','https://www.ici.org/research/stats/combined_flows'); tb(t,22); print(re.findall(r'Washington, DC;[^<]{0,300}',t)[:2])
-t=g('naver-nn','https://finance.naver.com/sise/investorDealTrendDay.naver?bizdate=20261229&sosok=01&page=1','euc-kr'); tb(t)
-t=g('naver-kospi','https://finance.naver.com/sise/sise_index_day.naver?code=KOSPI&page=1','euc-kr'); tb(t,8,1)
-print(g('hkex','https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261229e.js')[:2500])
+
+for k in ('0001000','0030000'): print(g('ecos '+k,f'https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/802Y001/D/20261215/20261229/{k}')[:1500])
+print(g('ecos items','https://ecos.bok.or.kr/api/StatisticItemList/sample/json/kr/1/10/802Y001')[:3000])
+print(g('sse','https://yunhq.sse.com.cn:32042/v1/sh1/dayk/000001?begin=-4&end=-1&select=date,open,high,low,close,volume')[:600])
+print(g('hsi','https://www.hsi.com.hk/data/eng/rt/index-series/hsi/performance.do')[:900])
 print(g('stooq','https://stooq.com/q/d/l/?s=^shc&i=d')[-300:])
+for f in ('npr_history.csv','s1_globl.csv','slt_table1.csv'):
+    t=g('tic '+f,'https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/'+f); print(t[:900]); print('...',t[-700:])
+t=g('tic page','https://home.treasury.gov/data/treasury-international-capital-tic-system'); print(sorted(set(re.findall(r'href="([^"]*tic[^"]*)"',t)))[:60])
+t=g('tic press','https://home.treasury.gov/news/press-releases/statements-remarks'); print(len(t))
+for a in ('09','10','11','12'):
+    t=g('hkex '+a,f'https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_2026{a}15e.js'); print(re.findall(r'"market": "([^"]*Southbound)"',t))
