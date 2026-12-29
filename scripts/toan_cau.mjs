@@ -57,12 +57,13 @@ const VIEC = {
     const L = [], co = new Set((o.dt.hk || []).map((x) => x[0]));
     for (let d = o.dt.hk?.length ? lui(o.dt.hk.at(-1)[0], 7) : lui(nay, 100); d <= nay; d = lui(d, -1)) {
       const w = new Date(d).getUTCDay(); if (!w || w === 6 || co.has(d)) continue;
-      const t = await chu(`https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_${d.replace(/-/g, '')}e.js`, true); await cho(150); if (!t) continue;
+      const t = await chu(`https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_${d.replace(/-/g, '')}e.js`, true); await cho(150); if (!t || !/^\s*tabData\s*=/.test(t)) continue; // ngày nghỉ: không có tệp số liệu
       const S = JSON.parse(t.replace(/^\s*tabData\s*=\s*/, '').replace(/;\s*$/, '')).filter((x) => /Southbound/.test(x.market) && x.date === d && x.tradingDay);
       if (S.length !== 2) continue;
       const v = S.map((x) => { const b = x.content.find((y) => y.style === 1).table, h = b.schema[0], g = (n) => so(b.tr[h.indexOf(n)].td[0][0]); return g('Buy Turnover') - g('Sell Turnover'); });
       L.push([d, Math.round((v[0] + v[1]) * 100) / 100]);
     }
+    if (!L.length && !co.size) throw new Error('không đọc được ngày nào');
     if (L.length) o.dt.hk = ghep(o.dt.hk, kiem(L, -1e5, 1e5, 'Hồng Kông'));
   },
   'Mỹ': async () => { // triệu USD theo tháng
