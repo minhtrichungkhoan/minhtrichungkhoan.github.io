@@ -34,6 +34,7 @@ JS=r'''()=>{
   // con thò ra ngoài hộp cha có viền hoặc nền
   const p=e.parentElement,pc=p&&getComputedStyle(p);
   if(p&&!['absolute','fixed'].includes(c.position)&&pc.overflowX==='visible'&&c.display!=='inline'&&(parseFloat(pc.borderLeftWidth)||rgb(pc.backgroundColor)[3]>.5)&&c.transform==='none'){const b=p.getBoundingClientRect();if(r.right>b.right+2||r.left<b.left-2)add('tran-khung',e,'thò khỏi '+ten(p)+' '+Math.round(Math.max(r.right-b.right,b.left-r.left))+'px')}
+  if(c.display==='inline'){let k=p;while(k&&k!==document.body&&getComputedStyle(k).display==='inline')k=k.parentElement;for(;k&&k!==document.body&&k!==q;k=k.parentElement){const y=getComputedStyle(k);if(y.overflowX!=='visible')break;if(parseFloat(y.borderLeftWidth)||rgb(y.backgroundColor)[3]>.5){const b=k.getBoundingClientRect();if(r.right>b.right+2)add('tran-khung',e,'chữ thò khỏi '+ten(k)+' '+Math.round(r.right-b.right)+'px');break}}}
   const chu=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());
   if(chu){
    const f=parseFloat(c.fontSize);if(f)co.add(f);
