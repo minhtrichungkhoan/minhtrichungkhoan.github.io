@@ -7,9 +7,12 @@ permissions:
 jobs:
   t:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: python3 thu.py
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: time node scripts/toan_cau.mjs && time node scripts/toan_cau.mjs && echo "@@@" && cat data/toan-cau.json
