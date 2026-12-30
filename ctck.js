@@ -84,9 +84,8 @@
     var avg = L.reduce(function (s, x) { return s + x; }, 0) / L.length;
     var p = price(), mx = Math.max.apply(null, L), mn = Math.min.apply(null, L);
     var gap = function (x) { return p ? '<i class="' + cl(x / p - 1) + '">' + pc(x / p - 1) + '</i>' : ''; };
-    var gm = L.map(function (r) { return r[2]; }), cao = Math.max.apply(null, gm), thap = Math.min.apply(null, gm);
     /* các CTCK lệch nhau quá xa (báo cáo cũ chưa cập nhật): số trung bình dễ gây hiểu nhầm, ghi cả khoảng */
-    if (window.TT_GHI) window.TT_GHI(CODE, 'ctck', cao / thap > 1.6 ? { v: nf(thap) + ' đến ' + nf(cao), s: L.length + ' CTCK, chênh nhau nhiều, nên xem ngày báo cáo', c: '' } : { v: nf(Math.round(avg / 10) * 10) + ' đồng', s: (p ? (avg >= p ? 'Cao hơn giá hiện tại ' : 'Thấp hơn giá hiện tại ') + nf(Math.abs(avg / p - 1) * 100, 0) + '%, ' : '') + L.length + ' CTCK', c: p ? cl(avg / p - 1) : '' });
+    if (window.TT_GHI) window.TT_GHI(CODE, 'ctck', mx / mn > 1.6 ? { v: nf(mn) + ' đến ' + nf(mx), s: L.length + ' CTCK, chênh nhau nhiều, nên xem ngày báo cáo', c: '' } : { v: nf(Math.round(avg / 10) * 10) + ' đồng', s: (p ? (avg >= p ? 'Cao hơn giá hiện tại ' : 'Thấp hơn giá hiện tại ') + nf(Math.abs(avg / p - 1) * 100, 0) + '%, ' : '') + L.length + ' CTCK', c: p ? cl(avg / p - 1) : '' });
     return '<div class="ck-sum">' +
       '<div><small>Giá mục tiêu trung bình (' + L.length + ' CTCK)</small><b>' + nf(avg) + gap(avg) + '</b></div>' +
       (L.length > 1 ? '<div><small>Cao nhất – thấp nhất</small><b>' + nf(mx) + ' – ' + nf(mn) + '</b></div>' : '') +
