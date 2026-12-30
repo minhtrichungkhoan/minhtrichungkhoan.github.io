@@ -190,7 +190,8 @@
      #pttc (tab Tài chính, phần Phân tích): điểm nhấn, hiệu quả vốn, vốn lưu động xếp thẳng xuống
      #ptPP (tab Phương pháp); #ptDG (tab Định giá): hai nút mở bảng nổi Thử định giá, Giá trị thanh lý */
   var DL = null; // { d, g } của lần vẽ gần nhất
-  function sach() { DL = null; box.innerHTML = ''; if (oPP) oPP.innerHTML = ''; if (oDG) oDG.innerHTML = ''; }
+  var bao = function () { D.dispatchEvent(new CustomEvent('pttc:ve', { detail: { code: CODE, H: H, g: DL && DL.g } })); }; // cho assets/tai-chinh.js
+  function sach() { DL = null; box.innerHTML = ''; if (oPP) oPP.innerHTML = ''; if (oDG) oDG.innerHTML = ''; bao(); }
   function vePP() { // chỉ tính khi tab đang mở (cần tải thêm giá VN-Index)
     if (!oPP || !DL || oPP.parentElement.hidden) return;
     oPP.innerHTML = '<div class="pt-c"><h3>' + esc(CODE) + ' theo từng phương pháp đầu tư</h3><p class="pt-s">Bấm vào từng thẻ để xem tiêu chí nào đạt, chưa đạt.</p>' + mPP(DL.d, DL.g) + '</div>';
@@ -198,9 +199,8 @@
   function ve() {
     if (!H) return sach();
     var d = goc(); if (d.n < 2) return sach();
-    var g = gia(), F = co(d, g); DL = { d: d, g: g };
-    var N = [['tt', 'Tăng trưởng'], ['sl', 'Sinh lời'], ['at', 'An toàn tài chính'], ['tien', 'Dòng tiền']].filter(function (x) { return d.k === 'dn' || x[0] !== 'tien'; });
-    box.innerHTML = '<div class="pt-c"><h3>Phân tích tài chính ' + esc(CODE) + '</h3><p class="pt-s">Số liệu năm ' + esc(d.Y[d.L]) + '</p><div class="pt-n">' + N.map(function (x) { var s = 0; F.forEach(function (f) { if (f[1] === x[0]) s += f[0]; }); return '<div class="' + (s > 0 ? 'g' : s < 0 ? 'b' : '') + '"><small>' + x[1] + '</small><b>' + (s > 0 ? 'Tích cực' : s < 0 ? 'Cần chú ý' : 'Trung tính') + '</b></div>'; }).join('') + '</div>' + mDN(F) +
+    var g = gia(), F = co(d, g); DL = { d: d, g: g }; bao();
+    box.innerHTML = '<div class="pt-c"><h3>Phân tích sâu ' + esc(CODE) + '</h3><p class="pt-s">Theo số liệu năm ' + esc(d.Y[d.L]) + '</p>' + mDN(F) +
       '<div class="pf">' + mROE(d) + '</div>' + (d.k === 'nh' ? '' : '<div class="pf"><h4>' + (d.k === 'dn' ? 'Vốn lưu động và khả năng trả nợ' : 'An toàn tài chính') + '</h4>' + mNO(d) + '</div>') +
       '<p class="pt-u">Cập nhật gần nhất: giá phiên ' + dmy(g.ngay) + (H.fy ? ', báo cáo tài chính ngày ' + dmy(H.fy) : '') + '. Chỉ để tham khảo, không phải khuyến nghị mua/bán.</p></div>';
     if (oDG) oDG.innerHTML = '<div class="pt-2"><button type="button" data-mo="dg"><b>Thử định giá</b><span>Tự nhập tăng trưởng, P/E, P/B để ra mức giá</span></button>' + (d.k === 'dn' ? '<button type="button" data-mo="tl"><b>Giá trị thanh lý</b><span>Bán hết tài sản, trả hết nợ thì còn bao nhiêu</span></button>' : '') + '</div>';

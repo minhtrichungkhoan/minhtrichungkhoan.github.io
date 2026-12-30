@@ -169,7 +169,7 @@
     var off = (H.off || []).map(function (o) { return '<tr><td>' + esc(o[0]) + '</td><td class="wrap">' + esc(o[1]) + '</td><td>' + (o[2] ? pc(o[2], 2) : '–') + '</td></tr>'; }).join('');
     return '<div class="hs-g2"><div><div class="hs-sub">Hoạt động kinh doanh & sản phẩm chính</div><div class="hs-txt" id="hsTxt">' + esc(short || txt) + '</div>' +
       (short ? '<button type="button" class="hs-more" id="hsMore">Xem đầy đủ ▾</button>' : '') + kv +
-      '<p class="hs-note">Cơ cấu doanh thu theo từng sản phẩm, mảng kinh doanh chưa có số liệu; với ngân hàng và công ty chứng khoán xem tab Tài chính, phần 8 năm, mục "Cơ cấu thu nhập".</p></div>' +
+      '</div>' +
       '<div><div class="hs-sub">Cổ đông lớn</div>' + (own ? '<div class="hs-tw"><table class="hs-tb"><thead><tr><th>Cổ đông</th><th>Tỷ lệ</th><th>Cập nhật</th></tr></thead><tbody>' + own + '</tbody></table></div><p class="hs-note">Ngày cập nhật màu nhạt: số liệu đã cũ, tỷ lệ thực tế có thể đã thay đổi.</p>' : '<p class="hs-note">Chưa có dữ liệu.</p>') +
       '<div class="hs-sub" style="margin-top:var(--s-16)">Ban lãnh đạo</div>' + (off ? '<div class="hs-tw"><table class="hs-tb"><thead><tr><th>Họ tên</th><th>Chức vụ</th><th>Sở hữu</th></tr></thead><tbody>' + off + '</tbody></table></div>' : '<p class="hs-note">Chưa có dữ liệu.</p>') + '</div></div>';
   }
