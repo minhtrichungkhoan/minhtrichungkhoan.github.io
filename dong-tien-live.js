@@ -4,14 +4,15 @@
    1) Bản đồ 20 ngành: thêm/thay phiên hôm nay bằng giá khớp gần nhất
    2) Dòng tiền ngành: giá trị giao dịch, so với TB 20 phiên, % giá, top mã của phiên hôm nay
    3) Khối ngoại: phiên hôm nay tạm tính (mua, bán, ròng, theo sàn, top mua/bán ròng)
-   Trong giờ giao dịch (9h00–15h00, thứ 2–6): các mã thuộc 20 ngành lấy lại mỗi 15 giây (trang chủ 60 giây), toàn bộ các mã mỗi 2 phút (đỡ tốn dữ liệu di động).
+   Trong giờ giao dịch (9h00–15h00, thứ 2–6): các mã thuộc 20 ngành lấy lại mỗi 5 giây trên máy tính, 15 giây trên điện thoại (trang chủ 60 giây), toàn bộ các mã mỗi 2 phút (đỡ tốn dữ liệu di động).
    Trước 14h46 so sánh GIÁ TRỊ với giá trị mức thường có ở CÙNG THỜI ĐIỂM (soGT trong assets/dong-tien.js), không so phiên dở dang với cả ngày.
    Khi số liệu cuối phiên trên máy chủ (data/*.json) đã chốt phiên hôm nay thì trang dùng số máy chủ. */
 (function () {
   'use strict';
   var DT = window.PG === 'dong-tien'; if (!DT && window.PG !== 'home') return; // trang khác không cần, đỡ tốn dữ liệu của khách
   var API = 'https://bgapidatafeed.vps.com.vn/';
-  var REFRESH = DT ? 15000 : 60000, FULL = 120000, BATCH = 150, B = 1e9;
+  var DD = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches; // điện thoại, máy tính bảng: lấy thưa hơn để đỡ tốn 4G
+  var REFRESH = DT ? (DD ? 15000 : 5000) : 60000, FULL = 120000, BATCH = 150, B = 1e9;
   var EX = { STO: 'HOSE', STX: 'HNX', UPX: 'UPCOM' };
 
   var vnNow = function () { return new Date(Date.now() + 7 * 3600e3); };
