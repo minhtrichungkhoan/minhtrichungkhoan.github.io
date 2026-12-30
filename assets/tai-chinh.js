@@ -11,7 +11,7 @@
   var nf = function (x, d) { if (!ok(x)) return '–'; var m = Math.pow(10, d || 0), r = Math.round(x * m) / m; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('vi-VN', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
   var ty = function (x) { return nf(x, ok(x) && Math.abs(x) < 100 ? 1 : 0); }, pc = function (x, d) { return ok(x) ? nf(x * 100, d == null ? 1 : d) + '%' : '–'; };
   var gr = function (a, b) { return ok(a) && ok(b) && b > 0 ? a / b - 1 : null; }, div = function (a, b) { return ok(a) && ok(b) && b !== 0 ? a / b : null; };
-  var sg = function (x) { return ok(x) ? (x > 0 ? '+' : '') + pc(x) : '–'; }, tg = function (g) { return g >= 2 ? 'gấp ' + nf(1 + g, 1) + ' lần' : (g >= 0 ? 'tăng ' : 'giảm ') + pc(Math.abs(g), Math.abs(g) < .1 ? 1 : 0); };
+  var sg = function (x) { return ok(x) ? (x > 0 ? '+' : '') + pc(x) : '–'; }, tg = function (g) { return g >= 9 ? 'tăng mạnh từ nền thấp' : g >= 2 ? 'gấp ' + nf(1 + g, 1) + ' lần' : (g >= 0 ? 'tăng ' : 'giảm ') + pc(Math.abs(g), Math.abs(g) < .1 ? 1 : 0); };
   var cong = function () { var s = 0, c = 0; for (var i = 0; i < arguments.length; i++) if (ok(arguments[i])) { s += arguments[i]; c++; } return c ? s : null; };
   var tong = function (a, n, bo) { if (!a) return null; var e = a.length - (bo || 0), v = a.slice(e - n, e); return v.length === n && v.every(ok) ? v.reduce(function (x, y) { return x + y; }, 0) : null; };
   var tv = function (a) { a = a.filter(ok).sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : null; };
@@ -64,14 +64,14 @@
     else if (n1 != null && n1 <= 0) td = 'Có lãi trở lại, đạt ' + ty(n0) + ' tỷ đồng';
     else if (g == null) td = 'Lợi nhuận ' + ty(n0) + ' tỷ đồng';
     else {
-      td = 'Lợi nhuận ' + (d.quy ? 'quý ' : 'năm ') + (Math.abs(g) < .03 ? 'đi ngang so với ' + truoc(d) : g >= 1 ? 'gấp ' + nf(1 + g, 1) + ' lần ' + truoc(d) : tg(g) + ' so với ' + truoc(d));
+      td = 'Lợi nhuận ' + (d.quy ? 'quý ' : 'năm ') + (Math.abs(g) < .03 ? 'đi ngang so với ' + truoc(d) : g >= 9 ? 'tăng mạnh từ nền thấp, lên ' + ty(n0) + ' tỷ đồng từ ' + ty(n1) + ' tỷ đồng ' + truoc(d) : g >= 1 ? 'gấp ' + nf(1 + g, 1) + ' lần ' + truoc(d) : tg(g) + ' so với ' + truoc(d));
       var vi = '';
       if (dn && Math.abs(g) >= .03) {
         var dl = d.lo && ok(at(d.lo, L)) && ok(at(d.lo, L - d.b)) ? d.lo[L] - d.lo[L - d.b] : null;
-        if (dl != null && dv && dl / dv < .5) vi = 'phần lớn không đến từ hoạt động chính'; else if (gd != null && gb != null) vi = g > 0 ? (gd > .03 && gb > .003 ? 'doanh thu và biên gộp cùng tăng' : gd > .03 ? 'nhờ doanh thu tăng' : gb > .003 ? 'nhờ biên gộp tăng' : '') : (gd < -.03 && gb < -.003 ? 'doanh thu và biên gộp cùng giảm' : gd < -.03 ? 'do doanh thu giảm' : gb < -.003 ? 'do biên gộp giảm' : '');
+        if (dl != null && dv && dl / dv < .5) vi = g > 0 ? 'phần lớn không đến từ hoạt động chính' : 'chủ yếu do các khoản ngoài hoạt động chính'; else if (gd != null && gb != null) vi = g > 0 ? (gd > .03 && gb > .003 ? 'doanh thu và biên gộp cùng tăng' : gd > .03 ? 'nhờ doanh thu tăng' : gb > .003 ? 'nhờ biên gộp tăng' : '') : (gd < -.03 && gb < -.003 ? 'doanh thu và biên gộp cùng giảm' : gd < -.03 ? 'do doanh thu giảm' : gb < -.003 ? 'do biên gộp giảm' : '');
       } else if (nh) { var gp = yy(d, 'pv'); if (g < .1 && gd > .05 && gp > .3) vi = 'thu nhập tăng nhưng dự phòng tăng mạnh'; else if (Math.abs(g) < .03) vi = ''; else if (g > 0) vi = gd > .03 ? (gp != null && gp < -.05 ? 'thu nhập tăng và dự phòng giảm' : 'nhờ thu nhập tăng') : gp != null && gp < -.05 ? 'nhờ dự phòng giảm' : ''; else vi = gp > .1 ? 'do dự phòng tăng' : gd < -.03 ? 'do thu nhập giảm' : ''; }
       else if (H.k === 'ck' && Math.abs(g) >= .03) { var M = [['fvtpl', 'tự doanh'], ['lend', 'cho vay'], ['brok', 'môi giới']].map(function (x) { return [at(d[x[0]], L) - at(d[x[0]], L - d.b), x[1]]; }).sort(function (a, b) { return g > 0 ? b[0] - a[0] : a[0] - b[0]; })[0]; if (M && M[0] * g > 0) vi = 'thay đổi nhiều nhất ở mảng ' + M[1]; }
-      if (vi) td += ', ' + vi;
+      if (vi && g < 9) td += ', ' + vi;
     }
     var them = function (c, w, t) { (c > 0 ? P : N).push([w, t]); };
     var n4t = tong(d.npat || d.np, n4), pb4 = tong(d.pbt, n4), c4 = tong(d.cfo, n4);
@@ -79,7 +79,7 @@
       if (glo != null && at(d.lo, L) > 0) { if (glo >= .1) them(1, 9, 'Lãi từ hoạt động chính ' + ty(d.lo[L]) + ' tỷ đồng, ' + tg(glo) + '.' + (gb > .003 ? ' Biên lợi nhuận gộp lên ' + pc(d.bg[L]) + ' từ ' + pc(d.bg[L - d.b]) + '.' : '')); if (glo <= -.1) them(-1, 8, 'Lãi từ hoạt động chính ' + ty(d.lo[L]) + ' tỷ đồng, ' + tg(glo) + '.'); }
       else if (d.lo && at(d.lo, L) < 0) them(-1, 9, 'Hoạt động chính lỗ ' + ty(-d.lo[L]) + ' tỷ đồng.');
       if (gb != null && gb < -.01) them(-1, 7, 'Biên lợi nhuận gộp xuống ' + pc(d.bg[L]) + ' từ ' + pc(d.bg[L - d.b]) + '.');
-      if (!bh && c4 != null && n4t > 0) { var f4 = tong(d.fcf, n4); if (c4 >= n4t) them(1, 8, 'Dòng tiền kinh doanh ' + chu4 + ' đạt ' + ty(c4) + ' tỷ đồng, cao hơn lợi nhuận sau thuế.' + (f4 != null ? ' Sau khi chi đầu tư ' + (f4 >= 0 ? 'còn dư ' : 'thiếu ') + ty(Math.abs(f4)) + ' tỷ đồng.' : '')); else if (c4 < 0) them(-1, 8.5, 'Có lãi nhưng dòng tiền kinh doanh ' + chu4 + ' âm ' + ty(-c4) + ' tỷ đồng.'); else if (c4 < .5 * n4t) them(-1, 6, 'Dòng tiền kinh doanh ' + chu4 + ' chỉ bằng ' + pc(c4 / n4t, 0) + ' lợi nhuận sau thuế.'); }
+      if (!bh && c4 != null && n4t > 0) { var f4 = tong(d.fcf, n4); if (c4 >= n4t) them(1, 8, 'Dòng tiền kinh doanh ' + chu4 + ' đạt ' + ty(c4) + ' tỷ đồng, cao hơn lợi nhuận sau thuế.' + (f4 != null ? ' Sau khi chi đầu tư ' + (f4 >= 0 ? 'còn dư ' : 'thiếu ') + ty(Math.abs(f4)) + ' tỷ đồng.' : '')); else if (c4 < 0) them(-1, 8.5, hoa(chu4) + ' có lãi nhưng dòng tiền kinh doanh âm ' + ty(-c4) + ' tỷ đồng.'); else if (c4 < .5 * n4t) them(-1, 6, 'Dòng tiền kinh doanh ' + chu4 + ' chỉ bằng ' + pc(c4 / n4t, 0) + ' lợi nhuận sau thuế.'); }
       var bt = batThuong(d.quy ? d : null); if (bt) them(-1, 9.5, hoa(QQ(bt.k)) + ' có ' + ty(bt.v) + ' tỷ đồng ' + bt.t + ', cao bất thường và có thể không lặp lại.' + (G.pe > 0 ? ' P/E ' + nf(G.pe, 1) + ' lần vì vậy có thể trông rẻ hơn thực chất.' : ''));
       var l0 = Math.abs(at(d.int, L)), gl = d.int && at(d.int, L - d.b) ? l0 / Math.abs(d.int[L - d.b]) - 1 : null, gv = d.vay ? yy(d, 'vay') : null; if (gl > .3 && l0 > .1 * Math.abs(at(d.pbt, L) || 0)) them(-1, 7.5, 'Chi phí lãi vay ' + ty(l0) + ' tỷ đồng, ' + tg(gl) + (gv != null ? ', trong khi nợ vay ' + tg(gv) : '') + '.');
       var nv = d.nv && at(d.nv, L), t0 = cong(at(d.cash, L), at(d.sti, L)); if (nv > 1.5) them(-1, 8.2, 'Nợ vay bằng ' + nf(nv, 2) + ' lần vốn chủ sở hữu.'); if (!bh && d.vay && t0 != null && t0 > d.vay[L]) them(1, 6, 'Tiền và đầu tư ngắn hạn nhiều hơn nợ vay ' + ty(t0 - d.vay[L]) + ' tỷ đồng.');
