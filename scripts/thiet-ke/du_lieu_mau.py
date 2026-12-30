@@ -59,7 +59,10 @@ def hist():
 TCJ=json.load(open(os.path.join(os.path.dirname(__file__),'toan-cau-mau.json')))
 LSJ=json.load(open(ROOT+'/dong-tien/lai-suat.json'));MY10=1
 LSJ['my10']=[[(dt.date(2026,12,28)-dt.timedelta(29-i)).isoformat(),4.9+i*.004] for i in range(30)]
-data={'toan-cau':TCJ,'sector-map':SM,'sectors':SF,'khoi-ngoai':KN,'live':LV}
+MOC=[m for a,b in((555,690),(780,870)) for m in range(a+5,b+1,5)]
+NGT=[z for z in days if z<'2026-12-30' or mode!='live'][-10:]
+NHIP=dict(updated=last+' 15:20',den=NGT[-1],ma=[r[0] for x in sm for r in x['s']],moc=MOC,ngay={z:[round((i+1)*(240+n*4),1) for i in range(len(MOC))] for n,z in enumerate(NGT)})
+data={'nhip-gia-tri':NHIP,'toan-cau':TCJ,'sector-map':SM,'sectors':SF,'khoi-ngoai':KN,'live':LV}
 def h(route):
     u=route.request.url
     if 'getlist' in u: return route.fulfill(json=vps(u),headers={'access-control-allow-origin':'*'})

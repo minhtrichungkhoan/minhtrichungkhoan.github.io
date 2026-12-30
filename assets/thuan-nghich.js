@@ -15,8 +15,8 @@
   var lay = function () { return { s: window.sfApi && window.sfApi.get(), k: window.knApi && window.knApi.get(), m: window.smApi && window.smApi.get && window.smApi.get() }; };
   // thanh khoản so với TB và phiên trước (trong phiên: cùng thời điểm)
   function tk(s) {
-    var n = window.DT_NHIP || {}; if (!s) return {};
-    return { tb: s.cung ? s.nhip : s.avg ? s.total / s.avg : null, truoc: s.cung ? n.rT : s.truoc ? s.total / s.truoc : null, cung: !!s.cung };
+    if (!s) return {}; // luôn là giá trị so với giá trị
+    return { tb: s.cung ? s.nhip : s.avg ? s.total / s.avg : null, truoc: s.cung ? s.nhipT : s.truoc ? s.total / s.truoc : null, cung: !!s.cung };
   }
   function cham() {
     var x = lay(), s = x.s, k = x.k, m = x.m, F = [], t = tk(s), vni = m && m.vni, dv = vni && vni.length > 1 ? (cuoi(vni) / vni[vni.length - 2] - 1) * 100 : null;

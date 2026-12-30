@@ -5,7 +5,7 @@
    2) Dòng tiền ngành: giá trị giao dịch, so với TB 20 phiên, % giá, top mã của phiên hôm nay
    3) Khối ngoại: phiên hôm nay tạm tính (mua, bán, ròng, theo sàn, top mua/bán ròng)
    Trong giờ giao dịch (9h00–15h00, thứ 2–6): các mã thuộc 20 ngành lấy lại mỗi 15 giây (trang chủ 60 giây), toàn bộ các mã mỗi 2 phút (đỡ tốn dữ liệu di động).
-   Trước 14h46 so sánh với mức thường có ở CÙNG THỜI ĐIỂM (nhịp lấy từ assets/dong-tien.js), không so phiên dở dang với cả ngày.
+   Trước 14h46 so sánh GIÁ TRỊ với giá trị mức thường có ở CÙNG THỜI ĐIỂM (soGT trong assets/dong-tien.js), không so phiên dở dang với cả ngày.
    Khi số liệu cuối phiên trên máy chủ (data/*.json) đã chốt phiên hôm nay thì trang dùng số máy chủ. */
 (function () {
   'use strict';
@@ -96,6 +96,9 @@
     };
   }
 
+  // giá trị khớp hôm nay (tỷ đồng) của đúng các mã dùng tính phiên trước; thiếu quá 3% số mã thì không so
+  function congGT(L) { return function (ma) { var v = 0, co = 0; ma.forEach(function (s) { var q = L.st[s]; if (q) { co++; v += q.val; } }); return co >= ma.length * .97 ? v / B : null; }; }
+
   /* 2) dòng tiền ngành: cùng cách tính với scripts/update_data.mjs */
   function liveSF(L, d) {
     var b = BASE.sf, sm = BASE.sm; if (!b || !b.sectors || !sm) return null;
@@ -104,7 +107,7 @@
     var smSame = sm.days.at(-1) === d, LL = sm.days.length - 1;
     var back = function (cl, k) { var i = smSame ? LL - k : LL + 1 - k; return i >= 0 ? cl[i] : null; };
     var mem = b.mem || {};
-    var tron = mins() >= 886, nh = !tron && window.DT_NHIP ? window.DT_NHIP.r : null; // sau 14h46 mới so được với cả phiên
+    var tron = mins() >= 886, sg = !tron && window.DT_NHIP ? window.DT_NHIP.soGT(d, H[H.length - 1], mins() + vnNow().getUTCSeconds() / 60, congGT(L)) : {}, nh = sg.tb == null ? null : sg.tb; // sau 14h46 mới so được với cả phiên
     var total = 0; for (var c in L.st) total += L.st[c].val;
     var tots = b.tots ? (same ? b.tots.slice(0, -1) : b.tots.slice()) : null;
     var avgAll = tots && tots.length >= 20 ? tots.slice(-20).reduce(function (x, y) { return x + y; }, 0) / 20 : b.avg;
@@ -139,7 +142,7 @@
       };
     }).filter(Boolean).sort(function (x, y) { return y.v - x.v; });
     if (!out.length) return null;
-    return { updated: b.updated, live: true, date: d, dates: dates, total: total / B, avg: avgAll, truoc: tots && tots.length ? tots[tots.length - 1] : null, cung: !tron, nhip: nh, sys: b.sys, hasForeign: true, mkt: b.mkt, sectors: out };
+    return { updated: b.updated, live: true, date: d, dates: dates, total: total / B, avg: avgAll, truoc: tots && tots.length ? tots[tots.length - 1] : null, cung: !tron, nhip: nh, nhipT: sg.truoc == null ? null : sg.truoc, sys: b.sys, hasForeign: true, mkt: b.mkt, sectors: out };
   }
 
   /* 3) khối ngoại phiên hôm nay (tạm tính) */

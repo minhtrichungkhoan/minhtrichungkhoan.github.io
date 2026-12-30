@@ -1,7 +1,9 @@
 /* Trang Dòng tiền: 3 ô tổng quan + bảng nổi chi tiết.
    Đường dẫn riêng từng bảng: /dong-tien/#thanh-khoan, #khoi-ngoai, #nganh, #lai-suat, #ty-gia, #toan-cau (link cũ ?tab=khoi-ngoai, ?tab=dong-tien-nganh vẫn mở đúng).
    window.DT_NHIP: nhịp khớp lệnh HOSE từng 5 phút (bảng giá VPS, cho phép trình duyệt gọi).
-     r = khối lượng khớp lũy kế hôm nay ÷ bình quân các phiên trước ở CÙNG THỜI ĐIỂM; chưa đủ số thì null, không ước đoán.
+     rP, rTP = KHỐI LƯỢNG lũy kế ÷ bình quân, ÷ phiên trước: chỉ dùng cho biểu đồ khối lượng.
+     soGT(ngày, phiên trước, phút, hàm cộng) = GIÁ TRỊ hôm nay ÷ giá trị phiên trước, ÷ TB ở CÙNG THỜI ĐIỂM (data/nhip-gia-tri.json, scripts/nhip_gia_tri.mjs).
+     Số đang hiện là giá trị (tỷ đồng) thì chỉ được so với giá trị; thiếu số thì null, không lấy khối lượng thay.
      Chỉ dùng phần khớp lệnh liên tục 9h15–14h30 vì nguồn hay thiếu nến ATC. */
 /* Lãi suất, tỷ giá: /dong-tien/lai-suat.json, scripts/lai_suat.mjs ghép số mới trước khi đăng. Thiếu tệp thì hai ô này tự ẩn.
    Lãi suất qua đêm và bơm/hút tiền nhập tay; quá 30 ngày không có số mới thì tự ẩn. */
@@ -15,17 +17,36 @@
   var vn = function (ms) { return new Date(ms + 7 * 3600e3).toISOString(); };
 
   /* ---------- nhịp khớp lệnh ---------- */
-  var N = window.DT_NHIP = { r: null, rT: null, ng: null, nhan: [], nay: [], truoc: [], tb: [], so: 0, lay: lay }, luc = 0, dang = null;
+  var N = window.DT_NHIP = { ng: null, gt: null, soG: 0, soGT: soGT, nhan: [], nay: [], truoc: [], tb: [], so: 0, lay: lay }, luc = 0, dang = null;
+  /* ---------- giá trị khớp lệnh lũy kế các phiên trước ---------- */
+  var G = null;
+  function taiG() { return fetch('/data/nhip-gia-tri.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.ngay && j.moc && j.ma) G = N.g = j; }).catch(function () {}); }
+  var choG = taiG();
+  // giá trị lũy kế của phiên d đến phút m (nối thẳng giữa hai mốc 5 phút; nghỉ trưa đứng yên). Trước 9h20 chưa so được
+  function taiPhut(L, m) {
+    var M = G.moc, i; if (m < M[0]) return null; if (m >= M[M.length - 1]) return L[M.length - 1];
+    for (i = 0; M[i + 1] <= m; i++); var dau = M[i + 1] - 5; return m <= dau ? L[i] : L[i] + (L[i + 1] - L[i]) * (m - dau) / 5;
+  }
+  function phienTruoc(d) { return Object.keys(G.ngay).filter(function (x) { return x < d; }).sort().slice(-10); }
+  function soGT(d, truoc, m, cong) {
+    N.gt = null; if (!G) return {}; var P = phienTruoc(d), v = cong(G.ma); if (!(v > 0) || !P.length) return {};
+    var cu = P.map(function (x) { return taiPhut(G.ngay[x], m); }); if (cu[0] == null) return {};
+    N.soG = P.length; N.gt = { d: d, m: m, v: v };
+    if (N.vt > 0 && m < 870 && Date.now() - luc < 20000) N.gia = { d: d, a: v / N.vt }; // giá bình quân để vẽ đường giá trị hôm nay
+    var t = P[P.length - 1] === truoc ? cu[cu.length - 1] : null; // đúng phiên liền trước mới so
+    return { truoc: t > 0 ? v / t : null, tb: P.length >= 5 ? v / (cu.reduce(function (a, b) { return a + b; }, 0) / P.length) : null };
+  }
   function lay() {
     if (dang) return dang; if (Date.now() - luc < 55000) return Promise.resolve(N);
     var t = Math.floor(Date.now() / 1000);
-    dang = fetch('https://histdatafeed.vps.com.vn/tradingview/history?symbol=VNINDEX&resolution=5&from=' + (t - 32 * 86400) + '&to=' + t, { cache: 'no-store' })
+    dang = choG.then(function () { return fetch('https://histdatafeed.vps.com.vn/tradingview/history?symbol=VNINDEX&resolution=5&from=' + (t - 32 * 86400) + '&to=' + t, { cache: 'no-store' }); })
       .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.t && j.t.length) tinh(j, t); }).catch(function () {})
       .then(function () { luc = Date.now(); dang = null; ve(); return N; });
     return dang;
   }
   function tinh(j, t) {
-    var P = {}, i;
+    var P = {}, i, hn = vn(t * 1000).slice(0, 10); N.vt = 0;
+    for (i = 0; i < j.t.length; i++) if (vn(j.t[i] * 1000).slice(0, 10) === hn) N.vt += (+j.v[i] || 0) / 1e6; // gồm cả nến đang chạy
     for (i = 0; i < j.t.length; i++) { var s = vn(j.t[i] * 1000), h = s.slice(11, 16); if (h >= '14:30' || j.t[i] + 300 > t) continue; (P[s.slice(0, 10)] = P[s.slice(0, 10)] || {})[h] = +j.v[i] || 0; }
     var ng = Object.keys(P).sort(); if (!ng.length) return;
     // phiên trước phải đủ nến khớp liên tục (45 nến 5 phút), thiếu nhiều thì bỏ
@@ -39,9 +60,18 @@
     // nhãn = lúc nến kết thúc
     N.nhan = L.map(function (h) { var m = +h.slice(0, 2) * 60 + +h.slice(3) + 5; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); });
     N.den = N.nhan[k]; N.het = k === L.length - 1 && het >= '14:20';
-    N.r = nay === vn(Date.now()).slice(0, 10) && N.tb.length && N.tb[k] > 0 ? N.nay[k] / N.tb[k] : null;
-    var tr = N.truoc.length && N.truoc[k] > 0 ? N.nay[k] / N.truoc[k] : null; N.rT = N.r == null && nay !== vn(Date.now()).slice(0, 10) ? null : tr; N.rTP = tr;
+    N.rTP = N.truoc.length && N.truoc[k] > 0 ? N.nay[k] / N.truoc[k] : null;
     N.rP = N.tb.length && N.tb[k] > 0 ? N.nay[k] / N.tb[k] : null;
+  }
+
+  // đường giá trị: phiên đã chốt dùng số chốt; hôm nay = khối lượng lũy kế × giá bình quân từ bảng giá
+  function duongGT(d) {
+    var P = phienTruoc(d), tr = P[P.length - 1], M = G.moc.map(function (m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }), nay = G.ngay[d];
+    if (!nay && N.ng === d) {
+      var x = N.nhan.indexOf('14:30'), a = N.gia && N.gia.d === d ? N.gia.a : tr && tr === N.ngT && N.truoc[x] > 0 ? taiPhut(G.ngay[tr], 870) / N.truoc[x] : null;
+      if (a) nay = M.map(function (h) { var i = N.nhan.indexOf(h); return i < 0 || N.nay[i] == null ? null : N.nay[i] * a; });
+    }
+    return { M: M, nay: nay, tr: tr, so: P.length, tb: P.length >= 5 ? M.map(function (_, i) { return P.reduce(function (q, y) { return q + G.ngay[y][i]; }, 0) / P.length; }) : null };
   }
 
   /* ---------- ô tổng quan ---------- */
@@ -63,9 +93,9 @@
     if (!DT) return;
     var s = window.sfApi && window.sfApi.get(), k = window.knApi && window.knApi.get();
     if (s) {
-      var tk = window.TK_SO ? window.TK_SO(s) : {}, pc = function (r) { return r == null ? null : Math.round((r - 1) * 100); }, p = pc(tk.tb), q = pc(tk.truoc), phan = function (v, chu) { return '<b class="' + cl(v) + '">' + sg(v) + '%</b> so với ' + chu; };
-      o('thanh-khoan', '<small>Thanh khoản</small><b>' + nf(s.total) + '<i>tỷ đồng</i></b><span>' + ([q == null ? '' : phan(q, 'phiên trước'), p == null ? '' : phan(p, s.cung ? 'TB ' + N.so + ' phiên' : 'TB 20 phiên')].filter(Boolean).join('<br>') + (s.cung && (p != null || q != null) ? '<br>(cùng thời điểm)' : '') || 'Phiên ' + dmy(s.date)) + '</span>' +
-        (N.ng === s.date ? duong([{ v: N.tb, c: '#94A3B8', w: 1.8, g: 1 }, { v: N.nay, c: '#0E7490', w: 2.4 }].filter(function (x) { return x.v.length; })) : ''));
+      var cg = G ? duongGT(s.date) : null, tk = window.TK_SO ? window.TK_SO(s) : {}, pc = function (r) { return r == null ? null : Math.round((r - 1) * 100); }, p = pc(tk.tb), q = pc(tk.truoc), phan = function (v, chu) { return '<b class="' + cl(v) + '">' + sg(v) + '%</b> so với ' + chu; };
+      o('thanh-khoan', '<small>Thanh khoản</small><b>' + nf(s.total) + '<i>tỷ đồng</i></b><span>' + ([q == null ? '' : phan(q, 'phiên trước'), p == null ? '' : phan(p, s.cung ? 'TB ' + N.soG + ' phiên' : 'TB 20 phiên')].filter(Boolean).join('<br>') + (s.cung && (p != null || q != null) ? '<br>(cùng thời điểm)' : '') || 'Phiên ' + dmy(s.date)) + '</span>' +
+        (cg && cg.nay ? duong([{ v: cg.tb || [], c: '#94A3B8', w: 1.8, g: 1 }, { v: cg.nay, c: '#0E7490', w: 2.4 }].filter(function (x) { return x.v.length; })) : ''));
       var L = s.sectors.filter(function (x) { return x.ratio != null && x.share >= 1; }).sort(function (a, b) { return b.ratio - a.ratio; });
       if (L.length >= 4) {
         var hang = function (x) { return '<span><span>' + x.name + '</span><b class="' + cl(Math.round((x.ratio - 1) * 100)) + '">' + sg(Math.round((x.ratio - 1) * 100)) + '%</b></span>'; };
@@ -78,16 +108,35 @@
     }
     if ($('dtd-thanh-khoan').open) veNhip();
   }
-  function veNhip() {
-    if (!N.nhan.length) { $('dtNn').textContent = 'Chưa lấy được số khớp lệnh từng phút. Bạn mở lại sau ít phút.'; return; }
+  var KIEU = 'gt', pct = function (r) { var p = Math.round((r - 1) * 100); return '<b class="' + cl(p) + '">' + sg(p) + '%</b>'; }, chuC = function (a, b, so) { return [a != null ? pct(a) + ' so với phiên trước' : '', b != null ? pct(b) + ' so với TB ' + so + ' phiên' : ''].filter(Boolean).join(' và '); };
+  function veDuong(nhan, S, don, ten) {
+    $('dtNl').innerHTML = S.map(function (s) { return '<span><i style="background:' + s.c + '"></i>' + s.n + '</span>'; }).join('');
+    window.LC($('dtNc'), { labels: nhan, series: S, zero: true, h: 300, aria: 'Biểu đồ ' + ten + ' khớp lệnh lũy kế trong phiên so với các phiên trước', fmt: function (v, ax) { return nf(v) + (ax ? '' : ' ' + don); } });
+  }
+  function trong(t) { $('dtNn').textContent = t; $('dtNl').innerHTML = $('dtNc').innerHTML = $('dtNg').textContent = ''; }
+  function veNhip() { if (KIEU === 'gt') veGT(); else veKL(); }
+  function veGT() {
+    var s = window.sfApi && window.sfApi.get(), t = s && window.TK_SO ? window.TK_SO(s) : {}; if (!G || !s) { trong('Chưa đủ số giá trị khớp lệnh từng phút để so sánh. Bạn mở lại sau ít phút.'); return; }
+    var d = s.date, C = duongGT(d), M = C.M, S = [];
+    if (C.nay) S.push({ n: 'Phiên ' + dmy(d), c: '#0E7490', w: 2.8, v: C.nay });
+    if (C.tr) S.push({ n: 'Phiên ' + dmy(C.tr), c: '#D97706', w: 1.8, v: G.ngay[C.tr] });
+    if (C.tb) S.push({ n: 'TB ' + C.so + ' phiên trước', c: '#64748B', w: 1.8, dash: true, v: C.tb });
+    var so = chuC(t.truoc, t.tb, s.cung ? N.soG : 20), g = s.cung && N.gt && N.gt.d === d ? Math.floor(N.gt.m) : null;
+    $('dtNn').innerHTML = 'Giá trị khớp lệnh toàn thị trường ' + (g ? 'đến ' + Math.floor(g / 60) + 'h' + ('0' + g % 60).slice(-2) : 'phiên ' + dmy(d)) + ': <b>' + nf(s.total) + ' tỷ đồng</b>' + (so ? ', ' + so + (s.cung ? ', tính ở cùng thời điểm' : '') : '') + '.';
+    veDuong(M, S, 'tỷ đồng', 'giá trị');
+    $('dtNg').textContent = 'Đơn vị: tỷ đồng. Biểu đồ tính phần khớp lệnh đến 14h30, chưa gồm đợt đóng cửa (ATC) và thỏa thuận. Đường của phiên này nằm trên đường TB nghĩa là tiền vào nhanh hơn thường ngày.';
+  }
+  function veKL() {
+    if (!N.nhan.length) { trong('Chưa lấy được số khớp lệnh từng phút. Bạn mở lại sau ít phút.'); return; }
     var S = [{ n: 'Phiên ' + dmy(N.ng), c: '#0E7490', w: 2.8, v: N.nay }];
     if (N.truoc.length) S.push({ n: 'Phiên ' + dmy(N.ngT), c: '#D97706', w: 1.8, v: N.truoc });
     if (N.tb.length) S.push({ n: 'TB ' + N.so + ' phiên trước', c: '#64748B', w: 1.8, dash: true, v: N.tb });
-    $('dtNn').innerHTML = 'Khối lượng khớp lệnh lũy kế trên HOSE đến ' + N.den.replace(':', 'h') + (N.rP != null ? ': ' + (N.rTP != null ? '<b class="' + cl(N.rTP - 1) + '">' + sg(Math.round((N.rTP - 1) * 100)) + '%</b> so với phiên trước và ' : '') + '<b class="' + cl(N.rP - 1) + '">' + sg(Math.round((N.rP - 1) * 100)) + '%</b> so với TB ' + N.so + ' phiên, tính ở cùng thời điểm.' : '.');
-    $('dtNl').innerHTML = S.map(function (s) { return '<span><i style="background:' + s.c + '"></i>' + s.n + '</span>'; }).join('');
-    window.LC($('dtNc'), { labels: N.nhan, series: S, zero: true, h: 300, aria: 'Biểu đồ khối lượng khớp lệnh lũy kế trong phiên so với các phiên trước', fmt: function (v, ax) { return nf(v) + (ax ? '' : ' triệu cp'); } });
-    $('dtNg').textContent = 'Đơn vị: triệu cổ phiếu. Tính phần khớp lệnh đến 14h30, chưa gồm đợt đóng cửa (ATC) và thỏa thuận. Đường của phiên này nằm trên đường TB nghĩa là tiền vào nhanh hơn thường ngày.';
+    var so = chuC(N.rTP, N.rP, N.so);
+    $('dtNn').innerHTML = 'Khối lượng khớp lệnh trên HOSE đến ' + N.den.replace(':', 'h') + ': <b>' + nf(N.nay[N.nhan.indexOf(N.den)]) + ' triệu cổ phiếu</b>' + (so ? ', ' + so + ', tính ở cùng thời điểm' : '') + '.';
+    veDuong(N.nhan, S, 'triệu cp', 'khối lượng');
+    $('dtNg').textContent = 'Đơn vị: triệu cổ phiếu. Tính phần khớp lệnh đến 14h30, chưa gồm đợt đóng cửa (ATC) và thỏa thuận. Khối lượng và giá trị có thể tăng giảm khác nhau vì giá cổ phiếu mỗi phiên mỗi khác.';
   }
+  if (DT) $('dtNk').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; KIEU = b.dataset.k; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); veNhip(); });
 
   if (!DT) { lay(); return; }
   /* ---------- lãi suất, tỷ giá ---------- */

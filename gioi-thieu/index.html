@@ -1080,7 +1080,7 @@ html:has(.dtd[open]){overflow:hidden}
 .dt-tn{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-16);width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid #DCE3EE;border-radius:var(--r-16);padding:var(--s-12) var(--s-16);margin:0 0 var(--s-16);cursor:pointer}.dt-tn[hidden]{display:none}.dt-tn:hover{border-color:#0E7490}.dt-tn>span:first-child{font-size:var(--fs-20);font-weight:700}.dt-tn .tn3{width:120px;margin:0}.dt-tn small{font-size:var(--fs-14);color:#475569;flex:1 1 260px}.dt-tn em{font-style:normal;font-size:var(--fs-14);font-weight:700;color:#0E7490}
 .dtd .tn3{max-width:320px}.tnb>div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 112px;gap:var(--s-16);align-items:center;padding:11px 0;border-top:1px solid var(--mt-vien);font-size:var(--fs-16)}.tnb b{font-weight:700}.tnb small{display:block;font-size:var(--fs-14);color:#475569;line-height:1.45}.tnb em{font-style:normal;font-weight:700;text-align:right}
 .hub-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:600px){#tong-quan .hub-h{flex-wrap:wrap;gap:4px 8px}#tong-quan .hub-h a{font-size:var(--fs-14)}#tong-quan .hub-h h2{flex:1 1 100%}.tnb>div{grid-template-columns:minmax(0,1fr) auto;gap:var(--s-4) var(--s-12)}.tnb>div>span:first-child{grid-column:1/-1}.tnb em{text-align:right}.tq-c{padding:var(--s-16) var(--s-16)}.dt-tn small{flex-basis:100%}}
+@media(max-width:600px){#tong-quan .hub-h{flex-wrap:wrap;gap:var(--s-4) var(--s-8)}#tong-quan .hub-h a{font-size:var(--fs-14)}#tong-quan .hub-h h2{flex:1 1 100%}.tnb>div{grid-template-columns:minmax(0,1fr) auto;gap:var(--s-4) var(--s-12)}.tnb>div>span:first-child{grid-column:1/-1}.tnb em{text-align:right}.tq-c{padding:var(--s-16) var(--s-16)}.dt-tn small{flex-basis:100%}}
 /* bộ lọc cổ phiếu: thẻ theo nhóm, ghép nhiều bộ lọc */
 .lc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-16);margin-bottom:var(--s-16)}.lc-n h4{font-size:var(--fs-14);font-weight:700;margin:0 0 8px;color:#0B5A78}
 .lc-n>div{display:grid;gap:var(--s-8)}.lc-b{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:var(--r-12);padding:10px var(--s-12);cursor:pointer;color:var(--ink)}
@@ -1304,7 +1304,7 @@ if(window.PG==='home')fetch('/kien-thuc/bai-viet.json',{cache:'no-cache'}).then(
     </div>
     <div class="dt-res card" id="dtRes" hidden></div>
     <dialog class="bn dtd" id="dtd-thanh-khoan" aria-label="Thanh khoản thị trường"><div class="bn-w"><header><h3>Thanh khoản thị trường</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b">
-<div class="wmk"><p class="lc-note" id="dtNn"></p><div class="lc-ks dt-lg" id="dtNl"></div><div class="lc-c" id="dtNc"></div></div><p class="sf-note" id="dtNg"></p>
+<div class="ix-seg" id="dtNk" style="margin-bottom:var(--s-12)"><button type="button" data-k="gt" class="on">Giá trị</button><button type="button" data-k="kl">Khối lượng</button></div><div class="wmk"><p class="lc-note" id="dtNn"></p><div class="lc-ks dt-lg" id="dtNl"></div><div class="lc-c" id="dtNc"></div></div><p class="sf-note" id="dtNg"></p>
 </div></div></dialog>
     <dialog class="bn dtd" id="dtd-trang-thai" aria-label="Đánh giá trạng thái dòng tiền"><div class="bn-w"><header><h3>Đánh giá trạng thái dòng tiền</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b" id="dtb-trang-thai"></div></div></dialog>
     <dialog class="bn dtd" id="dtd-lai-suat" aria-label="Lãi suất: Mỹ và Việt Nam"><div class="bn-w"><header><h3>Lãi suất: Mỹ và Việt Nam</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b" id="dtb-lai-suat"></div></div></dialog>
@@ -2111,7 +2111,7 @@ if('IntersectionObserver' in window){
      const up=j.sectors.filter(x=>(x.ratio||0)>=1.2).length;
      document.getElementById('sfChips').innerHTML=`<div class="sf-chip card"><small>Giá trị giao dịch · ${String(j.date).split('-').reverse().join('/')}</small><b>${fT(j.total)}</b></div>`
       +(()=>{const av=j.avg||j.sectors.reduce((a,x)=>a+(x.avg||0),0);const r=j.cung?j.nhip:av?j.total/av:null;if(r==null)return '';return `<div class="sf-chip card"><small>${j.cung?'So với TB cùng thời điểm':'So với TB 20 phiên'}</small><b class="${r>=1?'up':'dn'}">${r>=1?'+':''}${((r-1)*100).toLocaleString('vi-VN',{maximumFractionDigits:0})}%</b></div>`})()
-      +(()=>{const r=j.cung?(window.DT_NHIP||{}).rT:j.truoc?j.total/j.truoc:null;if(r==null)return '';const p=Math.round((r-1)*100);return `<div class="sf-chip card"><small>So với phiên trước${j.cung?', cùng thời điểm':''}</small><b class="${p>0?'up':p<0?'dn':''}">${p>0?'+':p<0?'−':''}${Math.abs(p)}%</b></div>`})()
+      +(()=>{const r=j.cung?j.nhipT:j.truoc?j.total/j.truoc:null;if(r==null)return '';const p=Math.round((r-1)*100);return `<div class="sf-chip card"><small>So với phiên trước${j.cung?', cùng thời điểm':''}</small><b class="${p>0?'up':p<0?'dn':''}">${p>0?'+':p<0?'−':''}${Math.abs(p)}%</b></div>`})()
       +`<div class="sf-chip card"><small>Ngành dòng tiền tăng mạnh</small><b>${up}/${j.sectors.length}</b></div>`
       +(()=>{const L=j.sectors.filter(x=>x.ratio&&x.share>=1).sort((a,b)=>b.ratio-a.ratio);const t=L[0];return t?`<div class="sf-chip card"><small>Ngành hút tiền mạnh nhất phiên</small><b>${t.name} <span class="up" style="font-size:var(--fs-14)">${(t.ratio*100).toFixed(0)}% mức thường</span></b></div>`:''})();};
    chips();
@@ -2209,9 +2209,9 @@ if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+w
 <script src="/ctck.js?v=5" defer></script>
 <script src="/assets/vps.js?v=2" defer></script>
 <script src="/live.js?v=10" defer></script>
-<script src="/assets/dong-tien.js?v=6" defer></script>
-<script src="/assets/thuan-nghich.js?v=3" defer></script>
-<script src="/dong-tien-live.js?v=5" defer></script>
+<script src="/assets/dong-tien.js?v=7" defer></script>
+<script src="/assets/thuan-nghich.js?v=4" defer></script>
+<script src="/dong-tien-live.js?v=6" defer></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

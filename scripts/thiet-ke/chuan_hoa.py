@@ -24,7 +24,8 @@ def khe(tu):
     return k
 def ngat(m):
     k,v=m[1],int(m[2])
-    if v<=430 or v==960 or v>1150:  # 960: riêng thanh menu return m[0]
+    if v<=430 or v==960 or v>1150:  # 960: riêng thanh menu
+        return m[0]
     t=600 if v<=801 else 840 if v<=901 else 1056
     return f'({k}-width:{t+1 if k=="min" else t}px)'
 def bong(m):
