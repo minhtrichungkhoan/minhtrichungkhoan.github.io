@@ -6,7 +6,7 @@
   'use strict';
   if (window.PG !== 'dong-tien') return;
   var D = document, $ = function (i) { return D.getElementById(i); }, box = $('dtX'); if (!box) return;
-  var RONG = window.matchMedia('(min-width:961px)');
+  var RONG = window.matchMedia('(min-width:1057px)');
   var so = function (v, d) { d = d || 0; return Math.abs(v).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }); };
   var tron = function (v, d) { var m = Math.pow(10, d || 0); return Math.round(v * m) / m; };
   var sg = function (v, d) { var r = tron(v, d); return (r > 0 ? '+' : r < 0 ? '−' : '') + so(r, d); };
@@ -42,7 +42,9 @@
   function dsNganh() {
     var M = window.smApi && window.smApi.get(), s = window.sfApi && window.sfApi.get(); if (!M || !s) return null;
     var F = {}; s.sectors.forEach(function (x) { F[x.name] = x; });
-    var L = M.sectors.map(function (x) { var g = window.smApi.ser(x.n, st.ky), f = F[x.n]; return g ? { n: x.n, c: g.ret, r: tien(f, s), st: g.st, f: f, up: g.up, cnt: g.cnt } : null; }).filter(Boolean);
+    // ngành giao dịch dưới 1% toàn thị trường (TB các phiên): tỷ lệ tiền dễ phóng đại vì một phiên đột biến, nên xếp sau
+    var T = 0, B = {}; s.sectors.forEach(function (x) { T += B[x.name] = x.avg || x.v || 0; });
+    var L = M.sectors.map(function (x) { var g = window.smApi.ser(x.n, st.ky), f = F[x.n]; return g ? { n: x.n, c: g.ret, r: tien(f, s), st: g.st, f: f, be: B[x.n] < T / 100, up: g.up, cnt: g.cnt } : null; }).filter(Boolean);
     return { L: L, s: s, co: L.some(function (x) { return x.r != null; }) };
   }
   function bangMa(x, s) {
@@ -57,12 +59,12 @@
   function veNganh() {
     var s0 = window.sfApi && window.sfApi.get(); nut($('dxKy'), ky(s0 && s0.date), 'ky'); nut($('dxLoc'), LOC, 'loc');
     var R = dsNganh(); if (!R) return; var L = R.L.slice(), W = sao(), l = st.loc;
-    var gia = function (a, b) { return b.c - a.c; }, tr = function (d) { return function (a, b) { if (a.r == null || b.r == null) return (a.r == null) - (b.r == null) || gia(a, b); return (b.r - a.r) * d; }; };
+    var gia = function (a, b) { return b.c - a.c; }, tr = function (d) { return function (a, b) { if (a.be !== b.be) return a.be - b.be; if (a.r == null || b.r == null) return (a.r == null) - (b.r == null) || gia(a, b); return (b.r - a.r) * d; }; };
     L.sort(l === 'tang' ? gia : l === 'giam' ? function (a, b) { return a.c - b.c; } : !R.co ? (l === 'ra' ? function (a, b) { return a.c - b.c; } : gia) : tr(l === 'ra' ? -1 : 1));
     if (l === 'toi') L = L.filter(function (x) { return x.st.some(function (m) { return W.indexOf(m.c) >= 0; }); });
     var t = st.tim && R.L.filter(function (x) { return x.st.some(function (m) { return m.c === st.tim; }); })[0]; if (t) L = [t];
-    var n = L.length, S = st.du || t || RONG.matches ? L : L.slice(0, 7), mx = Math.max.apply(null, R.L.map(function (x) { return Math.abs(R.co ? x.r || 0 : x.c); }).concat(R.co ? 60 : 1));
-    var tk = st.tim ? '<b>' + st.tim + '</b> ' + (t ? 'thuộc ngành ' + esc(t.n) + '. ' : 'không nằm trong 20 ngành của bảng này. ') + '<button type="button" data-k="ss" data-ss="' + st.tim + '">So sánh với ngành và VN-Index →</button>' : l === 'toi' && !n ? 'Chưa có mã nào. Chạm vào một ngành rồi bấm ☆ cạnh mã để theo dõi.' : CHU(R.s) + ' Chạm vào ngành để xem từng mã.';
+    var n = L.length, S = st.du || t || RONG.matches ? L : L.slice(0, 7), mx = Math.max.apply(null, R.L.map(function (x) { return Math.abs(R.co ? x.be ? 0 : x.r || 0 : x.c); }).concat(R.co ? 60 : 1));
+    var tk = st.tim ? '<b>' + st.tim + '</b> ' + (t ? 'thuộc ngành ' + esc(t.n) + '. ' : 'không nằm trong 20 ngành của bảng này. ') + '<button type="button" data-k="ss" data-ss="' + st.tim + '">So sánh với ngành và VN-Index →</button>' : l === 'toi' && !n ? 'Chưa có mã nào. Chạm vào một ngành rồi bấm ☆ cạnh mã để theo dõi.' : CHU(R.s) + (R.co && (l === 'vao' || l === 'ra') && R.L.some(function (x) { return x.be; }) ? ' Ngành giao dịch dưới 1% thị trường xếp cuối.' : '') + ' Chạm vào ngành để xem từng mã.';
     ghi($('dxGt'), tk);
     ghi($('dxDs'), S.map(function (x) {
       var mo = !!t || st.mo === x.n, v = R.co ? x.r : x.c, w = v == null ? 0 : Math.min(50, Math.abs(v) / mx * 50), mau = v == null ? '' : R.co ? (v >= 0 ? 'm' : 'i') : v >= 0 ? 't' : 'g';
