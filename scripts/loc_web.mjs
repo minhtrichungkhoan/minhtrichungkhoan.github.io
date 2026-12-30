@@ -29,8 +29,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const V = doc('px', 'VNINDEX.json')?.bars || null, KN = doc('kn-ma.json')?.rows || {}, moi = V?.at(-1)?.[0], ten = {}, rows = {}; let loi = 0;
   for (const f of fs.readdirSync(path.join(R, 'data', 'px'))) {
     if (!/^[A-Z0-9]{3}\.json$/.test(f)) continue; const s = f.slice(0, 3), P = doc('px', f); if (!P?.bars?.length || P.bars.length < 60) continue;
-    try { const x = tinhMot(tinh, P, doc('hs', f), V); for (const k in x.ten) if (x.ten[k].length) ten[k] ||= x.ten[k]; if (moi && new Date(moi) - new Date(P.bars.at(-1)[0]) > 7 * 864e5) x.row[5] = x.row[4] = null; /* giá cũ quá 7 ngày: không chấm nhóm theo giá */ rows[s] = [...x.row, KN[s]?.[2] ?? null]; } catch (e) { if (!loi++) console.log('bộ lọc:', s, e.message); }
+    try { const x = tinhMot(tinh, P, doc('hs', f), V); for (const k in x.ten) if (x.ten[k].length) ten[k] ||= x.ten[k]; if (moi && new Date(moi) - new Date(P.bars.at(-1)[0]) > 7 * 864e5) x.row[5] = x.row[4] = null; /* giá cũ quá 7 ngày: không chấm nhóm theo giá */ rows[s] = [...x.row, KN[s]?.[2] ?? null, so(P.bars.slice(-20).reduce((a, b) => a + (b[4] || 0) * (b[5] || 0), 0) / Math.min(20, P.bars.length) / 1e9, 2)]; if (moi && new Date(moi) - new Date(P.bars.at(-1)[0]) > 14 * 864e5) rows[s][rows[s].length - 1] = 0; /* gd20: giá trị giao dịch bình quân 20 phiên, tỷ đồng; nghỉ giao dịch quá 14 ngày coi như 0 */ } catch (e) { if (!loi++) console.log('bộ lọc:', s, e.message); }
   }
-  fs.writeFileSync(path.join(R, 'data', 'loc.json'), JSON.stringify({ d: moi || null, cols: [...COT, 'kn20'], ten, rows }));
+  fs.writeFileSync(path.join(R, 'data', 'loc.json'), JSON.stringify({ d: moi || null, cols: [...COT, 'kn20', 'gd20'], ten, rows }));
   console.log(`bộ lọc: ${Object.keys(rows).length} mã, lỗi ${loi}`);
 }

@@ -45,8 +45,38 @@
   ].join('\n');
   D.head.appendChild(css);
 
+  /* giá mục tiêu theo thời gian. Mã có chia cổ tức cổ phiếu, phát hành thêm sau ngày báo cáo thì giá mục tiêu cũ không cùng gốc với giá đã điều chỉnh:
+     có "so với giá lúc ra báo cáo" thì quy đổi được, không có thì bỏ khỏi biểu đồ và số trung bình. */
+  var EV = null;
+  function quyDoi(bc) {
+    var B = window.LV && window.LV.bars || [], cat = (EV && EV.code === CODE ? EV.L : []).filter(function (e) { return e[1] && /phát hành|cổ phiếu/i.test(e[2]) && !/CBCNV|ESOP|riêng lẻ/i.test(e[3]); }).map(function (e) { return e[1]; }), nay = new Date().toISOString().slice(0, 10);
+    return bc.map(function (r) {
+      if (!r[2]) return null; var lech = cat.some(function (d) { return d > r[0] && d <= nay; }); if (!lech) return { d: r[0], c: r[1], g: r[2] };
+      if (r[3] == null || !B.length) return null; var p = null; for (var i = B.length - 1; i >= 0; i--) if (B[i][0] <= r[0]) { p = B[i][4]; break; }
+      var cu = r[2] / (1 + r[3]); return p && cu > 0 && p / cu < 1.03 && p / cu > .3 ? { d: r[0], c: r[1], g: Math.round(r[2] * p / cu / 10) * 10 } : null;
+    }).filter(Boolean);
+  }
+  function bieuDo() {
+    var el = D.getElementById('ckBd'), B = window.LV && window.LV.bars || []; if (!el || !DATA || !B.length || window.curCode !== CODE) return;
+    var T = quyDoi(DATA.bc).sort(function (a, b) { return a.d < b.d ? -1 : 1; }); if (T.length < 3) { el.innerHTML = ''; return; }
+    var t0 = T[0].d, i0 = Math.max(0, B.findIndex(function (x) { return x[0] >= t0; }) - 10), P = B.slice(i0), n = P.length; if (n < 10) { el.innerHTML = ''; return; }
+    el.innerHTML = '<h4>Giá mục tiêu so với giá thực tế</h4><p></p><svg role="img" aria-label="Giá mục tiêu của các công ty chứng khoán so với giá thực tế"></svg><p class="gt" aria-live="polite"></p>';
+    var svg = el.querySelector('svg'), W = svg.clientWidth; if (!W) { el.innerHTML = ''; return; } var Hh = 220, x0 = 52, all = T.map(function (t) { return t.g; }).concat(P.map(function (x) { return x[4]; })), hi = Math.max.apply(null, all), lo = Math.min.apply(null, all), du = (hi - lo) * .08 || 1; hi += du; lo = Math.max(0, lo - du);
+    var vt = function (d) { var k = 0; while (k < n - 1 && P[k][0] < d) k++; return k; }, X = function (k) { return x0 + 6 + k / (n - 1) * (W - x0 - 14); }, Y = function (v) { return 8 + (hi - v) / (hi - lo) * (Hh - 34); }, tho = (hi - lo) / 4, mu = Math.pow(10, Math.floor(Math.log10(tho))), st = [1, 2, 2.5, 5, 10].filter(function (s) { return s * mu >= tho * .8; })[0] * mu, o = '';
+    for (var v = Math.ceil(lo / st) * st; v <= hi; v += st) o += '<line x1="' + x0 + '" x2="' + W + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E2E8F0"/><text x="' + (x0 - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + nf(v) + '</text>';
+    o += '<polyline fill="none" stroke="#0E7490" stroke-width="2.5" stroke-linejoin="round" points="' + P.map(function (x, k) { return X(k).toFixed(1) + ',' + Y(x[4]).toFixed(1); }).join(' ') + '"/>';
+    T.forEach(function (t, i) { t.x = X(vt(t.d)); t.y = Y(t.g); o += '<circle data-i="' + i + '" cx="' + t.x.toFixed(1) + '" cy="' + t.y.toFixed(1) + '" r="5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>'; });
+    o += '<text x="' + x0 + '" y="' + (Hh - 6) + '">' + dmy(P[0][0]) + '</text><text x="' + W + '" y="' + (Hh - 6) + '" text-anchor="end">' + dmy(P[n - 1][0]) + '</text>'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); svg.innerHTML = o;
+    var m = Math.floor(T.length / 2), tb = function (L) { return L.reduce(function (s, x) { return s + x.g; }, 0) / L.length; }, a = tb(T.slice(0, m)), b = tb(T.slice(m)), c = b / a - 1;
+    el.querySelector('p').textContent = 'Chấm cam là giá mục tiêu, đường xanh là giá đóng cửa. ' + (Math.abs(c) < .03 ? 'Các báo cáo gần đây giữ mức gần như cũ.' : 'Nửa sau các báo cáo có giá mục tiêu bình quân ' + (c > 0 ? 'cao hơn' : 'thấp hơn') + ' nửa đầu ' + nf(Math.abs(c) * 100, 0) + '%.');
+    var chon = function (i) { var t = T[i], g = price() || P[n - 1][4]; svg.querySelectorAll('circle').forEach(function (e, k) { e.setAttribute('r', k === i ? 8 : 5); }); el.querySelector('.gt').innerHTML = dmy(t.d) + ', ' + esc(t.c) + ': <b>' + nf(t.g) + ' đồng</b>, ' + (t.g >= g ? 'cao hơn' : 'thấp hơn') + ' giá hiện tại ' + nf(Math.abs(t.g / g - 1) * 100, 1) + '%'; };
+    var gan = function (e) { var q = svg.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top, k = 0, z = 1e9; T.forEach(function (t, i) { var d = Math.pow(t.x - x, 2) + Math.pow(t.y - y, 2) * .3; if (d < z) { z = d; k = i; } }); chon(k); }; svg.onpointermove = gan; svg.onpointerdown = gan; chon(T.length - 1);
+  }
+  D.addEventListener('hs:load', function (e) { EV = { code: e.detail.code, L: e.detail.H && e.detail.H.ev || [] }; if (DATA && EV.code === CODE) render(); });
+  if (window.ResizeObserver) { var rong = 0; new ResizeObserver(function () { var w = box.clientWidth; if (w && w !== rong) { rong = w; bieuDo(); } }).observe(box); }
+
   function summary(bc) {
-    var g = bc.filter(function (r) { return r[2]; });
+    var g = quyDoi(bc).map(function (t) { return [t.d, t.c, t.g]; });
     if (!g.length) return '';
     // giá mục tiêu mới nhất của mỗi CTCK
     var by = {}; g.forEach(function (r) { if (!by[r[1]] || r[0] > by[r[1]][0]) by[r[1]] = r; });
@@ -54,6 +84,7 @@
     var avg = L.reduce(function (s, x) { return s + x; }, 0) / L.length;
     var p = price(), mx = Math.max.apply(null, L), mn = Math.min.apply(null, L);
     var gap = function (x) { return p ? '<i class="' + cl(x / p - 1) + '">' + pc(x / p - 1) + '</i>' : ''; };
+    if (window.TT_GHI) window.TT_GHI(CODE, 'ctck', { v: nf(Math.round(avg / 10) * 10) + ' đồng', s: (p ? (avg >= p ? 'Cao hơn giá hiện tại ' : 'Thấp hơn giá hiện tại ') + nf(Math.abs(avg / p - 1) * 100, 0) + '%, ' : '') + L.length + ' CTCK', c: p ? cl(avg / p - 1) : '' });
     return '<div class="ck-sum">' +
       '<div><small>Giá mục tiêu trung bình (' + L.length + ' CTCK)</small><b>' + nf(avg) + gap(avg) + '</b></div>' +
       (L.length > 1 ? '<div><small>Cao nhất – thấp nhất</small><b>' + nf(mx) + ' – ' + nf(mn) + '</b></div>' : '') +
@@ -96,13 +127,13 @@
     var ky = (IDX.ky || []).join(', ');
     box.innerHTML = '<div class="ck-h"><div><h3>Khuyến nghị từ các công ty chứng khoán <span>' + CODE + '</span></h3><p>' +
       [d.bc.length ? d.bc.length + ' báo cáo doanh nghiệp' : '', d.nganh.length ? d.nganh.length + ' báo cáo ngành, vĩ mô' : '', d.nb.length ? d.nb.length + ' giao dịch nội bộ' : ''].filter(Boolean).join(' · ') + (ky ? ' · ' + esc(ky) : '') + '</p></div></div>' +
-      (TAB === 'bc' ? summary(d.bc) : '') +
+      (TAB === 'bc' ? summary(d.bc) + '<div class="ck-bd" id="ckBd"></div>' : '') +
       (tabs.length > 1 ? '<div class="ck-tabs">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === TAB ? 'on' : '') + '">' + esc(t[1]) + ' (' + t[2] + ')</button>'; }).join('') + '</div>' : '') +
       body +
       '<p class="ck-f">Giá mục tiêu trung bình lấy báo cáo mới nhất của mỗi CTCK; tỷ lệ cạnh giá là khoảng cách so với giá đóng cửa gần nhất. Đây là quan điểm của các CTCK, chỉ để tham khảo, không phải khuyến nghị mua/bán của Minh Trí.' +
       (d.nb.length ? ' Giao dịch nội bộ: chỉ ghi giao dịch từ 500.000 cổ phiếu.' : '') +
       '<br>Nguồn: tổng hợp báo cáo phân tích của các công ty chứng khoán' + (ky ? ' (' + esc(ky) + ')' : '') + ', cập nhật ' + dmy(IDX.cap_nhat) + (GIA && GIA.ngay ? '; giá đóng cửa ngày ' + dmy(GIA.ngay) : '') + '.</p>';
-    box.hidden = false;
+    box.hidden = false; if (TAB === 'bc') bieuDo();
   }
 
   box.addEventListener('click', function (e) {

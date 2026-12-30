@@ -7,14 +7,14 @@
   var ok = function (x) { return typeof x === 'number' && isFinite(x); }, nf = function (x, n) { return ok(x) ? x.toLocaleString('vi-VN', { minimumFractionDigits: n || 0, maximumFractionDigits: n || 0 }).replace('-', '−') : '–'; };
   var pc = function (x) { return ok(x) ? nf(x * 100, 1) + '%' : '–'; }, sg = function (x) { return ok(x) ? '<span class="' + (x > 0 ? 'up' : x < 0 ? 'dn' : '') + '">' + (x > 0 ? '+' : '') + pc(x) + '</span>' : '–'; }, gr = function (a, b) { return ok(a) && ok(b) && b > 0 ? a / b - 1 : null; };
   var lay = function (c) { return PX[c] || (PX[c] = fetch('/data/px/' + c + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); };
-  var hang = function () { return typeof loadRank === 'function' ? loadRank().then(function (j) { return j && j.groups || {}; }) : Promise.resolve({}); };
+  var GD = null, hang = function () { return typeof loadRank === 'function' ? loadRank().then(function (j) { return j && j.groups || {}; }) : Promise.resolve({}); };
   function goiY(G) { // chưa tự chọn thì lấy 2 mã vốn hoá lớn nhất cùng ngành
     var k = Object.keys(G).filter(function (x) { return G[x].some(function (r) { return r[0] === CUR; }); })[0];
-    return k ? G[k].filter(function (r) { return r[0] !== CUR && r[5] > 0; }).sort(function (a, b) { return b[5] - a[5]; }).slice(0, 2).map(function (r) { return r[0]; }) : [];
+    return k ? G[k].filter(function (r) { return r[0] !== CUR && r[5] > 0 && (!GD || GD[r[0]] >= 1); }).sort(function (a, b) { return b[5] - a[5]; }).slice(0, 2).map(function (r) { return r[0]; }) : [];
   }
   function ve(loi) {
     var L = ++LUOT;
-    hang().then(function (G) {
+    (typeof loadGD === 'function' ? loadGD() : Promise.resolve(null)).then(function (x) { GD = x; return hang(); }).then(function (G) {
       if (!TAY) THEM = goiY(G);
       var M = [CUR].concat(THEM.filter(function (c) { return c !== CUR; })).slice(0, 4), R = {}; Object.keys(G).forEach(function (k) { G[k].forEach(function (r) { R[r[0]] = r; }); });
       return Promise.all(M.map(lay)).then(function (A) {

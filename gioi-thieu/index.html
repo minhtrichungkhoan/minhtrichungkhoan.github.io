@@ -1062,6 +1062,13 @@ html[data-page="home"] #kien-thuc-moi .kt-g a{background:#fff;border-color:var(-
 @media(max-width:1056px){.kt-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.kt-g{grid-template-columns:1fr}}
 @media(max-width:600px){html[data-page="home"] :is(#tong-quan,#kien-thuc-moi,#truc-tiep,#nhan-dinh,#tin-noi-bat,#loi-tat,#quyen-loi){padding:var(--s-24) 0 var(--s-32)}html[data-page="home"] :is(.hub-h,.tn-h,.lv-h){margin-bottom:var(--s-16)}html[data-page="home"] :is(.hub-h,.tn-h,.lv-h,.ql-b) h2{font-size:var(--fs-20);padding-left:11px}html[data-page="home"] .hub-h{flex-wrap:nowrap}.kt-g{gap:var(--s-12)}.kt-g a{padding:var(--s-12) var(--s-16)}.kt-g p{display:none}.kt-g b{font-size:var(--fs-16)}}
 /* trang Dòng tiền: ô tổng quan + bảng nổi */
+/* ---------- tóm tắt đầu trang mỗi mã (assets/tom-tat.js) ---------- */
+.tt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-12);margin:0 0 var(--s-24)}.tt[hidden]{display:none}.tt[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}.tt[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.tt[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tt button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font:inherit;color:var(--mt-chu);background:var(--mt-the);border:1px solid var(--mt-vien);border-radius:var(--r-12);padding:var(--s-12);cursor:pointer;min-width:0}.tt button:hover{border-color:var(--mt-nhan)}.tt button:focus-visible{outline:3px solid #0E7490;outline-offset:2px}.tt small,.tt span{display:block;font-size:var(--fs-12);line-height:1.45;color:var(--mt-phu)}.tt b{display:block;font-size:var(--fs-18);font-weight:800;line-height:1.35;margin:2px 0;font-variant-numeric:tabular-nums}
+.ratios .rt-bt{font-size:var(--fs-14);line-height:1.45;margin:var(--s-12) 0;padding:var(--s-12);border-radius:var(--r-12);background:#EFF4F9;color:var(--mt-chu)}.rt-bt small{display:block;font-size:var(--fs-12)!important;color:var(--mt-phu)!important}.rt-bt b{display:inline!important;font-size:inherit!important}.pp .kd{font-size:var(--fs-12);line-height:1.45;color:var(--mt-phu);margin-top:var(--s-8)}.pp .kd b{font-size:inherit;color:var(--mt-chu2)}
+.ck-bd{margin:0 0 var(--s-16)}.ck-bd h4{font-size:var(--fs-16);font-weight:700;margin:0 0 4px}.ck-bd p{font-size:var(--fs-14);color:var(--mt-phu);margin:0}.ck-bd svg{display:block;width:100%;height:220px;margin:var(--s-8) 0;touch-action:pan-y}.ck-bd text{font-size:var(--fs-12);font-family:inherit;fill:#475569}.ck-bd .gt{background:#EFF4F9;border-radius:var(--r-8);padding:var(--s-8) var(--s-12);color:var(--mt-chu)}
+@media(max-width:600px){.tt b{font-size:var(--fs-16)}}
+@media(max-width:1056px){.tt.tt{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-8)}.tt button:last-child:nth-child(odd){grid-column:1/-1}}
 /* ---------- tab Tài chính (assets/tai-chinh.js) ---------- */
 #tcA[hidden],#tcB[hidden],#tcCu[hidden],.tc-c[hidden]{display:none}#tcCu>.qp{margin-top:0}#tcB{margin-top:var(--s-16)}#tcA:not([hidden]){margin-bottom:var(--s-16)}#tcB #pttc{margin-top:var(--s-16)}#tcA button,#tcBv button{font:inherit;color:inherit;cursor:pointer}:is(#tcA,#tcB) :is(button,a,[tabindex]):focus-visible{outline:3px solid #0E7490;outline-offset:2px}
 .tc-c{position:relative;background:var(--mt-the);border:1px solid var(--mt-vien);border-radius:var(--r-16);padding:var(--s-24);min-width:0;scroll-margin-top:80px}.tc-c h3{font-size:var(--fs-18);font-weight:800;line-height:1.35;margin:0}.tc-c .tb,.tc-so .tb{color:#B45309}
@@ -1396,6 +1403,7 @@ if(window.PG==='home')fetch('/kien-thuc/bai-viet.json',{cache:'no-cache'}).then(
     <div class="quick" id="quick"></div>
     <div class="wl" id="wl" hidden></div>
     <div class="qinfo card" id="qinfo"></div>
+    <div class="tt" id="tomTat" hidden></div>
     <div class="mk">
       <div>
         <div class="wt-row"><h3 class="wt" aria-level="2" data-i="wChart">Đồ thị giá</h3><div class="ma-lg" id="maLg"><button type="button" data-n="20" class="on"><i style="background:#FDE68A"></i>MA20</button><button type="button" data-n="50" class="on"><i style="background:#6fb3ff"></i>MA50</button><button type="button" data-n="200" class="on"><i style="background:#c58cff"></i>MA200</button><button type="button" data-n="st" class="on" title="SuperTrend (10, 3): đường xanh là hỗ trợ khi xu hướng tăng, đường đỏ là kháng cự khi xu hướng giảm"><i style="background:linear-gradient(90deg,#34D399 50%,#F87171 50%)"></i>SuperTrend</button></div><div class="rng" id="rng"><button type="button" data-r="66">3T</button><button type="button" data-r="130">6T</button><button type="button" data-r="250" class="on">1N</button><button type="button" data-r="750">3N</button><button type="button" data-r="1300">5N</button><button type="button" data-r="99999">Tất cả</button></div></div>
@@ -1558,7 +1566,7 @@ const quarter=code=>{
 const fmtP=v=>v==null?'–':Math.round(v).toLocaleString('vi-VN');
 const fmtI=v=>v==null?'–':v.toLocaleString('vi-VN',{maximumFractionDigits:2});
 const fmtBig=v=>{if(v==null)return'–';const a=Math.abs(v);return a>=1e12?(v/1e12).toLocaleString('vi-VN',{maximumFractionDigits:1})+'<small class="u">nghìn tỷ</small>':a>=1e9?(v/1e9).toLocaleString('vi-VN',{maximumFractionDigits:1})+'<small class="u">tỷ</small>':a>=1e6?(v/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+'<small class="u">triệu</small>':fmtP(v)};
-const pctTxt=v=>v==null?'':`<em class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(2).replace('.',',')}%</em>`;
+const pctTxt=v=>v==null?'':Math.abs(v)<.005?'<em class="fl">0,00%</em>':`<em class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(2).replace('.',',')}%</em>`;
 const extLink=c=>`https://finance.vietstock.vn/${c}-.htm`;
 let maS=null,MA_ON={20:true,50:true,200:true,st:true};try{const m=JSON.parse(localStorage.getItem('ma')||'null');if(m)MA_ON=m}catch(e){}if(MA_ON.st===undefined)MA_ON.st=true;
 document.querySelectorAll('#maLg button').forEach(b=>b.classList.toggle('on',!!MA_ON[b.dataset.n]));
@@ -1588,7 +1596,9 @@ fetch('/data/symbols.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(
   
   const n=Object.keys(j).length;const sp=document.querySelector('#thi-truong .sec-p');if(sp&&n>100)sp.textContent=`${n.toLocaleString('vi-VN')} mã trên HOSE, UPCoM: đồ thị giá từ khi niêm yết, chỉ số tài chính, định giá và kết quả kinh doanh quý.`;
 }).catch(()=>{});
-const drawChart=()=>{const el=document.getElementById('pxChart');if(!el)return;if(!window.LightweightCharts){el.parentElement.dataset.ph='Không tải được thư viện biểu đồ, vui lòng tải lại trang';return}el.parentElement.dataset.ph='';
+const xuHuong=()=>{const all=curBars.length>20?stCalc(curBars):[],L=all.at(-1);if(L&&window.curCode){let j=all.length-1;while(j>0&&all[j-1].dir===L.dir)j--;const c=curBars.map(x=>x[4]),n=c.length,tb=k=>n>=k?c.slice(-k).reduce((a,b)=>a+b,0)/k:null,M=[50,200].filter(k=>tb(k)),tr=M.filter(k=>c[n-1]>tb(k)),du=M.filter(k=>c[n-1]<=tb(k));
+    TT_GHI(window.curCode,'xh',{v:(L.dir===1?'Tăng':'Giảm')+' từ '+all[j].time.split('-').reverse().slice(0,2).join('/'),s:'Theo SuperTrend'+(!M.length?'':!du.length?'. Giá trên MA'+M.join(', MA'):!tr.length?'. Giá dưới MA'+M.join(', MA'):`. Giá trên MA${tr[0]}, dưới MA${du[0]}`),c:L.dir===1?'up':'dn'})}};
+const drawChart=()=>{xuHuong();const el=document.getElementById('pxChart');if(!el)return;if(!window.LightweightCharts){el.parentElement.dataset.ph='Không tải được thư viện biểu đồ, vui lòng tải lại trang';return}el.parentElement.dataset.ph='';
   if(!lwc){lwc=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:'#9FAAC2',fontFamily:'Be Vietnam Pro'},grid:{vertLines:{color:'rgba(255,255,255,.04)'},horzLines:{color:'rgba(255,255,255,.05)'}},rightPriceScale:{borderColor:'rgba(15,23,42,0.064)'},timeScale:{borderColor:'rgba(15,23,42,0.064)'},localization:{priceFormatter:p=>Math.round(p).toLocaleString('vi-VN')}});
     cs=lwc.addCandlestickSeries({upColor:'#34D399',downColor:'#F87171',borderVisible:false,wickUpColor:'#34D399',wickDownColor:'#F87171'});
     maS={};[[20,'#FDE68A'],[50,'#6fb3ff'],[200,'#c58cff']].forEach(([n,c])=>{maS[n]=lwc.addLineSeries({color:c,lineWidth:n===200?2:1.5,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false})});
@@ -1608,7 +1618,8 @@ const drawST=t0=>{const note=document.getElementById('stNote');const all=curBars
   while(stS.length<segs.length)stS.push(lwc.addLineSeries({lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}));
   stS.forEach((sr,i)=>{const g=segs[i];if(g){sr.applyOptions({color:g.dir===1?'#34D399':'#F87171',visible:true});sr.setData(g.d)}else{sr.setData([]);sr.applyOptions({visible:false})}});
   try{cs.setMarkers(mk)}catch(e){}
-  if(!note)return;const L=all.at(-1);if(!MA_ON.st||!L){note.hidden=true;return}
+  const L=all.at(-1);
+  if(!note)return;if(!MA_ON.st||!L){note.hidden=true;return}
   let k=all.length-1;while(k>0&&all[k-1].dir===L.dir)k--;const since=all[k].time.split('-').reverse().join('/');
   const d=(L.value/L.close-1)*100,lv=fmtP(L.value);
   note.innerHTML=L.dir===1
@@ -1624,12 +1635,16 @@ const rv=(k,v)=>{const u=RL[k][1];if(u==='%')return (Math.abs(v)<=1.5?v*100:v).t
 
 /* khung chỉ số tài chính & định giá */
 const GN=new Proxy({bank:'ngân hàng',sec:'chứng khoán',other:'doanh nghiệp cùng nhóm'},{get:(o,k)=>o[k]||String(k).toLowerCase()});
+/* tóm tắt đầu trang mỗi mã: các phần ghi vào đây, assets/tom-tat.js vẽ */
+window.TT_GHI=(code,k,o)=>{if(code!==window.curCode)return;if(!window.TT||TT.code!==code)window.TT={code,o:{}};TT.o[k]=o;document.dispatchEvent(new Event('tt:moi'))};
+/* trung vị các quý có P/E, P/B dương và dưới 200: vài quý lợi nhuận sát 0 (P/E trên 80 lần) không kéo lệch mốc so sánh như số trung bình */
+const tvOf=a=>{const b=(a||[]).filter(v=>v!=null&&isFinite(v)&&v>0&&v<200).sort((x,y)=>x-y);return b.length?b[b.length>>1]:null};
 const avgOf=a=>{const b=(a||[]).filter(v=>v!=null&&isFinite(v));return b.length?b.reduce((x,y)=>x+y,0)/b.length:null};
 const cmpB=(v,ref,label,lowGood)=>{if(v==null||ref==null||!ref)return'';const d=(v/ref-1)*100;if(Math.abs(d)<3)return `<span class="bdg bn">≈ ${label}</span>`;const lower=d<0;const good=lowGood?lower:!lower;return `<span class="bdg ${good?'bg':'br'}">${lower?'Thấp':'Cao'} hơn ${label} ${Math.abs(d).toFixed(0)}%</span>`};
 const pctv=v=>v==null?null:(Math.abs(v)<=1.5?v*100:v);
 const sparkG=a=>{const b=(a||[]).map(v=>v==null?null:v);const f=b.filter(v=>v!=null);if(f.length<2)return'';const mn=Math.min(...f),mx=Math.max(...f),W=200,H=34;const pts=b.map((v,i)=>v==null?null:`${(i/(b.length-1)*W).toFixed(1)},${(H-3-(mx>mn?(v-mn)/(mx-mn):.5)*(H-6)).toFixed(1)}`).filter(Boolean).join(' ');return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#0E7490" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
-const qBars=(vals,qs,fmt)=>{const v=(vals||[]).map(x=>x==null?0:x);const n=v.length;if(!n)return'';const take=Math.min(n,8);const vv=v.slice(-take),qq=(qs||[]).slice(-take);const mx=Math.max(...vv.map(Math.abs))||1;const av=avgOf(vv);
-  return `<div class="qbars">${vv.map((x,i)=>`<div class="qb" title="${qq[i]}: ${fmt(x)}"><i style="height:${Math.max(2,Math.abs(x)/mx*76).toFixed(1)}px"></i><span>${qq[i]||''}</span></div>`).join('')}${av!=null?`<div class="avg" style="bottom:${(18+av/mx*76).toFixed(1)}px"><em>TB ${take} quý: ${fmt(av)}</em></div>`:''}</div>`};
+const qBars=(vals,qs,fmt,tv)=>{const v=(vals||[]).map(x=>x==null?0:x);const n=v.length;if(!n)return'';const take=Math.min(n,8);const vv=v.slice(-take),qq=(qs||[]).slice(-take);const mx=Math.max(...vv.map(Math.abs))||1;const av=tv?tvOf(vv):avgOf(vv);
+  return `<div class="qbars">${vv.map((x,i)=>`<div class="qb" title="${qq[i]}: ${fmt(x)}"><i style="height:${Math.max(2,Math.abs(x)/mx*76).toFixed(1)}px"></i><span>${qq[i]||''}</span></div>`).join('')}${av!=null?`<div class="avg" style="bottom:${(18+av/mx*76).toFixed(1)}px"><em>${tv?'Trung vị':'TB'} ${take} quý: ${fmt(av)}</em></div>`:''}</div>`};
 /* EPS, BVPS, vốn hoá hiện tại: suy ra từ vốn hoá cuối quý, giá cuối quý và BCTC */
 const qEnd=q=>{const m=String(q||'').match(/Q(\d)\/(\d\d)/);return m?`20${m[2]}-${['03-31','06-30','09-30','12-31'][m[1]-1]}`:null};
 const pxAt=d=>{if(!d)return null;for(let i=curBars.length-1;i>=0;i--)if(curBars[i][0]<=d)return curBars[i][4];return null};
@@ -1649,27 +1664,31 @@ const valBand=(r,h,price)=>{const one=(lab,now,arr,fmt)=>{const a=(arr||[]).filt
     return `<div class="vb"><h5>${lab} hiện tại so với ${yrs>=4.8?'5 năm':String(yrs).replace('.',',')+' năm'} qua</h5><p>${lab} theo giá hôm nay là <b>${fmt(now)}</b>, ${below===0?`thấp hơn tất cả ${a.length} quý gần nhất`:below===100?`cao hơn tất cả ${a.length} quý gần nhất`:`cao hơn ${below.toFixed(0)}% trong ${a.length} quý gần nhất`}${below===0||below===100?'':`, ${txt}`}. Chưa phải tín hiệu mua hay bán.</p>
       <div class="vb-t"><u style="left:${pos(md)}%" title="Trung vị"></u><i style="left:${pos(now)}%"></i></div><div class="vb-l"><span>Thấp nhất ${fmt(lo)}</span><span>Trung vị ${fmt(md)}</span><span>Cao nhất ${fmt(hi)}</span></div></div>`};
   return one('P/E',r.pe,h.pe0||h.pe,v=>v.toFixed(1).replace('.',',')+'x')+one('P/B',r.pb,h.pb0||h.pb,v=>v.toFixed(2).replace('.',',')+'x')};
-const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(g!=='other'&&SUM&&SUM.groups&&SUM.groups[g])||{}; /* 'other' là cả thị trường, không phải ngành: không so */
+const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(g!=='other'&&(window.NGANH_TV&&NGANH_TV[g]||SUM&&SUM.groups&&SUM.groups[g]))||{}; /* 'other' là cả thị trường, không phải ngành: không so */
   const mk=document.querySelector('.mk');if(!Object.keys(r).some(k=>RL[k]&&r[k]!=null)){ra.parentElement.hidden=true;mk.classList.add('solo');const q0=document.getElementById('hq');if(q0)q0.hidden=true;return}ra.parentElement.hidden=false;mk.classList.remove('solo');
-  const peQ=h.pe0||h.pe,peAvg=avgOf(peQ),pbAvg=avgOf(h.pb0||h.pb);
+  const peQ=h.pe0||h.pe,peAvg=tvOf(peQ),pbAvg=tvOf(h.pb0||h.pb);
+  /* lãi bất thường trong 4 quý (assets/tai-chinh.js tìm, đã trừ thuế 20%): P/E sau khi bỏ khoản đó */
+  const bt=window.LAI_BT&&LAI_BT.code===code?LAI_BT:null,ln4=r.pe>0&&r.cap>0?r.cap/r.pe:null,ln5=bt&&ln4?ln4-bt.v*1e9:null,peBt=ln5>0?r.cap/ln5:null;
+  const btH=!bt||!ln4?'':`<p class="rt-bt">${peBt?`Bỏ lãi bất thường: khoảng <b>${peBt.toFixed(1).replace('.',',')}x</b>`:'Bỏ lãi bất thường thì 4 quý gần nhất <b>không có lãi</b>'}<small>${bt.t}</small></p>`;
+  {const x=peBt||(ln5!=null&&ln5<=0?null:r.pe),d=x&&peAvg?(x/peAvg-1)*100:null;TT_GHI(code,'gia',r.pe>0?{v:'P/E '+(x||r.pe).toFixed(1).replace('.',',')+' lần',s:(peBt?'Đã bỏ lãi bất thường. ':'')+(d==null?'':Math.abs(d)<3?'Ngang trung vị quá khứ':`${d<0?'Thấp hơn':'Cao hơn'} trung vị quá khứ ${Math.abs(d).toFixed(0)}%`)}:{v:'Đang lỗ',s:r.pb>0?'P/B '+r.pb.toFixed(2).replace('.',',')+' lần':'',c:'dn'})}
   const tabs={
    val:()=>`<div class="rt-big">
-      <div class="rt-t"><small>P/E${r.sh?' · theo giá hôm nay':''}</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'TB quá khứ',true)}${cmpB(r.pe,G.pe,'TB ngành',true)}</div>
-      <div class="rt-t"><small>P/B${r.sh?' · theo giá hôm nay':''}</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'TB quá khứ',true)}${cmpB(r.pb,G.pb,'TB ngành',true)}</div></div>
-      ${valBand(r,h,price)}</div><div>${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung bình</span></div>${qBars(h.pe,h.qv||h.q,v=>v.toFixed(1).replace('.',',')+'x')}`:''}
+      <div class="rt-t"><small>P/E${r.sh?' · theo giá hôm nay':''}</small><b>${r.pe!=null?r.pe.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pe,peAvg,'trung vị quá khứ',true)}${cmpB(r.pe,G.pe,'trung vị ngành',true)}</div>
+      <div class="rt-t"><small>P/B${r.sh?' · theo giá hôm nay':''}</small><b>${r.pb!=null?r.pb.toFixed(2).replace('.',',')+'x':'–'}</b>${cmpB(r.pb,pbAvg,'trung vị quá khứ',true)}${cmpB(r.pb,G.pb,'trung vị ngành',true)}</div></div>${btH}
+      ${valBand(r,h,price)}</div><div>${h.pe?`<div class="rt-h">P/E theo quý<span>đường gạch: trung vị</span></div>${qBars(h.pe,h.qv||h.q,v=>v.toFixed(1).replace('.',',')+'x',1)}`:''}
       <div class="rt-row"><div><small>Vốn hoá</small><b>${fmtBig(r.cap)}</b></div><div><small>EPS</small><b>${r.eps!=null?fmtP(r.eps)+' đ':'–'}</b></div><div><small>BVPS</small><b>${r.bvps!=null?fmtP(r.bvps)+' đ':'–'}</b></div></div>`,
   };
   ra.innerHTML=`<div class="rt-body"><div>${tabs.val()}<p class="rt-note">Giá hôm nay, lợi nhuận và vốn chủ theo báo cáo ${r.q||'gần nhất'}</p></div></div>`;
   const hq=document.getElementById('hq'),pv=v=>v!=null?pctv(v).toFixed(1).replace('.',',')+'%':'–';
   if(hq){hq.hidden=r.roe==null&&r.roa==null&&r.nm==null&&r.gm==null;hq.innerHTML=`<h3>Hiệu quả, 4 quý gần nhất</h3><div class="rt-big">
-      <div class="rt-t"><small>ROE</small><b>${pv(r.roe)}</b>${cmpB(r.roe,G.roe,'TB ngành',false)}${sparkG(h.roe)}</div>
+      <div class="rt-t"><small>ROE</small><b>${pv(r.roe)}</b>${cmpB(r.roe,G.roe,'trung vị ngành',false)}${sparkG(h.roe)}</div>
       <div class="rt-t"><small>ROA</small><b>${pv(r.roa)}</b>${sparkG(h.roa)}</div>
-      <div class="rt-t"><small>Biên lợi nhuận ròng</small><b>${pv(r.nm)}</b>${cmpB(r.nm,G.nm,'TB ngành',false)}${sparkG(h.nm)}</div>
+      <div class="rt-t"><small>Biên lợi nhuận ròng</small><b>${pv(r.nm)}</b>${cmpB(r.nm,G.nm,'trung vị ngành',false)}${sparkG(h.nm)}</div>
       <div class="rt-t"><small>Biên lợi nhuận gộp</small><b>${pv(r.gm)}</b>${sparkG(h.gm)}</div></div>`}
   RT_LAST=[code,r,g,price];
 };
 /* giá trong phiên đổi (/live.js báo) thì tính lại P/E, P/B, vốn hoá */
-let RT_LAST=null;document.addEventListener('gia:moi',e=>{if(RT_LAST&&RT_LAST[0]===e.detail.code&&window.curCode===RT_LAST[0])renderRatios(...RT_LAST.slice(0,3),e.detail.gia)});
+let RT_LAST=null;window.VE_LAI_DG=()=>{if(RT_LAST&&window.curCode===RT_LAST[0])renderRatios(...RT_LAST)};document.addEventListener('gia:moi',e=>{if(RT_LAST&&RT_LAST[0]===e.detail.code&&window.curCode===RT_LAST[0])renderRatios(...RT_LAST.slice(0,3),e.detail.gia)});
 
 
 /* bảng xếp hạng trong ngành (/data/rank.json) */
@@ -1679,9 +1698,13 @@ const RK_NAME={bank:'Ngân hàng',sec:'Chứng khoán'};
 /* nhân P/E, P/B, vốn hoá trong rank.json theo giá trong phiên (cột 6 = giá đóng cửa đã dùng khi tính) */
 const theoGiaNay=async j=>{if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));if(!j||!j.groups||!window.GIA_NAY)return j;const all=Object.values(j.groups).flat();return window.GIA_NAY([...new Set(all.map(r=>r[0]))]).then(G=>{all.forEach(r=>{const p=G[r[0]];if(!(p>0)||!(r[6]>0))return;const k=p/r[6];if(r[1]!=null)r[1]*=k;if(r[2]!=null)r[2]*=k;if(r[5]!=null)r[5]*=k;r[6]=p});return j}).catch(()=>j)};
 const loadRank=()=>RANK?Promise.resolve(RANK):fetch('/data/rank.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>theoGiaNay(j)).then(j=>(RANK=j)).catch(()=>null);
+/* giá trị giao dịch bình quân 20 phiên (tỷ đồng) từ data/loc.json: mã dưới 1 tỷ đồng/phiên không đưa vào xếp hạng và trung vị ngành */
+let GD20=null;const loadGD=()=>GD20||(GD20=fetch('/data/loc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(l=>{const i=l&&l.rows?l.cols.indexOf('gd20'):-1;if(i<0)return null;const o={};for(const s in l.rows)o[s]=l.rows[s][i];return o}).catch(()=>null));window.loadGD=loadGD;
 window.loadRank=loadRank;/* dùng cho assets/so-sanh.js */
 const renderRank=(code,key)=>{const box=document.getElementById('rank');RK_LAST=[code,key];if(!key){box.hidden=true;return}
-  loadRank().then(j=>{const rows=j&&j.groups&&j.groups[key];if(!rows||rows.length<3||window.curCode!==code){box.hidden=true;return}
+  Promise.all([loadRank(),loadGD()]).then(([j,gd])=>{const all=j&&j.groups&&j.groups[key],du=all&&gd?all.filter(r=>r[0]===code||gd[r[0]]>=1):null,loc=!!(du&&du.length>=5),rows=loc?du:all;
+    if(loc&&!(window.NGANH_TV&&NGANH_TV[key])){const tv=(i,f)=>{const b=rows.map(r=>r[i]).filter(v=>v!=null&&f(v)).sort((x,y)=>x-y);return b.length?b[b.length>>1]:null},R=rows.filter(r=>gd[r[0]]>=1);(window.NGANH_TV||(window.NGANH_TV={}))[key]={n:R.length,pe:tv(1,v=>v>0&&v<200),pb:tv(2,v=>v>0),roe:tv(3,()=>true),nm:tv(4,v=>v>-1&&v<1.5)};VE_LAI_DG()}
+    if(!rows||rows.length<3||window.curCode!==code){box.hidden=true;return}
     const [lab,ix,asc,fmt,word]=RKM[RK_M];
     const L=rows.map(r=>({s:r[0],v:r[ix]})).filter(x=>x.v!=null&&(RK_M==='pe'?x.v>0&&x.v<200:RK_M==='pb'?x.v>0:RK_M==='nm'?x.v>-1&&x.v<1.5:true)).sort((a,b)=>asc?a.v-b.v:b.v-a.v);
     const pos=L.findIndex(x=>x.s===code);
@@ -1689,7 +1712,7 @@ const renderRank=(code,key)=>{const box=document.getElementById('rank');RK_LAST=
     const shown=L.slice(0,5).map((x,i)=>[i,x]);if(pos>=5)shown.push(null,[pos,L[pos]]);
     const mx=Math.max(...shown.filter(Boolean).map(([,x])=>Math.abs(x.v)))||1;
     const row=([i,x])=>`<button type="button" class="rk-r${x.s===code?' me':''}" data-s="${x.s}"><i>#${i+1}</i>${logo(x.s)}<strong>${x.s}</strong><span class="rk-b"><u style="width:${Math.max(3,Math.abs(x.v)/mx*100)}%"></u></span><em>${fmt(x.v)}</em></button>`;
-    box.innerHTML=`<div class="rk-h"><div><h3>Xếp hạng trong ngành <span>${RK_NAME[key]||key}</span></h3><p>${L.length} mã có số liệu · ${RK_M==='pe'||RK_M==='pb'||RK_M==='cap'?'theo giá hôm nay':'theo báo cáo quý gần nhất'}</p></div>
+    box.innerHTML=`<div class="rk-h"><div><h3>Xếp hạng trong ngành <span>${RK_NAME[key]||key}</span></h3><p>${L.length} mã ${loc?'giao dịch từ 1 tỷ đồng mỗi phiên':'có số liệu'} · ${RK_M==='pe'||RK_M==='pb'||RK_M==='cap'?'theo giá hôm nay':'theo báo cáo quý gần nhất'}</p></div>
       <div class="rk-tabs">${Object.entries(RKM).map(([k,v])=>`<button type="button" data-m="${k}" class="${k===RK_M?'on':''}">${v[0]}</button>`).join('')}</div></div>
       <div class="rk-sum">${pos>=0?`<b>#${pos+1}<small>/${L.length}</small></b><span>${code} có ${lab} ${word} thứ ${pos+1} trong ngành${pos<3?' – thuộc nhóm dẫn đầu':pos>=L.length*.75?' – thuộc nhóm cuối':''}.</span>`:`<span>Chưa có số liệu ${lab} của ${code} để xếp hạng.</span>`}</div>
       ${shown.map(x=>x?row(x):'<div class="rk-gap">···</div>').join('')}
@@ -2265,13 +2288,14 @@ if(matchMedia('(max-width:600px)').matches){const i=document.getElementById('sCo
 if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+window.PG+'"]').forEach(function(x){try{window.expandSec(x.id)}catch(e){}});</script>
 <script src="/assets/tab-ma.js?v=6" defer></script>
 <script src="/assets/phuong-phap.js?v=1" defer></script>
-<script src="/assets/so-sanh.js?v=1" defer></script>
+<script src="/assets/so-sanh.js?v=2" defer></script>
 <script src="/khoa.js?v=7" defer></script>
 <script src="/theo-doi.js?v=5" defer></script>
-<script src="/assets/tai-chinh.js?v=2" defer></script>
-<script src="/pttc.js?v=11" defer></script>
-<script src="/hs.js?v=9" defer></script>
-<script src="/ctck.js?v=5" defer></script>
+<script src="/assets/tai-chinh.js?v=3" defer></script>
+<script src="/pttc.js?v=12" defer></script>
+<script src="/hs.js?v=10" defer></script>
+<script src="/ctck.js?v=6" defer></script>
+<script src="/assets/tom-tat.js?v=1" defer></script>
 <script src="/assets/vps.js?v=2" defer></script>
 <script src="/live.js?v=10" defer></script>
 <script src="/assets/dong-tien.js?v=8" defer></script>

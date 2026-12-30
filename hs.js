@@ -7,7 +7,7 @@
   if (!box || (window.PG && window.PG !== 'tra-cuu')) return;
   var CODE = '', H = null, PXC = null;
   /* hai khung: hồ sơ (#hs) và báo cáo 8 năm (#hsTC, ở tab Tài chính); mỗi khung nhớ mục đang mở riêng */
-  var K2 = [{ el: box, m: ['tq', 'sk', 'kn'], t: 'tq', h: 'Hồ sơ doanh nghiệp ' }, { el: D.getElementById('hsTC'), m: ['kq', 'cc', 'dt'], t: 'kq', h: 'Báo cáo tài chính 8 năm ' }].filter(function (k) { return k.el; }), RONG = D.querySelector('#thi-truong .term');
+  var K2 = [{ el: box, m: ['sk', 'tq', 'kn'], t: 'sk', h: 'Hồ sơ doanh nghiệp ' }, { el: D.getElementById('hsTC'), m: ['kq', 'cc', 'dt'], t: 'kq', h: 'Báo cáo tài chính 8 năm ' }].filter(function (k) { return k.el; }), RONG = D.querySelector('#thi-truong .term');
 
   /* ---------- tiện ích ---------- */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -63,7 +63,7 @@
     '.hs-note{font-size:var(--fs-12);color:var(--muted);margin-top:10px;line-height:1.5}',
     '.hs-more{font:inherit;font-size:var(--fs-14);border:0;background:none;color:#0E7490;cursor:pointer;padding:4px 0}',
     '.old{color:var(--muted);font-size:var(--fs-12)}',
-    '@media(max-width:840px){.hs-g2{grid-template-columns:1fr}.hs-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-c{padding:var(--s-16) var(--s-16)}.hs-ev div{grid-template-columns:84px minmax(0,1fr)}.hs-ev div em{grid-column:2}.hs-ev div span{grid-column:1/-1}}'
+    '@media(max-width:840px){.hs-g2{grid-template-columns:1fr}.hs-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-c{padding:var(--s-16) var(--s-16)}.hs-ev div{grid-template-columns:84px minmax(0,1fr)}.hs-ev div em{grid-column:2}.hs-ev div span{grid-column:1/-1}.hs-ev div span:first-child{grid-column:1}}'
   ].join('\n');
   D.head.appendChild(css);
 
@@ -110,6 +110,7 @@
     K2.forEach(function (k) { k.el.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>' + k.h + esc(code) + '</h3><small>Đang tải…</small></div></div>'; });
     fetch('/data/hs/' + code + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       if (CODE !== code) return; H = j; render(); bao();
+      if (window.TT_GHI && H.f && H.f.n >= 20 && H.f.d20 != null) window.TT_GHI(code, 'kn', { v: (H.f.d20 >= 0 ? 'Mua ròng ' : 'Bán ròng ') + ty(Math.abs(H.f.d20)) + ' tỷ', s: '5 phiên: ' + (H.f.d5 > 0 ? '+' : H.f.d5 < 0 ? '−' : '') + ty(Math.abs(H.f.d5)) + ' tỷ, đến ' + dmy(H.f.last).slice(0, 5), c: cl(H.f.d20) });
     }).catch(function () {
       if (CODE !== code) return; H = null; bao();
       K2.forEach(function (k) { k.el.innerHTML = '<div class="hs-c"><div class="hs-h"><h3>' + k.h + esc(code) + '</h3></div><p class="hs-note">Mã này chưa có số liệu ở mục này. Hiện có cho khoảng 500 mã thanh khoản cao nhất; bạn vẫn xem được đồ thị, định giá và kết quả kinh doanh theo quý.</p></div>'; });
@@ -156,7 +157,7 @@
 
   /* ---------- các tab ---------- */
   var TABS = function (k) {
-    return [['tq', 'Tổng quan doanh nghiệp'], ['kq', 'Kết quả kinh doanh'], ['cc', k === 'dn' ? 'Lợi nhuận đến từ đâu' : 'Cơ cấu thu nhập'], ['dt', k === 'dn' ? 'Dòng tiền & nợ vay' : 'Quy mô & đòn bẩy'], ['sk', 'Sự kiện & tin tức'], ['kn', 'Khối ngoại']];
+    return [['tq', 'Tổng quan doanh nghiệp'], ['kq', 'Kết quả kinh doanh'], ['cc', k === 'dn' ? 'Lợi nhuận đến từ đâu' : 'Cơ cấu thu nhập'], ['dt', k === 'dn' ? 'Dòng tiền & nợ vay' : 'Quy mô & đòn bẩy'], ['sk', 'Tin và lịch cổ tức'], ['kn', 'Khối ngoại']];
   };
   function tabTQ(d) {
     var p = H.p || {}, n = d.yrs.length, L = n - 1;
@@ -248,14 +249,15 @@
   }
   function tabSK() {
     var today = new Date().toISOString().slice(0, 10);
-    var ev = (H.ev || []).map(function (e) {
-      var t = e[2] || '', c = /cổ tức/i.test(t) ? 'cd' : /nội bộ/i.test(t) ? 'nb' : '';
-      return '<div><span>' + dmy(e[0]) + '</span><em class="' + c + '">' + esc(t || 'Sự kiện') + '</em><span>' + esc(e[3]) + (e[1] ? ' · <span class="' + (e[1] >= today ? 'soon' : '') + '">GDKHQ ' + dmy(e[1]) + '</span>' : '') + '</span></div>';
-    }).join('');
-    var nw = (H.news || []).map(function (n) { return '<div><span>' + dmy(n[0]) + '</span><span>' + (n[2] ? '<a href="' + esc(n[2]) + '" target="_blank" rel="noopener">' + esc(n[1]) + ' ↗</a>' : esc(n[1])) + '</span></div>'; }).join('');
-    return '<div class="hs-g2"><div><div class="hs-sub">Sự kiện doanh nghiệp</div><div class="hs-ev">' + (ev || '<p class="hs-note">Chưa có dữ liệu.</p>') + '</div></div>' +
-      '<div><div class="hs-sub">Tin tức gần đây</div><div class="hs-ev nw">' + (nw || '<p class="hs-note">Chưa có dữ liệu.</p>') + '</div></div></div>' +
-      '<p class="hs-note">GDKHQ: ngày giao dịch không hưởng quyền. Màu vàng là sự kiện sắp diễn ra.</p>';
+    var E = H.ev || [], quyen = E.filter(function (e) { return e[1] && /cổ tức|phát hành|đại hội|ĐHĐCĐ|quyền|thưởng/i.test(e[2] + e[3]) && !/CBCNV|ESOP|riêng lẻ/i.test(e[3]); }), khac = E.filter(function (e) { return quyen.indexOf(e) < 0; });
+    // lịch quyền: ngày sắp tới lên đầu (gần nhất trước), sau đó tới các lần đã qua
+    var toi = quyen.filter(function (e) { return e[1] >= today; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }), qua = quyen.filter(function (e) { return e[1] < today; }).sort(function (a, b) { return a[1] < b[1] ? 1 : -1; });
+    var dq = function (e) { var t = e[2] || '', gon = String(e[3]).replace(/^(Trả cổ tức bằng tiền mặt|Phát hành cổ phiếu) - /i, '').replace(/([\d,.]+) VND/, function (m, x) { return x.replace(/,/g, '.') + ' đồng mỗi cổ phiếu'; }).replace(/(\d+)\.(\d+)%/, function (m, a, b) { return a + (+b ? ',' + b : '') + '%'; }).replace(/^Trả Cổ tức bằng Cổ phiếu tỉ lệ|^Cổ phiếu thưởng tỉ lệ/i, 'Tỷ lệ').replace(/^(Đợt \d) (\d{4}) - /, '$1 năm $2: ').replace(/^(Cả năm \d{4}) - /, '$1: '); return '<div><span>' + dmy(e[1]) + '</span><em class="' + (/cổ tức/i.test(t + e[3]) ? 'cd' : '') + '">' + esc(/tiền mặt/i.test(t) ? 'Cổ tức tiền' : /thưởng/i.test(e[3]) ? 'Cổ phiếu thưởng' : /cổ tức bằng cổ phiếu/i.test(e[3]) ? 'Cổ tức cổ phiếu' : /đại hội|ĐHĐCĐ/i.test(t + e[3]) ? 'Đại hội cổ đông' : t || 'Quyền') + '</em><span>' + (e[1] >= today ? '<b class="soon">Sắp tới. </b>' : '') + esc(gon) + '</span></div>'; };
+    var dk = function (e) { var t = e[2] || ''; return '<div><span>' + dmy(e[0]) + '</span><em class="' + (/nội bộ/i.test(t) ? 'nb' : '') + '">' + esc(/nội bộ/i.test(t) ? 'Nội bộ' : t || 'Sự kiện') + '</em><span>' + esc(e[3]) + '</span></div>'; };
+    var nw = (H.news || []).map(function (n) { return '<div><span>' + dmy(n[0]) + '</span><span>' + (n[2] ? '<a href="' + esc(n[2]) + '" target="_blank" rel="noopener">' + esc(n[1]) + ' ↗</a>' : esc(n[1])) + '</span></div>'; }), tr = '<p class="hs-note">Chưa có dữ liệu.</p>';
+    return '<div class="hs-g2"><div><div class="hs-sub">Tin mới</div><div class="hs-ev nw">' + (nw.join('') || tr) + '</div></div>' +
+      '<div><div class="hs-sub">Lịch cổ tức và quyền</div>' + (toi.length ? '' : '<p class="hs-note" style="margin:0 0 6px">Chưa có đợt nào sắp tới. Các đợt gần đây:</p>') + '<div class="hs-ev">' + (toi.concat(qua).slice(0, Math.max(5, toi.length)).map(dq).join('') || tr) + '</div><p class="hs-note">Ngày ghi ở đầu là ngày giao dịch không hưởng quyền: mua từ ngày này sẽ không được nhận quyền.</p>' +
+      (khac.length ? '<div class="hs-sub" style="margin-top:var(--s-16)">Giao dịch nội bộ và sự kiện khác</div><div class="hs-ev">' + khac.slice(0, 5).map(dk).join('') + '</div>' : '') + '</div></div>';
   }
   function tabKN() {
     var f = H.f;
@@ -266,9 +268,11 @@
       '<p class="hs-note">Giá trị mua trừ bán của nhà đầu tư nước ngoài, 20 phiên gần nhất (đến ' + dmy(f.last) + '). Dữ liệu ghi nhận từ năm 2026' + (f.n < 60 ? ', nên số 60 phiên chỉ tính trên ' + f.n + ' phiên có dữ liệu' : '') + '.</p>';
   }
 
+  // mở thẳng một mục từ hàng tóm tắt đầu trang
+  window.HS_MO = function (t) { var k = K2[0]; if (!H || k.m.indexOf(t) < 0) return; k.t = t; ve(k, derive()); };
   function render() { if (H) { var d = derive(); K2.forEach(function (k) { ve(k, d); }); } }
   function ve(k, d) {
-    var hs = k.el === box, MB = NHO.matches, tabs = TABS(d.k).filter(function (t) { return k.m.indexOf(t[0]) >= 0; });
+    var hs = k.el === box, MB = NHO.matches, tabs = TABS(d.k).filter(function (t) { return k.m.indexOf(t[0]) >= 0; }).sort(function (a, b) { return k.m.indexOf(a[0]) - k.m.indexOf(b[0]); });
     var q = hs ? quick(d).filter(function (x) { return x[1] === 'n'; }) : []; // ở đây chỉ giữ sự kiện sắp tới; nhận xét số liệu nằm ở pttc.js
     if (!MB && !k.t) k.t = k.m[0];
     var T = k.t, body = !T ? '' : '<div class="hs-b">' + (T === 'tq' ? tabTQ(d) : T === 'kq' ? tabKQ(d) : T === 'cc' ? tabCC(d) : T === 'dt' ? tabDT(d) : T === 'sk' ? tabSK() : tabKN()) + '</div>';

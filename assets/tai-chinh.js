@@ -53,9 +53,11 @@
   // khoản thu tài chính hoặc thu nhập khác đột biến trong 4 quý gần nhất (gấp 3 lần mức giữa của 8 quý và trên 15% lợi nhuận trước thuế 4 quý)
   function batThuong(q) {
     if (!q || H.k !== 'dn' || !q.gp) return null; var p4 = tong(q.pbt, 4); if (!(p4 > 0)) return null; var r = null;
-    [['finrev', 'doanh thu tài chính'], ['oth', 'thu nhập khác ròng']].forEach(function (x) { var a = q[x[0]]; if (!a) return; var m = Math.max(0, tv(a) || 0); for (var i = Math.max(0, q.L - 3); i <= q.L; i++) if (ok(a[i]) && a[i] > 3 * m && a[i] - m > .15 * p4 && (!r || a[i] > r.v)) r = { v: a[i], k: q.y[i], t: x[1], i: i }; });
+    [['finrev', 'doanh thu tài chính'], ['oth', 'thu nhập khác ròng']].forEach(function (x) { var a = q[x[0]]; if (!a) return; var m = Math.max(0, tv(a) || 0); for (var i = Math.max(0, q.L - 3); i <= q.L; i++) if (ok(a[i]) && a[i] > 3 * m && a[i] - m > .15 * p4) { var cu = r ? r.tong : 0, them = (a[i] - m) * .8 * Math.min(1, at(q.parent, i) > 0 && at(q.npat, i) > 0 ? q.parent[i] / q.npat[i] : 1); if (!r || a[i] > r.v) r = { v: a[i], k: q.y[i], t: x[1], i: i }; r.tong = cu + them; } });
     return r;
   }
+  // báo cho tab Định giá (index.html): phần lãi vượt mức thường, sau thuế 20%, phần cổ đông công ty mẹ
+  function baoBT() { var b = batThuong(DL.q); window.LAI_BT = b ? { code: CODE, v: b.tong, t: hoa(QQ(b.k)) + ' có ' + ty(b.v) + ' tỷ đồng ' + b.t + ', cao hơn hẳn các quý khác. Đã trừ thuế 20%, chỉ là ước tính.' } : null; if (window.VE_LAI_DG) window.VE_LAI_DG(); }
   function nhanDinh(d) {
     var L = d.L, dn = H.k === 'dn', bh = dn && !d.gp, /* bảo hiểm: không chấm dòng tiền và tiền mặt vì phần lớn là tiền của người mua bảo hiểm */ nh = H.k === 'nh', n0 = at(d.np, L), n1 = at(d.np, L - d.b), g = yy(d, 'np'), gd = yy(d, 'dt'), ky = QQ(d.y[L]), td = '', P = [], N = [], n4 = d.quy ? 4 : 1, chu4 = d.quy ? '4 quý gần nhất' : ky, tenDT = nh ? 'thu nhập hoạt động' : 'doanh thu';
     if (n0 == null) return null;
@@ -172,8 +174,8 @@
     var s = M && M.sectors.filter(function (x) { return x.s.some(function (r) { return r[0] === CODE; }); })[0]; if (!s) { el.hidden = true; return; }
     if (!HANG) { HANG = typeof loadRank === 'function' ? loadRank().catch(function () { return null; }) : Promise.resolve(null); LOC = fetch('/data/loc.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
     var c0 = CODE; Promise.all([HANG, LOC]).then(function (x) {
-      if (c0 !== CODE || !x[0] || !x[0].groups) return; var R = {}, lq = x[1] ? x[1].cols.indexOf('lnq') : -1; Object.keys(x[0].groups).forEach(function (g) { x[0].groups[g].forEach(function (r) { R[r[0]] = r; }); });
-      var L = s.s.map(function (r) { return R[r[0]]; }).filter(function (r) { return r && ok(r[5]); }).sort(function (a, b) { return b[5] - a[5]; }), me = R[CODE]; if (!me || L.length < 3) { el.hidden = true; return; }
+      if (c0 !== CODE || !x[0] || !x[0].groups) return; var R = {}, lq = x[1] ? x[1].cols.indexOf('lnq') : -1, gd = x[1] ? x[1].cols.indexOf('gd20') : -1; Object.keys(x[0].groups).forEach(function (g) { x[0].groups[g].forEach(function (r) { R[r[0]] = r; }); });
+      var L = s.s.map(function (r) { return R[r[0]]; }).filter(function (r) { return r && ok(r[5]) && (r[0] === CODE || gd < 0 || !x[1].rows[r[0]] || x[1].rows[r[0]][gd] >= 1); }).sort(function (a, b) { return b[5] - a[5]; }), me = R[CODE]; if (!me || L.length < 3) { el.hidden = true; return; }
       var top = L.filter(function (r) { return r[0] !== CODE; }).slice(0, 5); var D5 = [me].concat(top), hr = D5.filter(function (r) { return ok(r[3]) && r[3] > me[3]; }).length + 1, coP = D5.filter(function (r) { return r[1] > 0; }), hp = me[1] > 0 ? coP.filter(function (r) { return r[1] < me[1]; }).length + 1 : 0;
       el.hidden = false; el.innerHTML = '<h3>So với doanh nghiệp cùng ngành ' + esc(s.n) + '</h3><p class="tc-kq">' + CODE + ' có ROE cao thứ ' + hr + '/' + D5.length + (hp ? ', P/E thấp thứ ' + hp + '/' + coP.length : '') + ' trong nhóm vốn hoá lớn cùng ngành.</p><div class="tc-w"><table class="tc-n"><thead><tr><th>Mã</th><th>ROE</th><th>Biên ròng</th><th>P/E</th><th>P/B</th><th>Lợi nhuận</th></tr></thead><tbody>' + D5.map(function (r) {
         var l = lq >= 0 && x[1].rows[r[0]] ? x[1].rows[r[0]][lq] : null; return '<tr' + (r[0] === CODE ? ' class="me"' : '') + '><td><a href="/tra-cuu/?ma=' + r[0] + '">' + r[0] + '</a></td><td>' + pc(r[3]) + '</td><td>' + pc(r[4]) + '</td><td>' + (r[1] > 0 ? nf(r[1], 1) : 'lỗ') + '</td><td>' + nf(r[2], 2) + '</td><td class="' + (l > 0 ? 'up' : l < 0 ? 'dn' : '') + '">' + (ok(l) ? (l > 999 ? '&gt;999%' : sg(Math.round(l) / 100).replace(',0', '')) : '–') + '</td></tr>'; }).join('') + '</tbody></table></div><p class="tc-nt">ROE, biên ròng, P/E tính trên 4 quý gần nhất. Lợi nhuận: quý gần nhất so với cùng kỳ. Mã có khoản lãi bất thường thì ROE cao, P/E thấp hơn thực chất.</p>';
@@ -191,6 +193,7 @@
   var PH = [];
   function ve() {
     var d = DL[KY]; if (!d) return; var N = nhanDinh(DL.q || DL.n), M = [DL.q && ['q', 'Quý'], DL.n && ['n', 'Năm']].filter(Boolean); PH = loc(d);
+    if (N && window.TT_GHI) { var tot = N.C.filter(function (c) { return c[1] > 0; }).length, xau = N.C.filter(function (c) { return c[1] < 0; }).length, d0 = DL.q || DL.n, g0 = yy(d0, 'np'), n0 = at(d0.np, d0.L); window.TT_GHI(CODE, 'tc', { v: tot > xau ? tot + '/' + N.C.length + ' mặt tích cực' : xau ? xau + '/' + N.C.length + ' mặt cần chú ý' : 'Trung tính', s: n0 < 0 ? (d0.quy ? 'Quý gần nhất lỗ ' : 'Năm gần nhất lỗ ') + ty(-n0) + ' tỷ' : 'Lợi nhuận ' + (d0.quy ? 'quý ' : 'năm ') + (g0 == null ? ty(n0) + ' tỷ' : g0 >= 9 ? 'tăng mạnh từ nền thấp' : sg(g0)), c: tot > xau ? 'up' : xau ? 'dn' : '' }); }
     A.innerHTML = (N ? '<section class="tc-c wmk tc-kl"><div><small>Nhận định nhanh, ' + N.ky + '</small><h3 aria-level="2">' + N.td + '</h3>' + (N.P.length + N.N.length ? '<ul>' + N.P.map(function (t) { return '<li class="c">' + t + '</li>'; }).join('') + N.N.map(function (t) { return '<li class="t">' + t + '</li>'; }).join('') + '</ul>' : '') + '</div><div class="tc-dg">' + N.C.map(function (c) { return '<div><b>' + c[0] + '</b><em class="' + (c[1] > 0 ? 'up' : c[1] < 0 ? 'dn' : 'tb') + '">' + (c[1] > 0 ? 'Tích cực' : c[1] < 0 ? 'Cần chú ý' : 'Trung tính') + '</em><small>' + c[2] + '</small></div>'; }).join('') + '</div></section>' : '') +
       '<div class="tc-nav"><span>' + (M.length > 1 ? seg('tcKy', M, KY, 'Xem theo quý hoặc theo năm') : '') + '</span><span class="tc-cu">' + PH.map(function (p) { return ['tang-truong', 'Tăng trưởng', 'bien', H.k === 'nh' ? 'Chi phí' : 'Biên lợi nhuận', 'nguon', H.k === 'dn' ? 'Nguồn lợi nhuận' : 'Nguồn thu', 'dong-tien', H.k === 'dn' ? 'Dòng tiền' : 'Cho vay', 'no', H.k === 'nh' ? 'Dự phòng' : H.k === 'ck' ? 'Nợ và vốn' : 'Nợ vay'].reduce(function (r, x, i, a) { return x === p.id && i % 2 === 0 ? '<button type="button" data-den="tc-' + p.id + '">' + a[i + 1] + '</button>' : r; }, ''); }).join('') + '<button type="button" data-den="tc-nganh">Cùng ngành</button><button type="button" data-den="tc-bang">Bảng số liệu</button></span></div>' + nho(d) + '<div class="tc-luoi">' + PH.slice(0, 2).map(khung).join('') + '</div>';
     D.getElementById('tcBv').innerHTML = '<div class="tc-luoi">' + PH.slice(2).map(khung).join('') + '</div><section class="tc-c wmk" id="tc-nganh" hidden></section><section class="tc-c wmk" id="tc-bang">' + bang(d) + '</section>';
@@ -201,7 +204,7 @@
 
   D.addEventListener('pttc:ve', function (e) {
     var x = e.detail, doi = x.code !== CODE || x.H !== H; CODE = x.code; H = x.H; if (!H) return sach(); G = x.g || {}; if (!doi) return; // giá trong phiên đổi: không vẽ lại
-    DL = { q: gop(H.q, true), n: gop(H.y, false) }; CHON = {}; LOAI = 'k'; if (!DL.q && !DL.n) return sach(); KY = DL.q ? 'q' : 'n'; ve();
+    DL = { q: gop(H.q, true), n: gop(H.y, false) }; CHON = {}; LOAI = 'k'; if (!DL.q && !DL.n) return sach(); KY = DL.q ? 'q' : 'n'; baoBT(); ve();
   });
   D.addEventListener('sm-ready', function () { if (H && !A.hidden) cungNganh(); });
   var bam = function (e) {

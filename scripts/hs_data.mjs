@@ -105,7 +105,7 @@ async function one(t) {
   const of = await g('officers', () => st.officers());
   if (of?.length) rec.off = of.slice(0, 8).map((x) => [x.name, x.position || '', x.ownership ? +x.ownership.toFixed(4) : 0]);
   const ev = await g('events', () => st.events());
-  if (ev?.length) rec.ev = ev.slice(0, 20).map((e) => [String(e.publishedAt || '').slice(0, 10), String(e.exRightDate || '').slice(0, 10), e.eventTypeName || '', e.title || '']);
+  if (ev?.length) rec.ev = ev.filter((e, i) => i < 20 || (i < 200 && e.exRightDate && !/nội bộ/i.test(e.eventTypeName || ''))).slice(0, 32).map((e) => [String(e.publishedAt || '').slice(0, 10), String(e.exRightDate || '').slice(0, 10), e.eventTypeName || '', e.title || '']);
   const nw = await g('news', () => st.news());
   if (nw?.length) rec.news = nw.slice(0, 8).map((n) => [String(n.publishedAt || '').slice(0, 10), n.title || '', n.sourceUrl || '']);
   if (finFresh) { rec.k = old.k; rec.y = old.y; rec.fy = old.fy; }
