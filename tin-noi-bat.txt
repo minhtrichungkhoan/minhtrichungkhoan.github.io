@@ -10,6 +10,103 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 30/12/2026
+Tiêu đề: Thị trường · Phiên 29/12: VN-Index hồi 14,72 điểm lên 1.571,66, ngân hàng dẫn dắt
+Nội dung: VN-Index tăng 0,95% sau khi có lúc lùi về khoảng 1.544 điểm; HOSE có 282 mã tăng, 184 mã giảm, thanh khoản khoảng 14.232 tỷ đồng.
+- BID tăng 4,3%, VCB 3,85%, TCB 3,13%; VCB đóng góp 2,76 điểm, VHM giảm 2,14% lấy đi 1,63 điểm.
+Mã: BID, VCB, TCB, ACB, MBB, CTG, VHM
+---
+Ngày: 30/12/2026
+Tiêu đề: Khối ngoại · Phiên 29/12: mua ròng gần 557 tỷ đồng trên HOSE, gom TCB, VCB
+Nội dung: Phiên mua ròng thứ hai liên tiếp; TCB khoảng 112 tỷ đồng, VCB 104 tỷ, SSI 71 tỷ, VHM và HPG mỗi mã khoảng 60 tỷ.
+- Chiều bán: VIC bị bán ròng khoảng 324 tỷ đồng, HDB khoảng 51 tỷ.
+Mã: TCB, VCB, SSI, VHM, HPG, VIC, HDB
+---
+Ngày: 30/12/2026
+Tiêu đề: Tự doanh · Phiên 29/12: bán ròng khoảng 37 tỷ đồng, bán AMY gần 149 tỷ qua thỏa thuận
+Nội dung: Tự doanh công ty chứng khoán bán ròng TCB khoảng 62 tỷ đồng, VPB hơn 26 tỷ; mua ròng CII khoảng 85 tỷ, LPS 59 tỷ, VIB 47 tỷ.
+Mã: AMY, TCB, VPB, CII, LPS, VIB
+---
+Ngày: 30/12/2026
+Tiêu đề: Ngành · Phiên 29/12: chứng khoán, thép bật mạnh, PNJ tăng trần
+Nội dung: VND tăng 4%, VCI 3,7%, SSI 3,1%; NKG và HSG tăng trần, HPG tăng 2,5%. PNJ tăng trần sau phiên giảm sàn trước đó.
+Mã: VND, VCI, SSI, NKG, HSG, HPG, PNJ
+---
+Ngày: 30/12/2026
+Tiêu đề: VNM · Bà Mai Kiều Liên từ nhiệm thành viên HĐQT và Tổng giám đốc Vinamilk
+Nội dung: Lý do được nêu là theo lộ trình kế nhiệm của công ty và kế hoạch cá nhân; Vinamilk dự kiến họp ĐHĐCĐ bất thường ngày 21/01/2027.
+Mã: VNM
+---
+Ngày: 30/12/2026
+Tiêu đề: NVL · MBS dự kiến bán giải chấp 5,2 triệu cổ phiếu của Chủ tịch Novaland
+Nội dung: Số cổ phiếu dự kiến bán giải chấp thuộc sở hữu ông Bùi Cao Nhật Quân, Chủ tịch HĐQT Novaland.
+Mã: NVL, MBS
+---
+Ngày: 30/12/2026
+Tiêu đề: HHV · Tập đoàn Đèo Cả đăng ký mua 25 triệu cổ phiếu
+Nội dung: Thời gian dự kiến từ 05/01 đến 03/02/2027, theo phương thức thỏa thuận hoặc khớp lệnh.
+Mã: HHV
+---
+Ngày: 30/12/2026
+Tiêu đề: TCH · Dragon Capital mua thêm 450.000 cổ phiếu, nắm 6,03% vốn
+Nội dung: Sau giao dịch ngày 23/12, nhóm Dragon Capital nắm hơn 60,5 triệu cổ phiếu TCH.
+Mã: TCH
+---
+Ngày: 30/12/2026
+Tiêu đề: KDH · Dự kiến làm khu nhà ở xã hội khoảng 30.000 căn tại TP.HCM
+Nội dung: Dự án Bình Lợi rộng khoảng 93 ha, vốn 38.409 tỷ đồng, khoảng 80% là nhà ở xã hội; dự kiến khởi công đầu 2027, bàn giao từ 2029.
+- Dự án Bình Hưng (hơn 26 ha) nâng vốn từ 7.003 tỷ lên 20.000 tỷ đồng.
+Mã: KDH
+---
+Ngày: 30/12/2026
+Tiêu đề: GAS · Khởi công kho LNG Bắc Trung Bộ tại Vũng Áng, vốn hơn 30.000 tỷ đồng
+Nội dung: Giai đoạn 1 công suất 3 triệu tấn LNG/năm, dự kiến vận hành thương mại quý I/2030. Cổ phiếu GAS tăng hơn 3% phiên 29/12 lên 68.000 đồng.
+Mã: GAS
+---
+Ngày: 30/12/2026
+Tiêu đề: BSR · Ước doanh thu 2026 khoảng 215.000 tỷ đồng
+Nội dung: Nhà máy Lọc dầu Dung Quất dự kiến dừng 32 ngày để bảo dưỡng trong năm 2027.
+Mã: BSR
+---
+Ngày: 30/12/2026
+Tiêu đề: PVS · Mục tiêu doanh thu 2026–2030 đạt 210.000–220.000 tỷ đồng
+Nội dung: Tương đương khoảng 42.000–44.000 tỷ đồng doanh thu hợp nhất mỗi năm.
+Mã: PVS
+---
+Ngày: 30/12/2026
+Tiêu đề: DIG · Hoàn tất chuyển nhượng hơn 15 ha tại khu đô thị Đại Phước
+Nội dung: DIC Corp hoàn tất chuyển nhượng hơn 153.000 m² tại dự án Đại Phước (Đồng Nai) trong năm 2026.
+Mã: DIG
+---
+Ngày: 30/12/2026
+Tiêu đề: BCM · Thông qua phát hành trái phiếu riêng lẻ tối đa khoảng 1.386 tỷ đồng
+Nội dung: Becamex IDC duyệt hai phương án trái phiếu để trả nợ và góp vốn vào hai dự án giao thông.
+Mã: BCM
+---
+Ngày: 30/12/2026
+Tiêu đề: HDC · Được duyệt giá đất gần 2,8 ha tại dự án The Light City
+Nội dung: UBND TP.HCM phê duyệt giá đất cho Hodeco, trong đó đất ở hơn 16 triệu đồng/m².
+Mã: HDC
+---
+Ngày: 30/12/2026
+Tiêu đề: VTP · Khởi công trung tâm logistics Viettel Hưng Yên
+Nội dung: Diện tích khoảng 13,9 ha, công suất 2,8 triệu tấn hàng hóa mỗi năm.
+Mã: VTP
+---
+Ngày: 30/12/2026
+Tiêu đề: Cổ tức · PAT không hưởng quyền 60% hôm nay, NTP chốt quyền chi khoảng 1.025 tỷ
+Nội dung: PAT tạm ứng 6.000 đồng/cổ phiếu, thanh toán 15/01/2027; NTP đăng ký cuối cùng 30/12, thanh toán 26/01/2027.
+- QNS chốt danh sách tạm ứng 10% ngày 11/01/2027, thanh toán 19/01/2027.
+Mã: PAT, NTP, QNS
+---
+Ngày: 30/12/2026
+Tiêu đề: Nhận định · CTCK kỳ vọng VN-Index kiểm định vùng 1.580–1.600 điểm
+Nội dung: Hỗ trợ gần được nêu quanh 1.540–1.550 điểm; một số công ty khuyên giảm tỷ trọng nếu chỉ số mất mốc 1.500.
+---
+Ngày: 30/12/2026
+Tiêu đề: Quốc tế · Phố Wall giảm phiên thứ hai, lợi suất TPCP Mỹ 10 năm vượt 5%
+Nội dung: Thị trường định giá khoảng 85% khả năng Fed tăng thêm 25 điểm cơ bản vào tháng 1; biên bản họp tháng 12 công bố ngày 30/12 (giờ Mỹ).
+---
 Ngày: 29/12/2026
 Tiêu đề: Thị trường · Phiên 28/12: VN-Index mất 16,2 điểm về 1.556,94, thấp nhất năm 2026
 Nội dung: VN-Index giảm 1,03%, VN30 giảm 1,28% về 1.646,54; 537 mã giảm (84 mã giảm sàn), 201 mã tăng. Khớp lệnh HOSE tăng 16,8% lên khoảng 589 triệu cổ phiếu.
