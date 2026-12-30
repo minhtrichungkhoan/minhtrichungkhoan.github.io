@@ -1061,6 +1061,29 @@ html[data-page="home"] #kien-thuc-moi .kt-g a{background:#fff;border-color:var(-
 @media(max-width:1056px){.kt-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.kt-g{grid-template-columns:1fr}}
 @media(max-width:600px){html[data-page="home"] :is(#tong-quan,#kien-thuc-moi,#truc-tiep,#nhan-dinh,#tin-noi-bat,#loi-tat,#quyen-loi){padding:var(--s-24) 0 var(--s-32)}html[data-page="home"] :is(.hub-h,.tn-h,.lv-h){margin-bottom:var(--s-16)}html[data-page="home"] :is(.hub-h,.tn-h,.lv-h,.ql-b) h2{font-size:var(--fs-20);padding-left:11px}html[data-page="home"] .hub-h{flex-wrap:nowrap}.kt-g{gap:var(--s-12)}.kt-g a{padding:var(--s-12) var(--s-16)}.kt-g p{display:none}.kt-g b{font-size:var(--fs-16)}}
 /* trang Dòng tiền: ô tổng quan + bảng nổi */
+/* ---------- trang Dòng tiền: phần hiển thị chính (assets/dong-tien-xem.js) ---------- */
+html[data-page="dong-tien"] :is(#truc-tiep,#dtK,.sm-card,.dt-q){display:none!important}
+html[data-page="dong-tien"] #dong-tien{padding-top:var(--s-24)}html[data-page="dong-tien"] #dong-tien .sec-h{font-size:clamp(var(--fs-24),2.6vw,var(--fs-32));margin:0 0 var(--s-12)}
+.dx[hidden],.dx [hidden]{display:none!important}.dx button{font:inherit;color:inherit;cursor:pointer}.dx .card:hover{transform:none}
+.dx button:focus-visible,.dx a:focus-visible,.dx input:focus-visible{outline:3px solid #0E7490;outline-offset:2px}
+.dx-ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-8)}.dx-ba button{text-align:left;background:var(--mt-the);border:1px solid var(--mt-vien);border-radius:var(--r-12);padding:var(--s-8) var(--s-12)}
+.dx-ba small,.dx-ba em{display:block;font-size:var(--fs-14);font-style:normal;line-height:1.4}.dx-ba small{color:var(--mt-phu)}.dx-ba em{font-weight:600}.dx-ba b{display:block;font-size:var(--fs-24);line-height:1.3;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.dx-ba b i{font-style:normal;font-size:var(--fs-14);font-weight:600}
+.dx-tab{position:sticky;top:62px;z-index:25;padding:var(--s-8) 0;background:#F4F7FC;box-shadow:0 0 0 100vmax #F4F7FC;clip-path:inset(0 -100vmax)}
+.dx-seg{display:flex;gap:var(--s-4);background:#E4EBF4;border-radius:var(--r-12);padding:var(--s-4)}.dx-seg button{flex:1 1 auto;border:0;background:none;border-radius:var(--r-8);min-height:40px;padding:0 var(--s-8);font-size:var(--fs-14);font-weight:600;color:var(--mt-chu2);white-space:nowrap}.dx-seg button[aria-pressed="true"]{background:#fff;color:var(--mt-nhan2);box-shadow:var(--bong-1)}
+.dx-luoi{display:grid;gap:var(--s-16);margin:var(--s-8) 0 var(--s-16)}.dx-luoi>section{position:relative;border-radius:var(--r-16);padding:var(--s-16);min-width:0}.dx-luoi h3{font-size:var(--fs-18);font-weight:700;margin:0 0 var(--s-12)}
+@media(max-width:960px){.dx-tab{top:58px}.dx-luoi>section:not(.on){display:none}}
+@media(min-width:1057px){.dx-ba{gap:var(--s-16)}.dx-ba b{font-size:var(--fs-28)}.dx-tab{display:none}.dx-luoi{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start;margin-top:var(--s-16)}#p-nganh{grid-row:1/4}}
+.dx-loc{display:flex;gap:var(--s-8);margin:var(--s-12) 0;overflow-x:auto;scrollbar-width:none}.dx-loc::-webkit-scrollbar{display:none}.dx-loc button{flex:none;border:1px solid var(--mt-vien);background:#fff;border-radius:var(--r-tron);min-height:40px;padding:0 var(--s-12);font-size:var(--fs-14);font-weight:600}.dx-loc button[aria-pressed="true"]{background:var(--mt-nhan);border-color:var(--mt-nhan);color:#fff}
+#dxTim{width:100%;min-height:44px;border:1px solid var(--mt-vien);border-radius:var(--r-12);padding:0 var(--s-16);font:inherit;font-size:var(--fs-16);background:#fff;color:var(--mt-chu);text-transform:uppercase}#dxTim::placeholder{text-transform:none;color:var(--mt-phu)}
+.dx p.dx-g,.dx p.dx-p{font-size:var(--fs-14);color:var(--mt-phu);margin:var(--s-12) 0}.dx-g button{border:0;background:none;padding:var(--s-8) 0;min-height:32px;font-weight:700;color:var(--mt-nhan)}.dx p.dx-p{margin:0}.dx-p span{display:block}
+.dx-h{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:var(--s-4) var(--s-12);align-items:center;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid var(--mt-vien);background:none;text-align:left;font-variant-numeric:tabular-nums}.dx-h>b{font-size:var(--fs-16);font-weight:600}.dx-h>b i{font-style:normal;font-size:var(--fs-12);color:var(--mt-phu);margin-left:6px}.dx-h>span:nth-child(2){text-align:right;font-weight:700}.dx-h small{text-align:right;font-size:var(--fs-12);color:var(--mt-phu);white-space:nowrap}
+.dx-h .th{position:relative;height:8px;border-radius:var(--r-4);background:#E9EFF6}.dx-h .th::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid #94A3B8}.dx-h .th i{position:absolute;top:0;height:100%;border-radius:var(--r-4);background:#94A3B8}.dx-h .th .m{background:var(--mt-nhan)}.dx-h .th .t{background:#10B981}.dx-h .th .g{background:#EF4444}
+.dx-ma{background:#EFF4F9;border-radius:var(--r-12);padding:var(--s-4) var(--s-12);margin-bottom:var(--s-12)}.dx-ma>div{display:grid;grid-template-columns:32px 44px minmax(0,1fr) minmax(0,1fr) 60px;gap:var(--s-4);align-items:center;min-height:44px;font-size:var(--fs-14);text-align:right;font-variant-numeric:tabular-nums}.dx-ma.kn0>div{grid-template-columns:32px 44px minmax(0,1fr) 72px}.dx-ma>div+div{border-top:1px solid var(--mt-vien)}.dx-ma>.hd{min-height:32px;font-size:var(--fs-12);color:var(--mt-phu)}.dx-ma>.hd span:nth-child(2){text-align:left}.dx-ma>.tm{background:#D3EEF5;margin:0 calc(var(--s-12)*-1);padding:0 var(--s-12)}.dx-ma a{text-align:left;font-weight:700;color:var(--mt-nhan2);text-decoration:none;line-height:44px}.dx-ma [data-sao]{border:0;background:none;width:32px;height:44px;padding:0;font-size:var(--fs-20);color:var(--mt-phu)}.dx-ma [data-sao][aria-pressed="true"]{color:#B45309}
+.dx-ct{display:block;border:0;background:none;padding:0;min-height:44px;font-size:var(--fs-14)!important;font-weight:700!important;color:var(--mt-nhan)!important;text-align:left}.dx-luoi>section>.dx-ct{margin:var(--s-8) 0 calc(var(--s-8)*-1)}.dx-them{width:100%;min-height:44px;border:1px solid var(--mt-vien);border-radius:var(--r-12);background:#fff;font-weight:700!important;color:var(--mt-nhan)!important;margin-top:var(--s-4)}
+.dx p.dx-l{font-size:var(--fs-28);font-weight:800;line-height:1.25;margin:var(--s-12) 0 0;color:var(--mt-chu);font-variant-numeric:tabular-nums}.dx-l i{font-style:normal;font-size:var(--fs-16);font-weight:600;margin-left:5px}.dx h3+div>p.dx-l:first-child{margin-top:0}.dx p.dx-l.up{color:var(--mt-tang)}.dx p.dx-l.dn{color:var(--mt-giam)}
+.dx-c{display:block;width:100%;height:120px;margin:var(--s-16) 0 var(--s-4)}.dx-t{display:flex;justify-content:space-between;font-size:var(--fs-12);color:var(--mt-phu)}.dx-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-24);margin-top:var(--s-16)}.dx-2 h3{font-size:var(--fs-14);margin:0 0 var(--s-4)}.dx-2 div div{display:flex;justify-content:space-between;align-items:center;min-height:36px;font-size:var(--fs-14);border-top:1px solid var(--mt-vien);font-variant-numeric:tabular-nums}.dx-2 a{font-weight:700;color:var(--mt-nhan2);text-decoration:none;line-height:36px;padding-right:var(--s-16)}.dx-2 p{font-size:var(--fs-14);color:var(--mt-phu)}
+#dxVm button{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:var(--s-8);align-items:center;width:100%;min-height:44px;border:0;border-top:1px solid var(--mt-vien);background:none;padding:0;text-align:left;font-size:var(--fs-16)}#dxVm button>b{font-variant-numeric:tabular-nums;white-space:nowrap}#dxVm i{font-style:normal;color:var(--mt-phu)}
+@media(max-width:600px){.dx-ba b{font-size:var(--fs-18)}.dx-ba b i{font-size:var(--fs-12)}.dx-ba button{padding:var(--s-8)}.dx-ba small,.dx-ba em{font-size:var(--fs-12)}.dx-luoi>section{padding:var(--s-16) var(--s-12)}html[data-page="dong-tien"] .dt-tn>small{display:none}html[data-page="dong-tien"] .dt-tn{margin-bottom:var(--s-12);padding:var(--s-8) var(--s-12);gap:0 var(--s-12)}html[data-page="dong-tien"] .dt-tn>span:first-child{font-size:var(--fs-16)}html[data-page="dong-tien"] .dt-tn .tn3{width:72px}html[data-page="dong-tien"] .dt-live{margin:0 0 var(--s-8)}#dxVm button{font-size:var(--fs-14)}}
 .dt-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(230px,(100% - 32px)/3),1fr));gap:var(--s-16);margin:0 0 var(--s-16)}
 .dt-c{position:relative;display:flex;flex-direction:column;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid #DCE3EE;border-radius:var(--r-16);padding:var(--s-16) var(--s-16) var(--s-16);cursor:pointer;min-height:44px}.dt-c[hidden]{display:none}
 .dt-w{overflow-x:auto;margin:8px 0 0}.dt-w table{width:100%;border-collapse:collapse;font-size:var(--fs-16);font-variant-numeric:tabular-nums}.dt-w th{font-size:var(--fs-14);font-weight:600;color:#475569}.dt-w th,.dt-w td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--mt-vien);white-space:nowrap}.dt-w th:first-child,.dt-w td:first-child{text-align:left;padding-left:0}.dt-w td:first-child small{display:block;font-size:var(--fs-14);color:#475569}.dt-w td b{font-weight:700}.dt-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-24) var(--s-32);margin-top:10px}.dt-4 h5{font-size:var(--fs-16);font-weight:700;margin:0;line-height:1.4}.dt-4 p{font-size:var(--fs-14);color:#475569;margin:2px 0 0}.dt-4 svg{display:block;width:100%;height:84px;margin:8px 0 4px}.dt-4 div div{display:flex;justify-content:space-between;font-size:var(--fs-14);color:#475569}.dt-ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-12) var(--s-16);margin:8px 0 10px}.dt-ls span{font-size:var(--fs-14);color:#475569;line-height:1.35}.dt-ls b{display:block;font-size:var(--fs-20);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -1272,6 +1295,20 @@ if(window.PG==='home')fetch('/kien-thuc/bai-viet.json',{cache:'no-cache'}).then(
     <h2 class="sec-h rv">Dòng tiền đang chảy vào đâu?</h2>
     <p class="dt-live" id="dtLive" hidden></p>
     <button type="button" class="dt-tn" id="dtTN" hidden></button>
+    <div class="dx" id="dtX" hidden>
+      <div class="dx-ba" id="dxBa"></div>
+      <nav class="dx-tab" id="dxTabW" aria-label="Các phần của trang Dòng tiền"><div class="dx-seg" id="dxTab"></div></nav>
+      <div class="dx-luoi">
+        <section class="card wmk on" id="p-nganh"><h3 aria-level="2">Tiền đang vào ngành nào?</h3>
+          <div class="dx-seg" id="dxKy" role="group" aria-label="Khoảng thời gian"></div><div class="dx-loc" id="dxLoc" role="group" aria-label="Cách xếp"></div>
+          <form id="dxForm" role="search"><input id="dxTim" maxlength="3" autocomplete="off" autocapitalize="characters" placeholder="Tìm mã, VD: HPG" aria-label="Tìm mã cổ phiếu trong ngành"></form>
+          <p class="dx-g" id="dxGt"></p><div class="dt-res card" id="dtRes" hidden></div><div id="dxDs"></div>
+          <button type="button" class="dx-them" id="dxThem" hidden></button><button type="button" class="dx-ct" data-mo="nganh">Bảng số liệu đầy đủ theo ngành →</button></section>
+        <section class="card wmk" id="p-khoi-ngoai"><h3 aria-level="2">Khối ngoại</h3><div class="dx-seg" id="dxKn" role="group" aria-label="Khoảng thời gian khối ngoại"></div><div id="dxNg"></div><button type="button" class="dx-ct" data-mo="khoi-ngoai">Đủ 10 mã, theo ngành, 60 phiên →</button></section>
+        <section class="card wmk" id="p-thanh-khoan"><h3 aria-level="2">Thanh khoản</h3><div id="dxTk"></div><button type="button" class="dx-ct" data-mo="thanh-khoan">Biểu đồ chi tiết trong phiên →</button></section>
+        <section class="card wmk" id="p-vi-mo"><h3 aria-level="2">Vĩ mô và thế giới</h3><div id="dxVm"></div></section>
+      </div>
+    </div>
     <div class="dt-k" id="dtK">
       <button type="button" class="dt-c" data-mo="thanh-khoan" hidden></button>
       <button type="button" class="dt-c" data-mo="khoi-ngoai" hidden></button>
@@ -1308,7 +1345,6 @@ if(window.PG==='home')fetch('/kien-thuc/bai-viet.json',{cache:'no-cache'}).then(
       <form id="dtForm" autocomplete="off" role="search"><input id="dtCode" maxlength="10" placeholder="Nhập mã cổ phiếu, VD: HPG" aria-label="Mã cổ phiếu cần tìm trong ngành"><button class="btn btn-gold" type="submit">Tìm mã</button></form>
       <small>Xem mã thuộc ngành nào và mạnh hay yếu hơn ngành, VN-Index.</small>
     </div>
-    <div class="dt-res card" id="dtRes" hidden></div>
     <dialog class="bn dtd" id="dtd-thanh-khoan" aria-label="Thanh khoản thị trường"><div class="bn-w"><header><h3>Thanh khoản thị trường</h3><button type="button" class="bn-x" aria-label="Đóng">×</button></header><div class="bn-b">
 <div class="ix-seg" id="dtNk" style="margin-bottom:var(--s-12)"><button type="button" data-k="gt" class="on">Giá trị</button><button type="button" data-k="kl">Khối lượng</button></div><div class="wmk"><p class="lc-note" id="dtNn"></p><div class="lc-ks dt-lg" id="dtNl"></div><div class="lc-c" id="dtNc"></div></div><p class="sf-note" id="dtNg"></p>
 </div></div></dialog>
@@ -2221,9 +2257,10 @@ if(window.PG!=="home"&&window.expandSec)document.querySelectorAll('[data-pg="'+w
 <script src="/ctck.js?v=5" defer></script>
 <script src="/assets/vps.js?v=2" defer></script>
 <script src="live.js?v=10" defer></script>
-<script src="/assets/dong-tien.js?v=7" defer></script>
+<script src="/assets/dong-tien.js?v=8" defer></script>
 <script src="/assets/thuan-nghich.js?v=4" defer></script>
-<script src="/dong-tien-live.js?v=7" defer></script>
+<script src="/dong-tien-live.js?v=8" defer></script>
+<script src="/assets/dong-tien-xem.js?v=1" defer></script>
 <script data-goatcounter="https://minhtrichungkhoan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

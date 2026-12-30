@@ -26,7 +26,7 @@
   // số liệu máy chủ đã chốt phiên d chưa: tệp tạo sau 15h00 của ngày d (hoặc ngày sau)
   var final = function (upd, d) { upd = String(upd || ''); return upd.slice(0, 10) > d || (upd.slice(0, 10) === d && upd.slice(11, 16) >= '15:00'); };
 
-  var BASE = { sf: null, sm: null, kn: null, codes: null, nganh: null }, NHO = {}, fullAt = 0, timer = null, busy = false;
+  var BASE = { sf: null, sm: null, kn: null, codes: null, nganh: null }, NHO = {}, BGMA = null, fullAt = 0, timer = null, busy = false;
 
   function setNote(on, html) {
     var el = document.getElementById('dtLive'); if (!el) return;
@@ -180,6 +180,7 @@
     Promise.all([fetchVps(), window.DT_NHIP ? window.DT_NHIP.lay() : null]).then(function (r) {
       var L = r[0];
       if (!isToday(L)) { baseNote(); return; }
+      BGMA = { d: d, t: Date.now(), st: L.st };
       var t = (L.ix['10'] && L.ix['10'].t) || '';
       var sm = BASE.sm && need(BASE.sm, BASE.sm.days.at(-1)) ? liveSM(L, d) : null;
       if (sm && window.smApi && window.smApi.set) window.smApi.set(sm);
@@ -202,6 +203,18 @@
       var f = {}; sm.sectors.forEach(function (x) { f[x.n] = x.s.reduce(function (a, r) { var q = L.st[r[0]]; return a + (q ? q.fb - q.fs : 0); }, 0) / B; });
       if (window.knApi && window.knApi.nganh) window.knApi.nganh(Object.assign({}, b, { hasForeign: true, sectors: b.sectors.map(function (x) { return Object.assign({}, x, { f1: f[x.name] }); }) }));
     });
+  };
+
+  /* số từng mã (giá trị khớp, khối ngoại mua/bán, đơn vị đồng) của phiên d; không chắc đúng phiên d thì trả null */
+  window.DT_LAY_MA = function (d) {
+    var ok = function (L) {
+      var n = 0; for (var k in L.st) if (L.st[k].traded) n++; if (n < 30) return null;
+      if (d === today() && isToday(L)) return L.st;
+      var sm = BASE.sm, v = L.ix['10'] && L.ix['10'].c; return sm && sm.days.at(-1) === d && v && Math.abs(v - sm.vni.at(-1)) <= 0.006 ? L.st : null;
+    };
+    if (!BASE.nganh) return Promise.resolve(null);
+    if (BGMA && BGMA.d === d && Date.now() - BGMA.t < (inSession() ? 4000 : 600000)) return Promise.resolve(BGMA.st);
+    return fetchVps(true).then(function (L) { var st = ok(L); if (st) BGMA = { d: d, t: Date.now(), st: st }; return st; });
   };
 
   function start() {
