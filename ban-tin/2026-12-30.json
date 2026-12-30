@@ -1,0 +1,272 @@
+{
+ "ngay": "30/12/2026",
+ "thu": "Thứ Tư",
+ "tieu_de": "VN-Index **tăng 2,80 điểm** lên 1.574,46, phiên tăng thứ hai",
+ "phu_de": "Lùi về 1.561,87 đầu phiên chiều rồi đóng cửa cao nhất kể từ 23/12; VIC, VHM góp 2,52 điểm trong khi HOSE 235 mã giảm; khối ngoại mua ròng 229,5 tỷ",
+ "diem_nhan": [
+  "VN-Index tăng ++2,80 điểm (+0,18%)++ lên **1.574,46**, phiên tăng thứ hai liên tiếp; thấp nhất 1.561,87 đầu phiên chiều, cao nhất 1.574,93",
+  "VIC, VHM, VJC, GVR góp ++3,54 điểm++; GEE, GAS, MCH lấy đi --1,50 điểm--. HOSE ++208 mã tăng++, --235 mã giảm--; 13/19 ngành tăng, viễn thông ++1,54%++, hóa chất ++1,24%++, ôtô & phụ tùng --−1,75%--",
+  "Khối ngoại mua ròng ++229,5 tỷ++ trên HOSE, phiên thứ ba liên tiếp, mạnh nhất TCB (**+106,5 tỷ**), VNM (**+62,0 tỷ**); bán ròng VIC (--−56,8 tỷ--), SHB (--−31,1 tỷ--)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.574,46",
+   "+2,80 (+0,18%)",
+   "10.437 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "120,17",
+   "+0,72 (+0,60%)",
+   "349 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT GIAO DỊCH",
+ "chi_so_ghi_chu": "Giá trị giao dịch HOSE thấp hơn phiên trước (14.232 tỷ); KL **579,1 triệu cp**",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 208,
+  "dung": 101,
+  "giam": 235,
+  "ghi_chu": "UPCoM 110 tăng · 73 đứng · 90 giảm · 11 mã tăng trần, 25 mã giảm sàn"
+ },
+ "dong_tien": [
+  "**Sáng:** khoảng 3.925 tỷ giao dịch tới 11h25; chỉ số lên 1.574,71 lúc 9h20 rồi trượt về 1.565,67",
+  "**Chiều:** chạm đáy 1.561,87 đầu phiên, từ 13h15 bật lên 1.570 và giữ quanh 1.570–1.574",
+  "**Cả ngày:** giá trị giao dịch HOSE 10.437 tỷ, khối lượng 579,1 triệu cp"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.350,3 tỷ**, bán **1.120,8 tỷ**, mua ròng ++229,5 tỷ++. Toàn thị trường mua ròng ++229,8 tỷ++ (UPCoM +0,3 tỷ). 10/20 phiên gần nhất bán ròng, tổng −4.525 tỷ.",
+  "mua": [
+   [
+    "TCB",
+    "+106,5 tỷ"
+   ],
+   [
+    "VNM",
+    "+62,0 tỷ"
+   ],
+   [
+    "HSG",
+    "+55,6 tỷ"
+   ],
+   [
+    "ACB",
+    "+52,1 tỷ"
+   ],
+   [
+    "SSI",
+    "+38,6 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "VIC",
+    "-56,8 tỷ"
+   ],
+   [
+    "SHB",
+    "-31,1 tỷ"
+   ],
+   [
+    "CEO",
+    "-21,9 tỷ"
+   ],
+   [
+    "KDH",
+    "-21,7 tỷ"
+   ],
+   [
+    "LPB",
+    "-19,6 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Viễn thông",
+    "+1,54%"
+   ],
+   [
+    "Hóa chất",
+    "+1,24%"
+   ],
+   [
+    "Du lịch & GT",
+    "+0,93%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Ôtô & phụ tùng",
+    "-1,75%"
+   ],
+   [
+    "Công nghệ",
+    "-1,68%"
+   ],
+   [
+    "Hàng & DV CN",
+    "-1,21%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +1,54++ · ++VHM +0,98++ · ++VJC +0,62++ · ++GVR +0,40++ điểm · VBB ++6,78%++ (trần), BWE ++4,76%++, PNJ ++4,58%++, PVD ++3,96%++, KLB ++3,89%++"
+  ],
+  [
+   "GHÌ",
+   "--GEE −0,56-- · --GAS −0,53-- · --MCH −0,41-- · --THD −0,38-- điểm · GEE --−6,94%-- (sàn), CMG --−3,91%--, HUT --−3,45%--, PET --−3,35%--"
+  ],
+  [
+   "THANH KHOẢN",
+   "VIC ++0,41%++ khớp **450 tỷ** cao nhất sàn · TCB ++0,28%++ khớp 295 tỷ · HDB ++1,23%++ khớp 278 tỷ · SSI ++1,20%++ khớp 259 tỷ · VNM ++0,18%++ khớp 251 tỷ"
+  ]
+ ],
+ "su_kien": [
+  [
+   "LỊCH",
+   "05/01 GDKHQ IDC 2.000đ, VSC quyền mua 50% · 11/01 QNS chốt tạm ứng 10% · 21/01 VNM họp ĐHĐCĐ bất thường"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "Bà Mai Kiều Liên từ nhiệm TGĐ Vinamilk; MBS dự kiến bán giải chấp 5,2 triệu cp NVL của Chủ tịch; Đèo Cả đăng ký mua 25 triệu cp HHV; Dragon Capital nâng sở hữu TCH lên 6,03%; KDH dự kiến làm khu nhà ở xã hội vốn 38.409 tỷ"
+  ],
+  [
+   "VĨ MÔ",
+   "Phố Wall giảm phiên thứ hai, lợi suất trái phiếu Mỹ 10 năm vượt 5%; VAT dự kiến trở lại 10% từ 01/01/2027"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "NVL",
+   "++Hammer (búa)++ tại vùng đáy 60 phiên · KL **1,8 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "**235 mã giảm**, vì sao VN-Index vẫn **tăng phiên thứ hai**?",
+  "mo_ta": "VIC, VHM góp **2,52 điểm** trong mức tăng 2,80 điểm; ngoại mua ròng **229 tỷ**",
+  "gt_nhan": "GT GIAO DỊCH HOSE",
+  "gt_ghi_chu": "Thấp hơn phiên trước",
+  "kn_rong": "+229,5 tỷ",
+  "kn_ghi_chu": "Mua 1.350,3 · Bán 1.120,8 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+1,54"
+   ],
+   [
+    "VHM",
+    "+0,98"
+   ],
+   [
+    "VJC",
+    "+0,62"
+   ],
+   [
+    "GVR",
+    "+0,40"
+   ]
+  ],
+  "de": [
+   [
+    "GEE",
+    "-0,56"
+   ],
+   [
+    "GAS",
+    "-0,53"
+   ],
+   [
+    "MCH",
+    "-0,41"
+   ],
+   [
+    "THD",
+    "-0,38"
+   ]
+  ],
+  "tang": [
+   [
+    "VBB",
+    "+6,78%"
+   ],
+   [
+    "BWE",
+    "+4,76%"
+   ],
+   [
+    "PNJ",
+    "+4,58%"
+   ],
+   [
+    "PVD",
+    "+3,96%"
+   ],
+   [
+    "KLB",
+    "+3,89%"
+   ],
+   [
+    "CTD",
+    "+3,88%"
+   ]
+  ],
+  "giam": [
+   [
+    "GEE",
+    "-6,94%"
+   ],
+   [
+    "CMG",
+    "-3,91%"
+   ],
+   [
+    "HUT",
+    "-3,45%"
+   ],
+   [
+    "PET",
+    "-3,35%"
+   ],
+   [
+    "DXG",
+    "-2,64%"
+   ],
+   [
+    "CEO",
+    "-2,58%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "TCB",
+    "Ngoại mua ròng **106,5 tỷ**"
+   ],
+   [
+    "VNM",
+    "Bà Mai Kiều Liên **từ nhiệm**"
+   ],
+   [
+    "NVL",
+    "Dự kiến bán giải chấp **5,2 triệu** cp"
+   ],
+   [
+    "HHV",
+    "Đèo Cả đăng ký mua **25 triệu** cp"
+   ],
+   [
+    "TCH",
+    "Dragon Capital nắm **6,03%**"
+   ],
+   [
+    "IDC",
+    "05/01 GDKHQ **2.000đ**"
+   ]
+  ]
+ }
+}
