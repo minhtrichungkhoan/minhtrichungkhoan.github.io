@@ -174,6 +174,9 @@ jobs:
       - name: Lap danh muc theo doi
         continue-on-error: true
         run: node scripts/theo_doi.mjs
+      # Bộ lọc và Tín hiệu cuối phiên: mã hoá bản đầy đủ, bản công khai chỉ còn mã mẫu. Lỗi thì xoá hết, không để lọt bản đầy đủ
+      - name: Khoa so lieu danh cho khach
+        run: node scripts/khoa/khoa_du_lieu.mjs || rm -f data/ta.json data/loc.json data/mau-nen.json data/khach.json
       # tin 7 ngày cho trang Bản tin thị trường: đọc lại từ lịch sử tin-noi-bat.txt (lỗi thì trang tự dùng tin hiện có)
       - name: Gom tin 7 ngay
         continue-on-error: true
