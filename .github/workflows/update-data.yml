@@ -20,6 +20,10 @@ on:
         type: choice
         options: [daily, full, none, hs, ratio, nhip]
         default: daily
+      ma:
+        description: "Chỉ dùng với mode hs: các mã cần lấy lại, cách nhau bằng dấu cách (VD: HPG VCB SSI). Để trống = tất cả"
+        type: string
+        default: ""
       tu_ban:
         description: "Khôi phục số liệu từ một lượt cũ (nhập run id), để trống = bản mới nhất"
         type: string
@@ -67,7 +71,9 @@ jobs:
         timeout-minutes: ${{ inputs.mode == 'hs' && 250 || 25 }}
         env:
           HS_MIN: ${{ inputs.mode == 'hs' && '240' || '20' }}
-        run: node scripts/hs_data.mjs ${{ inputs.mode == 'hs' && '--all' || '' }}
+          HS_MA: ${{ inputs.ma }}
+          HS_ALL: ${{ inputs.mode == 'hs' && inputs.ma == '' && '--all' || '' }}
+        run: node scripts/hs_data.mjs $HS_ALL $HS_MA
       - name: Lay khoi ngoai cuoi phien
         if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'none')
         continue-on-error: true

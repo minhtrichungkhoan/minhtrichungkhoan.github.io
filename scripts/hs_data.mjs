@@ -68,6 +68,26 @@ function pick(stmt, map, extra) {
   }
   return out;
 }
+/* 8 quý gần nhất, cùng khoản mục với số năm: rec.q = { is, bs, cf }, kỳ ghi 'Q3/26' (giống data/px/<MÃ>.json).
+   Dòng tiền quý của một số mã là số cộng dồn từ đầu năm: đối chiếu với số cả năm, nếu quý 4 bằng cả năm thì tách ra từng quý;
+   không đối chiếu được mà tổng 4 quý lệch xa số năm thì bỏ dòng tiền quý, không đăng số sai. */
+const nhanQ = (p) => { const m = String(p).match(/^(\d{4})-?Q([1-4])$/); return m ? `Q${m[2]}/${m[1].slice(2)}` : null; };
+function pickQ(stmt, map, extra) {
+  const rows = (stmt?.rows || []).filter((r) => nhanQ(r.period)).sort((a, b) => (a.period < b.period ? -1 : 1));
+  const o = rows.length >= 5 ? pick({ ...stmt, rows }, map, extra) : null; if (o) o.y = o.y.map(nhanQ); return o;
+}
+function tachDongTien(q, y) {
+  if (!q?.cfo || !y?.cfo) return q || null;
+  let kieu = null;
+  for (let i = 0; i + 3 < q.y.length; i++) {
+    if (!q.y[i].startsWith('Q1/')) continue; const nam = y.cfo[y.y.indexOf('20' + q.y[i].slice(3))], v = q.cfo.slice(i, i + 4); if (nam == null || v.some((x) => x == null)) continue;
+    const gan = (a) => Math.abs(a - nam) <= Math.max(5, Math.abs(nam) * 0.05); kieu = gan(v[0] + v[1] + v[2] + v[3]) ? 'roi' : gan(v[3]) ? 'don' : 'lech';
+  }
+  if (kieu === 'lech') return null; if (kieu !== 'don') return q;
+  const out = { y: q.y }; for (const k of Object.keys(q)) if (k !== 'y') out[k] = q[k].map((x, i) => (q.y[i].startsWith('Q1/') ? x : i && x != null && q[k][i - 1] != null ? r2(x - q[k][i - 1]) : null));
+  return out;
+}
+const r2 = (x) => Math.round(x * 10) / 10;
 const kindOf = (inc) => { const f = new Set((inc?.fields || []).map((x) => x.field)); return f.has('isb27') ? 'nh' : f.has('iss42') || f.has('iss115') ? 'ck' : 'dn'; };
 
 async function one(t) {
@@ -97,6 +117,17 @@ async function one(t) {
     const M = MAP[kind];
     rec.y = { is: pick(inc, M.is), bs: pick(bal, M.bs, BY_TITLE.bs), cf: pick(cf, M.cf) };
     if (rec.y.is) rec.fy = rec.upd; else if (old?.y) { rec.y = old.y; rec.k = old.k; rec.fy = old.fy; }
+  }
+  // số quý: lấy lại khi có quý mới hơn (so với KQKD quý ở data/px) hoặc đã quá FIN_DAYS ngày
+  let qPx = null; try { qPx = JSON.parse(fs.readFileSync(path.join(PX, t + '.json'), 'utf8')).fin?.q?.at(-1) || null; } catch {}
+  const qMoi = old?.q?.is && Date.now() - new Date(old.fq || 0).getTime() < FIN_DAYS * 864e5 && (!qPx || old.q.is.y.at(-1) === qPx);
+  if (qMoi) { rec.q = old.q; rec.fq = old.fq; }
+  else {
+    const o = { period: 'quarter' }, inc = await g('income-q', () => st.financials('income', o)), kind = rec.k || kindOf(inc), M = MAP[kind], is = pickQ(inc, M.is);
+    if (is) {
+      const bs = pickQ(await g('balance-q', () => st.financials('balance', o)), M.bs, BY_TITLE.bs), cf = pickQ(await g('cashflow-q', () => st.financials('cashflow', o)), M.cf);
+      rec.k = kind; rec.q = { is, bs, cf: tachDongTien(cf, rec.y?.cf) }; if (bs) rec.fq = rec.upd;
+    } else if (old?.q) { rec.q = old.q; rec.fq = old.fq; }
   }
   // giữ phần cũ nếu lần này lỗi
   if (old) for (const k of ['p', 'own', 'off', 'ev', 'news', 'f']) if (!rec[k] && old[k]) rec[k] = old[k];
