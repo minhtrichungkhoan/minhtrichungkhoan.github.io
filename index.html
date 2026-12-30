@@ -1576,7 +1576,7 @@ const stCalc=(bars,p=10,m=3)=>{const gap=i=>(new Date(bars[i][0])-new Date(bars[
   return out};
 let SUM=null,lwc=null,cs=null,vs=null,curBars=[],curRange=250,stS=null;
 const spark=(arr,up)=>{if(!arr||arr.length<2)return'';const mn=Math.min(...arr),mx=Math.max(...arr),W=300,H=56;const pts=arr.map((v,i)=>`${(i/(arr.length-1)*W).toFixed(1)},${(H-4-(mx>mn?(v-mn)/(mx-mn):.5)*(H-8)).toFixed(1)}`).join(' ');const c=up?'#34D399':'#F87171';return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
-fetch('data/summary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SUM=j;
+fetch('data/summary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SUM=j;if(RT_LAST&&window.curCode===RT_LAST[0])renderRatios(...RT_LAST); /* số ngành về sau số mã: so lại cho đúng ngành */
   const it=Object.entries(j.items||{});
   if(it.length){const h=it.map(([k,v])=>`<span class="chip">${k} <b>${fmtP(v.c)}</b> <span class="${v.chp>=0?'up':'dn'}">${v.chp>=0?'▲':'▼'}${Math.abs(v.chp).toFixed(1).replace('.',',')}%</span></span>`).join('');document.getElementById('tape').innerHTML=h+h;document.getElementById('tapeBox').hidden=false}
   const names={VNINDEX:'VN-Index',VN30:'VN30',UPCOMINDEX:'UPCoM-Index'};
@@ -1648,7 +1648,7 @@ const valBand=(r,h,price)=>{const one=(lab,now,arr,fmt)=>{const a=(arr||[]).filt
     return `<div class="vb"><h5>${lab} hiện tại so với ${yrs>=4.8?'5 năm':String(yrs).replace('.',',')+' năm'} qua</h5><p>${lab} theo giá hôm nay là <b>${fmt(now)}</b>, ${below===0?`thấp hơn tất cả ${a.length} quý gần nhất`:below===100?`cao hơn tất cả ${a.length} quý gần nhất`:`cao hơn ${below.toFixed(0)}% trong ${a.length} quý gần nhất`}${below===0||below===100?'':`, ${txt}`}. Chưa phải tín hiệu mua hay bán.</p>
       <div class="vb-t"><u style="left:${pos(md)}%" title="Trung vị"></u><i style="left:${pos(now)}%"></i></div><div class="vb-l"><span>Thấp nhất ${fmt(lo)}</span><span>Trung vị ${fmt(md)}</span><span>Cao nhất ${fmt(hi)}</span></div></div>`};
   return one('P/E',r.pe,h.pe0||h.pe,v=>v.toFixed(1).replace('.',',')+'x')+one('P/B',r.pb,h.pb0||h.pb,v=>v.toFixed(2).replace('.',',')+'x')};
-const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(SUM&&SUM.groups&&SUM.groups[g])||{};
+const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.getElementById('ratios');const h=r.hist||{};const G=(g!=='other'&&SUM&&SUM.groups&&SUM.groups[g])||{}; /* 'other' là cả thị trường, không phải ngành: không so */
   const mk=document.querySelector('.mk');if(!Object.keys(r).some(k=>RL[k]&&r[k]!=null)){ra.parentElement.hidden=true;mk.classList.add('solo');const q0=document.getElementById('hq');if(q0)q0.hidden=true;return}ra.parentElement.hidden=false;mk.classList.remove('solo');
   const peQ=h.pe0||h.pe,peAvg=avgOf(peQ),pbAvg=avgOf(h.pb0||h.pb);
   const tabs={
@@ -1665,10 +1665,10 @@ const renderRatios=(code,r,g,price)=>{r=fillPS(code,r,price);const ra=document.g
       <div class="rt-t"><small>ROA</small><b>${pv(r.roa)}</b>${sparkG(h.roa)}</div>
       <div class="rt-t"><small>Biên lợi nhuận ròng</small><b>${pv(r.nm)}</b>${cmpB(r.nm,G.nm,'TB ngành',false)}${sparkG(h.nm)}</div>
       <div class="rt-t"><small>Biên lợi nhuận gộp</small><b>${pv(r.gm)}</b>${sparkG(h.gm)}</div></div>`}
-  RT_LAST=[code,r,g];
+  RT_LAST=[code,r,g,price];
 };
 /* giá trong phiên đổi (live.js báo) thì tính lại P/E, P/B, vốn hoá */
-let RT_LAST=null;document.addEventListener('gia:moi',e=>{if(RT_LAST&&RT_LAST[0]===e.detail.code&&window.curCode===RT_LAST[0])renderRatios(...RT_LAST,e.detail.gia)});
+let RT_LAST=null;document.addEventListener('gia:moi',e=>{if(RT_LAST&&RT_LAST[0]===e.detail.code&&window.curCode===RT_LAST[0])renderRatios(...RT_LAST.slice(0,3),e.detail.gia)});
 
 
 /* bảng xếp hạng trong ngành (data/rank.json) */
@@ -1709,7 +1709,7 @@ const chart=sym=>{const code=(sym.split(':')[1]||sym).toUpperCase();if(window.__
       <div class="kv"><small>Khối lượng</small><b>${fmtP(L[5])}</b></div><div class="kv"><small>Cao nhất 52 tuần</small><b>${fmtP(hi)}</b></div><div class="kv"><small>Thấp nhất 52 tuần</small><b>${fmtP(lo)}</b></div>
       <div class="acts"><a class="ext" href="#doThi" data-goatcounter-click="xuong-do-thi">Đồ thị ↓</a><button type="button" class="star${wlHas(code)?' on':''}" data-goatcounter-click="theo-doi" title="Theo dõi mã ${code}" aria-label="Theo dõi mã ${code}" onclick="wlToggle('${code}',this)">${wlHas(code)?'★':'☆'}</button><button type="button" class="share" data-goatcounter-click="chia-se-ma" title="Chia sẻ mã ${code}" aria-label="Chia sẻ mã ${code}" onclick="shareCode('${code}',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><a class="ext" href="${extLink(code)}" target="_blank" rel="noopener">Xem chi tiết ↗</a></div>`;
     drawChart();
-    renderRatios(code,d.ratios||{},(d.ind&&SUM&&SUM.groups&&SUM.groups[d.ind])?d.ind:(d.g||'other'),L[4]);
+    renderRatios(code,d.ratios||{},d.ind||d.g||'other',L[4]);
     renderRank(code,d.ind||(d.g&&d.g!=='other'?d.g:null));
   }).catch(()=>{document.getElementById('rank').hidden=true;curBars=[];if(cs){cs.setData([]);vs.setData([])}document.querySelector('.mk').hidden=true;
     const msg=`Mã <b>${code}</b> chưa có số liệu trên trang. <a href="${extLink(code)}" target="_blank" rel="noopener">Xem ${code} trên Vietstock ↗</a> hoặc <a data-goatcounter-click="zalo" href="https://zalo.me/0833703936" target="_blank" rel="noopener">nhắn Zalo</a>.`;
