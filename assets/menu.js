@@ -1,5 +1,5 @@
 /* Menu dùng chung cho mọi trang nền sáng: sửa ở ĐÂY là đổi trên tất cả các trang.
-   Gắn bằng <script src="/assets/menu.js?v=2"></script> ngay đầu <body> (chạy đồng bộ nên không bị nháy). */
+   Gắn bằng <script src="/assets/menu.js?v=3"></script> ngay đầu <body> (chạy đồng bộ nên không bị nháy). */
 (function () {
   'use strict';
   var D = document, S = D.currentScript;
@@ -8,6 +8,11 @@
   // [tên nhóm trên thanh menu, đường dẫn, tên đếm lượt bấm, các mục con: [đường dẫn, tên, mô tả ngắn, tên đếm]]
   var G = [
     ['Trang chủ', '/', 'menu-trang-chu', []],
+    ['Cổ phiếu', '/tra-cuu/', 'menu-co-phieu', [
+      ['/tra-cuu/', 'Tra cứu cổ phiếu', 'Đồ thị, định giá, hồ sơ', 'menu-tra-cuu'],
+      ['/tra-cuu/?tab=bo-loc', 'Bộ lọc cổ phiếu', 'Lọc theo tài chính, kỹ thuật', 'menu-bo-loc'],
+      ['/tra-cuu/?tab=tin-hieu', 'Tín hiệu cuối phiên', 'Kỹ thuật và mẫu nến', 'menu-tin-hieu'],
+      ['/tra-cuu/?tab=theo-doi', 'Danh mục theo dõi', 'Cần mã truy cập', 'menu-theo-doi']]],
     ['Thị trường', '/tin-tuc-thi-truong/', 'menu-thi-truong', [
       ['/tin-tuc-thi-truong/', 'Tin tức thị trường', 'Tin theo ngành, lịch sự kiện', 'menu-bang-tin'],
       ['/ban-tin/', 'Bản tin cuối phiên', 'Tổng kết từng phiên', 'menu-ban-tin-cuoi-phien'],
@@ -23,7 +28,6 @@
       ['/mo-tai-khoan/', 'Mở tài khoản', 'Hướng dẫn 8 bước có hình', 'menu-mo-tai-khoan-2'],
       ['/cam-nang-nen-nhat/', 'Cẩm nang nến Nhật', '51 mẫu nến', 'menu-cam-nang-nen']]],
     ['Công cụ', '/ung-dung/', 'menu-cong-cu', [
-      ['/tra-cuu/', 'Tra cứu và Bộ lọc', 'Đồ thị, định giá, tín hiệu', 'menu-tra-cuu'],
       ['/ung-dung/may-tinh-dau-tu/', 'Máy tính đầu tư', 'Lãi lỗ, giá vốn, ký quỹ', 'menu-may-tinh'],
       ['/ung-dung/vay-mua-nha/', 'Máy tính vay mua nhà', 'Khoản trả mỗi tháng', 'menu-vay-mua-nha'],
       ['/ung-dung/luyen-nen-nhat/', 'Luyện nến Nhật', 'Nhận diện trên biểu đồ thật', 'menu-luyen-nen']]],

@@ -68,7 +68,7 @@ const khung = ({ title, desc, url, img, type, head, body }) => `<!DOCTYPE html>
 ${head}
 </head>
 <body>
-<script src="/assets/menu.js?v=2"></script>
+<script src="/assets/menu.js?v=3"></script>
 <main>
 ${body}
 </main>
