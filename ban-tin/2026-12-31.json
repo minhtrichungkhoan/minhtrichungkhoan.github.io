@@ -1,0 +1,284 @@
+{
+ "ngay": "31/12/2026",
+ "thu": "Thứ Năm",
+ "tieu_de": "VN-Index **tăng 5,49 điểm** lên 1.579,95, phiên tăng thứ ba",
+ "phu_de": "Phiên cuối năm đóng cửa cao nhất kể từ 23/12; VIC, VJC, VCB góp 5,78 điểm; khối ngoại mua ròng 305,6 tỷ, phiên thứ tư liên tiếp",
+ "diem_nhan": [
+  "VN-Index tăng ++5,49 điểm (+0,35%)++ lên **1.579,95**, phiên tăng thứ ba liên tiếp; thấp nhất 1.574,03, cao nhất 1.585,00",
+  "VIC, VJC, VCB góp ++5,78 điểm++; MCH, GAS, GEE lấy đi --2,02 điểm--. HOSE ++235 mã tăng++, --232 mã giảm--; 6/19 ngành tăng, du lịch & GT ++1,79%++, ôtô & phụ tùng --−3,60%--",
+  "Khối ngoại mua ròng ++305,6 tỷ++ trên HOSE, phiên thứ tư liên tiếp, mạnh nhất VCB (**+81,2 tỷ**), ACB (**+73,0 tỷ**); bán ròng HDB (--−86,3 tỷ--), VJC (--−32,6 tỷ--)"
+ ],
+ "chi_so": [
+  [
+   "VN-Index",
+   "1.579,95",
+   "+5,49 (+0,35%)",
+   "11.601 tỷ"
+  ],
+  [
+   "UPCoM-Index",
+   "120,27",
+   "+0,10 (+0,08%)",
+   "982 tỷ"
+  ]
+ ],
+ "chi_so_cot4": "GT KHỚP LỆNH",
+ "chi_so_ghi_chu": "Khớp lệnh HOSE cao hơn phiên trước 11,1% (10.437 tỷ); KL **652,6 triệu cp**",
+ "do_rong": {
+  "san": "HOSE",
+  "tang": 235,
+  "dung": 79,
+  "giam": 232,
+  "ghi_chu": "UPCoM 132 tăng · 69 đứng · 94 giảm · 16 mã tăng trần, 20 mã giảm sàn"
+ },
+ "dong_tien": [
+  "**Sáng:** khoảng 4.592 tỷ khớp lệnh tới 11h25, cao hơn sáng phiên trước 17%; chỉ số lùi về 1.574,50 lúc 10h15 rồi lên 1.584,68 lúc 11h15",
+  "**Chiều:** đạt 1.583,36 lúc 13h30, sau đó hạ nhiệt và giữ quanh 1.578–1.580",
+  "**Cả ngày:** khớp lệnh HOSE 11.601 tỷ, khối lượng 652,6 triệu cp"
+ ],
+ "khoi_ngoai": {
+  "tom_tat": "HOSE: mua **1.286,2 tỷ**, bán **980,6 tỷ**, mua ròng ++305,6 tỷ++. Toàn thị trường mua ròng ++306,3 tỷ++ (UPCoM +0,7 tỷ). 9/20 phiên gần nhất bán ròng, tổng −3.847 tỷ.",
+  "mua": [
+   [
+    "VCB",
+    "+81,2 tỷ"
+   ],
+   [
+    "ACB",
+    "+73,0 tỷ"
+   ],
+   [
+    "SSI",
+    "+66,3 tỷ"
+   ],
+   [
+    "MSB",
+    "+54,8 tỷ"
+   ],
+   [
+    "SHB",
+    "+41,6 tỷ"
+   ]
+  ],
+  "ban": [
+   [
+    "HDB",
+    "-86,3 tỷ"
+   ],
+   [
+    "VJC",
+    "-32,6 tỷ"
+   ],
+   [
+    "VIB",
+    "-16,0 tỷ"
+   ],
+   [
+    "PDR",
+    "-13,5 tỷ"
+   ],
+   [
+    "CTG",
+    "-10,3 tỷ"
+   ]
+  ]
+ },
+ "nganh": {
+  "manh": [
+   [
+    "Du lịch & GT",
+    "+1,79%"
+   ],
+   [
+    "Tài nguyên cơ bản",
+    "+0,80%"
+   ],
+   [
+    "Ngân hàng",
+    "+0,68%"
+   ]
+  ],
+  "yeu": [
+   [
+    "Ôtô & phụ tùng",
+    "-3,60%"
+   ],
+   [
+    "Truyền thông",
+    "-1,52%"
+   ],
+   [
+    "Công nghệ",
+    "-1,31%"
+   ]
+  ]
+ },
+ "co_phieu": [
+  [
+   "KÉO",
+   "++VIC +2,77++ · ++VJC +1,52++ · ++VCB +1,49++ · ++HDB +0,39++ điểm · GEX ++6,90%++ (trần), VJC ++6,76%++, NAB ++6,49%++, DBC ++4,18%++, VPI ++3,13%++"
+  ],
+  [
+   "GHÌ",
+   "--MCH −0,83-- · --GAS −0,67-- · --GEE −0,52-- · --NVL −0,38-- điểm · KLB, NVL, GEE --giảm sàn--, HUT --−6,70%--, CTS --−4,73%--, VSC --−3,78%--"
+  ],
+  [
+   "THANH KHOẢN",
+   "HDB ++1,46%++ khớp **527 tỷ** cao nhất sàn · VIC ++0,73%++ khớp 461 tỷ · GEX ++6,90%++ khớp 326 tỷ · VIX --−2,86%-- khớp 324 tỷ · TCB ++0,82%++ khớp 322 tỷ"
+  ]
+ ],
+ "su_kien": [
+  [
+   "LỊCH",
+   "01/01 nghỉ Tết Dương lịch, giao dịch lại 04/01 · 05/01 GDKHQ IDC 2.000đ, VSC quyền mua 50% · 21/01 VNM họp ĐHĐCĐ bất thường · 27/01 PNJ họp ĐHĐCĐ bất thường"
+  ],
+  [
+   "DOANH NGHIỆP",
+   "HDX chào sàn HOSE, giá tham chiếu 38.900đ; VJC dự kiến phát hành 4.000 tỷ trái phiếu để cơ cấu nợ; VCB hoàn tất chào bán riêng lẻ, vốn điều lệ hơn 86.832 tỷ; DCM đặt mục tiêu lãi trước thuế 2027 1.336 tỷ; Tasco (HUT) dừng chào bán 3.561 tỷ trái phiếu"
+  ],
+  [
+   "VĨ MÔ",
+   "Phố Wall giảm phiên thứ ba, Dow Jones mất mốc 50.000 điểm; tỷ giá trung tâm 25.702 đồng/USD"
+  ]
+ ],
+ "mau_nen": [
+  [
+   "GEX",
+   "++Bullish Engulfing++ tại vùng đáy 60 phiên · KL **2,2 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "HAH",
+   "--Hanging Man-- tại đường MA50 · KL **2,0 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "MSB",
+   "++Three White Soldiers++ tại đường MA50 · KL **1,8 lần** TB20 · chờ phiên sau xác nhận"
+  ],
+  [
+   "FTS",
+   "--Shooting Star (sao băng)-- tại đường MA50 · KL **1,4 lần** TB20 · chờ phiên sau xác nhận"
+  ]
+ ],
+ "carousel": {
+  "tieu_de": "Phiên cuối năm, vì sao VN-Index **tăng phiên thứ ba**?",
+  "mo_ta": "VIC, VJC, VCB góp **5,78 điểm**; ngoại mua ròng **305,6 tỷ**",
+  "gt_nhan": "GT KHỚP LỆNH HOSE",
+  "gt_ghi_chu": "Cao hơn phiên trước 11,1%",
+  "kn_rong": "+305,6 tỷ",
+  "kn_ghi_chu": "Mua 1.286,2 · Bán 980,6 tỷ",
+  "keo": [
+   [
+    "VIC",
+    "+2,77"
+   ],
+   [
+    "VJC",
+    "+1,52"
+   ],
+   [
+    "VCB",
+    "+1,49"
+   ],
+   [
+    "HDB",
+    "+0,39"
+   ]
+  ],
+  "de": [
+   [
+    "MCH",
+    "-0,83"
+   ],
+   [
+    "GAS",
+    "-0,67"
+   ],
+   [
+    "GEE",
+    "-0,52"
+   ],
+   [
+    "NVL",
+    "-0,38"
+   ]
+  ],
+  "tang": [
+   [
+    "GEX",
+    "+6,90%"
+   ],
+   [
+    "VJC",
+    "+6,76%"
+   ],
+   [
+    "NAB",
+    "+6,49%"
+   ],
+   [
+    "DBC",
+    "+4,18%"
+   ],
+   [
+    "CIG",
+    "+3,74%"
+   ],
+   [
+    "VPI",
+    "+3,13%"
+   ]
+  ],
+  "giam": [
+   [
+    "KLB",
+    "-6,98%"
+   ],
+   [
+    "NVL",
+    "-6,98%"
+   ],
+   [
+    "GEE",
+    "-6,95%"
+   ],
+   [
+    "AGG",
+    "-6,89%"
+   ],
+   [
+    "DCL",
+    "-6,88%"
+   ],
+   [
+    "HUT",
+    "-6,70%"
+   ]
+  ],
+  "su_kien": [
+   [
+    "VCB",
+    "Ngoại mua ròng **81,2 tỷ**"
+   ],
+   [
+    "HDX",
+    "Chào sàn, tham chiếu **38.900đ**"
+   ],
+   [
+    "VJC",
+    "Dự kiến phát hành **4.000 tỷ** trái phiếu"
+   ],
+   [
+    "GEX",
+    "Tăng trần, khớp **326 tỷ**"
+   ],
+   [
+    "DCM",
+    "Mục tiêu lãi 2027 **1.336 tỷ**"
+   ],
+   [
+    "IDC",
+    "05/01 GDKHQ **2.000đ**"
+   ]
+  ]
+ }
+}

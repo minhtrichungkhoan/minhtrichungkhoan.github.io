@@ -3,6 +3,13 @@
 # Ảnh: tên file ảnh nằm trong thư mục ban-tin
 # Dòng bắt đầu bằng dấu # là ghi chú, không hiện lên trang.
 
+Ngày: 31/12/2026
+Ảnh: 2026-12-31.png
+Tiêu đề: VN-Index tăng 5,49 điểm lên 1.579,95; khối ngoại mua ròng 306,3 tỷ
+- VN-Index tăng 5,49 điểm (+0,35%) lên 1.579,95 trong phiên cuối năm, phiên tăng thứ ba liên tiếp, đóng cửa cao nhất kể từ 23/12; VIC, VJC, VCB góp 5,78 điểm, MCH, GAS, GEE lấy đi 2,02 điểm
+- Khớp lệnh HOSE 11.601 tỷ, cao hơn phiên trước 11,1%; HOSE 235 mã tăng, 232 mã giảm; 6/19 ngành tăng, du lịch & GT +1,79%, ôtô & phụ tùng −3,60%; GEX tăng trần, KLB, NVL, GEE giảm sàn
+- Khối ngoại mua ròng 306,3 tỷ toàn thị trường (HOSE 305,6 tỷ), phiên thứ tư liên tiếp, mạnh nhất VCB (81,2 tỷ), ACB (73,0 tỷ); bán ròng HDB (86,3 tỷ), VJC (32,6 tỷ)
+---
 Ngày: 30/12/2026
 Ảnh: 2026-12-30.png
 Tiêu đề: VN-Index tăng 2,80 điểm lên 1.574,46; khối ngoại mua ròng 229,8 tỷ

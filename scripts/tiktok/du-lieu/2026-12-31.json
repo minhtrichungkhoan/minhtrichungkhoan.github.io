@@ -1,0 +1,52 @@
+{
+ "ngay": "31/12/2026",
+ "thu": "Thứ Năm",
+ "vnindex": {
+  "diem": "1.579,95",
+  "thay_doi": "+5,49 (+0,35%)",
+  "ghi_chu": "Ngoại mua ròng 306 tỷ"
+ },
+ "tam_diem": [
+  "Tăng **3 phiên** liên tiếp",
+  "VIC, VJC góp **4,29 điểm**",
+  "Ngoại mua ròng **305 tỷ**"
+ ],
+ "tin": [
+  {
+   "ma": "HDX",
+   "noi_dung": "Chào sàn, vốn hóa **1,8 tỷ USD**"
+  },
+  {
+   "ma": "VJC",
+   "noi_dung": "Dự kiến phát hành **4.000 tỷ** trái phiếu"
+  },
+  {
+   "ma": "VCB",
+   "noi_dung": "Vốn điều lệ hơn **86.832 tỷ**"
+  },
+  {
+   "ma": "DCM",
+   "noi_dung": "Mục tiêu lãi 2027 giảm **49%**"
+  },
+  {
+   "ma": "HUT",
+   "noi_dung": "Dừng chào bán **3.561 tỷ** trái phiếu"
+  },
+  {
+   "ma": "DXG",
+   "noi_dung": "Rót thêm **1.050 tỷ** vào công ty"
+  },
+  {
+   "ma": "VIB",
+   "noi_dung": "PYN Elite nâng sở hữu lên **3,09%**"
+  },
+  {
+   "ma": "PNJ",
+   "noi_dung": "Họp ĐHĐCĐ bất thường **27/01**"
+  },
+  {
+   "ma": "IDC",
+   "noi_dung": "05/01 GDKHQ cổ tức **2.000đ**"
+  }
+ ]
+}
