@@ -2,6 +2,16 @@
  "_huong_dan": "Danh sách bài viết DUY NHẤT của web: thêm bài mới vào đây là trang Kiến thức và trang chủ cùng hiện. ngay: ngày đăng dạng 2026-12-28. Trang chủ hiện 4 bài gần nhất ở mục đầu tiên, nhãn Mới giữ 7 ngày. chu_de: chọn đúng 1 trong 4: Kinh tế vĩ mô, Ngành, Cổ phiếu, Kiến thức cơ bản. ma: các mã cổ phiếu bài phân tích (để [] nếu không có). tu_khoa: vài cụm từ hay gặp trong bản tin, dùng để chọn bài 'Đọc thêm' cuối bản tin và 'Bài cùng chủ đề'. cap_nhat: ngày sửa nội dung gần nhất (bỏ trống nếu chưa sửa); mỗi chủ đề giữ một bài chính, có số liệu mới thì sửa bài cũ và ghi cap_nhat, không đổi đường dẫn. Đường dẫn vị trí, nhãn chủ đề, bài liên quan, khai báo cho Google và sitemap do scripts/pages/build_bai_viet.mjs tự thêm khi đăng web, không viết tay trong bài.",
  "bai": [
   {
+   "ngay": "2026-12-31",
+   "url": "/kien-thuc/siet-margin-ngam-trung-quoc-2015-va-viet-nam/",
+   "ten": "Trung Quốc siết margin ngầm năm 2015: bài học nào cho Việt Nam?",
+   "mo_ta": "Chỉ số mất 43% sau đợt siết margin ngầm, và “kho” ở Việt Nam giống, khác ra sao.",
+   "dem": "kien-thuc-bai-margin-ngam",
+   "chu_de": "Ngành",
+   "ma": [],
+   "tu_khoa": ["margin ngầm", "margin", "vay kho", "Trung Quốc", "giải chấp", "đòn bẩy", "công ty chứng khoán"]
+  },
+  {
    "ngay": "2026-12-28",
    "url": "/kien-thuc/tinh-trang-margin-cuoi-nam-2026/",
    "ten": "Margin cuối năm 2026: dư nợ kỷ lục, rủi ro đang ở mức nào?",
