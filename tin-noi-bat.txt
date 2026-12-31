@@ -10,6 +10,104 @@
 # Mã: VCB, FPT
 # Nguồn: Tên nguồn hoặc đường link
 # ---
+Ngày: 31/12/2026
+Tiêu đề: Thị trường · Phiên 30/12: VN-Index tăng 2,80 điểm lên 1.574,46, thanh khoản giảm mạnh
+Nội dung: VN-Index tăng 0,18% sau phiên giằng co, có lúc lùi về quanh 1.565 điểm; HOSE có 210 mã tăng, 236 mã giảm.
+- Thanh khoản HOSE khoảng 10.436 tỷ đồng, giảm 26,7% so với phiên trước, dưới trung bình 20 phiên.
+---
+Ngày: 31/12/2026
+Tiêu đề: Khối ngoại · Phiên 30/12: mua ròng hơn 232 tỷ đồng trên HOSE, gom TCB hơn 106 tỷ
+Nội dung: Phiên mua ròng thứ ba liên tiếp; TCB khoảng 106,5 tỷ đồng, VNM 62 tỷ, HSG 55,6 tỷ, ACB 52,1 tỷ, SSI 38,7 tỷ.
+- Chiều bán: VIC khoảng 56,8 tỷ đồng, SHB 31,1 tỷ, CEO 21,9 tỷ, KDH 21,7 tỷ.
+Mã: TCB, VNM, HSG, ACB, SSI, VIC, SHB, CEO, KDH
+---
+Ngày: 31/12/2026
+Tiêu đề: Tự doanh · Phiên 30/12: mua ròng khoảng 867 tỷ đồng, cao nhất kể từ 21/12
+Nội dung: Tự doanh công ty chứng khoán mua ròng mạnh PVD khoảng 450 tỷ đồng và VJC 436 tỷ; bán ròng không đáng kể GMD 37 tỷ, VIC 27 tỷ.
+Mã: PVD, VJC, GMD, VIC
+---
+Ngày: 31/12/2026
+Tiêu đề: Ngành · Phiên 30/12: 11/18 ngành tăng, hóa chất và chứng khoán tích cực
+Nội dung: Hóa chất, du lịch – giải trí, hàng cá nhân và chứng khoán tăng tốt; công nghệ chịu áp lực khi GEE giảm sàn, FPT giảm gần 2%.
+- THD, CIG giảm sàn; VBB tăng trần, BAB giảm sàn.
+Mã: FPT, GEE, THD, CIG, VBB, BAB
+---
+Ngày: 31/12/2026
+Tiêu đề: HDX · Chứng khoán HD chào sàn HOSE hôm nay, vốn hóa khoảng 1,8 tỷ USD
+Nội dung: Hơn 1,2 tỷ cổ phiếu lên sàn với giá tham chiếu 38.900 đồng, vốn hóa khoảng 47.400 tỷ đồng; 9 tháng 2026 lãi trước thuế 2.241 tỷ, tăng 265%.
+- Công ty dự kiến lấy ý kiến cổ đông về cổ tức tiền 20% và cổ phiếu thưởng 30%, chốt danh sách 11/02/2027.
+Mã: HDX
+---
+Ngày: 31/12/2026
+Tiêu đề: VCB · Hoàn tất chào bán riêng lẻ cho 6 nhà đầu tư, vốn điều lệ hơn 86.832 tỷ đồng
+Nội dung: Vietcombank hoàn tất đợt chào bán riêng lẻ; SCIC nhận ít hơn đăng ký khoảng 30 triệu cổ phiếu.
+Mã: VCB
+---
+Ngày: 31/12/2026
+Tiêu đề: VJC · Dự kiến phát hành 4.000 tỷ đồng trái phiếu riêng lẻ để cơ cấu nợ vay
+Nội dung: Trái phiếu kỳ hạn 7 năm, có tài sản bảo đảm, lãi suất 4 kỳ đầu 11%/năm; tiền dùng trả nợ tại MB, MSB và VIB trong năm 2027.
+Mã: VJC, MBB, MSB, VIB
+---
+Ngày: 31/12/2026
+Tiêu đề: DCM · Ước lãi trước thuế 2026 khoảng 2.600 tỷ, mục tiêu 2027 giảm 49%
+Nội dung: Đạm Cà Mau đặt mục tiêu lợi nhuận trước thuế năm 2027 khoảng 1.336 tỷ đồng.
+Mã: DCM
+---
+Ngày: 31/12/2026
+Tiêu đề: TNI · UBCKNN phạt 1,5 tỷ đồng một cá nhân thao túng cổ phiếu
+Nội dung: Đây là vụ xử phạt thao túng giá thứ 11 trong năm 2026.
+Mã: TNI
+---
+Ngày: 31/12/2026
+Tiêu đề: HUT · Tasco dừng chào bán 3.561 tỷ đồng trái phiếu
+Nội dung: Quyết định theo đề xuất của nhóm cổ đông nắm 66% vốn.
+Mã: HUT
+---
+Ngày: 31/12/2026
+Tiêu đề: DXG · Tính rót thêm 1.050 tỷ đồng vào Bluemarq Development
+Nội dung: Đất Xanh tiếp tục tăng vốn cho công ty liên quan Bluemarq Development.
+Mã: DXG
+---
+Ngày: 31/12/2026
+Tiêu đề: PNJ · Thành viên HĐQT từ nhiệm, họp ĐHĐCĐ bất thường ngày 27/01/2027
+Nội dung: Bà Đặng Thị Lài nộp đơn từ nhiệm thành viên HĐQT; PNJ sẽ tổ chức đại hội cổ đông bất thường tại TP.HCM.
+Mã: PNJ
+---
+Ngày: 31/12/2026
+Tiêu đề: DHC · Chủ tịch bán xong 1,65 triệu cổ phiếu
+Nội dung: Ông Lương Văn Thành bán trong 24–30/12, còn nắm 2,76 triệu cổ phiếu, tương đương 2,37% vốn.
+Mã: DHC
+---
+Ngày: 31/12/2026
+Tiêu đề: CTG · 71 quỹ nắm giữ, các quỹ mua ròng 5,6 triệu cổ phiếu trong tháng 11
+Nội dung: Ngược chiều nhóm ngân hàng: các quỹ bán ròng khoảng 1.417 tỷ đồng cổ phiếu ngân hàng tháng 11, mạnh nhất MSB, ACB, TCB.
+- PYN Elite mua thêm 8 triệu cổ phiếu VIB, nâng sở hữu lên 3,09%.
+Mã: CTG, MSB, ACB, TCB, VIB
+---
+Ngày: 31/12/2026
+Tiêu đề: Cổ tức · Hôm nay SEB, MVB, PPH, SBH giao dịch không hưởng quyền
+Nội dung: SEB trả 7%, MVB 3,4%, PPH 15%, SBH 10% bằng tiền; PPH và SEB thanh toán sớm nhất ngày 11/01/2027.
+Mã: SEB, MVB, PPH, SBH
+---
+Ngày: 31/12/2026
+Tiêu đề: Thị trường · VN-Index có thể giảm 4 tháng liên tiếp cuối năm, lần đầu trong lịch sử
+Nội dung: Từ đầu tháng 12, VN-Index mất hơn 78 điểm (−4,73%), thanh khoản bình quân dưới 10.000 tỷ đồng/phiên.
+- Khối ngoại bán ròng khoảng 140.000 tỷ đồng từ đầu năm, riêng sau nâng hạng khoảng 46.000 tỷ.
+---
+Ngày: 31/12/2026
+Tiêu đề: Nhận định · VNDIRECT: VN-Index có thể tạo đáy vùng 1.490–1.530 điểm trong quý I/2027
+Nội dung: Kịch bản chính là tích lũy 1.500–1.600 điểm thêm 1–2 quý; tín hiệu xác nhận đáy là đóng cửa tuần trên 1.600 điểm kèm thanh khoản cải thiện.
+Mã: VND
+---
+Ngày: 31/12/2026
+Tiêu đề: Tỷ giá · Tỷ giá trung tâm 25.702 đồng/USD, xăng dầu điều chỉnh 15h hôm nay
+Nội dung: Tỷ giá trung tâm tăng 2 đồng; Vietcombank niêm yết USD 25.730–26.140 đồng. DXY quanh 106,95 điểm.
+Mã: VCB, PLX
+---
+Ngày: 31/12/2026
+Tiêu đề: Quốc tế · Phố Wall giảm phiên thứ ba, Dow mất mốc 50.000 điểm
+Nội dung: Dow giảm 0,98%, S&P 500 giảm 0,84%, Nasdaq giảm 0,83%; biên bản họp Fed tháng 12 nghiêng về tiếp tục tăng lãi suất năm 2027.
+---
 Ngày: 30/12/2026
 Tiêu đề: Thị trường · Phiên 29/12: VN-Index hồi 14,72 điểm lên 1.571,66, ngân hàng dẫn dắt
 Nội dung: VN-Index tăng 0,95% sau khi có lúc lùi về khoảng 1.544 điểm; HOSE có 282 mã tăng, 184 mã giảm, thanh khoản khoảng 14.232 tỷ đồng.
