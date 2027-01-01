@@ -47,7 +47,7 @@ h1{font-size:22px;margin:0 0 4px;line-height:1.2}
 <style>
 .stage{position:relative;background:#000;border-radius:14px;overflow:hidden;margin:auto}
 .stage.v{aspect-ratio:9/16;height:min(78vh,1000px);max-width:100%}
-.stage.h{aspect-ratio:16/9;width:100%}
+.stage.h{aspect-ratio:16/9;width:min(100%,calc(74vh*16/9))}
 @media(max-width:900px){.stage.v{height:auto;width:100%;max-height:none}}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage.mir #view{transform:scaleX(-1)}
@@ -103,11 +103,24 @@ h1{font-size:22px;margin:0 0 4px;line-height:1.2}
 .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px auto 0;max-width:720px}
 @media(max-width:600px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .keys{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
+/* quay ngang: thu bề ngang chữ để mắt ít đảo; điện thoại nới vùng chữ vì khung thấp */
+.stage.h .prompt{padding:0 max(36px,12%)}
+@media(max-width:600px){.stage.h .prompt{min-height:72%;padding:0 34px}.stage.h .info{display:none}}
+@media(max-width:900px){.fxp{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;max-height:80vh;overflow:auto}}
+.tip{display:none;margin:8px auto 0;padding:8px 12px;border-radius:10px;background:#0E7490;color:#fff;font-size:14px;text-align:center}
+@media(max-width:600px) and (orientation:portrait){.tip.show{display:block}body.fs .tip.show{position:fixed;left:8px;right:8px;bottom:calc(128px + env(safe-area-inset-bottom));z-index:55;margin:0}body.fs.ghi .tip{display:none}}
 /* toàn màn hình: khung quay phủ cả màn hình điện thoại, chữ nhắc phủ toàn bộ khung */
 body.fs{overflow:hidden}
 body.fs .stage{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;aspect-ratio:auto;border-radius:0;z-index:50;margin:0}
 body.fs .stage canvas{object-fit:cover}
-body.fs .prompt{height:100%!important;background:rgba(10,14,28,.5);padding-bottom:90px}
+body.fs .stage.h{width:100vw}
+/* khung ngang: thấy đủ khung đúng như video sẽ ghi, không cắt mép */
+body.fs .stage.h canvas{object-fit:contain}
+@media(orientation:portrait){body.fs .stage.h canvas{object-position:50% 0}}
+body.fs .stage.h .grid{display:none}
+body.fs .prompt{height:calc(100% - 68px - env(safe-area-inset-bottom))!important;min-height:0!important;background:rgba(10,14,28,.5)}
+body.fs.ghi .fxbtn,body.fs.ghi .info{display:none}
+@media(min-width:901px){body.fs .stage.v canvas{object-fit:contain}body.fs .stage.v .prompt{padding:0 max(36px,calc(50vw - 30vh))}}
 body.fs .bar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;margin:0;max-width:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 body.fs .bar button{background:rgba(10,14,28,.72);border-color:rgba(255,255,255,.25);color:#fff;padding:0 6px;font-size:14px}
 body.fs .bar button.rec{background:var(--rec)}
@@ -139,6 +152,7 @@ kbd{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:
         <label for="oSm">Làm mịn da <b id="ovSm"></b></label><input type="range" id="oSm" min="0" max="100">
       </div>
     </div>
+    <div class="tip" id="tip">Quay cho YouTube: xoay ngang điện thoại để hình đủ khung và nét.</div>
     <div class="bar">
       <button id="bCam">Bật camera</button>
       <button id="bRec" class="rec" disabled>⏺ Quay</button>
@@ -165,6 +179,13 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .out video{width:100%;border-radius:10px;background:#000;max-height:50vh}
 .out a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--ok);color:#0B1220;text-decoration:none;font-weight:800;margin-top:8px}
+.out .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#bBack{display:none}
+.out.pop{position:fixed;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 0 0 100vmax rgba(5,8,18,.82)}
+.out.pop #bBack{display:block}
+.out.pop video{max-height:56vh}
+@media(max-height:500px){.out.pop video{max-height:46vh}}
+#bShare{width:100%;margin-top:8px}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .fx[data-off] .fxs{opacity:.45}
 </style>
@@ -208,9 +229,10 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
     </section>
 
     <section class="card out" id="out" hidden>
-      <h2>4. Video vừa quay</h2>
-      <video id="vOut" controls playsinline></video>
+      <div class="hd"><h2>4. Video vừa quay</h2><button id="bBack" type="button">✕ Đóng</button></div>
+      <video id="vOut" controls playsinline preload="auto"></video>
       <a id="aDl" href="#">⬇ Tải video về máy</a>
+      <button id="bShare" type="button" hidden>Lưu vào Ảnh / chia sẻ</button>
       <p class="note" id="fmt"></p>
     </section>
 
@@ -237,6 +259,8 @@ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'
 let recMs=0,segStart=0,paused=false,wake=null,audioCtx=null,analyser=null,abuf=null;
 /* micro có thể bị ngắt giữa chừng (14/12/2026 iPhone ra video không tiếng): kiểm tra và cảnh báo */
 let audioLost=false;
+/* starting: đang đếm ngược (bấm lần nữa = huỷ, tránh ghi chồng 2 bản); recErr: bộ ghi báo lỗi; saved: đã tải video chưa */
+let starting=false,recErr=null,stopping=false,saved=true,outFile=null;
 
 /* ---------- lưu cài đặt ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('mq-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mq-'+k,JSON.stringify(v))}catch(e){}}};
@@ -285,7 +309,7 @@ const on=(id,v)=>$(id).classList.toggle('on',!!v);
 function syncButtons(){
  on('fV',S.v);on('fH',!S.v);on('q1080',S.q===1080);on('q720',S.q===720);on('f30',S.fps===30);on('f60',S.fps===60);
  on('mAuto',S.mode==='auto');on('mVoice',S.mode==='voice');on('oFx',S.fx);on('bCd',S.cd);on('bAuto',S.auto);on('bMeter',S.meter);on('bFx',S.fx);on('bMir',S.mirror);on('bHl',S.hl);prompt.classList.toggle('hl',!!S.hl);if(!S.hl)lnMark(-1);
- stage.classList.toggle('v',S.v);stage.classList.toggle('h',!S.v);stage.classList.toggle('mir',S.mirror);
+ stage.classList.toggle('v',S.v);stage.classList.toggle('h',!S.v);stage.classList.toggle('mir',S.mirror);$('tip').classList.toggle('show',!S.v);
  $('fx').toggleAttribute('data-off',!S.fx);$('meter').classList.toggle('show',S.meter&&!!stream);
  const br=bitrate();$('qNote').textContent='Ghi hình '+(S.q===1080?'1920×1080':'1280×720')+(S.v?' (dọc)':' (ngang)')+', '+S.fps+' khung/giây, khoảng '+(br/1e6)+' Mbps (~'+Math.round(br/8/1e6*60)+' MB mỗi phút).';
  store.set('S',S);
@@ -293,8 +317,8 @@ function syncButtons(){
 const bitrate=()=>S.q===1080?(S.fps===60?20e6:14e6):(S.fps===60?10e6:8e6);
 const size=()=>{const L=S.q===1080?1920:1280,Sh=S.q===1080?1080:720;return S.v?[Sh,L]:[L,Sh]};
 function applySize(){const[w,h]=size();view.width=w;view.height=h;if(gl)gl.viewport(0,0,w,h)}
-const lockable=['fV','fH','q1080','q720','f30','f60','sCam','sMic','bFlip'];
-function setOpt(k,v,restart){if(rec)return;S[k]=v;syncButtons();applySize();if(restart&&stream)startCam()}
+const lockable=['fV','fH','q1080','q720','f30','f60','sCam','sMic','bFlip','bCam'];
+function setOpt(k,v,restart){if(rec||starting)return;S[k]=v;syncButtons();applySize();if(restart&&stream)startCam()}
 $('fV').onclick=()=>setOpt('v',true,true);$('fH').onclick=()=>setOpt('v',false,true);
 $('q1080').onclick=()=>setOpt('q',1080,true);$('q720').onclick=()=>setOpt('q',720,true);
 $('f30').onclick=()=>setOpt('fps',30,true);$('f60').onclick=()=>setOpt('fps',60,true);
@@ -403,7 +427,7 @@ async function startCam(){
 function showMsg(t){$('msg').hidden=false;$('msg').textContent=t}
 $('bCam').onclick=startCam;
 $('sCam').onchange=()=>stream&&startCam();$('sMic').onchange=()=>stream&&startCam();
-$('bFlip').onclick=()=>{if(rec)return;S.facing=S.facing==='user'?'environment':'user';$('sCam').value='';S.mirror=S.facing==='user';syncButtons();startCam()};
+$('bFlip').onclick=()=>{if(rec||starting)return;S.facing=S.facing==='user'?'environment':'user';$('sCam').value='';S.mirror=S.facing==='user';syncButtons();startCam()};
 
 function setupMeter(){
  try{
@@ -494,26 +518,39 @@ function listenStart(){
 function listenStop(){listening=false;try{rcg&&rcg.stop()}catch(e){}}
 
 /* ---------- quay ---------- */
-const pickType=()=>['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||'';
+/* 1080p60 vượt mức 4.0 của H.264 nên phải xin mức 4.2; định dạng từng ghi hỏng trên máy này thì bỏ qua */
+const badTypes=new Set(store.get('bad',[]));
+const TYPES=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+const pickType=()=>{const L=S.fps===60&&S.q===1080?['video/mp4;codecs=avc1.64002A,mp4a.40.2',...TYPES.slice(1)]:TYPES;
+ const ok=L.filter(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x));return ok.find(x=>!badTypes.has(x))||ok[ok.length-1]||''};
+let recType='';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmtT=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const elapsed=()=>recMs+(paused?0:Date.now()-segStart);
 async function startRec(){
+ if(starting){starting=false;return}
  if(!stream||rec)return;
+ closeOut();
  if(!window.MediaRecorder||!view.captureStream){showMsg('Trình duyệt này chưa hỗ trợ quay. Hãy dùng Chrome hoặc Safari bản mới.');return}
- if(S.cd){const c=$('count');c.classList.add('show');for(const n of[3,2,1]){c.textContent=n;await sleep(1000)}c.classList.remove('show')}
+ starting=true;$('bRec').textContent='✕ Huỷ';lockable.forEach(id=>$(id).disabled=true);
+ const abort=()=>{starting=false;$('count').classList.remove('show');$('bRec').textContent='⏺ Quay';lockable.forEach(id=>$(id).disabled=false)};
+ if(S.cd){const c=$('count');c.classList.add('show');const t0=Date.now();for(const n of[3,2,1]){c.textContent=n;const het=t0+(4-n)*1000;while(starting&&Date.now()<het)await sleep(Math.max(1,Math.min(100,het-Date.now())));if(!starting)return abort()}c.classList.remove('show')}
  let at=stream.getAudioTracks()[0];
  if(!at||at.readyState!=='live'||at.muted){await startCam();at=stream&&stream.getAudioTracks()[0]}
- if(!at||at.readyState!=='live'){showMsg('Micro chưa thu được tiếng nên chưa quay. Kiểm tra quyền micro, tắt các ứng dụng đang dùng micro rồi bấm "Mở lại camera".');return}
+ if(!starting)return abort();
+ if(!at||at.readyState!=='live'){abort();showMsg('Micro chưa thu được tiếng nên chưa quay. Kiểm tra quyền micro, tắt các ứng dụng đang dùng micro rồi bấm "Mở lại camera".');return}
  audioLost=false;at.onmute=at.onended=()=>{if(rec){audioLost=true;$('badge').style.background='#FF2E63'}};
  const out=view.captureStream(S.fps);stream.getAudioTracks().forEach(t=>out.addTrack(t));
- const type=pickType();
- try{rec=new MediaRecorder(out,{mimeType:type||undefined,videoBitsPerSecond:bitrate(),audioBitsPerSecond:192000})}
+ recType=pickType();recErr=null;stopping=false;
+ try{rec=new MediaRecorder(out,{mimeType:recType||undefined,videoBitsPerSecond:bitrate(),audioBitsPerSecond:192000})}
  catch(e){rec=new MediaRecorder(out)}
- chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=finish;rec.start(1000);
+ chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=finish;
+ rec.onerror=e=>{recErr=e.error||e;if(rec&&rec.state!=='inactive')stopRec()};
+ try{rec.start(1000)}catch(e){recErr=e;finish();return}
+ starting=false;document.body.classList.add('ghi');
  recMs=0;segStart=Date.now();paused=false;
  $('badge').classList.add('show');$('badge').classList.remove('pause');
- tick=setInterval(()=>{$('badge').textContent=(audioLost?'⚠️ MẤT TIẾNG · ':'')+(paused?'⏸ ':'● ')+fmtT(elapsed())},250);
+ tick=setInterval(()=>{$('badge').textContent=(!chunks.length&&elapsed()>6000?'⚠️ CHƯA GHI ĐƯỢC · ':'')+(audioLost?'⚠️ MẤT TIẾNG · ':'')+(paused?'⏸ ':'● ')+fmtT(elapsed())},250);
  $('bRec').textContent='⏹ Dừng quay';$('bPause').disabled=false;lockable.forEach(id=>$(id).disabled=true);
  if(S.auto){offset=0;vel=0;fling=0;glide=null;cur=0;markDone();setPlay(true)}
  keepAwake();
@@ -524,19 +561,43 @@ function togglePause(){
  else{rec.resume();segStart=Date.now();paused=false;if(S.auto)setPlay(true);$('bPause').textContent='⏸ Tạm dừng';$('badge').classList.remove('pause')}
  updPlay();
 }
-function stopRec(){if(rec&&rec.state!=='inactive'){if(!paused)recMs+=Date.now()-segStart;paused=false;rec.stop()}}
+function stopRec(){if(rec&&rec.state!=='inactive'){if(!paused)recMs+=Date.now()-segStart;paused=false;stopping=true;rec.stop()}}
 function finish(){
- clearInterval(tick);$('badge').style.background='';$('badge').classList.remove('show','pause');
- const type=(rec.mimeType||'video/webm').split(';')[0];rec=null;setPlay(false);
+ if(!rec)return;
+ if(!stopping&&!paused)recMs+=Date.now()-segStart;
+ clearInterval(tick);starting=false;paused=false;document.body.classList.remove('ghi');
+ $('badge').style.background='';$('badge').classList.remove('show','pause');
+ const type=(rec.mimeType||recType||'video/webm').split(';')[0];
+ rec.stream.getVideoTracks().forEach(t=>t.stop());rec=null;setPlay(false);
  $('bRec').textContent='⏺ Quay';$('bPause').disabled=true;$('bPause').textContent='⏸ Tạm dừng';lockable.forEach(id=>$(id).disabled=false);
- const blob=new Blob(chunks,{type});if(dlUrl)URL.revokeObjectURL(dlUrl);dlUrl=URL.createObjectURL(blob);
+ const blob=new Blob(chunks,{type});chunks=[];
  const ext=type.includes('mp4')?'mp4':'webm',d=new Date(),p=n=>String(n).padStart(2,'0');
  const name='video-'+(S.v?'doc':'ngang')+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.'+ext;
- $('vOut').src=dlUrl;$('aDl').href=dlUrl;$('aDl').download=name;
- $('fmt').textContent=name+' · '+fmtT(recMs)+' · '+(blob.size/1048576).toFixed(1)+' MB. '+(ext==='mp4'?'Định dạng MP4, đăng thẳng lên TikTok/YouTube được.':'Máy này xuất .webm: nếu TikTok không nhận, mở bằng CapCut rồi xuất lại MP4.');
- if(audioLost)$('fmt').textContent='⚠️ Micro bị ngắt trong lúc quay, video có thể mất tiếng ở một đoạn. Nghe lại trước khi gửi. '+$('fmt').textContent;
- $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+ const empty=blob.size<2000;
+ if((recErr||empty)&&recType){badTypes.add(recType);store.set('bad',[...badTypes])}
+ if(dlUrl)URL.revokeObjectURL(dlUrl);dlUrl=null;outFile=null;
+ const v=$('vOut');v.hidden=$('aDl').hidden=empty;$('bShare').hidden=true;
+ if(empty){v.removeAttribute('src');v.load();saved=true;
+  $('fmt').textContent='⚠️ Máy không ghi được hình ở định dạng vừa rồi'+(recErr?' ('+(recErr.name||'lỗi ghi')+')':'')+'. Trang đã đổi sang định dạng khác, hãy bấm Đóng rồi quay lại. Nếu vẫn lỗi, chọn HD 720p và 30 khung/giây.';
+ }else{
+  dlUrl=URL.createObjectURL(blob);saved=false;
+  v.src=dlUrl+'#t=0.05';$('aDl').href=dlUrl;$('aDl').download=name;
+  let t=name+' · '+fmtT(recMs)+' · '+(blob.size/1048576).toFixed(1)+' MB. '+(ext==='mp4'?'Định dạng MP4, đăng thẳng lên TikTok/YouTube được.':'Máy này xuất .webm: YouTube nhận được; nếu TikTok không nhận, mở bằng CapCut rồi xuất lại MP4.');
+  if(audioLost)t='⚠️ Micro bị ngắt trong lúc quay, video có thể mất tiếng ở một đoạn. Nghe lại trước khi gửi. '+t;
+  if(recErr)t='⚠️ Máy dừng ghi giữa chừng, video chỉ có phần đầu. Lần quay sau trang sẽ dùng định dạng khác. '+t;
+  $('fmt').textContent=t;
+  /* điện thoại: lưu thẳng vào thư viện ảnh qua bảng chia sẻ */
+  try{outFile=new File([blob],name,{type});$('bShare').hidden=!(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[outFile]}))}catch(e){}
+ }
+ $('out').hidden=false;$('out').classList.add('pop');$('bBack').focus({preventScroll:true});
 }
+/* bảng xem lại nổi trên mọi chế độ, kể cả toàn màn hình; đóng lại thì video vẫn nằm ở mục 4 */
+function closeOut(){$('out').classList.remove('pop');$('vOut').pause()}
+$('bBack').onclick=closeOut;
+$('vOut').onerror=()=>{if(dlUrl)$('fmt').textContent='Trình duyệt này không phát lại được, nhưng video đã ghi xong: hãy tải về máy để xem. '+$('fmt').textContent};
+$('aDl').addEventListener('click',()=>{saved=true});
+$('bShare').onclick=()=>{if(outFile)navigator.share({files:[outFile]}).then(()=>{saved=true}).catch(()=>{})};
+addEventListener('beforeunload',e=>{if(rec||!saved){e.preventDefault();e.returnValue=''}});
 $('bRec').onclick=()=>rec?stopRec():startRec();
 $('bPause').onclick=togglePause;
 /* chế độ toàn màn hình */
@@ -590,6 +651,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dirty);
 document.addEventListener('keydown',e=>{
  if(e.target===sc||e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&e.target.type!=='range')return;
  const k=e.key;
+ if($('out').classList.contains('pop')){if(k==='Escape')closeOut();return}
  if(k===' '||k==='ArrowRight'||k==='PageDown'||k==='Enter'){e.preventDefault();togglePlay()}
  else if(k==='r'||k==='R'||k==='ArrowLeft'||k==='PageUp'||k==='AudioVolumeUp'||k==='VolumeUp'){e.preventDefault();rec?stopRec():startRec()}
  else if(k==='p'||k==='P'||k==='b'||k==='B'||k==='.'){e.preventDefault();togglePause()}
